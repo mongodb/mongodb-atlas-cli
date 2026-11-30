@@ -102,8 +102,9 @@ func (p pair) String() string {
 type result struct {
 	Matrix        generate.ServerMatrix
 	AddedVersions []string
-	Added         []pair
-	Removed       []pair
+	AddedPairs    []pair
+	// RemovedPairs lists matrix pairs dropped by a remove exception. Pairs the feed drops are never removed.
+	RemovedPairs []pair
 	// Unknown lists feed targets Atlas CLI doesn't publish to and doesn't skip. Never added.
 	Unknown []pair
 }
@@ -233,14 +234,14 @@ func diff(current, merged generate.ServerMatrix) *result {
 		}
 		for _, d := range merged[sv] {
 			if !current.Supports(sv, d) {
-				res.Added = append(res.Added, pair{sv, d})
+				res.AddedPairs = append(res.AddedPairs, pair{sv, d})
 			}
 		}
 	}
 	for _, sv := range current.Versions() {
 		for _, d := range current[sv] {
 			if !merged.Supports(sv, d) {
-				res.Removed = append(res.Removed, pair{sv, d})
+				res.RemovedPairs = append(res.RemovedPairs, pair{sv, d})
 			}
 		}
 	}

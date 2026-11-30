@@ -67,17 +67,17 @@ func run(ctx context.Context, w io.Writer) error {
 }
 
 func printSummary(w io.Writer, res *result) {
-	if len(res.Added) == 0 && len(res.Removed) == 0 {
+	if len(res.AddedPairs) == 0 && len(res.RemovedPairs) == 0 {
 		fmt.Fprintln(w, "server matrix unchanged")
 	}
 	for _, sv := range res.AddedVersions {
 		fmt.Fprintf(w, "added version %s: %s\n", sv, strings.Join(res.Matrix[sv], ", "))
 	}
-	for _, p := range res.Added {
+	for _, p := range res.AddedPairs {
 		fmt.Fprintf(w, "added %s\n", p)
 	}
-	for _, p := range res.Removed {
-		fmt.Fprintf(w, "removed %s\n", p)
+	for _, p := range res.RemovedPairs {
+		fmt.Fprintf(w, "removed %s by exception\n", p)
 	}
 	for _, p := range res.Unknown {
 		fmt.Fprintf(w, "unknown target %s, not added\n", p)

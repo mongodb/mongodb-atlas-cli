@@ -65,8 +65,8 @@ func TestUpdate(t *testing.T) {
 		{"9.0", "rhel90"},
 		{"10.0", "amazon2023"},
 		{"10.0", "rhel90"},
-	}, res.Added)
-	assert.Empty(t, res.Removed)
+	}, res.AddedPairs)
+	assert.Empty(t, res.RemovedPairs)
 	// newos2 is s390x only, so it's not considered.
 	assert.Equal(t, []pair{{"9.0", "newos1"}}, res.Unknown)
 }
@@ -112,7 +112,7 @@ func TestUpdateAppliesExceptions(t *testing.T) {
 	require.NoError(t, err)
 	assert.Equal(t, []string{"rhel10"}, res.Matrix["8.0"])
 	assert.Equal(t, []string{"debian12", "debian13", "rhel80", "suse16"}, res.Matrix["9.0"])
-	assert.Equal(t, []pair{{"8.0", "rhel80"}}, res.Removed)
+	assert.Equal(t, []pair{{"8.0", "rhel80"}}, res.RemovedPairs)
 }
 
 func TestUpdateRejectsExceptions(t *testing.T) {

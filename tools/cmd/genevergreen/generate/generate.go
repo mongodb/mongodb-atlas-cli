@@ -241,7 +241,7 @@ func PublishSnapshotTasks(c *shrub.Configuration, m ServerMatrix) error {
 			Variant: "goreleaser_atlascli_snapshot",
 		},
 	}
-	v := c.Variant("publish_atlascli_snapshot")
+	v := &shrub.Variant{BuildName: "publish_atlascli_snapshot"}
 	publishVariant(
 		c,
 		m,

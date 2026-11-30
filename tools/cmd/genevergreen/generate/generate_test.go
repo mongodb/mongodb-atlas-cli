@@ -99,11 +99,9 @@ func TestPublishSnapshotTasks(t *testing.T) {
 
 	expected := expectedPublishTasks(m, snapshotServerVersion, "")
 	assert.ElementsMatch(t, expected, taskNames(c))
-	assert.NotEmpty(t, c.Variants)
-	for _, v := range c.Variants {
-		assert.Equal(t, "publish_atlascli_snapshot", v.BuildName)
-		assert.ElementsMatch(t, expected, variantTaskNames(v))
-	}
+	require.Len(t, c.Variants, 1)
+	assert.Equal(t, "publish_atlascli_snapshot", c.Variants[0].BuildName)
+	assert.ElementsMatch(t, expected, variantTaskNames(c.Variants[0]))
 
 	commandFound := false
 	for _, task := range c.Tasks {

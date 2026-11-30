@@ -158,23 +158,6 @@
 					"name": "push_atlascli_rhel80_org_x86_64"
 				}
 			]
-		},
-		{
-			"name": "publish_atlascli_snapshot",
-			"tasks": [
-				{
-					"name": "push_atlascli_rhel80_enterprise_aarch64"
-				},
-				{
-					"name": "push_atlascli_rhel80_enterprise_x86_64"
-				},
-				{
-					"name": "push_atlascli_rhel80_org_aarch64"
-				},
-				{
-					"name": "push_atlascli_rhel80_org_x86_64"
-				}
-			]
 		}
 	]
 }

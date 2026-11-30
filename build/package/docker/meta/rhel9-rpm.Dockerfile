@@ -1,6 +1,7 @@
 FROM registry.access.redhat.com/ubi9/ubi
 
-ARG url
+ARG meta_pkg_url
+ARG cli_pkg_url
 ARG entrypoint
 ARG server_version
 ARG pgp_server_version
@@ -12,9 +13,12 @@ RUN printf "[mongodb-org-${server_version}]\nname=MongoDB Repository\nbaseurl=ht
 RUN set -eux; \
     curl --silent --show-error --fail --location --retry 3 \
     --output ${entrypoint}.rpm \
-    ${url}; \
-    yum install -y ./${entrypoint}.rpm; \
-    rm ./${entrypoint}.rpm
+    ${meta_pkg_url}; \
+    curl --silent --show-error --fail --location --retry 3 \
+    --output ${entrypoint}-cli.rpm \
+    ${cli_pkg_url}; \
+    yum install -y ./${entrypoint}.rpm ./${entrypoint}-cli.rpm; \
+    rm ./${entrypoint}.rpm ./${entrypoint}-cli.rpm
 
 RUN mongosh --version
 RUN ${entrypoint} --version

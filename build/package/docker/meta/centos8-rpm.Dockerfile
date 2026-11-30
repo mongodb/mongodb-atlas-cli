@@ -1,6 +1,7 @@
 FROM 901841024863.dkr.ecr.us-east-1.amazonaws.com/dockerhub/library/centos:8
 
-ARG url
+ARG meta_pkg_url
+ARG cli_pkg_url
 ARG entrypoint
 ARG server_version
 ARG pgp_server_version
@@ -12,9 +13,12 @@ RUN printf "[mongodb-org-${server_version}]\nname=MongoDB Repository\nbaseurl=ht
 RUN set -eux; \
     curl --silent --show-error --fail --location --retry 3 \
     --output ${entrypoint}.rpm \
-    ${url}; \
-    yum install -y ./${entrypoint}.rpm; \
-    rm ./${entrypoint}.rpm
+    ${meta_pkg_url}; \
+    curl --silent --show-error --fail --location --retry 3 \
+    --output ${entrypoint}-cli.rpm \
+    ${cli_pkg_url}; \
+    yum install -y ./${entrypoint}.rpm ./${entrypoint}-cli.rpm; \
+    rm ./${entrypoint}.rpm ./${entrypoint}-cli.rpm
 
 RUN mongosh --version
 RUN ${entrypoint} --version

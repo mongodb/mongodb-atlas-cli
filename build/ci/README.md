@@ -1,0 +1,42 @@
+# Server matrix
+
+`server-matrix.json` lists the MongoDB minor versions Atlas CLI publishes packages for, and the distros for each. `tools/cmd/genevergreen` reads it to generate the publish, repo and post-package tasks.
+
+## Updating it
+
+Run from the repo root:
+
+```sh
+go run ./tools/cmd/servermatrix
+```
+
+Flags:
+
+- `-feed`: Server release feed URL. Default `https://downloads.mongodb.org/full.json`.
+- `-matrix`: matrix to update. Default `build/ci/server-matrix.json`.
+- `-exceptions`: exceptions file. Default `build/ci/server-matrix-exceptions.yaml`.
+
+The tool reads GA releases from the feed and:
+
+- adds a minor version newer than the newest one in the matrix
+- adds distros the feed lists for a version already in the matrix
+- only adds distros Atlas CLI already publishes to (`distros` in `tools/cmd/genevergreen/generate/publish.go`)
+- never removes a version or distro
+- applies `server-matrix-exceptions.yaml` last
+
+It fails if a new version has no distro Atlas CLI publishes to, or if an exception is invalid.
+
+## When to edit what
+
+- **Atlas CLI deliberately differs from Server for a version and distro:** add an entry to `server-matrix-exceptions.yaml` with a Jira ticket. Use `add` to publish where Server doesn't ship but the repo exists, and `remove` to skip a pair Server ships.
+- **Dropping a version:** delete it from `server-matrix.json` and delete its exceptions. The tool never adds versions older than the newest one, so it stays removed.
+- **Dropping a distro from a version:** add a `remove` exception. Deleting it from `server-matrix.json` doesn't stick, because the next run adds it back while the feed still lists it.
+
+After a hand edit, rerun the tool to check the result and keep the file format.
+
+## Unknown targets
+
+`unknown target <version>/<target>, not added` means the feed lists a platform Atlas CLI doesn't publish to and doesn't skip. Either:
+
+- support it: add the distro to genevergreen (`distros`, `oses`, `newOs`, `postPkgImg`), `repo_config.yaml` and the Dockerfiles in `build/package/docker/`, or
+- ignore it: add it to `skippedTargets` in `tools/cmd/servermatrix/matrix.go`.

@@ -48384,7 +48384,7 @@ info:
     termsOfService: https://www.mongodb.com/mongodb-management-service-terms-and-conditions
     title: MongoDB Atlas Administration API
     version: "2.0"
-    x-xgen-sha: 2f51288afa9fd37bf0ea9fd875a6b0fc22bbe6c4
+    x-xgen-sha: fed27f944072dbf31ae57cae468ea1e2c2577264
 openapi: 3.0.1
 paths:
     /api/atlas/v2:

@@ -14,7 +14,6 @@
       "production_release": true,
       "downloads": [
         {"arch": "x86_64", "target": "debian13"},
-        {"arch": "x86_64", "target": "newos1"},
         {"arch": "s390x", "target": "newos2"}
       ]
     },

@@ -25,6 +25,7 @@ import (
 	"net/http"
 	"regexp"
 	"slices"
+	"strings"
 	"time"
 
 	"github.com/mongodb/mongodb-atlas-cli/atlascli/tools/cmd/genevergreen/generate"
@@ -105,8 +106,6 @@ type result struct {
 	AddedPairs    []pair
 	// RemovedPairs lists matrix pairs dropped by a remove exception. Pairs the feed drops are never removed.
 	RemovedPairs []pair
-	// Unknown lists feed targets Atlas CLI doesn't publish to and doesn't skip. Never added.
-	Unknown []pair
 }
 
 func fetchFeed(ctx context.Context, url string) (*feed, error) {
@@ -169,7 +168,7 @@ func update(current generate.ServerMatrix, f *feed, exceptions []exception) (*re
 	if err != nil {
 		return nil, err
 	}
-	merged, unknown, err := mergeTargets(current, targets)
+	merged, err := mergeTargets(current, targets)
 	if err != nil {
 		return nil, err
 	}
@@ -182,13 +181,12 @@ func update(current generate.ServerMatrix, f *feed, exceptions []exception) (*re
 	if err := merged.Validate(); err != nil {
 		return nil, err
 	}
-	res := diff(current, merged)
-	res.Unknown = unknown
-	return res, nil
+	return diff(current, merged), nil
 }
 
 // mergeTargets adds feed distros Atlas CLI publishes to, for versions in current or newer than its newest.
-func mergeTargets(current generate.ServerMatrix, targets map[string]map[string]bool) (generate.ServerMatrix, []pair, error) {
+// It fails on a target Atlas CLI neither publishes to nor skips.
+func mergeTargets(current generate.ServerMatrix, targets map[string]map[string]bool) (generate.ServerMatrix, error) {
 	versions := current.Versions()
 	newest := versions[len(versions)-1]
 	publish := generate.PublishDistros()
@@ -198,6 +196,7 @@ func mergeTargets(current generate.ServerMatrix, targets map[string]map[string]b
 		merged[sv] = slices.Clone(ds)
 	}
 	var unknown []pair
+	var empty []string
 	for minor, ts := range targets {
 		_, existing := current[minor]
 		if !existing && generate.CompareMinorVersions(minor, newest) <= 0 {
@@ -214,7 +213,7 @@ func mergeTargets(current generate.ServerMatrix, targets map[string]map[string]b
 			}
 		}
 		if !existing && len(kept) == 0 {
-			return nil, nil, fmt.Errorf("new version %s has no distro Atlas CLI publishes to", minor)
+			empty = append(empty, minor)
 		}
 		for _, d := range kept {
 			if !merged.Supports(minor, d) {
@@ -222,8 +221,19 @@ func mergeTargets(current generate.ServerMatrix, targets map[string]map[string]b
 			}
 		}
 	}
-	slices.SortFunc(unknown, comparePairs)
-	return merged, unknown, nil
+	if len(unknown) > 0 {
+		slices.SortFunc(unknown, comparePairs)
+		names := make([]string, len(unknown))
+		for i, p := range unknown {
+			names[i] = p.String()
+		}
+		return nil, fmt.Errorf("unknown feed targets %s: add to distros or skippedTargets", strings.Join(names, ", "))
+	}
+	if len(empty) > 0 {
+		slices.SortFunc(empty, generate.CompareMinorVersions)
+		return nil, fmt.Errorf("new version %s has no distro Atlas CLI publishes to", strings.Join(empty, ", "))
+	}
+	return merged, nil
 }
 
 func diff(current, merged generate.ServerMatrix) *result {

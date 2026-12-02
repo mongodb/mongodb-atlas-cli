@@ -45,6 +45,7 @@ func baseMatrix() generate.ServerMatrix {
 }
 
 func TestUpdate(t *testing.T) {
+	// newos2 is s390x only, so it's not considered and doesn't fail the update.
 	res, err := update(baseMatrix(), fixtureFeed(t), nil)
 	require.NoError(t, err)
 
@@ -67,8 +68,21 @@ func TestUpdate(t *testing.T) {
 		{"10.0", "rhel90"},
 	}, res.AddedPairs)
 	assert.Empty(t, res.RemovedPairs)
-	// newos2 is s390x only, so it's not considered.
-	assert.Equal(t, []pair{{"9.0", "newos1"}}, res.Unknown)
+}
+
+func TestUpdateFailsOnUnknownTarget(t *testing.T) {
+	f := &feed{Versions: []release{
+		{Version: "9.0.1", ProductionRelease: true, Downloads: []download{
+			{Arch: "x86_64", Target: "rhel80"},
+			{Arch: "x86_64", Target: "newos1"},
+			{Arch: "s390x", Target: "newos2"},
+		}},
+		{Version: "10.0.0", ProductionRelease: true, Downloads: []download{{Arch: "aarch64", Target: "newos3"}}},
+		// 7.0 is older than the matrix's newest version, so its targets aren't considered.
+		{Version: "7.0.1", ProductionRelease: true, Downloads: []download{{Arch: "x86_64", Target: "newos4"}}},
+	}}
+	_, err := update(baseMatrix(), f, nil)
+	require.EqualError(t, err, "unknown feed targets 9.0/newos1, 10.0/newos3: add to distros or skippedTargets")
 }
 
 func TestUpdateNeverRemoves(t *testing.T) {
@@ -81,11 +95,11 @@ func TestUpdateNeverRemoves(t *testing.T) {
 
 func TestUpdateNewVersionWithoutSupportedDistro(t *testing.T) {
 	f := &feed{Versions: []release{{Version: "10.0.0", ProductionRelease: true, Downloads: []download{
-		{Arch: "x86_64", Target: "newos1"},
 		{Arch: "x86_64", Target: "macos"},
+		{Arch: "x86_64", Target: "windows"},
 	}}}}
 	_, err := update(baseMatrix(), f, nil)
-	require.ErrorContains(t, err, "new version 10.0")
+	require.EqualError(t, err, "new version 10.0 has no distro Atlas CLI publishes to")
 }
 
 func TestUpdateRejectsFeed(t *testing.T) {

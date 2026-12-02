@@ -79,9 +79,6 @@ func printSummary(w io.Writer, res *result) {
 	for _, p := range res.RemovedPairs {
 		fmt.Fprintf(w, "removed %s by exception\n", p)
 	}
-	for _, p := range res.Unknown {
-		fmt.Fprintf(w, "unknown target %s, not added\n", p)
-	}
 }
 
 func main() {

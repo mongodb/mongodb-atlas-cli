@@ -24,7 +24,7 @@ The tool reads GA releases from the feed and:
 - never removes a version or distro
 - applies `server-matrix-exceptions.yaml` last
 
-It fails if a new version has no distro Atlas CLI publishes to, or if an exception is invalid.
+It fails if the feed lists an unknown target, if a new version has no distro Atlas CLI publishes to, or if an exception is invalid.
 
 ## When to edit what
 
@@ -36,7 +36,7 @@ After a hand edit, rerun the tool to check the result and keep the file format.
 
 ## Unknown targets
 
-`unknown target <version>/<target>, not added` means the feed lists a platform Atlas CLI doesn't publish to and doesn't skip. Either:
+`unknown feed targets <version>/<target>, ...` means the feed lists a platform Atlas CLI doesn't publish to and doesn't skip. The tool writes nothing until each one is handled. Either:
 
 - support it: add the distro to genevergreen (`distros`, `oses`, `newOs`, `postPkgImg`), `repo_config.yaml` and the Dockerfiles in `build/package/docker/`, or
 - ignore it: add it to `skippedTargets` in `tools/cmd/servermatrix/matrix.go`.

@@ -48,6 +48,9 @@ func TestAlertConfig(t *testing.T) {
 	cliPath, err := internal.AtlasCLIBin()
 	require.NoError(t, err)
 
+	// Atlas for Government rejects SMS notifications with SMS_NOT_SUPPORTED_IN_ENVIRONMENT.
+	smsEnabled := !internal.IsGov()
+
 	t.Run("Create", func(t *testing.T) {
 		cmd := exec.Command(cliPath,
 			alertsEntity,
@@ -149,7 +152,7 @@ func TestAlertConfig(t *testing.T) {
 			strconv.Itoa(intervalMin),
 			"--notificationDelayMin",
 			strconv.Itoa(delayMin),
-			"--notificationSmsEnabled=true",
+			"--notificationSmsEnabled="+strconv.FormatBool(smsEnabled),
 			"--notificationEmailEnabled=true",
 			"-o=json",
 			"-P",
@@ -163,7 +166,7 @@ func TestAlertConfig(t *testing.T) {
 		require.NoError(t, json.Unmarshal(resp, &alert))
 		a.False(alert.GetEnabled())
 		a.NotEmpty(alert.GetNotifications())
-		a.True(alert.GetNotifications()[0].GetSmsEnabled())
+		a.Equal(smsEnabled, alert.GetNotifications()[0].GetSmsEnabled())
 		a.True(alert.GetNotifications()[0].GetEmailEnabled())
 	})
 
@@ -180,11 +183,11 @@ func TestAlertConfig(t *testing.T) {
 				"intervalMin": %d,
 				"delayMin": %d,
 				"emailEnabled": true,
-				"smsEnabled": true
+				"smsEnabled": %t
 			  }
 			]
 		}`, eventTypeName, alertID,
-			group, intervalMin, delayMin)
+			group, intervalMin, delayMin, smsEnabled)
 
 		require.NoError(t, os.WriteFile(fileName, []byte(fileContent), 0600))
 
@@ -210,7 +213,7 @@ func TestAlertConfig(t *testing.T) {
 		require.NoError(t, json.Unmarshal(resp, &alert))
 		a.False(alert.GetEnabled())
 		a.NotEmpty(alert.GetNotifications())
-		a.True(alert.GetNotifications()[0].GetSmsEnabled())
+		a.Equal(smsEnabled, alert.GetNotifications()[0].GetSmsEnabled())
 		a.True(alert.GetNotifications()[0].GetEmailEnabled())
 	})
 

@@ -105,10 +105,11 @@ func listOrgsCommand() (shared_api.Command, error) {
 	return withIncludeGlobal(command), nil
 }
 
-// defaultVersion returns the latest stable version of a command, falling back to the latest
-// version when no stable version exists. Versions are sorted ascending by the generation tool.
-// Preview sorts last, and gov environments reject it with 406 INVALID_VERSION_DATE, so it must
-// never win over a stable version. Mirrors defaultAPIVersion in internal/cli/api.
+// defaultVersion returns the latest stable version of a command. If the command has no stable
+// version, it returns the last entry in command.Versions, which is preview when one exists.
+// Versions are sorted ascending by the generation tool, and preview sorts last. Gov rejects
+// preview with 406 INVALID_VERSION_DATE, so a stable version must always win.
+// Mirrors defaultAPIVersion in internal/cli/api.
 func defaultVersion(command shared_api.Command) (shared_api.Version, error) {
 	nVersions := len(command.Versions)
 	if nVersions == 0 {

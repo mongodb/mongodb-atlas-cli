@@ -105,14 +105,23 @@ func listOrgsCommand() (shared_api.Command, error) {
 	return withIncludeGlobal(command), nil
 }
 
-// latestVersion returns the most recent version of a command. Versions are sorted ascending
-// by the generation tool.
-func latestVersion(command shared_api.Command) (shared_api.Version, error) {
-	if len(command.Versions) == 0 {
+// defaultVersion returns the latest stable version of a command, falling back to the latest
+// version when no stable version exists. Versions are sorted ascending by the generation tool.
+// Preview sorts last, and gov environments reject it with 406 INVALID_VERSION_DATE, so it must
+// never win over a stable version. Mirrors defaultAPIVersion in internal/cli/api.
+func defaultVersion(command shared_api.Command) (shared_api.Version, error) {
+	nVersions := len(command.Versions)
+	if nVersions == 0 {
 		return nil, fmt.Errorf("%w: %q", ErrNoVersions, command.OperationID)
 	}
 
-	return command.Versions[len(command.Versions)-1].Version, nil
+	for i := nVersions - 1; i >= 0; i-- {
+		if version := command.Versions[i].Version; version.StabilityLevel() == shared_api.StabilityLevelStable {
+			return version, nil
+		}
+	}
+
+	return command.Versions[nVersions-1].Version, nil
 }
 
 func (o ListOrgsOptions) parameters() map[string][]string {
@@ -144,7 +153,7 @@ func NewCommandRequest(o ListOrgsOptions) (api.CommandRequest, error) {
 		return api.CommandRequest{}, err
 	}
 
-	version, err := latestVersion(command)
+	version, err := defaultVersion(command)
 	if err != nil {
 		return api.CommandRequest{}, err
 	}

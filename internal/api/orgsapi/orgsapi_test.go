@@ -21,6 +21,7 @@ import (
 	"net/http"
 	"strings"
 	"testing"
+	"time"
 
 	"github.com/mongodb/mongodb-atlas-cli/atlascli/internal/api"
 	shared_api "github.com/mongodb/mongodb-atlas-cli/atlascli/tools/shared/api"
@@ -207,9 +208,49 @@ func TestListOrgs_MalformedBody(t *testing.T) {
 	require.Error(t, err)
 }
 
-func TestLatestVersion_NoVersions(t *testing.T) {
-	_, err := latestVersion(shared_api.Command{OperationID: listOrgsOperationID})
+func TestDefaultVersion_NoVersions(t *testing.T) {
+	_, err := defaultVersion(shared_api.Command{OperationID: listOrgsOperationID})
 	require.ErrorIs(t, err, ErrNoVersions)
+}
+
+func TestDefaultVersion(t *testing.T) {
+	stableOld := shared_api.NewStableVersion(2023, time.January, 1)
+	stableNew := shared_api.NewStableVersion(2025, time.March, 12)
+	upcoming := shared_api.NewUpcomingVersion(2026, time.January, 1)
+	preview := shared_api.NewPreviewVersion()
+
+	tests := []struct {
+		name     string
+		versions []shared_api.Version
+		want     shared_api.Version
+	}{
+		{name: "stable only", versions: []shared_api.Version{stableOld, stableNew}, want: stableNew},
+		{name: "stable then preview", versions: []shared_api.Version{stableOld, preview}, want: stableOld},
+		{name: "stable then upcoming then preview", versions: []shared_api.Version{stableNew, upcoming, preview}, want: stableNew},
+		{name: "preview only", versions: []shared_api.Version{preview}, want: preview},
+		{name: "upcoming then preview", versions: []shared_api.Version{upcoming, preview}, want: preview},
+	}
+
+	for _, tt := range tests {
+		t.Run(tt.name, func(t *testing.T) {
+			command := shared_api.Command{OperationID: listOrgsOperationID}
+			for _, v := range tt.versions {
+				command.Versions = append(command.Versions, shared_api.CommandVersion{Version: v})
+			}
+
+			got, err := defaultVersion(command)
+			require.NoError(t, err)
+			assert.True(t, tt.want.Equal(got), "want %s, got %s", tt.want, got)
+		})
+	}
+}
+
+// listOrgs gained a preview version in CLOUDP-481742. Gov rejects preview with 406, so the
+// request must stay on a stable version. See CLOUDP-486203.
+func TestNewCommandRequest_UsesStableVersion(t *testing.T) {
+	request, err := NewCommandRequest(ListOrgsOptions{})
+	require.NoError(t, err)
+	assert.Equal(t, shared_api.StabilityLevelStable, request.Version.StabilityLevel(), "got %s", request.Version)
 }
 
 func TestListOrgs_NotFound(t *testing.T) {

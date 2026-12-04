@@ -18,7 +18,7 @@ import (
 	"errors"
 	"io"
 
-	atlasv2 "go.mongodb.org/atlas-sdk/v20250312028/admin"
+	atlasv2 "go.mongodb.org/atlas-sdk/v20250312029/admin"
 )
 
 // DownloadLog encapsulates the logic to manage different cloud providers.

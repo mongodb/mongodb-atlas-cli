@@ -123,13 +123,13 @@ linters:
       alias:
         - pkg: go.mongodb.org/atlas-sdk/v20240530005/admin
           alias: atlasClustersPinned
-        - pkg: go.mongodb.org/atlas-sdk/v20250312028/admin
+        - pkg: go.mongodb.org/atlas-sdk/v20250312029/admin
           alias: atlasv2
         - pkg: go.mongodb.org/atlas/mongodbatlas
           alias: atlas
         - pkg: go.mongodb.org/atlas/auth
           alias: atlasauth
-        - pkg: go.mongodb.org/atlas-sdk/v20250312028/auth/code
+        - pkg: go.mongodb.org/atlas-sdk/v20250312029/auth/code
           alias: authcode
         - pkg: github.com/AlecAivazis/survey/v2/core
           alias: survey

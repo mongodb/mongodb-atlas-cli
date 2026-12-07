@@ -174,7 +174,7 @@ jobs:
 
       - name: Find the rolling next fix version
         id: find-next-version
-        uses: mongodb/apix-action/get-jira-version@635b0b6b26553163d8de7d0c97e1279937e60b13
+        uses: mongodb/apix-action/get-jira-version@ffeae557463e40aeba423c47b790a1926a455cc4
         with:
           token: ${{ steps.load-secrets.outputs.JIRA_API_TOKEN }}
           project-key: CLOUDP
@@ -205,7 +205,7 @@ jobs:
 
       - name: Find the release fix version
         id: find-release-version
-        uses: mongodb/apix-action/get-jira-version@635b0b6b26553163d8de7d0c97e1279937e60b13
+        uses: mongodb/apix-action/get-jira-version@ffeae557463e40aeba423c47b790a1926a455cc4
         with:
           token: ${{ steps.load-secrets.outputs.JIRA_API_TOKEN }}
           project-key: CLOUDP
@@ -222,7 +222,7 @@ jobs:
       # after a partial failure does not rename the rolling version twice.
       - name: Rename the rolling next fix version to the release fix version
         if: steps.find-release-version.outputs.found != 'true'
-        uses: mongodb/apix-action/update-jira-version@635b0b6b26553163d8de7d0c97e1279937e60b13
+        uses: mongodb/apix-action/update-jira-version@ffeae557463e40aeba423c47b790a1926a455cc4
         with:
           token: ${{ steps.load-secrets.outputs.JIRA_API_TOKEN }}
           version-id: ${{ steps.next-version.outputs.id }}
@@ -232,7 +232,7 @@ jobs:
       # already there) so the next release has somewhere to go.
       - name: Find the rolling next fix version after the rename
         id: find-next-version-after
-        uses: mongodb/apix-action/get-jira-version@635b0b6b26553163d8de7d0c97e1279937e60b13
+        uses: mongodb/apix-action/get-jira-version@ffeae557463e40aeba423c47b790a1926a455cc4
         with:
           token: ${{ steps.load-secrets.outputs.JIRA_API_TOKEN }}
           project-key: CLOUDP
@@ -315,7 +315,7 @@ jobs:
       - name: Move release ticket to In Progress
         # Skip when the ticket is already In Progress, so a re-run is a no-op.
         if: steps.release-status.outputs.status != 'In Progress'
-        uses: mongodb/apix-action/transition-jira@f3946b4a0d097fbb7a6a08352264f6f85d0d4e3c
+        uses: mongodb/apix-action/transition-jira@ffeae557463e40aeba423c47b790a1926a455cc4
         with:
           token: ${{ steps.load-secrets.outputs.JIRA_API_TOKEN }}
           issue-key: ${{ steps.release-ticket.outputs.key }}

@@ -105,14 +105,24 @@ func listOrgsCommand() (shared_api.Command, error) {
 	return withIncludeGlobal(command), nil
 }
 
-// latestVersion returns the most recent version of a command. Versions are sorted ascending
-// by the generation tool.
-func latestVersion(command shared_api.Command) (shared_api.Version, error) {
-	if len(command.Versions) == 0 {
+// defaultVersion returns the latest stable version of a command. If the command has no stable
+// version, it returns the last entry in command.Versions, which is preview when one exists.
+// Versions are sorted ascending by the generation tool, and preview sorts last. Gov rejects
+// preview with 406 INVALID_VERSION_DATE, so a stable version must always win.
+// Mirrors defaultAPIVersion in internal/cli/api.
+func defaultVersion(command shared_api.Command) (shared_api.Version, error) {
+	nVersions := len(command.Versions)
+	if nVersions == 0 {
 		return nil, fmt.Errorf("%w: %q", ErrNoVersions, command.OperationID)
 	}
 
-	return command.Versions[len(command.Versions)-1].Version, nil
+	for i := nVersions - 1; i >= 0; i-- {
+		if version := command.Versions[i].Version; version.StabilityLevel() == shared_api.StabilityLevelStable {
+			return version, nil
+		}
+	}
+
+	return command.Versions[nVersions-1].Version, nil
 }
 
 func (o ListOrgsOptions) parameters() map[string][]string {
@@ -144,7 +154,7 @@ func NewCommandRequest(o ListOrgsOptions) (api.CommandRequest, error) {
 		return api.CommandRequest{}, err
 	}
 
-	version, err := latestVersion(command)
+	version, err := defaultVersion(command)
 	if err != nil {
 		return api.CommandRequest{}, err
 	}

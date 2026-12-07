@@ -1,6 +1,7 @@
 FROM 901841024863.dkr.ecr.us-east-1.amazonaws.com/dockerhub/library/ubuntu:24.04
 
-ARG url
+ARG meta_pkg_url
+ARG cli_pkg_url
 ARG entrypoint
 ARG server_version
 ARG pgp_server_version
@@ -22,10 +23,13 @@ RUN set -eux; \
 RUN set -eux; \
     curl --silent --show-error --fail --location --retry 3 \
     --output ${entrypoint}.deb \
-    ${url}; \
+    ${meta_pkg_url}; \
+    curl --silent --show-error --fail --location --retry 3 \
+    --output ${entrypoint}-cli.deb \
+    ${cli_pkg_url}; \
 	apt-get update; \
-	apt-get install -y ./${entrypoint}.deb; \
-	rm -rf /var/lib/apt/lists/* ./${entrypoint}.deb
+	apt-get install -y ./${entrypoint}.deb ./${entrypoint}-cli.deb; \
+	rm -rf /var/lib/apt/lists/* ./${entrypoint}.deb ./${entrypoint}-cli.deb
 
 RUN mongosh --version
 RUN ${entrypoint} --version

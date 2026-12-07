@@ -30,7 +30,7 @@ It fails if the feed lists an unknown target, if a new version has no distro Atl
 ## When to edit what
 
 - **Atlas CLI deliberately differs from Server for a version and distro:** add an entry to `server-matrix-exceptions.yaml` with a Jira ticket. Use `add` to publish where Server doesn't ship but the repo exists, and `remove` to skip a pair Server ships.
-- **Dropping a version:** delete it from `server-matrix.json` and delete its exceptions. The tool never adds versions older than the newest one, so it stays removed.
+- **Dropping a version older than the newest one:** delete it from `server-matrix.json` and delete its exceptions. The tool never adds versions older than the newest one, so it stays removed. Dropping the newest version isn't supported: the next run adds it back while the feed lists it.
 - **Dropping a distro from a version:** add a `remove` exception. Deleting it from `server-matrix.json` doesn't stick, because the next run adds it back while the feed still lists it.
 
 After a hand edit, rerun the tool to check the result and keep the file format.

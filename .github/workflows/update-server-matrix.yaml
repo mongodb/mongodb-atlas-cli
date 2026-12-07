@@ -1,0 +1,210 @@
+name: Update Server Matrix
+on:
+  schedule:
+    - cron: 0 9 * * 1-5
+  workflow_dispatch:
+    inputs:
+      feed_url:
+        description: "Server release feed URL. When set, the run only writes the PR title and body to the job summary."
+        required: false
+permissions:
+  contents: read
+concurrency:
+  group: update-server-matrix
+jobs:
+  update-server-matrix:
+    runs-on: ubuntu-24.04
+    env:
+      DRY_RUN: ${{ inputs.feed_url != '' }}
+    steps:
+      - uses: GitHubSecurityLab/actions-permissions/monitor@v1
+        with:
+          config: ${{ vars.PERMISSIONS_CONFIG }}
+      - name: Checkout
+        uses: actions/checkout@v7.0.1
+      - uses: actions/setup-go@v7
+        with:
+          go-version-file: 'go.mod'
+      - name: Build servermatrix
+        run: go build -o "$RUNNER_TEMP/servermatrix" ./tools/cmd/servermatrix
+      - name: Update server matrix
+        env:
+          FEED_URL: ${{ inputs.feed_url }}
+        run: |
+          args=(-pr-text "$RUNNER_TEMP/pr.json")
+          if [ -n "$FEED_URL" ]; then
+            args+=(-feed "$FEED_URL")
+          fi
+          if ! "$RUNNER_TEMP/servermatrix" "${args[@]}" 2> "$RUNNER_TEMP/servermatrix.err"; then
+            cat "$RUNNER_TEMP/servermatrix.err" >&2
+            exit 1
+          fi
+      - name: Read changes
+        id: changes
+        run: |
+          FILES_CHANGED=false
+          if ! git diff --quiet -- build/ci/server-matrix.json; then
+            FILES_CHANGED=true
+          fi
+          TITLE=$(jq -r .title "$RUNNER_TEMP/pr.json")
+          if [ "$FILES_CHANGED" = true ] && [ -z "$TITLE" ]; then
+            echo "::error::server-matrix.json changed but servermatrix reported no added or removed pairs"
+            exit 1
+          fi
+          echo "FILES_CHANGED=${FILES_CHANGED}" >> "$GITHUB_ENV"
+          if [ "$FILES_CHANGED" = true ] && [ "$DRY_RUN" != true ]; then
+            echo "OPEN_PR=true" >> "$GITHUB_ENV"
+          fi
+          echo "title=${TITLE}" >> "$GITHUB_OUTPUT"
+          {
+            echo "body<<PR_BODY_EOF"
+            jq -r .body "$RUNNER_TEMP/pr.json"
+            echo "PR_BODY_EOF"
+          } >> "$GITHUB_OUTPUT"
+      - name: Write job summary (dry run)
+        if: env.DRY_RUN == 'true'
+        env:
+          TITLE: ${{ steps.changes.outputs.title }}
+          BODY: ${{ steps.changes.outputs.body }}
+        run: |
+          if [ "$FILES_CHANGED" = true ]; then
+            printf '## %s\n\n%s\n' "$TITLE" "$BODY" >> "$GITHUB_STEP_SUMMARY"
+          else
+            echo "server matrix unchanged" >> "$GITHUB_STEP_SUMMARY"
+          fi
+      - name: Find JIRA ticket
+        id: find
+        if: env.OPEN_PR == 'true'
+        uses: mongodb/apix-action/find-jira@ca63bdc0f33a15da45755eb6a54c072ba65d3923
+        with:
+          token: ${{ secrets.JIRA_API_TOKEN }}
+          jql: project = CLOUDP AND status NOT IN (Closed, Resolved) AND summary ~ "Update Server Matrix" AND summary !~ "Workflow Failed"
+      - name: Set JIRA ticket (find)
+        if: env.OPEN_PR == 'true' && steps.find.outputs.found == 'true'
+        run: |
+          echo "JIRA_KEY=${{steps.find.outputs.issue-key}}" >> "$GITHUB_ENV"
+      - name: Create JIRA ticket
+        uses: mongodb/apix-action/create-jira@ca63bdc0f33a15da45755eb6a54c072ba65d3923
+        id: create
+        if: env.OPEN_PR == 'true' && steps.find.outputs.found == 'false'
+        with:
+          token: ${{ secrets.JIRA_API_TOKEN }}
+          project-key: CLOUDP
+          summary: "[AtlasCLI] Update Server Matrix"
+          issuetype: Story
+          description: Update build/ci/server-matrix.json from the Server release feed.
+          components: AtlasCLI
+          assignee: ${{ secrets.ASSIGNEE_JIRA_TICKET }}
+          extra-data: |
+            {
+              "fields": {
+                "fixVersions": [
+                  {
+                    "name": "next-atlascli-release"
+                  }
+                ],
+                "customfield_12751": [
+                  {
+                    "id": "22223"
+                  }
+                ],
+                "customfield_10257": {
+                  "id": "11861"
+                }
+              }
+            }
+      - name: Set JIRA ticket (create)
+        if: env.OPEN_PR == 'true' && steps.find.outputs.found == 'false'
+        run: |
+          echo "JIRA_KEY=${{steps.create.outputs.issue-key}}" >> "$GITHUB_ENV"
+      - name: set Apix Bot token
+        if: env.OPEN_PR == 'true'
+        id: app-token
+        uses: mongodb/apix-action/token@26969e1bb333b00a8c3a776f4f822a3ce01a667a
+        with:
+          app-id: ${{ secrets.APIXBOT_APP_ID }}
+          private-key: ${{ secrets.APIXBOT_APP_PEM }}
+      - uses: peter-evans/create-pull-request@5f6978faf089d4d20b00c7766989d076bb2fc7f1
+        id: pr
+        if: env.OPEN_PR == 'true'
+        with:
+          token: ${{ steps.app-token.outputs.token }}
+          committer: "${{ steps.app-token.outputs.user-name }} <${{ steps.app-token.outputs.user-email }}>"
+          author: "${{ steps.app-token.outputs.user-name }} <${{ steps.app-token.outputs.user-email }}>"
+          title: "${{ env.JIRA_KEY }}: ${{ steps.changes.outputs.title }}"
+          commit-message: "${{ env.JIRA_KEY }}: ${{ steps.changes.outputs.title }}"
+          add-paths: build/ci/server-matrix.json
+          delete-branch: true
+          base: master
+          branch: ${{ env.JIRA_KEY }}
+          labels: |
+            dependencies
+            auto_close_jira
+          body: |
+            ## Proposed changes
+            _Jira ticket:_ ${{ env.JIRA_KEY }}
+
+            ${{ steps.changes.outputs.body }}
+            Workflow run: ${{ github.server_url }}/${{ github.repository }}/actions/runs/${{ github.run_id }}
+
+            Note: Jira ticket will be closed automatically when this PR is merged.
+      - name: Set auto merge
+        if: env.OPEN_PR == 'true'
+        env:
+          GH_TOKEN: ${{ steps.app-token.outputs.token }}
+        run: |
+          if [ "$(gh pr view "${{ steps.pr.outputs.pull-request-url }}" --json autoMergeRequest --jq '.autoMergeRequest != null')" != "true" ]; then
+            gh pr merge "${{ steps.pr.outputs.pull-request-url }}" --auto --squash
+          fi
+      - name: Read servermatrix error (on failure)
+        id: error
+        if: failure() && env.DRY_RUN != 'true'
+        run: |
+          {
+            echo "message<<ERROR_EOF"
+            cat "$RUNNER_TEMP/servermatrix.err" 2>/dev/null || true
+            echo "ERROR_EOF"
+          } >> "$GITHUB_OUTPUT"
+      - name: Find JIRA ticket (on failure)
+        id: find-failure
+        if: failure() && env.DRY_RUN != 'true'
+        uses: mongodb/apix-action/find-jira@ca63bdc0f33a15da45755eb6a54c072ba65d3923
+        with:
+          token: ${{ secrets.JIRA_API_TOKEN }}
+          jql: project = CLOUDP AND status NOT IN (Closed, Resolved) AND summary ~ "Update Server Matrix - Workflow Failed"
+      - name: Create JIRA ticket (on failure)
+        uses: mongodb/apix-action/create-jira@ca63bdc0f33a15da45755eb6a54c072ba65d3923
+        if: failure() && env.DRY_RUN != 'true' && steps.find-failure.outputs.found == 'false'
+        with:
+          token: ${{ secrets.JIRA_API_TOKEN }}
+          project-key: CLOUDP
+          summary: "[AtlasCLI] Update Server Matrix - Workflow Failed"
+          issuetype: Bug
+          description: |
+            The automated workflow to update build/ci/server-matrix.json has failed.
+            See "Unknown targets" in build/ci/README.md if servermatrix reports unknown feed targets.
+
+            Workflow run: ${{ github.server_url }}/${{ github.repository }}/actions/runs/${{ github.run_id }}
+
+            servermatrix output:
+            ${{ steps.error.outputs.message }}
+          components: AtlasCLI
+          assignee: ${{ secrets.ASSIGNEE_JIRA_TICKET }}
+          extra-data: |
+            {
+              "fields": {
+                "fixVersions": [
+                  {
+                    "name": "next-atlascli-release"
+                  }
+                ],
+                "customfield_12751": [
+                  {
+                    "id": "22223"
+                  }
+                ],
+                "customfield_10257": {
+                  "id": "11861"
+                }
+              }
+            }

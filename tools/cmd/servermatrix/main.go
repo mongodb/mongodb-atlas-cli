@@ -17,6 +17,8 @@ package main
 
 import (
 	"context"
+	"encoding/json"
+	"errors"
 	"flag"
 	"fmt"
 	"io"
@@ -27,12 +29,16 @@ import (
 	"github.com/mongodb/mongodb-atlas-cli/atlascli/tools/cmd/genevergreen/generate"
 )
 
-func run(ctx context.Context, w io.Writer) error {
-	var feedURL, matrixPath, exceptionsPath string
-	flag.StringVar(&feedURL, "feed", "https://downloads.mongodb.org/full.json", "Server release feed URL")
-	flag.StringVar(&matrixPath, "matrix", "build/ci/server-matrix.json", "server matrix to update")
-	flag.StringVar(&exceptionsPath, "exceptions", "build/ci/server-matrix-exceptions.yaml", "pairs where Atlas CLI differs from Server")
-	flag.Parse()
+func run(ctx context.Context, args []string, w io.Writer) error {
+	var feedURL, matrixPath, exceptionsPath, prTextPath string
+	fs := flag.NewFlagSet("servermatrix", flag.ContinueOnError)
+	fs.StringVar(&feedURL, "feed", "https://downloads.mongodb.org/full.json", "Server release feed URL")
+	fs.StringVar(&matrixPath, "matrix", "build/ci/server-matrix.json", "server matrix to update")
+	fs.StringVar(&exceptionsPath, "exceptions", "build/ci/server-matrix-exceptions.yaml", "pairs where Atlas CLI differs from Server")
+	fs.StringVar(&prTextPath, "pr-text", "", "if set, write the bot PR title and body as JSON to this file")
+	if err := fs.Parse(args); err != nil {
+		return err
+	}
 
 	current, err := generate.LoadServerMatrix(matrixPath)
 	if err != nil {
@@ -62,12 +68,21 @@ func run(ctx context.Context, w io.Writer) error {
 	if err := os.WriteFile(matrixPath, out, permissions); err != nil {
 		return err
 	}
+	if prTextPath != "" {
+		prJSON, err := json.Marshal(newPRText(res, f.SHA256))
+		if err != nil {
+			return err
+		}
+		if err := os.WriteFile(prTextPath, prJSON, permissions); err != nil {
+			return err
+		}
+	}
 	printSummary(w, res)
 	return nil
 }
 
 func printSummary(w io.Writer, res *result) {
-	if len(res.AddedPairs) == 0 && len(res.RemovedPairs) == 0 {
+	if !res.changed() {
 		fmt.Fprintln(w, "server matrix unchanged")
 	}
 	for _, sv := range res.AddedVersions {
@@ -82,7 +97,7 @@ func printSummary(w io.Writer, res *result) {
 }
 
 func main() {
-	if err := run(context.Background(), os.Stdout); err != nil {
+	if err := run(context.Background(), os.Args[1:], os.Stdout); err != nil && !errors.Is(err, flag.ErrHelp) {
 		log.Fatal(err)
 	}
 }

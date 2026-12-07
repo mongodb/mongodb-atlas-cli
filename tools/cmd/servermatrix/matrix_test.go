@@ -16,6 +16,8 @@ package main
 
 import (
 	"bytes"
+	"crypto/sha256"
+	"encoding/hex"
 	"net/http"
 	"net/http/httptest"
 	"os"
@@ -179,6 +181,18 @@ func TestParseExceptionsRejects(t *testing.T) {
 			assert.Error(t, err)
 		})
 	}
+}
+
+func fixtureFeedSHA256(t *testing.T) string {
+	t.Helper()
+	b, err := os.ReadFile(filepath.Join("testdata", "full.json"))
+	require.NoError(t, err)
+	sum := sha256.Sum256(b)
+	return hex.EncodeToString(sum[:])
+}
+
+func TestFetchFeedHashesBody(t *testing.T) {
+	assert.Equal(t, fixtureFeedSHA256(t), fixtureFeed(t).SHA256)
 }
 
 func TestFetchFeedNotFound(t *testing.T) {

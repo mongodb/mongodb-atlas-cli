@@ -15,6 +15,7 @@ Flags:
 - `-feed`: Server release feed URL. Default `https://downloads.mongodb.org/full.json`.
 - `-matrix`: matrix to update. Default `build/ci/server-matrix.json`.
 - `-exceptions`: exceptions file. Default `build/ci/server-matrix-exceptions.yaml`.
+- `-pr-text`: if set, writes the bot PR title and body as JSON to this file.
 
 The tool reads GA releases from the feed and:
 
@@ -33,6 +34,14 @@ It fails if the feed lists an unknown target, if a new version has no distro Atl
 - **Dropping a distro from a version:** add a `remove` exception. Deleting it from `server-matrix.json` doesn't stick, because the next run adds it back while the feed still lists it.
 
 After a hand edit, rerun the tool to check the result and keep the file format.
+
+## Automation
+
+`.github/workflows/update-server-matrix.yaml` runs the tool on weekdays. When `server-matrix.json` changes, it opens a PR that changes only that file, titled with what changed (e.g. `add MongoDB 9.1` or `add rhel10 to 8.0`), with the feed's SHA-256 and the workflow run URL in the description. The PR merges once approved.
+
+If the tool fails, for example on an unknown target, the workflow opens no PR and files a `[AtlasCLI] Update Server Matrix - Workflow Failed` Jira ticket with the error.
+
+To try it without opening a PR or Jira ticket, run the workflow manually with `feed_url` set, e.g. the raw URL of `tools/cmd/servermatrix/testdata/full-99.json`. The title and description go to the job summary.
 
 ## Unknown targets
 

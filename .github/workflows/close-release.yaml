@@ -73,7 +73,7 @@ jobs:
 
       - name: Find the fix version
         id: find-version
-        uses: mongodb/apix-action/get-jira-version@ffeae557463e40aeba423c47b790a1926a455cc4
+        uses: mongodb/apix-action/get-jira-version@15dc66a263eeca3c15be67445103cdd6ec26ff0a
         with:
           token: ${{ steps.load-secrets.outputs.JIRA_API_TOKEN }}
           project-key: CLOUDP

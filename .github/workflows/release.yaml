@@ -174,7 +174,7 @@ jobs:
 
       - name: Find the rolling next fix version
         id: find-next-version
-        uses: mongodb/apix-action/get-jira-version@ffeae557463e40aeba423c47b790a1926a455cc4
+        uses: mongodb/apix-action/get-jira-version@15dc66a263eeca3c15be67445103cdd6ec26ff0a
         with:
           token: ${{ steps.load-secrets.outputs.JIRA_API_TOKEN }}
           project-key: CLOUDP
@@ -205,7 +205,7 @@ jobs:
 
       - name: Find the release fix version
         id: find-release-version
-        uses: mongodb/apix-action/get-jira-version@ffeae557463e40aeba423c47b790a1926a455cc4
+        uses: mongodb/apix-action/get-jira-version@15dc66a263eeca3c15be67445103cdd6ec26ff0a
         with:
           token: ${{ steps.load-secrets.outputs.JIRA_API_TOKEN }}
           project-key: CLOUDP
@@ -232,7 +232,7 @@ jobs:
       # already there) so the next release has somewhere to go.
       - name: Find the rolling next fix version after the rename
         id: find-next-version-after
-        uses: mongodb/apix-action/get-jira-version@ffeae557463e40aeba423c47b790a1926a455cc4
+        uses: mongodb/apix-action/get-jira-version@15dc66a263eeca3c15be67445103cdd6ec26ff0a
         with:
           token: ${{ steps.load-secrets.outputs.JIRA_API_TOKEN }}
           project-key: CLOUDP

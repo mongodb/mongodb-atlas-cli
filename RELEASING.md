@@ -47,6 +47,19 @@ GitHub releases and also uploaded to our download center (https://www.mongodb.co
 
 * Yum and Apt are handled internally via evergreen tasks `push_stable_atlascli_generate` and `push_stable_mongocli_generate`.
 
+### Meta package test
+
+The `mongodb-atlas` meta package is a dependency-only wrapper that pulls `mongodb-atlas-cli` and
+`mongodb-mongosh` from the package repositories. The meta package test
+(`build/package/docker/meta/`) validates that publishing works by installing `mongodb-atlas` from a
+repository:
+
+* On every push to `master`, it installs `mongodb-atlas` and `mongodb-atlas-cli` from the **testing**
+  repo (`.../mongodb-org/testing/...`), where snapshot builds are published as `<version>~next`
+  and signed with the [development key](https://pgp.mongodb.com/server-dev.asc).
+* After a release, a `git_tag_only` variant installs them from the **production** repo
+  (`.../mongodb-org/<server_version>/...`), the paths customers use, pinned to the released version.
+  
 ## Docker Image
 
 Our Docker image release for AtlasCLI is managed through the [docker-release.yml](.github/workflows/docker-release.yml)  workflow. This process is automated to run daily, ensuring the latest versions of the image dependencies are updated.

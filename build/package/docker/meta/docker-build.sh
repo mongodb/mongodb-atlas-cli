@@ -14,26 +14,35 @@
 # See the License for the specific language governing permissions and
 # limitations under the License.
 
+# Meta package test: validates that the mongodb-atlas meta package was published by
+# installing it from the repository it was published to.
+#   - atlas_repo_version=testing: snapshot mode, runs on every master push; installs the
+#     <version>~next build from the testing repo.
+#   - atlas_repo_version=<server version>: release mode, runs post-release; installs the
+#     released build from the production repo.
+# mongodb-mongosh is not published to the testing repo, so mongosh_repo_version is always
+# a production repo path.
+
 set -Eeou pipefail
 
 VERSION="$("$(dirname "${BASH_SOURCE[0]}")/../../git-version.sh")"
 
-FILE_EXT=deb
-if [[ "${image-}" =~ "rpm" ]]; then
-	FILE_EXT=rpm
+# Both atlas packages must be pinned: the snapshot version (<ver>~next) sorts below the
+# released one, so an unpinned install would silently pick the production build instead
+# of the one under test.
+PKG_VERSION="${VERSION}"
+if [[ "${atlas_repo_version-}" == "testing" ]]; then
+	PKG_VERSION="${VERSION}~next"
 fi
-
-META_PKG_URL=https://mongodb-mongocli-build.s3.amazonaws.com/${project-}/dist/${revision-}_${created_at-}/mongodb-atlas_${VERSION}-next_linux_all.${FILE_EXT}
-# mongodb-atlas-cli is not in the repository until the first release publishes there, so
-# install the commit's own package, the same file the non-meta smoke tests install.
-CLI_PKG_URL=https://mongodb-mongocli-build.s3.amazonaws.com/${project-}/dist/${revision-}_${created_at-}/mongodb-atlas-cli_${VERSION}-next_linux_x86_64.${FILE_EXT}
 ENTRYPOINT=atlas
 
 docker build \
-	--build-arg meta_pkg_url="${META_PKG_URL-}" \
-	--build-arg cli_pkg_url="${CLI_PKG_URL-}" \
+	--build-arg mongo_repo="${mongo_repo-}" \
+	--build-arg mongo_package="${mongo_package-}" \
+	--build-arg atlas_repo_version="${atlas_repo_version-}" \
+	--build-arg mongosh_repo_version="${mongosh_repo_version-}" \
+	--build-arg pkg_version="${PKG_VERSION-}" \
 	--build-arg entrypoint="${ENTRYPOINT-}" \
-	--build-arg server_version="${server_version-}" \
 	--build-arg pgp_server_version="${pgp_server_version-}" \
 	-t "atlascli-${image-}" \
 	-f "${image-}.Dockerfile" .

@@ -1,11 +1,11 @@
 {
 	"tasks": [
 		{
-			"name": "pkg_test_atlascli_meta_docker_8.0_centos8",
+			"name": "pkg_test_atlascli_meta_docker_centos8_enterprise",
 			"depends_on": [
 				{
-					"name": "package_goreleaser",
-					"variant": "goreleaser_atlascli_snapshot"
+					"name": "push_atlascli_rhel80_enterprise_x86_64",
+					"variant": "publish_atlascli_snapshot"
 				}
 			],
 			"commands": [
@@ -18,19 +18,22 @@
 				{
 					"func": "docker build meta",
 					"vars": {
+						"atlas_repo_version": "testing",
 						"image": "centos8-rpm",
-						"pgp_server_version": "8.0",
-						"server_version": "8.0"
+						"mongo_package": "mongodb-enterprise",
+						"mongo_repo": "https://repo.mongodb.com",
+						"mongosh_repo_version": "99.0",
+						"pgp_server_version": "99"
 					}
 				}
 			]
 		},
 		{
-			"name": "pkg_test_atlascli_meta_docker_99.0_centos8",
+			"name": "pkg_test_atlascli_meta_docker_centos8_org",
 			"depends_on": [
 				{
-					"name": "package_goreleaser",
-					"variant": "goreleaser_atlascli_snapshot"
+					"name": "push_atlascli_rhel80_org_x86_64",
+					"variant": "publish_atlascli_snapshot"
 				}
 			],
 			"commands": [
@@ -43,34 +46,12 @@
 				{
 					"func": "docker build meta",
 					"vars": {
+						"atlas_repo_version": "testing",
 						"image": "centos8-rpm",
-						"pgp_server_version": "99",
-						"server_version": "99.0"
-					}
-				}
-			]
-		},
-		{
-			"name": "pkg_test_atlascli_meta_docker_99.0_debian12",
-			"depends_on": [
-				{
-					"name": "package_goreleaser",
-					"variant": "goreleaser_atlascli_snapshot"
-				}
-			],
-			"commands": [
-				{
-					"func": "clone"
-				},
-				{
-					"func": "authenticate to ecr"
-				},
-				{
-					"func": "docker build meta",
-					"vars": {
-						"image": "debian12-deb",
-						"pgp_server_version": "99",
-						"server_version": "99.0"
+						"mongo_package": "mongodb-org",
+						"mongo_repo": "https://repo.mongodb.org",
+						"mongosh_repo_version": "99.0",
+						"pgp_server_version": "99"
 					}
 				}
 			]
@@ -82,13 +63,10 @@
 			"display_name": "Generated post packaging smoke tests (Meta / atlascli)",
 			"tasks": [
 				{
-					"name": "pkg_test_atlascli_meta_docker_8.0_centos8"
+					"name": "pkg_test_atlascli_meta_docker_centos8_enterprise"
 				},
 				{
-					"name": "pkg_test_atlascli_meta_docker_99.0_centos8"
-				},
-				{
-					"name": "pkg_test_atlascli_meta_docker_99.0_debian12"
+					"name": "pkg_test_atlascli_meta_docker_centos8_org"
 				}
 			],
 			"run_on": [

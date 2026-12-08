@@ -56,7 +56,7 @@ func run(ctx context.Context, args []string, w io.Writer) error {
 	if err != nil {
 		return err
 	}
-	res, err := update(current, f, exceptions)
+	res, err := update(ctx, current, f, exceptions)
 	if err != nil {
 		return err
 	}
@@ -64,10 +64,18 @@ func run(ctx context.Context, args []string, w io.Writer) error {
 	if err != nil {
 		return err
 	}
-	const permissions = 0o600
-	if err := os.WriteFile(matrixPath, out, permissions); err != nil {
+	// Paths are relative to the working directory, the repo root.
+	ws := newWorkspace("")
+	ws.write(matrixPath, out)
+	for _, d := range res.Adopted {
+		if err := addPlatformFiles(ws, d); err != nil {
+			return fmt.Errorf("adopting %s: %w", d.ID, err)
+		}
+	}
+	if err := ws.commit(); err != nil {
 		return err
 	}
+	const permissions = 0o600
 	if prTextPath != "" {
 		prJSON, err := json.Marshal(newPRText(res, f.SHA256))
 		if err != nil {
@@ -81,6 +89,39 @@ func run(ctx context.Context, args []string, w io.Writer) error {
 	return nil
 }
 
+// addPlatformFiles adds d to the generator tables, repo config, Dockerfiles and release labels, copied from its template.
+func addPlatformFiles(ws *workspace, d newDistro) error {
+	from, _ := parsePlatform(d.Template)
+	to, _ := parsePlatform(d.ID)
+	var fromCodename string
+	if d.Codename != "" {
+		var err error
+		if fromCodename, err = templateCodename(ws, d.Template); err != nil {
+			return err
+		}
+	}
+	c := newCopier(from, to, fromCodename, d.Codename)
+
+	b, err := ws.read(generateGo)
+	if err != nil {
+		return err
+	}
+	image, err := imageOf(string(b), d.Template)
+	if err != nil {
+		return fmt.Errorf("%s: %w", generateGo, err)
+	}
+	if err := addGoTableEntries(ws, d, image, c); err != nil {
+		return err
+	}
+	if err := addRepoConfig(ws, d, c); err != nil {
+		return err
+	}
+	if err := addDockerfiles(ws, image, c); err != nil {
+		return err
+	}
+	return addReleaseLabel(ws, from, to)
+}
+
 func printSummary(w io.Writer, res *result) {
 	if !res.changed() {
 		fmt.Fprintln(w, "server matrix unchanged")
@@ -91,8 +132,17 @@ func printSummary(w io.Writer, res *result) {
 	for _, p := range res.AddedPairs {
 		fmt.Fprintf(w, "added %s\n", p)
 	}
+	for _, p := range res.RetiredPairs {
+		fmt.Fprintf(w, "retired %s\n", p)
+	}
 	for _, p := range res.RemovedPairs {
 		fmt.Fprintf(w, "removed %s by exception\n", p)
+	}
+	for _, d := range res.Adopted {
+		fmt.Fprintf(w, "adopted %s from %s\n", d.ID, d.Template)
+	}
+	for _, n := range res.NotAdopted {
+		fmt.Fprintf(w, "not adopted %s: %s\n", n.Target, n.Reason)
 	}
 }
 

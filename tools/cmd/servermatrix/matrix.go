@@ -18,39 +18,18 @@ import (
 	"bytes"
 	"cmp"
 	"context"
-	"crypto/sha256"
-	"encoding/hex"
 	"encoding/json"
-	"errors"
 	"fmt"
-	"io"
-	"net/http"
-	"regexp"
 	"slices"
 	"strings"
-	"time"
 
 	"github.com/mongodb/mongodb-atlas-cli/atlascli/tools/cmd/genevergreen/generate"
-	"gopkg.in/yaml.v3"
 )
 
-const fetchTimeout = 5 * time.Minute
+// retireAfter is how many of a minor version's newest GA patches must all omit a target to retire it.
+const retireAfter = 3
 
 var (
-	gaVersionRe = regexp.MustCompile(`^(\d+\.\d+)\.\d+$`)
-	jiraRe      = regexp.MustCompile(`^[A-Z]+-\d+$`)
-
-	// feedArchs are the architectures Atlas CLI publishes; distros lists the per-distro set.
-	feedArchs = []string{"x86_64", "aarch64"}
-
-	// targetDistro maps feed targets to Atlas CLI distro IDs where they differ.
-	targetDistro = map[string]string{
-		"rhel8":  "rhel80",
-		"rhel82": "rhel80",
-		"rhel9":  "rhel90",
-		"rhel93": "rhel90",
-	}
-
 	// skippedTargets are feed targets Atlas CLI never publishes to.
 	skippedTargets = []string{
 		"macos",
@@ -63,35 +42,6 @@ var (
 		"ubuntu1804",
 		"ubuntu2004",
 	}
-)
-
-type feed struct {
-	Versions []release `json:"versions"`
-	// SHA256 is the hex digest of the fetched feed body.
-	SHA256 string `json:"-"`
-}
-
-type release struct {
-	Version           string     `json:"version"`
-	ProductionRelease bool       `json:"production_release"`
-	Downloads         []download `json:"downloads"`
-}
-
-type download struct {
-	Arch   string `json:"arch"`
-	Target string `json:"target"`
-}
-
-type exception struct {
-	Version string `yaml:"version"`
-	Distro  string `yaml:"distro"`
-	Action  string `yaml:"action"`
-	Jira    string `yaml:"jira"`
-}
-
-const (
-	actionAdd    = "add"
-	actionRemove = "remove"
 )
 
 // pair is one version and distro, e.g. 8.0/rhel10.
@@ -108,123 +58,92 @@ type result struct {
 	Matrix        generate.ServerMatrix
 	AddedVersions []string
 	AddedPairs    []pair
-	// RemovedPairs lists matrix pairs dropped by a remove exception. Pairs the feed drops are never removed.
+	// RetiredPairs lists matrix pairs dropped because the feed stopped listing them.
+	RetiredPairs []pair
+	// RemovedPairs lists matrix pairs dropped by a remove exception.
 	RemovedPairs []pair
+	Adopted      []newDistro
+	NotAdopted   []notAdopted
 }
 
 func (r *result) changed() bool {
-	return len(r.AddedPairs) > 0 || len(r.RemovedPairs) > 0
+	return len(r.AddedPairs) > 0 || len(r.RetiredPairs) > 0 || len(r.RemovedPairs) > 0
 }
 
-func fetchFeed(ctx context.Context, url string) (*feed, error) {
-	ctx, cancel := context.WithTimeout(ctx, fetchTimeout)
-	defer cancel()
-	req, err := http.NewRequestWithContext(ctx, http.MethodGet, url, nil)
+// update adopts new platform versions, merges feed distros into current, retires pairs the feed dropped and applies exceptions.
+func update(ctx context.Context, current generate.ServerMatrix, f *feed, exceptions []exception) (*result, error) {
+	all, err := feedTargets(f)
 	if err != nil {
 		return nil, err
 	}
-	resp, err := http.DefaultClient.Do(req) //nolint:gosec // G704: URL is the -feed flag set by the operator
-	if err != nil {
-		return nil, err
+	targets := consideredTargets(current, all)
+	publish := generate.PublishDistros()
+	adopted, notAdopted := adopt(ctx, targets, publish)
+	distros := slices.Clone(publish)
+	for _, d := range adopted {
+		distros = append(distros, d.ID)
 	}
-	defer resp.Body.Close()
-	if resp.StatusCode != http.StatusOK {
-		return nil, fmt.Errorf("GET %s: %s", url, resp.Status)
+	skipped := slices.Clone(skippedTargets)
+	for _, n := range notAdopted {
+		skipped = append(skipped, n.Target)
 	}
-	b, err := io.ReadAll(resp.Body)
-	if err != nil {
-		return nil, fmt.Errorf("reading %s: %w", url, err)
-	}
-	var f feed
-	if err := json.Unmarshal(b, &f); err != nil {
-		return nil, fmt.Errorf("decoding %s: %w", url, err)
-	}
-	sum := sha256.Sum256(b)
-	f.SHA256 = hex.EncodeToString(sum[:])
-	return &f, nil
-}
 
-// feedTargets returns the union of published targets across each minor version's GA patches.
-func feedTargets(f *feed) (map[string]map[string]bool, error) {
-	targets := map[string]map[string]bool{}
-	for _, r := range f.Versions {
-		if !r.ProductionRelease {
-			continue
-		}
-		m := gaVersionRe.FindStringSubmatch(r.Version)
-		if m == nil {
-			return nil, fmt.Errorf("GA release has invalid version %q", r.Version)
-		}
-		minor := m[1]
-		if targets[minor] == nil {
-			targets[minor] = map[string]bool{}
-		}
-		for _, d := range r.Downloads {
-			if !slices.Contains(feedArchs, d.Arch) {
-				continue
-			}
-			t := d.Target
-			if mapped, ok := targetDistro[t]; ok {
-				t = mapped
-			}
-			targets[minor][t] = true
-		}
-	}
-	if len(targets) == 0 {
-		return nil, errors.New("feed has no GA releases")
-	}
-	return targets, nil
-}
-
-// update merges feed distros into current and applies exceptions. It never removes a pair the feed dropped.
-func update(current generate.ServerMatrix, f *feed, exceptions []exception) (*result, error) {
-	targets, err := feedTargets(f)
+	merged, err := mergeTargets(current, targets, distros, skipped)
 	if err != nil {
 		return nil, err
 	}
-	merged, err := mergeTargets(current, targets)
-	if err != nil {
-		return nil, err
-	}
+	retired := retire(merged, targets, exceptions, distros)
 	if err := applyExceptions(merged, exceptions); err != nil {
 		return nil, err
 	}
 	for sv := range merged {
 		slices.Sort(merged[sv])
 	}
-	if err := merged.Validate(); err != nil {
+	if err := checkFamiliesKept(merged, retired); err != nil {
 		return nil, err
 	}
-	return diff(current, merged), nil
+	if err := merged.ValidateDistros(distros); err != nil {
+		return nil, err
+	}
+	res := diff(current, merged, retired)
+	res.Adopted, res.NotAdopted = adopted, notAdopted
+	return res, nil
 }
 
-// mergeTargets adds feed distros Atlas CLI publishes to, for versions in current or newer than its newest.
-// It fails on a target Atlas CLI neither publishes to nor skips.
-func mergeTargets(current generate.ServerMatrix, targets map[string]map[string]bool) (generate.ServerMatrix, error) {
+// consideredTargets keeps the minor versions in current or newer than its newest. Older ones are never added.
+func consideredTargets(current generate.ServerMatrix, targets map[string][]map[string]bool) map[string][]map[string]bool {
 	versions := current.Versions()
 	newest := versions[len(versions)-1]
-	publish := generate.PublishDistros()
+	out := map[string][]map[string]bool{}
+	for minor, patches := range targets {
+		if _, ok := current[minor]; ok || generate.CompareMinorVersions(minor, newest) > 0 {
+			out[minor] = patches
+		}
+	}
+	return out
+}
 
+// mergeTargets adds the targets' distros to current. It fails on a target that's neither in distros nor skipped.
+func mergeTargets(current generate.ServerMatrix, targets map[string][]map[string]bool, distros, skipped []string) (generate.ServerMatrix, error) {
 	merged := generate.ServerMatrix{}
 	for sv, ds := range current {
 		merged[sv] = slices.Clone(ds)
 	}
 	var unknown []pair
 	var empty []string
-	for minor, ts := range targets {
+	for minor, patches := range targets {
 		_, existing := current[minor]
-		if !existing && generate.CompareMinorVersions(minor, newest) <= 0 {
-			continue
-		}
 		var kept []string
-		for t := range ts {
-			switch {
-			case slices.Contains(skippedTargets, t):
-			case slices.Contains(publish, t):
-				kept = append(kept, t)
-			default:
-				unknown = append(unknown, pair{minor, t})
+		for t := range union(patches) {
+			if slices.Contains(skipped, t) {
+				continue
 			}
+			d, ok := distroFor(t, distros)
+			if !ok {
+				unknown = append(unknown, pair{minor, t})
+				continue
+			}
+			kept = append(kept, d)
 		}
 		if !existing && len(kept) == 0 {
 			empty = append(empty, minor)
@@ -250,7 +169,54 @@ func mergeTargets(current generate.ServerMatrix, targets map[string]map[string]b
 	return merged, nil
 }
 
-func diff(current, merged generate.ServerMatrix) *result {
+// retire removes pairs none of their minor version's last retireAfter GA patches list, except pairs with an exception.
+func retire(m generate.ServerMatrix, targets map[string][]map[string]bool, exceptions []exception, distros []string) []pair {
+	var retired []pair
+	for _, sv := range m.Versions() {
+		patches := targets[sv]
+		if len(patches) < retireAfter {
+			continue
+		}
+		listed := map[string]bool{}
+		for t := range union(patches[:retireAfter]) {
+			if d, ok := distroFor(t, distros); ok {
+				listed[d] = true
+			}
+		}
+		var kept []string
+		for _, d := range m[sv] {
+			p := pair{sv, d}
+			if listed[d] || hasException(exceptions, p) {
+				kept = append(kept, d)
+				continue
+			}
+			retired = append(retired, p)
+		}
+		m[sv] = kept
+	}
+	return retired
+}
+
+// checkFamiliesKept fails when retirement left a minor version with no distro of a family; dropping a family is manual.
+func checkFamiliesKept(m generate.ServerMatrix, retired []pair) error {
+	var lost []string
+	for _, r := range retired {
+		retiredPlatform, _ := parsePlatform(r.Distro)
+		kept := slices.ContainsFunc(m[r.Version], func(d string) bool {
+			p, _ := parsePlatform(d)
+			return p.family == retiredPlatform.family
+		})
+		if !kept {
+			lost = append(lost, r.String())
+		}
+	}
+	if len(lost) > 0 {
+		return fmt.Errorf("retiring %s leaves no distro of its family: add an exception to keep or remove it", strings.Join(lost, ", "))
+	}
+	return nil
+}
+
+func diff(current, merged generate.ServerMatrix, retired []pair) *result {
 	res := &result{Matrix: merged}
 	for _, sv := range merged.Versions() {
 		if _, ok := current[sv]; !ok {
@@ -264,64 +230,17 @@ func diff(current, merged generate.ServerMatrix) *result {
 	}
 	for _, sv := range current.Versions() {
 		for _, d := range current[sv] {
-			if !merged.Supports(sv, d) {
-				res.RemovedPairs = append(res.RemovedPairs, pair{sv, d})
+			p := pair{sv, d}
+			switch {
+			case merged.Supports(sv, d):
+			case slices.Contains(retired, p):
+				res.RetiredPairs = append(res.RetiredPairs, p)
+			default:
+				res.RemovedPairs = append(res.RemovedPairs, p)
 			}
 		}
 	}
 	return res
-}
-
-func applyExceptions(m generate.ServerMatrix, exceptions []exception) error {
-	for _, e := range exceptions {
-		ds, ok := m[e.Version]
-		if !ok {
-			return fmt.Errorf("exception %s: version not in the matrix", pair{e.Version, e.Distro})
-		}
-		switch e.Action {
-		case actionAdd:
-			if !slices.Contains(ds, e.Distro) {
-				m[e.Version] = append(ds, e.Distro)
-			}
-		case actionRemove:
-			m[e.Version] = slices.DeleteFunc(ds, func(d string) bool { return d == e.Distro })
-		}
-	}
-	return nil
-}
-
-func parseExceptions(b []byte) ([]exception, error) {
-	dec := yaml.NewDecoder(bytes.NewReader(b))
-	dec.KnownFields(true)
-	var exceptions []exception
-	if err := dec.Decode(&exceptions); err != nil && !errors.Is(err, io.EOF) {
-		return nil, err
-	}
-	if err := dec.Decode(&struct{}{}); !errors.Is(err, io.EOF) {
-		return nil, errors.New("exceptions must be a single YAML document")
-	}
-	publish := generate.PublishDistros()
-	seen := map[pair]bool{}
-	for _, e := range exceptions {
-		p := pair{e.Version, e.Distro}
-		if !generate.IsMinorVersion(e.Version) {
-			return nil, fmt.Errorf("exception %s: invalid version, want major.minor", p)
-		}
-		if !slices.Contains(publish, e.Distro) {
-			return nil, fmt.Errorf("exception %s: unknown distro", p)
-		}
-		if e.Action != actionAdd && e.Action != actionRemove {
-			return nil, fmt.Errorf("exception %s: invalid action %q", p, e.Action)
-		}
-		if !jiraRe.MatchString(e.Jira) {
-			return nil, fmt.Errorf("exception %s: invalid jira %q", p, e.Jira)
-		}
-		if seen[p] {
-			return nil, fmt.Errorf("exception %s: duplicate", p)
-		}
-		seen[p] = true
-	}
-	return exceptions, nil
 }
 
 func comparePairs(a, b pair) int {

@@ -64,6 +64,11 @@ func ParseServerMatrix(b []byte) (ServerMatrix, error) {
 
 // Validate checks every version is major.minor and every distro is published by Atlas CLI.
 func (m ServerMatrix) Validate() error {
+	return m.ValidateDistros(PublishDistros())
+}
+
+// ValidateDistros is Validate against known, for callers adding distros Atlas CLI doesn't publish to yet.
+func (m ServerMatrix) ValidateDistros(known []string) error {
 	if len(m) == 0 {
 		return errors.New("server matrix is empty")
 	}
@@ -76,7 +81,7 @@ func (m ServerMatrix) Validate() error {
 		}
 		seen := map[string]bool{}
 		for _, d := range ds {
-			if _, ok := distros[d]; !ok {
+			if !slices.Contains(known, d) {
 				return fmt.Errorf("version %s: unknown distro %q", sv, d)
 			}
 			if seen[d] {

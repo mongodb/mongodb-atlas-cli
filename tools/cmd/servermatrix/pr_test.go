@@ -55,21 +55,43 @@ func TestNewPRText(t *testing.T) {
 					"Feed SHA-256: `abc123`\n",
 			},
 		},
-		"versions, distros and removals": {
+		"versions, distros, retirements and removals": {
 			res: result{
 				Matrix:        generate.ServerMatrix{"9.1": {"rhel90"}},
 				AddedVersions: []string{"9.1"},
 				AddedPairs:    []pair{{"8.0", "rhel10"}, {"9.1", "rhel90"}},
+				RetiredPairs:  []pair{{"8.0", "debian12"}, {"9.0", "debian12"}},
 				RemovedPairs:  []pair{{"7.0", "rhel10"}},
 			},
 			want: prText{
-				Title: "add MongoDB 9.1; add rhel10 to 8.0; remove rhel10 from 7.0",
+				Title: "add MongoDB 9.1; add rhel10 to 8.0; retire debian12 from 8.0, 9.0; remove rhel10 from 7.0",
 				Body: "### Added versions\n\n" +
 					"- 9.1: rhel90\n\n" +
 					"### Added distros\n\n" +
 					"- rhel10: 8.0\n\n" +
+					"### Retired by the feed\n\n" +
+					"- debian12: 8.0, 9.0\n\n" +
 					"### Removed by exception\n\n" +
 					"- rhel10: 7.0\n\n" +
+					"Feed SHA-256: `abc123`\n",
+			},
+		},
+		"new platforms": {
+			res: result{
+				AddedPairs: []pair{{"9.0", "debian14"}, {"9.0", "rhel11"}},
+				Adopted:    []newDistro{{ID: "debian14", Template: "debian13", Codename: "forky"}, {ID: "rhel11", Template: "rhel10"}},
+				NotAdopted: []notAdopted{{Target: "ubuntu2804", Reason: "ubuntu 28.04 is not in meta-release-lts"}},
+			},
+			want: prText{
+				Title: "add debian14 to 9.0; add rhel11 to 9.0",
+				Body: "### Added distros\n\n" +
+					"- debian14: 9.0\n" +
+					"- rhel11: 9.0\n\n" +
+					"### New platforms\n\n" +
+					"- debian14: copied from debian13, codename forky\n" +
+					"- rhel11: copied from rhel10\n\n" +
+					"### Not adopted, retried next run\n\n" +
+					"- ubuntu2804: ubuntu 28.04 is not in meta-release-lts\n\n" +
 					"Feed SHA-256: `abc123`\n",
 			},
 		},

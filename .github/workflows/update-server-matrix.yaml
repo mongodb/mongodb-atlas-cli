@@ -16,6 +16,14 @@ jobs:
     runs-on: ubuntu-24.04
     env:
       DRY_RUN: ${{ inputs.feed_url != '' }}
+      # Files servermatrix writes. Adopting a platform version adds Dockerfiles and edits the rest.
+      GENERATED_PATHS: |
+        build/ci/server-matrix.json
+        build/ci/repo_config.yaml
+        build/package/docker
+        tools/cmd/genevergreen/generate/publish.go
+        tools/cmd/genevergreen/generate/generate.go
+        tools/cmd/release/main.go
     steps:
       - uses: GitHubSecurityLab/actions-permissions/monitor@v1
         with:
@@ -43,12 +51,14 @@ jobs:
         id: changes
         run: |
           FILES_CHANGED=false
-          if ! git diff --quiet -- build/ci/server-matrix.json; then
+          # git status, unlike git diff, also sees new Dockerfiles.
+          # shellcheck disable=SC2086 # GENERATED_PATHS is one path per line
+          if [ -n "$(git status --porcelain -- $GENERATED_PATHS)" ]; then
             FILES_CHANGED=true
           fi
           TITLE=$(jq -r .title "$RUNNER_TEMP/pr.json")
           if [ "$FILES_CHANGED" = true ] && [ -z "$TITLE" ]; then
-            echo "::error::server-matrix.json changed but servermatrix reported no added or removed pairs"
+            echo "::error::servermatrix changed files but reported no added, retired or removed pairs"
             exit 1
           fi
           echo "FILES_CHANGED=${FILES_CHANGED}" >> "$GITHUB_ENV"
@@ -92,7 +102,7 @@ jobs:
           project-key: CLOUDP
           summary: "[AtlasCLI] Update Server Matrix"
           issuetype: Story
-          description: Update build/ci/server-matrix.json from the Server release feed.
+          description: Update build/ci/server-matrix.json and platform files from the Server release feed.
           components: AtlasCLI
           assignee: ${{ secrets.ASSIGNEE_JIRA_TICKET }}
           extra-data: |
@@ -133,7 +143,7 @@ jobs:
           author: "${{ steps.app-token.outputs.user-name }} <${{ steps.app-token.outputs.user-email }}>"
           title: "${{ env.JIRA_KEY }}: ${{ steps.changes.outputs.title }}"
           commit-message: "${{ env.JIRA_KEY }}: ${{ steps.changes.outputs.title }}"
-          add-paths: build/ci/server-matrix.json
+          add-paths: ${{ env.GENERATED_PATHS }}
           delete-branch: true
           base: master
           branch: ${{ env.JIRA_KEY }}

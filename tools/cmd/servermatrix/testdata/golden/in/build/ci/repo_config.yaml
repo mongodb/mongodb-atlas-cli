@@ -1,0 +1,69 @@
+repos:
+
+  ####################
+  #
+  # Community Repos:
+  #
+  ####################
+
+  - name: amazon2023
+    type: rpm
+    edition: org
+    bucket: repo.mongodb.org
+    repos:
+      - yum/amazon/2023/mongodb-org
+
+  - name: debian12
+    type: deb
+    code_name: "bookworm"
+    bucket: repo.mongodb.org
+    edition: org
+    component: main
+    architectures:
+      - amd64
+      - arm64
+    repos:
+      - apt/debian/dists/bookworm/mongodb-org
+
+  - name: debian13
+    type: deb
+    code_name: "trixie"
+    bucket: repo.mongodb.org
+    edition: org
+    component: main
+    architectures:
+      - amd64
+      - arm64
+    repos:
+      - apt/debian/dists/trixie/mongodb-org
+
+
+  ####################
+  #
+  # Enterprise Repos:
+  #
+  ####################
+
+  - name: debian12
+    type: deb
+    edition: enterprise
+    code_name: "bookworm"
+    bucket: repo.mongodb.com
+    component: main
+    architectures:
+      - amd64
+      - arm64
+    repos:
+      - apt/debian/dists/bookworm/mongodb-enterprise
+
+  - name: debian13
+    type: deb
+    edition: enterprise
+    code_name: "trixie"
+    bucket: repo.mongodb.com
+    component: main
+    architectures:
+      - amd64
+      - arm64
+    repos:
+      - apt/debian/dists/trixie/mongodb-enterprise

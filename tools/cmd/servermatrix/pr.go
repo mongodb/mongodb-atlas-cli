@@ -37,8 +37,10 @@ func newPRText(res *result, feedSHA256 string) prText {
 		return slices.Contains(res.AddedVersions, p.Version)
 	})
 	added := versionsByDistro(addedToExisting)
+	retired := versionsByDistro(res.RetiredPairs)
 	removed := versionsByDistro(res.RemovedPairs)
 	addedDistros := slices.Sorted(maps.Keys(added))
+	retiredDistros := slices.Sorted(maps.Keys(retired))
 	removedDistros := slices.Sorted(maps.Keys(removed))
 
 	var title []string
@@ -48,6 +50,9 @@ func newPRText(res *result, feedSHA256 string) prText {
 	for _, d := range addedDistros {
 		title = append(title, fmt.Sprintf("add %s to %s", d, strings.Join(added[d], ", ")))
 	}
+	for _, d := range retiredDistros {
+		title = append(title, fmt.Sprintf("retire %s from %s", d, strings.Join(retired[d], ", ")))
+	}
 	for _, d := range removedDistros {
 		title = append(title, fmt.Sprintf("remove %s from %s", d, strings.Join(removed[d], ", ")))
 	}
@@ -55,10 +60,29 @@ func newPRText(res *result, feedSHA256 string) prText {
 	var b strings.Builder
 	writeSection(&b, "Added versions", res.AddedVersions, res.Matrix)
 	writeSection(&b, "Added distros", addedDistros, added)
+	writeSection(&b, "Retired by the feed", retiredDistros, retired)
 	writeSection(&b, "Removed by exception", removedDistros, removed)
+	writePlatformSections(&b, res)
 	fmt.Fprintf(&b, "Feed SHA-256: `%s`\n", feedSHA256)
 
 	return prText{Title: strings.Join(title, "; "), Body: b.String()}
+}
+
+// writePlatformSections lists adopted platform versions and the ones left out.
+func writePlatformSections(b *strings.Builder, res *result) {
+	adopted := map[string][]string{}
+	for _, d := range res.Adopted {
+		adopted[d.ID] = []string{"copied from " + d.Template}
+		if d.Codename != "" {
+			adopted[d.ID] = append(adopted[d.ID], "codename "+d.Codename)
+		}
+	}
+	notAdopted := map[string][]string{}
+	for _, n := range res.NotAdopted {
+		notAdopted[n.Target] = append(notAdopted[n.Target], n.Reason)
+	}
+	writeSection(b, "New platforms", slices.Sorted(maps.Keys(adopted)), adopted)
+	writeSection(b, "Not adopted, retried next run", slices.Sorted(maps.Keys(notAdopted)), notAdopted)
 }
 
 // versionsByDistro groups pairs by distro, keeping the pairs' version order.

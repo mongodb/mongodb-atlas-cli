@@ -138,7 +138,7 @@ jobs:
           } >> "$GITHUB_OUTPUT"
       - name: Set Apix Bot token
         id: app-token
-        uses: mongodb/apix-action/token@26969e1bb333b00a8c3a776f4f822a3ce01a667a
+        uses: mongodb/apix-action/token@ca63bdc0f33a15da45755eb6a54c072ba65d3923
         with:
           app-id: ${{ steps.load-secrets.outputs.APP_ID }}
           private-key: ${{ steps.decode-app-secret.outputs.APP_PEM }}

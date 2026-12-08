@@ -18,6 +18,8 @@ import (
 	"bytes"
 	"cmp"
 	"context"
+	"crypto/sha256"
+	"encoding/hex"
 	"encoding/json"
 	"errors"
 	"fmt"
@@ -65,6 +67,8 @@ var (
 
 type feed struct {
 	Versions []release `json:"versions"`
+	// SHA256 is the hex digest of the fetched feed body.
+	SHA256 string `json:"-"`
 }
 
 type release struct {
@@ -108,6 +112,10 @@ type result struct {
 	RemovedPairs []pair
 }
 
+func (r *result) changed() bool {
+	return len(r.AddedPairs) > 0 || len(r.RemovedPairs) > 0
+}
+
 func fetchFeed(ctx context.Context, url string) (*feed, error) {
 	ctx, cancel := context.WithTimeout(ctx, fetchTimeout)
 	defer cancel()
@@ -123,10 +131,16 @@ func fetchFeed(ctx context.Context, url string) (*feed, error) {
 	if resp.StatusCode != http.StatusOK {
 		return nil, fmt.Errorf("GET %s: %s", url, resp.Status)
 	}
+	b, err := io.ReadAll(resp.Body)
+	if err != nil {
+		return nil, fmt.Errorf("reading %s: %w", url, err)
+	}
 	var f feed
-	if err := json.NewDecoder(resp.Body).Decode(&f); err != nil {
+	if err := json.Unmarshal(b, &f); err != nil {
 		return nil, fmt.Errorf("decoding %s: %w", url, err)
 	}
+	sum := sha256.Sum256(b)
+	f.SHA256 = hex.EncodeToString(sum[:])
 	return &f, nil
 }
 

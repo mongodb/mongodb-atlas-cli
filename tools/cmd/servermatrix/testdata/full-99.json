@@ -1,0 +1,12 @@
+{
+  "versions": [
+    {
+      "version": "99.0.0",
+      "production_release": true,
+      "downloads": [
+        {"arch": "x86_64", "target": "amazon2023"},
+        {"arch": "aarch64", "target": "amazon2023"}
+      ]
+    }
+  ]
+}

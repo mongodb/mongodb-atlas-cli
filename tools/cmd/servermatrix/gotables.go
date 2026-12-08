@@ -19,6 +19,7 @@ import (
 	"go/format"
 	"regexp"
 	"slices"
+	"strconv"
 	"strings"
 )
 
@@ -94,9 +95,10 @@ func copyEntry(src, decl, key string, c copier) (string, bool, error) {
 	if err != nil {
 		return "", false, err
 	}
+	quoted := strconv.Quote(key)
 	for i := start; i < end; i++ {
 		trimmed := strings.TrimSpace(lines[i])
-		if !strings.HasPrefix(trimmed, `"`+key+`":`) && trimmed != `"`+key+`",` {
+		if !strings.HasPrefix(trimmed, quoted+":") && trimmed != quoted+"," {
 			continue
 		}
 		last := i

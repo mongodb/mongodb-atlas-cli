@@ -17,7 +17,7 @@ package store
 import (
 	"strconv"
 
-	atlasv2 "go.mongodb.org/atlas-sdk/v20250312028/admin"
+	atlasv2 "go.mongodb.org/atlas-sdk/v20250312029/admin"
 )
 
 type AccessLogOptions struct {

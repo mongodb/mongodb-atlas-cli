@@ -134,7 +134,7 @@ func mergeTargets(current generate.ServerMatrix, targets map[string][]map[string
 	for minor, patches := range targets {
 		_, existing := current[minor]
 		var kept []string
-		for t := range union(patches) {
+		for t := range union(recent(patches)) {
 			if slices.Contains(skipped, t) {
 				continue
 			}
@@ -178,7 +178,7 @@ func retire(m generate.ServerMatrix, targets map[string][]map[string]bool, excep
 			continue
 		}
 		listed := map[string]bool{}
-		for t := range union(patches[:retireAfter]) {
+		for t := range union(recent(patches)) {
 			if d, ok := distroFor(t, distros); ok {
 				listed[d] = true
 			}
@@ -195,6 +195,11 @@ func retire(m generate.ServerMatrix, targets map[string][]map[string]bool, excep
 		m[sv] = kept
 	}
 	return retired
+}
+
+// recent returns the newest retireAfter patches, a minor version's current targets. Merge, adopt and retire all read it so they agree.
+func recent(patches []map[string]bool) []map[string]bool {
+	return patches[:min(len(patches), retireAfter)]
 }
 
 // checkFamiliesKept fails when retirement left a minor version with no distro of a family; dropping a family is manual.

@@ -118,7 +118,7 @@ func adopt(ctx context.Context, targets map[string][]map[string]bool, publish []
 	probeMinor := map[platform]string{}
 	candidateTargets := map[platform][]string{}
 	for _, minor := range slices.SortedFunc(maps.Keys(targets), generate.CompareMinorVersions) {
-		for t := range union(targets[minor]) {
+		for t := range union(recent(targets[minor])) {
 			p, ok := parsePlatform(t)
 			if !ok || slices.Contains(skippedTargets, t) || templates[p.family] == "" || p.version <= newest[p.family].version {
 				continue

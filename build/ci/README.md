@@ -56,7 +56,7 @@ Review the copied Dockerfiles. A new version can need a different base image or 
 
 ### Retiring
 
-A distro is retired from a minor version once that version's 3 newest GA patches don't list it, so one patch skipping it (9.0.7 had no rhel9) doesn't. Minor versions with fewer than 3 GA patches never retire anything. Retiring only edits `server-matrix.json`; the distro's entries and files stay.
+A distro is retired from a minor version once that version's 3 newest GA patches don't list it, so one patch skipping it (9.0.7 had no rhel9) doesn't. Minor versions with fewer than 3 GA patches never retire anything. Adding and adopting read the same 3 patches, so a target listed only in older patches is ignored. Retiring only edits `server-matrix.json`; the distro's entries and files stay.
 
 If retiring would leave a minor version with no distro of a family, the tool fails, because dropping a family is manual. Add an `add` exception to keep the distro, or a `remove` exception to drop it.
 

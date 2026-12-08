@@ -110,6 +110,23 @@ func TestUpdateRetires(t *testing.T) {
 	assert.Empty(t, res.RemovedPairs)
 }
 
+func TestUpdateIgnoresPlatformOnlyInOldPatches(t *testing.T) {
+	// No upstreams: a candidate would show up in NotAdopted.
+	fakeUpstreams(t, nil)
+	current := generate.ServerMatrix{"9.0": {"debian13", "rhel80"}}
+	f := &feed{Versions: []release{
+		ga("9.0.1", "debian13", "debian99", "rhel8"),
+		ga("9.0.2", "debian13", "rhel8"),
+		ga("9.0.3", "debian13", "rhel8"),
+		ga("9.0.4", "debian13", "rhel8"),
+	}}
+	res, err := update(t.Context(), current, f, nil)
+	require.NoError(t, err)
+	assert.Empty(t, res.Adopted)
+	assert.Empty(t, res.NotAdopted)
+	assert.False(t, res.changed())
+}
+
 func TestUpdateRetiringLastDistroOfFamily(t *testing.T) {
 	current := generate.ServerMatrix{"9.0": {"debian12", "rhel80"}}
 	f := &feed{Versions: []release{ga("9.0.1", "rhel8"), ga("9.0.2", "rhel8"), ga("9.0.3", "rhel8")}}

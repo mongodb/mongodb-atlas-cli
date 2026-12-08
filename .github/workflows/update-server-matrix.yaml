@@ -5,7 +5,7 @@ on:
   workflow_dispatch:
     inputs:
       feed_url:
-        description: "Server release feed URL. When set, the run only writes the PR title and body to the job summary."
+        description: "Server release feed URL. When set, the run will not open a PR and will write the PR title and body to the job summary."
         required: false
 permissions:
   contents: read

@@ -77,6 +77,12 @@ jobs:
         run: |
           if [ "$FILES_CHANGED" = true ]; then
             printf '## %s\n\n%s\n' "$TITLE" "$BODY" >> "$GITHUB_STEP_SUMMARY"
+            # Intent-to-add puts new Dockerfiles in the diff; dry runs never commit.
+            # shellcheck disable=SC2086 # GENERATED_PATHS is one path per line
+            {
+              git add --intent-to-add -- $GENERATED_PATHS
+              printf '### Files\n\n```diff\n%s\n```\n' "$(git diff -- $GENERATED_PATHS)"
+            } >> "$GITHUB_STEP_SUMMARY"
           else
             echo "server matrix unchanged" >> "$GITHUB_STEP_SUMMARY"
           fi

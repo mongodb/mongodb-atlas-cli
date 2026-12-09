@@ -112,9 +112,9 @@ func TestAtlasUsers(t *testing.T) {
 		}
 
 		n := internal.Must(internal.RandInt(10000))
-		emailUser := fmt.Sprintf("cli-test-%v@moongodb.com", n)
+		emailUser := fmt.Sprintf("cli-test-%v@domain.com", n)
 		if revision, ok := os.LookupEnv("revision"); ok {
-			emailUser = fmt.Sprintf("cli-test-%v-%s@moongodb.com", n, revision)
+			emailUser = fmt.Sprintf("cli-test-%v-%s@domain.com", n, revision)
 		}
 		t.Log("emailUser", emailUser, "orgID", orgID)
 		cmd := exec.Command(cliPath,

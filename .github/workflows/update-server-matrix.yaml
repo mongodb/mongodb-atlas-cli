@@ -81,7 +81,7 @@ jobs:
             # shellcheck disable=SC2086 # GENERATED_PATHS is one path per line
             {
               git add --intent-to-add -- $GENERATED_PATHS
-              printf '### Files\n\n```diff\n%s\n```\n' "$(git diff -- $GENERATED_PATHS)"
+              printf "### Files\n\n\`\`\`diff\n%s\n\`\`\`\n" "$(git diff -- $GENERATED_PATHS)"
             } >> "$GITHUB_STEP_SUMMARY"
           else
             echo "server matrix unchanged" >> "$GITHUB_STEP_SUMMARY"

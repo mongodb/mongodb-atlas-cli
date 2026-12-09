@@ -31,10 +31,11 @@ var (
 )
 
 const (
-	taskRepo     = "repo"
-	taskPostPkg  = "postpkg"
-	taskSnapshot = "snapshot"
-	taskPublish  = "publish"
+	taskRepo        = "repo"
+	taskPostPkg     = "postpkg"
+	taskPostPkgMeta = "postpkg-meta"
+	taskSnapshot    = "snapshot"
+	taskPublish     = "publish"
 )
 
 func run() error {
@@ -56,7 +57,7 @@ func run() error {
 	flag.StringVar(&requireFixtures, "require-fixtures", "", "e2e: comma-separated fixtures a package must declare to be selected")
 	flag.StringVar(&exclude, "exclude", "", "e2e: comma-separated fixtures to exclude")
 	flag.StringVar(&profile, "profile", "", "e2e: E2E_PROFILE_NAME to set on generated tasks")
-	flag.StringVar(&serverMatrix, "server-matrix", "build/ci/server-matrix.json", "repo, postpkg, snapshot, publish: path to the server matrix")
+	flag.StringVar(&serverMatrix, "server-matrix", "build/ci/server-matrix.json", "repo, postpkg, postpkg-meta, snapshot, publish: path to the server matrix")
 
 	flag.Parse()
 
@@ -68,18 +69,37 @@ func run() error {
 
 	var m generate.ServerMatrix
 	switch taskType {
-	case taskRepo, taskPostPkg, taskSnapshot, taskPublish:
+	case taskRepo, taskPostPkg, taskPostPkgMeta, taskSnapshot, taskPublish:
 		var err error
 		if m, err = generate.LoadServerMatrix(serverMatrix); err != nil {
 			return err
 		}
 	}
 
+	err := generateTasks(taskType, c, m, variant, taskPrefix, includeGroups, excludeGroups, requireFixtures, exclude, profile)
+	if err != nil {
+		return err
+	}
+
+	var b []byte
+	b, err = json.MarshalIndent(c, "", "\t")
+	if err != nil {
+		return err
+	}
+
+	fmt.Println(string(b))
+
+	return nil
+}
+
+// generateTasks populates c with the tasks and variants for the requested task type.
+func generateTasks(taskType string, c *shrub.Configuration, m generate.ServerMatrix, variant, taskPrefix, includeGroups, excludeGroups, requireFixtures, exclude, profile string) error {
 	switch taskType {
 	case taskRepo:
 		generate.RepoTasks(c, m)
 	case taskPostPkg:
 		generate.PostPkgTasks(c)
+	case taskPostPkgMeta:
 		generate.PostPkgMetaTasks(c, m)
 	case taskSnapshot:
 		if err := generate.PublishSnapshotTasks(c, m); err != nil {
@@ -117,14 +137,6 @@ func run() error {
 	default:
 		return errors.New("-tasks is invalid")
 	}
-
-	var b []byte
-	b, err := json.MarshalIndent(c, "", "\t")
-	if err != nil {
-		return err
-	}
-
-	fmt.Println(string(b))
 
 	return nil
 }

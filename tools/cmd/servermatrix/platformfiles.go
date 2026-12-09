@@ -136,7 +136,19 @@ func ubuntuDotted(v string) string {
 
 const repoConfigYAML = "build/ci/repo_config.yaml"
 
-var codeNameRe = regexp.MustCompile(`^\s*code_name:\s*"([a-z]+)"$`)
+// repoConfig is the part of repo_config.yaml servermatrix reads.
+type repoConfig struct {
+	Repos []struct {
+		Name     string `yaml:"name"`
+		CodeName string `yaml:"code_name"`
+	} `yaml:"repos"`
+}
+
+func parseRepoConfig(b []byte) (repoConfig, error) {
+	var c repoConfig
+	err := yaml.Unmarshal(b, &c)
+	return c, err
+}
 
 // templateCodename returns distro's code_name in repo_config.yaml.
 func templateCodename(ws *workspace, distro string) (string, error) {
@@ -144,15 +156,22 @@ func templateCodename(ws *workspace, distro string) (string, error) {
 	if err != nil {
 		return "", err
 	}
-	lines := strings.Split(string(b), "\n")
-	blocks := repoBlocks(lines, distro)
-	if len(blocks) == 0 {
-		return "", fmt.Errorf("%s: no repo %s", repoConfigYAML, distro)
+	c, err := parseRepoConfig(b)
+	if err != nil {
+		return "", fmt.Errorf("%s: %w", repoConfigYAML, err)
 	}
-	for _, l := range lines[blocks[0][0]:blocks[0][1]] {
-		if m := codeNameRe.FindStringSubmatch(l); m != nil {
-			return m[1], nil
+	found := false
+	for _, r := range c.Repos {
+		if r.Name != distro {
+			continue
 		}
+		found = true
+		if r.CodeName != "" {
+			return checkCodename(r.CodeName)
+		}
+	}
+	if !found {
+		return "", fmt.Errorf("%s: no repo %s", repoConfigYAML, distro)
 	}
 	return "", fmt.Errorf("%s: repo %s has no code_name", repoConfigYAML, distro)
 }
@@ -202,12 +221,8 @@ func repoBlocks(lines []string, distro string) [][2]int {
 
 // checkRepoCount parses the config and checks it has want repos named distro.
 func checkRepoCount(config, distro string, want int) error {
-	var parsed struct {
-		Repos []struct {
-			Name string `yaml:"name"`
-		} `yaml:"repos"`
-	}
-	if err := yaml.Unmarshal([]byte(config), &parsed); err != nil {
+	parsed, err := parseRepoConfig([]byte(config))
+	if err != nil {
 		return err
 	}
 	got := 0

@@ -69,6 +69,16 @@ func TestTemplateCodename(t *testing.T) {
 	require.NoError(t, err)
 	assert.Equal(t, "trixie", c)
 
+	_, err = templateCodename(goldenInput(), "debian98")
+	require.ErrorContains(t, err, "no repo debian98")
+
+	dir := t.TempDir()
+	require.NoError(t, os.MkdirAll(filepath.Join(dir, "build", "ci"), 0o700))
+	require.NoError(t, os.WriteFile(filepath.Join(dir, repoConfigYAML), []byte("repos:\n  - name: debian13\n    code_name: trixie\n"), 0o600))
+	c, err = templateCodename(newWorkspace(dir), "debian13")
+	require.NoError(t, err, "unquoted code_name")
+	assert.Equal(t, "trixie", c)
+
 	_, err = templateCodename(goldenInput(), "amazon2023")
 	require.ErrorContains(t, err, "repo amazon2023 has no code_name")
 }

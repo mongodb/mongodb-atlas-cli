@@ -404,12 +404,45 @@ jobs:
           fields: "summary,Release Notes"
           max-results: "1000"
 
+      - name: Diff the server matrix
+        id: matrix-diff
+        env:
+          PREVIOUS_TAG: ${{ steps.previous.outputs.tag }}
+          MATRIX: build/ci/server-matrix.json
+        run: |
+          set -Eeou pipefail
+          SECTION=""
+          if [[ -z "${PREVIOUS_TAG}" ]]; then
+            echo "No previous release tag; skipping server matrix changes."
+          elif ! git cat-file -e "${PREVIOUS_TAG}:${MATRIX}" 2>/dev/null; then
+            echo "${PREVIOUS_TAG} has no ${MATRIX}; skipping server matrix changes."
+          else
+            OLD=$(git show "${PREVIOUS_TAG}:${MATRIX}")
+            SECTION=$(jq -r --arg tag "${PREVIOUS_TAG}" --argjson old "${OLD}" '
+              . as $new
+              | ($old + $new | keys | sort_by(split(".") | map(tonumber)))
+              | map({v: ., added: (($new[.] // []) - ($old[.] // [])), removed: (($old[.] // []) - ($new[.] // []))})
+              | map(select(.added != [])) as $added
+              | map(select(.removed != [])) as $removed
+              | select($added != [] or $removed != [])
+              | "Server compatibility changes since \($tag). Please update the [Atlas CLI compatibility page|https://www.mongodb.com/docs/atlas/cli/current/compatibility/]:",
+                (if $added != [] then "Added:", ($added[] | "- MongoDB \(.v): \(.added | join(", "))") else empty end),
+                (if $removed != [] then "Removed:", ($removed[] | "- MongoDB \(.v): \(.removed | join(", "))") else empty end)
+            ' "${MATRIX}")
+          fi
+          {
+            echo "section<<EOF"
+            if [[ -n "${SECTION}" ]]; then echo "${SECTION}"; fi
+            echo "EOF"
+          } >> "$GITHUB_OUTPUT"
+
       - name: Build release notes description
         id: notes-body
         env:
           ISSUES: ${{ steps.notes.outputs.issues }}
           VERSION: ${{ inputs.version }}
           PREVIOUS_TAG: ${{ steps.previous.outputs.tag }}
+          MATRIX_CHANGES: ${{ steps.matrix-diff.outputs.section }}
         run: |
           set -Eeou pipefail
           {
@@ -421,6 +454,10 @@ jobs:
             echo ""
             echo "List of changes extracted from Jira tickets:"
             echo "${ISSUES}" | jq -r '.[] | select((.fields["Release Notes"] // "") != "") | "- " + .fields["Release Notes"]'
+            if [[ -n "${MATRIX_CHANGES}" ]]; then
+              echo ""
+              echo "${MATRIX_CHANGES}"
+            fi
             echo "EOF"
           } >> "$GITHUB_OUTPUT"
 

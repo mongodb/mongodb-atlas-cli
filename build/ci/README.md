@@ -1,8 +1,17 @@
 # Server matrix
 
-`server-matrix.json` lists the MongoDB minor versions Atlas CLI publishes packages for, and the distros for each. `tools/cmd/genevergreen` reads it to generate the publish, repo and post-package tasks.
+How Atlas CLI tracks which MongoDB versions and distros it publishes packages for, and how `tools/cmd/servermatrix` keeps them up to date.
 
-`tools/cmd/genevergreen/generate/distros.json` describes each distro: its package type, architectures, Evergreen image and download label. genevergreen and the release tool embed it, so adding a distro needs no Go change.
+## Files
+
+servermatrix maintains these files:
+
+- `build/ci/server-matrix.json`: which distros Atlas CLI publishes to for each MongoDB minor version. genevergreen generates the publish, repo and post-package tasks from it. servermatrix updates it on every run.
+- `tools/cmd/genevergreen/generate/distros.json`: each distro's package type, architectures, Evergreen image, download label, and whether it gets test tasks. genevergreen and the release tool embed it, so adding a distro needs no Go change.
+- `build/ci/repo_config.yaml`: where each distro and edition is published (bucket, repo paths, codename, signing). `build/package/curator-push.sh` passes it to curator, the release tool that uploads our packages, so it follows curator's format.
+- `build/package/docker/`: the package, meta and repo test Dockerfiles for each tested distro.
+
+servermatrix changes the last three only when it adopts a platform version. `server-matrix-exceptions.yaml` is the one file it reads but never writes; it's maintained by hand.
 
 ## Updating it
 

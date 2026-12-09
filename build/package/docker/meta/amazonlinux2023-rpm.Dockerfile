@@ -1,22 +1,21 @@
 FROM 901841024863.dkr.ecr.us-east-1.amazonaws.com/dockerhub/library/amazonlinux:2023
 
-ARG meta_pkg_url
-ARG cli_pkg_url
+ARG mongo_repo
+ARG mongo_package
+ARG atlas_repo_version
+ARG mongosh_repo_version
+ARG pkg_version
 ARG entrypoint
-ARG server_version
 ARG pgp_server_version
 
-RUN printf "[mongodb-org-${server_version}]\nname=MongoDB Repository\nbaseurl=https://repo.mongodb.org/yum/amazon/2023/mongodb-org/${server_version}/x86_64/\ngpgcheck=1\nenabled=1\ngpgkey=https://pgp.mongodb.com/server-${pgp_server_version}.asc\n" > /etc/yum.repos.d/mongodb-org-${server_version}.repo
+RUN printf "[${mongo_package}-${atlas_repo_version}]\nname=MongoDB Repository\nbaseurl=${mongo_repo}/yum/amazon/2023/${mongo_package}/${atlas_repo_version}/x86_64/\ngpgcheck=1\nenabled=1\ngpgkey=https://pgp.mongodb.com/server-dev.asc\n" > /etc/yum.repos.d/${mongo_package}-${atlas_repo_version}.repo
+
+RUN printf "[${mongo_package}-${mongosh_repo_version}]\nname=MongoDB Repository\nbaseurl=${mongo_repo}/yum/amazon/2023/${mongo_package}/${mongosh_repo_version}/x86_64/\ngpgcheck=1\nenabled=1\ngpgkey=https://pgp.mongodb.com/server-${pgp_server_version}.asc\n" > /etc/yum.repos.d/${mongo_package}-${mongosh_repo_version}.repo
 
 RUN set -eux; \
-    curl --silent --show-error --fail --location --retry 3 \
-    --output ${entrypoint}.rpm \
-    ${meta_pkg_url}; \
-    curl --silent --show-error --fail --location --retry 3 \
-    --output ${entrypoint}-cli.rpm \
-    ${cli_pkg_url}; \
-    yum install -y ./${entrypoint}.rpm ./${entrypoint}-cli.rpm; \
-    rm ./${entrypoint}.rpm ./${entrypoint}-cli.rpm
+    yum install -y mongodb-atlas-${pkg_version} mongodb-atlas-cli-${pkg_version} mongodb-mongosh; \
+    test "$(rpm -q --qf '%{VERSION}' mongodb-atlas)" = "${pkg_version}"; \
+    test "$(rpm -q --qf '%{VERSION}' mongodb-atlas-cli)" = "${pkg_version}"
 
 RUN mongosh --version
 RUN ${entrypoint} --version

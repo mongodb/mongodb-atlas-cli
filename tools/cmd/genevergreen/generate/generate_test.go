@@ -15,7 +15,9 @@
 package generate
 
 import (
+	"maps"
 	"path/filepath"
+	"slices"
 	"strings"
 	"testing"
 
@@ -147,20 +149,34 @@ func TestPostPkgMetaTasks(t *testing.T) {
 	c := &shrub.Configuration{}
 	PostPkgMetaTasks(c, m)
 
-	var expected []string
+	// Snapshot mode: one task per OS and edition that the snapshot publish covers. The
+	// testing repo has no per-server-version paths, so there is no server_version dimension.
+	newest := m.Versions()[len(m.Versions())-1]
+	expectedDeps := map[string]shrub.TaskDependency{}
 	for _, os := range oses {
-		for _, sv := range m.Versions() {
-			if m.Supports(sv, newOs[os]) {
-				expected = append(expected, "pkg_test_atlascli_meta_docker_"+sv+"_"+os)
+		if !m.Supports(snapshotServerVersion, newOs[os]) {
+			continue
+		}
+		for _, r := range repos {
+			name := "pkg_test_atlascli_meta_docker_" + os + "_" + r
+			expectedDeps[name] = shrub.TaskDependency{
+				Name:    "push_atlascli_" + newOs[os] + "_" + r + "_" + x86_64,
+				Variant: "publish_atlascli_snapshot",
 			}
 		}
 	}
-	assert.ElementsMatch(t, expected, taskNames(c))
+	assert.ElementsMatch(t, slices.Collect(maps.Keys(expectedDeps)), taskNames(c))
 	require.Len(t, c.Variants, 1)
-	assert.ElementsMatch(t, expected, variantTaskNames(c.Variants[0]))
+	assert.ElementsMatch(t, slices.Collect(maps.Keys(expectedDeps)), variantTaskNames(c.Variants[0]))
 
 	for _, task := range c.Tasks {
-		assert.NotEmpty(t, commandVars(t, task, "docker build meta")["pgp_server_version"], task.Name)
+		assert.Equal(t, []shrub.TaskDependency{expectedDeps[task.Name]}, task.Dependencies, task.Name)
+		vars := commandVars(t, task, metaBuildFunc)
+		assert.Equal(t, "testing", vars["atlas_repo_version"], task.Name)
+		assert.Equal(t, newest, vars["mongosh_repo_version"], task.Name)
+		assert.Equal(t, getGpgServerVersion(newest), vars["pgp_server_version"], task.Name)
+		assert.NotEmpty(t, vars["mongo_repo"], task.Name)
+		assert.NotEmpty(t, vars["mongo_package"], task.Name)
 	}
 }
 
@@ -171,6 +187,7 @@ func TestRepoTasks(t *testing.T) {
 
 	expected := make([]string, 0, len(c.Tasks))
 	expectedDeps := map[string]shrub.TaskDependency{}
+	expectedMetaVars := map[string]map[string]string{}
 	require.Len(t, c.Variants, len(m))
 	for i, sv := range m.Versions() {
 		svNoDot := strings.ReplaceAll(sv, ".", "")
@@ -185,6 +202,22 @@ func TestRepoTasks(t *testing.T) {
 				expectedDeps[name] = shrub.TaskDependency{
 					Name:    "push_atlascli_" + newOs[os] + "_" + r + "_" + x86_64 + "_" + svNoDot + "_stable",
 					Variant: buildNamePrefix + svNoDot,
+				}
+				// Release mode: same publish dependency, but installs the meta package
+				// from the per-server-version production repo paths.
+				metaName := "test_repo_meta_atlascli_" + os + "_" + r + "_" + sv
+				svTasks = append(svTasks, metaName)
+				expectedDeps[metaName] = expectedDeps[name]
+				mongoRepo := mongoRepoEnterprise
+				if r == "org" {
+					mongoRepo = mongoRepoOrg
+				}
+				expectedMetaVars[metaName] = map[string]string{
+					"atlas_repo_version":   sv,
+					"mongosh_repo_version": sv,
+					"mongo_repo":           mongoRepo,
+					"mongo_package":        "mongodb-" + r,
+					"pgp_server_version":   getGpgServerVersion(sv),
 				}
 			}
 		}
@@ -206,7 +239,18 @@ func TestRepoTasks(t *testing.T) {
 		for _, d := range task.Dependencies {
 			assert.Contains(t, stableByVariant[d.Variant], d.Name, "%s depends on a task missing from %s", task.Name, d.Variant)
 		}
-		assert.NotEmpty(t, commandVars(t, task, "docker build repo")["pgp_server_version"], task.Name)
+		fn := "docker build repo"
+		if strings.Contains(task.Name, "_meta_") {
+			fn = metaBuildFunc
+		}
+		vars := commandVars(t, task, fn)
+		require.NotEmpty(t, vars, task.Name)
+		assert.NotEmpty(t, vars["pgp_server_version"], task.Name)
+		if fn == metaBuildFunc {
+			for k, want := range expectedMetaVars[task.Name] {
+				assert.Equal(t, want, vars[k], "%s: %s", task.Name, k)
+			}
+		}
 	}
 }
 

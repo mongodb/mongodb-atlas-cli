@@ -185,6 +185,186 @@
 			],
 			"git_tag_only": true,
 			"stepback": false
+		},
+		{
+			"name": "test_repo_meta_atlascli_centos8_enterprise_8.0",
+			"depends_on": [
+				{
+					"name": "push_atlascli_rhel80_enterprise_x86_64_80_stable",
+					"variant": "generated_release_atlascli_publish_80"
+				}
+			],
+			"commands": [
+				{
+					"func": "clone"
+				},
+				{
+					"func": "authenticate to ecr"
+				},
+				{
+					"func": "docker build meta",
+					"vars": {
+						"atlas_repo_version": "8.0",
+						"image": "centos8-rpm",
+						"mongo_package": "mongodb-enterprise",
+						"mongo_repo": "https://repo.mongodb.com",
+						"mongosh_repo_version": "8.0",
+						"pgp_server_version": "8.0"
+					}
+				}
+			],
+			"git_tag_only": true,
+			"stepback": false
+		},
+		{
+			"name": "test_repo_meta_atlascli_centos8_enterprise_99.0",
+			"depends_on": [
+				{
+					"name": "push_atlascli_rhel80_enterprise_x86_64_990_stable",
+					"variant": "generated_release_atlascli_publish_990"
+				}
+			],
+			"commands": [
+				{
+					"func": "clone"
+				},
+				{
+					"func": "authenticate to ecr"
+				},
+				{
+					"func": "docker build meta",
+					"vars": {
+						"atlas_repo_version": "99.0",
+						"image": "centos8-rpm",
+						"mongo_package": "mongodb-enterprise",
+						"mongo_repo": "https://repo.mongodb.com",
+						"mongosh_repo_version": "99.0",
+						"pgp_server_version": "99"
+					}
+				}
+			],
+			"git_tag_only": true,
+			"stepback": false
+		},
+		{
+			"name": "test_repo_meta_atlascli_centos8_org_8.0",
+			"depends_on": [
+				{
+					"name": "push_atlascli_rhel80_org_x86_64_80_stable",
+					"variant": "generated_release_atlascli_publish_80"
+				}
+			],
+			"commands": [
+				{
+					"func": "clone"
+				},
+				{
+					"func": "authenticate to ecr"
+				},
+				{
+					"func": "docker build meta",
+					"vars": {
+						"atlas_repo_version": "8.0",
+						"image": "centos8-rpm",
+						"mongo_package": "mongodb-org",
+						"mongo_repo": "https://repo.mongodb.org",
+						"mongosh_repo_version": "8.0",
+						"pgp_server_version": "8.0"
+					}
+				}
+			],
+			"git_tag_only": true,
+			"stepback": false
+		},
+		{
+			"name": "test_repo_meta_atlascli_centos8_org_99.0",
+			"depends_on": [
+				{
+					"name": "push_atlascli_rhel80_org_x86_64_990_stable",
+					"variant": "generated_release_atlascli_publish_990"
+				}
+			],
+			"commands": [
+				{
+					"func": "clone"
+				},
+				{
+					"func": "authenticate to ecr"
+				},
+				{
+					"func": "docker build meta",
+					"vars": {
+						"atlas_repo_version": "99.0",
+						"image": "centos8-rpm",
+						"mongo_package": "mongodb-org",
+						"mongo_repo": "https://repo.mongodb.org",
+						"mongosh_repo_version": "99.0",
+						"pgp_server_version": "99"
+					}
+				}
+			],
+			"git_tag_only": true,
+			"stepback": false
+		},
+		{
+			"name": "test_repo_meta_atlascli_debian12_enterprise_99.0",
+			"depends_on": [
+				{
+					"name": "push_atlascli_debian12_enterprise_x86_64_990_stable",
+					"variant": "generated_release_atlascli_publish_990"
+				}
+			],
+			"commands": [
+				{
+					"func": "clone"
+				},
+				{
+					"func": "authenticate to ecr"
+				},
+				{
+					"func": "docker build meta",
+					"vars": {
+						"atlas_repo_version": "99.0",
+						"image": "debian12-deb",
+						"mongo_package": "mongodb-enterprise",
+						"mongo_repo": "https://repo.mongodb.com",
+						"mongosh_repo_version": "99.0",
+						"pgp_server_version": "99"
+					}
+				}
+			],
+			"git_tag_only": true,
+			"stepback": false
+		},
+		{
+			"name": "test_repo_meta_atlascli_debian12_org_99.0",
+			"depends_on": [
+				{
+					"name": "push_atlascli_debian12_org_x86_64_990_stable",
+					"variant": "generated_release_atlascli_publish_990"
+				}
+			],
+			"commands": [
+				{
+					"func": "clone"
+				},
+				{
+					"func": "authenticate to ecr"
+				},
+				{
+					"func": "docker build meta",
+					"vars": {
+						"atlas_repo_version": "99.0",
+						"image": "debian12-deb",
+						"mongo_package": "mongodb-org",
+						"mongo_repo": "https://repo.mongodb.org",
+						"mongosh_repo_version": "99.0",
+						"pgp_server_version": "99"
+					}
+				}
+			],
+			"git_tag_only": true,
+			"stepback": false
 		}
 	],
 	"buildvariants": [
@@ -197,6 +377,12 @@
 				},
 				{
 					"name": "test_repo_atlascli_centos8_org_8.0"
+				},
+				{
+					"name": "test_repo_meta_atlascli_centos8_enterprise_8.0"
+				},
+				{
+					"name": "test_repo_meta_atlascli_centos8_org_8.0"
 				}
 			],
 			"run_on": [
@@ -218,6 +404,18 @@
 				},
 				{
 					"name": "test_repo_atlascli_debian12_org_99.0"
+				},
+				{
+					"name": "test_repo_meta_atlascli_centos8_enterprise_99.0"
+				},
+				{
+					"name": "test_repo_meta_atlascli_centos8_org_99.0"
+				},
+				{
+					"name": "test_repo_meta_atlascli_debian12_enterprise_99.0"
+				},
+				{
+					"name": "test_repo_meta_atlascli_debian12_org_99.0"
 				}
 			],
 			"run_on": [

@@ -270,12 +270,12 @@ functions:
       type: test
       params:
         include_expansions_in_env:
-          - project
-          - revision
-          - server_version
-          - pgp_server_version
-          - created_at
           - image
+          - mongo_repo
+          - mongo_package
+          - atlas_repo_version
+          - mongosh_repo_version
+          - pgp_server_version
         working_dir: src/github.com/mongodb/mongodb-atlas-cli/build/package/docker/meta
         binary: ./docker-build.sh
   "powershell build":

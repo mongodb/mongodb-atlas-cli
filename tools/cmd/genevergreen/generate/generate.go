@@ -24,6 +24,10 @@ import (
 
 const (
 	runOn = "ubuntu2204-small"
+
+	mongoRepoOrg        = "https://repo.mongodb.org"
+	mongoRepoEnterprise = "https://repo.mongodb.com"
+	metaBuildFunc       = "docker build meta"
 )
 
 var (
@@ -74,6 +78,36 @@ func newDependency(os, serverVersion, repo string) shrub.TaskDependency {
 	}
 }
 
+// newSnapshotDependency depends on the snapshot publish, so the test runs after publication.
+func newSnapshotDependency(os, repo string) shrub.TaskDependency {
+	return shrub.TaskDependency{
+		Name:    fmt.Sprintf("push_atlascli_%s_%s_%s", newOs[os], repo, x86_64),
+		Variant: "publish_atlascli_snapshot",
+	}
+}
+
+// mongoRepoURL maps the edition (org, enterprise) to its repository base URL.
+func mongoRepoURL(repo string) string {
+	if repo == "enterprise" {
+		return mongoRepoEnterprise
+	}
+	return mongoRepoOrg
+}
+
+// metaDockerVars builds the "docker build meta" arguments. atlasRepoVersion is "testing"
+// (snapshot mode) or a released server version (release mode). mongodb-mongosh is not
+// published to the testing repo, so mongoshRepoVersion always names a production path.
+func metaDockerVars(os, repo, atlasRepoVersion, mongoshRepoVersion string) map[string]string {
+	return map[string]string{
+		"image":                postPkgImg[os],
+		"mongo_repo":           mongoRepoURL(repo),
+		"mongo_package":        "mongodb-" + repo,
+		"atlas_repo_version":   atlasRepoVersion,
+		"mongosh_repo_version": mongoshRepoVersion,
+		"pgp_server_version":   getGpgServerVersion(mongoshRepoVersion),
+	}
+}
+
 func RepoTasks(c *shrub.Configuration, m ServerMatrix) {
 	for _, serverVersion := range m.Versions() {
 		v := &shrub.Variant{
@@ -87,10 +121,6 @@ func RepoTasks(c *shrub.Configuration, m ServerMatrix) {
 
 		for _, os := range oses {
 			for _, repo := range repos {
-				mongoRepo := "https://repo.mongodb.com"
-				if repo == "org" {
-					mongoRepo = "https://repo.mongodb.org"
-				}
 				if !m.Supports(serverVersion, newOs[os]) {
 					continue
 				}
@@ -110,10 +140,22 @@ func RepoTasks(c *shrub.Configuration, m ServerMatrix) {
 						"entrypoint":         entrypoint,
 						"image":              os,
 						"mongo_package":      "mongodb-" + repo,
-						"mongo_repo":         mongoRepo,
+						"mongo_repo":         mongoRepoURL(repo),
 					})
 				c.Tasks = append(c.Tasks, t)
-				v.AddTasks(t.Name)
+
+				// Release-mode meta test: same publish dependency, production repo paths.
+				meta := &shrub.Task{
+					Name: fmt.Sprintf("test_repo_meta_atlascli_%s_%s_%s", os, repo, serverVersion),
+				}
+				meta = meta.Stepback(false).
+					GitTagOnly(true).
+					Dependency(newDependency(os, serverVersion, repo)).
+					Function("clone").
+					Function("authenticate to ecr").
+					FunctionWithVars(metaBuildFunc, metaDockerVars(os, repo, serverVersion, serverVersion))
+				c.Tasks = append(c.Tasks, meta)
+				v.AddTasks(t.Name, meta.Name)
 			}
 		}
 
@@ -147,6 +189,10 @@ func PostPkgTasks(c *shrub.Configuration) {
 	c.Variants = append(c.Variants, v)
 }
 
+// PostPkgMetaTasks generates the snapshot-mode meta package tests: on every master push,
+// install the published meta package from the testing repo to validate the publish. The
+// testing repo has no per-server-version paths, so per-version coverage is RepoTasks'
+// release-mode meta tasks. Distros the snapshot publish does not reach stay release-only.
 func PostPkgMetaTasks(c *shrub.Configuration, m ServerMatrix) {
 	v := &shrub.Variant{
 		BuildName:        "pkg_smoke_tests_docker_meta_atlascli_generated",
@@ -154,25 +200,19 @@ func PostPkgMetaTasks(c *shrub.Configuration, m ServerMatrix) {
 		DistroRunOn:      []string{runOn},
 	}
 
+	mongoshRepoVersion := m.Versions()[len(m.Versions())-1]
 	for _, os := range oses {
-		for _, sv := range m.Versions() {
-			if !m.Supports(sv, newOs[os]) {
-				continue
-			}
-
+		if !m.Supports(snapshotServerVersion, newOs[os]) {
+			continue
+		}
+		for _, repo := range repos {
 			t := &shrub.Task{
-				Name: "pkg_test_atlascli_meta_docker_" + sv + "_" + os,
+				Name: "pkg_test_atlascli_meta_docker_" + os + "_" + repo,
 			}
-			t = t.Dependency(shrub.TaskDependency{
-				Name:    "package_goreleaser",
-				Variant: "goreleaser_atlascli_snapshot",
-			}).Function("clone").
+			t = t.Dependency(newSnapshotDependency(os, repo)).
+				Function("clone").
 				Function("authenticate to ecr").
-				FunctionWithVars("docker build meta", map[string]string{
-					"image":              postPkgImg[os],
-					"server_version":     sv,
-					"pgp_server_version": getGpgServerVersion(sv),
-				})
+				FunctionWithVars(metaBuildFunc, metaDockerVars(os, repo, "testing", mongoshRepoVersion))
 
 			c.Tasks = append(c.Tasks, t)
 			v.AddTasks(t.Name)

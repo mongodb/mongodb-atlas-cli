@@ -1,9 +1,11 @@
 FROM 901841024863.dkr.ecr.us-east-1.amazonaws.com/dockerhub/library/debian:13-slim
 
-ARG meta_pkg_url
-ARG cli_pkg_url
+ARG mongo_repo
+ARG mongo_package
+ARG atlas_repo_version
+ARG mongosh_repo_version
+ARG pkg_version
 ARG entrypoint
-ARG server_version
 ARG pgp_server_version
 
 RUN set -eux; \
@@ -20,19 +22,15 @@ RUN set -eux; \
 	install -d -m 0755 /usr/share/keyrings; \
 	curl -L https://www.mongodb.org/static/pgp/server-${pgp_server_version}.asc \
 		| gpg --dearmor -o /usr/share/keyrings/mongodb-server-${pgp_server_version}.gpg; \
-	echo "deb [ arch=amd64,arm64 signed-by=/usr/share/keyrings/mongodb-server-${pgp_server_version}.gpg ] https://repo.mongodb.org/apt/debian trixie/mongodb-org/${server_version} main" | tee /etc/apt/sources.list.d/mongodb-org-${server_version}.list; \
-	rm -rf /var/lib/apt/lists/*
-
-RUN set -eux; \
-	curl --silent --show-error --fail --location --retry 3 \
-	--output ${entrypoint}.deb \
-	${meta_pkg_url}; \
-	curl --silent --show-error --fail --location --retry 3 \
-	--output ${entrypoint}-cli.deb \
-	${cli_pkg_url}; \
+	curl -L https://pgp.mongodb.com/server-dev.asc \
+		| gpg --dearmor -o /usr/share/keyrings/mongodb-server-dev.gpg; \
+	echo "deb [ arch=amd64,arm64 signed-by=/usr/share/keyrings/mongodb-server-dev.gpg ] ${mongo_repo}/apt/debian trixie/${mongo_package}/${atlas_repo_version} main" | tee /etc/apt/sources.list.d/${mongo_package}-${atlas_repo_version}.list; \
+	echo "deb [ arch=amd64,arm64 signed-by=/usr/share/keyrings/mongodb-server-${pgp_server_version}.gpg ] ${mongo_repo}/apt/debian trixie/${mongo_package}/${mongosh_repo_version} main" | tee /etc/apt/sources.list.d/${mongo_package}-${mongosh_repo_version}.list; \
 	apt-get update; \
-	apt-get install -y ./${entrypoint}.deb ./${entrypoint}-cli.deb; \
-	rm -rf /var/lib/apt/lists/* ./${entrypoint}.deb ./${entrypoint}-cli.deb
+	apt-get install -y mongodb-atlas=${pkg_version} mongodb-atlas-cli=${pkg_version} mongodb-mongosh; \
+	dpkg -s mongodb-atlas | grep -qx "Version: ${pkg_version}"; \
+	dpkg -s mongodb-atlas-cli | grep -qx "Version: ${pkg_version}"; \
+	rm -rf /var/lib/apt/lists/*
 
 RUN mongosh --version
 RUN ${entrypoint} --version

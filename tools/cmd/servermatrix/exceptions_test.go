@@ -19,6 +19,7 @@ import (
 	"path/filepath"
 	"testing"
 
+	"github.com/mongodb/mongodb-atlas-cli/atlascli/tools/cmd/genevergreen/generate"
 	"github.com/stretchr/testify/assert"
 	"github.com/stretchr/testify/require"
 )
@@ -27,14 +28,14 @@ func TestParseExceptions(t *testing.T) {
 	e, err := parseExceptions([]byte(`
 - {version: "8.2", distro: debian13, action: add, jira: CLOUDP-415313}
 - {version: "7.0", distro: rhel10, action: remove, jira: CLOUDP-452014}
-`))
+`), testDistros)
 	require.NoError(t, err)
 	assert.Equal(t, []exception{
 		{Version: "8.2", Distro: "debian13", Action: actionAdd, Jira: "CLOUDP-415313"},
 		{Version: "7.0", Distro: "rhel10", Action: actionRemove, Jira: "CLOUDP-452014"},
 	}, e)
 
-	e, err = parseExceptions(nil)
+	e, err = parseExceptions(nil, testDistros)
 	require.NoError(t, err)
 	assert.Empty(t, e)
 }
@@ -55,7 +56,7 @@ func TestParseExceptionsRejects(t *testing.T) {
 	}
 	for name, input := range tests {
 		t.Run(name, func(t *testing.T) {
-			_, err := parseExceptions([]byte(input))
+			_, err := parseExceptions([]byte(input), testDistros)
 			assert.Error(t, err)
 		})
 	}
@@ -64,6 +65,6 @@ func TestParseExceptionsRejects(t *testing.T) {
 func TestCommittedExceptionsAreValid(t *testing.T) {
 	b, err := os.ReadFile(filepath.Join("..", "..", "..", "build", "ci", "server-matrix-exceptions.yaml"))
 	require.NoError(t, err)
-	_, err = parseExceptions(b)
+	_, err = parseExceptions(b, generate.PublishDistros())
 	require.NoError(t, err)
 }

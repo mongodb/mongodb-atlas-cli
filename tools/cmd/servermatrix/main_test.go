@@ -34,10 +34,23 @@ import (
 )
 
 func TestRun(t *testing.T) {
-	srv := httptest.NewServer(http.FileServer(http.Dir("testdata")))
+	testdata, err := filepath.Abs("testdata")
+	require.NoError(t, err)
+	feedSHA256 := fixtureFeedSHA256(t)
+	srv := httptest.NewServer(http.FileServer(http.Dir(testdata)))
 	t.Cleanup(srv.Close)
 
 	dir := t.TempDir()
+	distrosPath := filepath.Join(dir, filepath.FromSlash(generate.DistrosFile))
+	require.NoError(t, os.MkdirAll(filepath.Dir(distrosPath), 0o700))
+	require.NoError(t, os.WriteFile(distrosPath, []byte(`[{"id":"amazon2023","ext":"rpm","archs":["x86_64"],"image":"amazonlinux2023","tested":false,"family":"Amazon Linux","version":"2023"},
+{"id":"debian12","ext":"deb","archs":["x86_64"],"image":"debian12","tested":true,"family":"Debian","version":"12"},
+{"id":"debian13","ext":"deb","archs":["x86_64"],"image":"debian13","tested":true,"family":"Debian","version":"13"},
+{"id":"rhel10","ext":"rpm","archs":["x86_64"],"image":"rhel10","tested":true,"family":"Red Hat + CentOS","version":"10"},
+{"id":"rhel80","ext":"rpm","archs":["x86_64"],"image":"centos8","tested":true,"family":"Red Hat + CentOS","version":"8"},
+{"id":"rhel90","ext":"rpm","archs":["x86_64"],"image":"rhel9","tested":true,"family":"Red Hat + CentOS","version":"9"}]`), 0o600))
+	// servermatrix reads distros.json relative to the repo root.
+	t.Chdir(dir)
 	matrixPath := filepath.Join(dir, "server-matrix.json")
 	exceptionsPath := filepath.Join(dir, "exceptions.yaml")
 	prTextPath := filepath.Join(dir, "pr.json")
@@ -71,7 +84,7 @@ func TestRun(t *testing.T) {
 	}, updated)
 	pr := readPRText()
 	assert.Equal(t, "add MongoDB 10.0; add debian12 to 9.0; add debian13 to 9.0; add rhel10 to 8.0; add rhel90 to 9.0", pr.Title)
-	assert.Contains(t, pr.Body, fixtureFeedSHA256(t))
+	assert.Contains(t, pr.Body, feedSHA256)
 
 	// A second run against the same feed changes nothing.
 	out.Reset()
@@ -114,20 +127,31 @@ func TestRunAdoptsPlatform(t *testing.T) {
 	assert.Equal(t, want, got)
 }
 
-// TestAddPlatformFilesForEveryFamily adopts each family's next version on the current repo files.
+// TestAddPlatformFilesForEveryFamily adopts a mock version of each family on the current repo files.
 func TestAddPlatformFilesForEveryFamily(t *testing.T) {
 	repo := filepath.Join("..", "..", "..")
-	for _, d := range []newDistro{
-		{ID: "amazon2025", Template: "amazon2023"},
-		{ID: "debian14", Template: "debian13", Codename: "forky"},
-		{ID: "rhel11", Template: "rhel10"},
-		{ID: "suse17", Template: "suse16"},
-		{ID: "ubuntu2804", Template: "ubuntu2604", Codename: "zesty"},
-	} {
+	b, err := os.ReadFile(filepath.Join(repo, generate.DistrosFile))
+	require.NoError(t, err)
+	ds, err := generate.ParseDistros(b)
+	require.NoError(t, err)
+	newest := map[string]platform{}
+	templates := map[string]string{}
+	for _, d := range ds {
+		if p, ok := parsePlatform(d.ID); ok && p.version > newest[p.family].version {
+			newest[p.family], templates[p.family] = p, d.ID
+		}
+	}
+	// Far above any real version, so adopting them never collides with the repo files.
+	mock := map[string]string{"amazon": "amazon2099", "debian": "debian99", "rhel": "rhel19", "suse": "suse99", "ubuntu": "ubuntu9904"}
+	for _, f := range families {
+		d := newDistro{ID: mock[f.name], Template: templates[f.name]}
+		if f.codename != nil {
+			d.Codename = "zebra"
+		}
 		t.Run(d.ID, func(t *testing.T) {
 			dir := t.TempDir()
 			require.NoError(t, os.CopyFS(filepath.Join(dir, "build", "package", "docker"), os.DirFS(filepath.Join(repo, "build", "package", "docker"))))
-			for _, f := range []string{publishGo, generateGo, repoConfigYAML, releaseMainGo} {
+			for _, f := range []string{generate.DistrosFile, repoConfigYAML} {
 				b, err := os.ReadFile(filepath.Join(repo, f))
 				require.NoError(t, err)
 				require.NoError(t, os.MkdirAll(filepath.Dir(filepath.Join(dir, f)), 0o700))
@@ -139,10 +163,8 @@ func TestAddPlatformFilesForEveryFamily(t *testing.T) {
 			for path, b := range ws.files {
 				assertTidy(t, dir, path, string(b))
 			}
-			assert.Contains(t, string(ws.files[publishGo]), `"`+d.ID+`": {`)
+			assert.Contains(t, string(ws.files[generate.DistrosFile]), `{"id":"`+d.ID+`",`)
 			assert.Contains(t, string(ws.files[repoConfigYAML]), "- name: "+d.ID+"\n")
-			to, _ := parsePlatform(d.ID)
-			assert.Contains(t, string(ws.files[releaseMainGo]), ", "+labelVersion(to)+" ")
 			var dockerfiles int
 			for f := range ws.files {
 				if strings.HasSuffix(f, ".Dockerfile") {

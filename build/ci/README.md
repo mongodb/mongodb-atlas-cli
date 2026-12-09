@@ -2,6 +2,8 @@
 
 `server-matrix.json` lists the MongoDB minor versions Atlas CLI publishes packages for, and the distros for each. `tools/cmd/genevergreen` reads it to generate the publish, repo and post-package tasks.
 
+`tools/cmd/genevergreen/generate/distros.json` describes each distro: its package type, architectures, Evergreen image and download label. genevergreen and the release tool embed it, so adding a distro needs no Go change.
+
 ## Updating it
 
 Run from the repo root:
@@ -44,13 +46,11 @@ The supported families are Amazon, Debian, RHEL, SUSE and Ubuntu. Adding or drop
 
 A feed target is a new platform version when its family is supported and it's newer than the family's newest distro, e.g. `debian14` after `debian13`. The tool copies the newest version's entries and files, replacing the version and, for Debian and Ubuntu, the codename:
 
-- `distros` in `tools/cmd/genevergreen/generate/publish.go`
-- `newOs` in `tools/cmd/genevergreen/generate/generate.go`, plus `oses` and `postPkgImg` where the newest version has them
+- its entry in `distros.json`
 - its org and enterprise repos in `repo_config.yaml`
 - its package, meta and repo Dockerfiles in `build/package/docker/`
-- the deb or rpm download labels in `tools/cmd/release/main.go`
 
-Codenames come from Ubuntu's `meta-release-lts` and Debian's `stable` and `oldstable` Release files. The tool then checks repo.mongodb.org has a mongodb-org repo for that codename and the newest minor version listing the target. If either step fails, the platform isn't adopted this run: its pairs are left out, it's listed under "Not adopted" in the PR description and the tool output, and the next run tries again.
+Codenames come from Ubuntu's `meta-release-lts` and Debian's `stable` and `oldstable` Release files. For every family, the tool then checks that repo.mongodb.org has a mongodb-org repo for the new version and the newest minor version listing the target. If either step fails, the platform isn't adopted this run: its pairs are left out, it's listed under "Not adopted" in the PR description and the tool output, and the next run tries again.
 
 Review the copied Dockerfiles. A new version can need a different base image or setup, as SLES 16 did.
 
@@ -72,5 +72,17 @@ To try it without opening a PR or Jira ticket, run the workflow manually with `f
 
 `unknown feed targets <version>/<target>, ...` means the feed lists a target that isn't skipped and is either from an unsupported family or older than its family's newest distro. The tool writes nothing until each one is handled. Either:
 
-- support it: add the distro to genevergreen (`distros`, `oses`, `newOs`, `postPkgImg`), `repo_config.yaml`, the Dockerfiles in `build/package/docker/` and the release labels by hand, and for a new family add it to `families` in `tools/cmd/servermatrix/platform.go`, or
+- support it: add the distro to `distros.json`, `repo_config.yaml` and the Dockerfiles in `build/package/docker/` by hand. For a new family, also add it to `families` in `tools/cmd/servermatrix/platform.go`.
 - ignore it: add it to `skippedTargets` in `tools/cmd/servermatrix/matrix.go`.
+
+## How the tool works
+
+`main.go` runs these steps, all in `tools/cmd/servermatrix`:
+
+1. `feed.go` fetches the feed and groups each minor version's GA patches, newest first.
+2. `matrix.go` keeps the minor versions in the matrix or newer than its newest, and reads each one's 3 newest patches.
+3. `platform.go` classifies each target by family. For a target newer than its family's newest distro, it resolves the codename for Debian and Ubuntu and probes repo.mongodb.org.
+4. `matrix.go` adds the feed's distros, retires dropped pairs and checks that no minor version loses its last distro of a family.
+5. `exceptions.go` applies `server-matrix-exceptions.yaml`.
+6. `platformfiles.go` writes each adopted platform's `distros.json` entry, `repo_config.yaml` repos and Dockerfiles, copied from the family's newest distro. Edits stay in memory and are written only if all of them succeed.
+7. `pr.go` writes the bot PR title and description.

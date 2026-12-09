@@ -17,8 +17,10 @@ package main
 import (
 	"os"
 	"path/filepath"
+	"slices"
 	"testing"
 
+	"github.com/mongodb/mongodb-atlas-cli/atlascli/tools/cmd/genevergreen/generate"
 	"github.com/stretchr/testify/assert"
 	"github.com/stretchr/testify/require"
 )
@@ -87,8 +89,19 @@ func TestAddDockerfilesErrors(t *testing.T) {
 	require.ErrorContains(t, addDockerfiles(goldenInput(), "debian13", c), "no version or codename to rewrite")
 }
 
-func TestAddReleaseLabelNeedsTemplateLast(t *testing.T) {
-	// debian12 isn't the newest Debian in the labels, so there's nowhere to append.
-	err := addReleaseLabel(goldenInput(), platform{"debian", 12}, platform{"debian", 99})
-	require.ErrorContains(t, err, "want Debian 12 in 2 labels, found 0")
+func TestAddDistro(t *testing.T) {
+	ws := goldenInput()
+	c := newCopier(platform{"ubuntu", 2604}, platform{"ubuntu", 2804}, "resolute", "zesty")
+	image, err := addDistro(ws, newDistro{ID: "ubuntu2804", Template: "ubuntu2604", Codename: "zesty"}, c)
+	require.NoError(t, err)
+	assert.Equal(t, "ubuntu26.04", image)
+	ds, err := generate.ParseDistros(ws.files[generate.DistrosFile])
+	require.NoError(t, err)
+	i := slices.IndexFunc(ds, func(d generate.Distro) bool { return d.ID == "ubuntu2804" })
+	require.Positive(t, i)
+	assert.Equal(t, "ubuntu2604", ds[i-1].ID, "inserted after its template")
+	assert.Equal(t, generate.Distro{ID: "ubuntu2804", Extension: "deb", Architectures: []string{"x86_64", "arm64"}, Image: "ubuntu28.04", Tested: true, Family: "Ubuntu", Version: "28.04"}, ds[i])
+
+	_, err = addDistro(goldenInput(), newDistro{ID: "debian99", Template: "debian98"}, c)
+	require.ErrorContains(t, err, "no distro debian98")
 }

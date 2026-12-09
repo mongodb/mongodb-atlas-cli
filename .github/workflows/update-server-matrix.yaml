@@ -21,9 +21,7 @@ jobs:
         build/ci/server-matrix.json
         build/ci/repo_config.yaml
         build/package/docker
-        tools/cmd/genevergreen/generate/publish.go
-        tools/cmd/genevergreen/generate/generate.go
-        tools/cmd/release/main.go
+        tools/cmd/genevergreen/generate/distros.json
     steps:
       - uses: GitHubSecurityLab/actions-permissions/monitor@v1
         with:

@@ -58,7 +58,7 @@ func applyExceptions(m generate.ServerMatrix, exceptions []exception) error {
 	return nil
 }
 
-func parseExceptions(b []byte) ([]exception, error) {
+func parseExceptions(b []byte, publish []string) ([]exception, error) {
 	dec := yaml.NewDecoder(bytes.NewReader(b))
 	dec.KnownFields(true)
 	var exceptions []exception
@@ -68,7 +68,6 @@ func parseExceptions(b []byte) ([]exception, error) {
 	if err := dec.Decode(&struct{}{}); !errors.Is(err, io.EOF) {
 		return nil, errors.New("exceptions must be a single YAML document")
 	}
-	publish := generate.PublishDistros()
 	seen := map[pair]bool{}
 	for _, e := range exceptions {
 		p := pair{e.Version, e.Distro}

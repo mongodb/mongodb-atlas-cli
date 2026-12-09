@@ -20,6 +20,7 @@ import (
 	"net/http/httptest"
 	"os"
 	"path/filepath"
+	"slices"
 	"testing"
 
 	"github.com/mongodb/mongodb-atlas-cli/atlascli/tools/cmd/genevergreen/generate"
@@ -97,13 +98,17 @@ func debian99Upstreams(t *testing.T) string {
 }
 
 func TestAdopt(t *testing.T) {
-	debian99Upstreams(t)
+	fakeUpstreams(t, map[string]string{
+		"/debian/dists/stable/Release":                                   "Version: 99.1\nCodename: zebra\n",
+		"/repo/apt/debian/dists/zebra/mongodb-org/9.0/Release":           "",
+		"/repo/yum/redhat/11/mongodb-org/9.0/x86_64/repodata/repomd.xml": "",
+	})
 	targets := map[string][]map[string]bool{
 		// The probe checks the newest minor version listing debian99, so 8.0 needs no repo.
 		"8.0": {{"debian99": true}},
 		"9.0": {{"debian13": true, "debian99": true, "rhel11": true, "rhel111": true, "macos": true}},
 	}
-	adopted, skipped := adopt(t.Context(), targets, generate.PublishDistros())
+	adopted, skipped := adopt(t.Context(), targets, testDistros)
 	assert.Equal(t, []newDistro{
 		{ID: "debian99", Template: "debian13", Codename: "zebra"},
 		{ID: "rhel11", Template: "rhel10"},
@@ -116,7 +121,7 @@ func TestAdoptIgnoresKnownOldAndUnsupported(t *testing.T) {
 	targets := map[string][]map[string]bool{
 		"9.0": {{"debian13": true, "debian9": true, "ubuntu2004": true, "centos9": true, "rhel93": true}},
 	}
-	adopted, skipped := adopt(t.Context(), targets, generate.PublishDistros())
+	adopted, skipped := adopt(t.Context(), targets, testDistros)
 	assert.Empty(t, adopted)
 	assert.Empty(t, skipped)
 }
@@ -125,15 +130,18 @@ func TestAdoptSkipsUnconfirmed(t *testing.T) {
 	debian99Upstreams(t)
 	targets := map[string][]map[string]bool{
 		"9.1": {{"debian99": true}},
-		"9.0": {{"ubuntu2804": true}},
+		"9.0": {{"ubuntu2804": true, "rhel11": true}},
 	}
-	adopted, skipped := adopt(t.Context(), targets, generate.PublishDistros())
+	adopted, skipped := adopt(t.Context(), targets, testDistros)
 	assert.Empty(t, adopted)
-	require.Len(t, skipped, 2)
+	require.Len(t, skipped, 3)
 	assert.Equal(t, "debian99", skipped[0].Target)
 	assert.Contains(t, skipped[0].Reason, "/apt/debian/dists/zebra/mongodb-org/9.1/Release: 404")
-	assert.Equal(t, "ubuntu2804", skipped[1].Target)
-	assert.Contains(t, skipped[1].Reason, "404")
+	// RPM families have no codename but are still probed.
+	assert.Equal(t, "rhel11", skipped[1].Target)
+	assert.Contains(t, skipped[1].Reason, "/yum/redhat/11/mongodb-org/9.0/x86_64/repodata/repomd.xml: 404")
+	assert.Equal(t, "ubuntu2804", skipped[2].Target)
+	assert.Contains(t, skipped[2].Reason, "404")
 }
 
 // Trimmed copies of the real upstream files.
@@ -189,10 +197,11 @@ func fakeUpstreams(t *testing.T, files map[string]string) string {
 func realUpstreams(t *testing.T) {
 	t.Helper()
 	fakeUpstreams(t, map[string]string{
-		"/ubuntu/meta-release-lts":                              ubuntuReleases,
-		"/debian/dists/stable/Release":                          debianStable,
-		"/debian/dists/oldstable/Release":                       debianOldstable,
-		"/repo/apt/debian/dists/trixie/mongodb-org/8.0/Release": "",
+		"/ubuntu/meta-release-lts":                                       ubuntuReleases,
+		"/debian/dists/stable/Release":                                   debianStable,
+		"/debian/dists/oldstable/Release":                                debianOldstable,
+		"/repo/apt/debian/dists/trixie/mongodb-org/8.0/Release":          "",
+		"/repo/yum/redhat/10/mongodb-org/9.0/x86_64/repodata/repomd.xml": "",
 	})
 }
 
@@ -211,7 +220,7 @@ func TestUbuntuCodename(t *testing.T) {
 		assert.Equal(t, want, got)
 	}
 	_, err := ubuntuCodename(t.Context(), 2804)
-	require.ErrorContains(t, err, "ubuntu 28.04 is not in")
+	require.ErrorContains(t, err, "version 28.04 is not in")
 }
 
 func TestDebianCodename(t *testing.T) {
@@ -222,7 +231,7 @@ func TestDebianCodename(t *testing.T) {
 		assert.Equal(t, want, got)
 	}
 	_, err := debianCodename(t.Context(), 14)
-	require.EqualError(t, err, "debian 14 is not stable or oldstable")
+	require.ErrorContains(t, err, "version 14 is not in")
 }
 
 func TestDebianCodenameUpstreamDown(t *testing.T) {
@@ -238,8 +247,13 @@ func TestCheckCodename(t *testing.T) {
 	}
 }
 
-func TestProbeAptRepo(t *testing.T) {
+func TestProbeRepo(t *testing.T) {
 	realUpstreams(t)
-	require.NoError(t, probeAptRepo(t.Context(), "debian", "trixie", "8.0"))
-	require.ErrorContains(t, probeAptRepo(t.Context(), "debian", "trixie", "9.0"), "404")
+	family := func(name string) family {
+		return families[slices.IndexFunc(families, func(f family) bool { return f.name == name })]
+	}
+	require.NoError(t, probeRepo(t.Context(), family("debian"), 13, "trixie", "8.0"))
+	require.ErrorContains(t, probeRepo(t.Context(), family("debian"), 13, "trixie", "9.0"), "404")
+	require.NoError(t, probeRepo(t.Context(), family("rhel"), 10, "", "9.0"))
+	require.ErrorContains(t, probeRepo(t.Context(), family("rhel"), 11, "", "9.0"), "/repo/yum/redhat/11/mongodb-org/9.0/x86_64/repodata/repomd.xml: 404")
 }

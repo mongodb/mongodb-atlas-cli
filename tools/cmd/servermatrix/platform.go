@@ -34,15 +34,22 @@ type family struct {
 	re *regexp.Regexp
 	// codename resolves a version's release codename; nil for RPM families.
 	codename func(ctx context.Context, version int) (string, error)
+	// repo is the mongodb-org repo index on repo.mongodb.org, with {version}, {codename} and {minor} placeholders.
+	repo string
 }
 
+const (
+	aptRepo = "apt/{family}/dists/{codename}/mongodb-org/{minor}/Release"
+	rpmRepo = "mongodb-org/{minor}/x86_64/repodata/repomd.xml"
+)
+
 var families = []family{
-	{"amazon", regexp.MustCompile(`^amazon(\d{4})$`), nil},
-	{"debian", regexp.MustCompile(`^debian(\d+)$`), debianCodename},
+	{"amazon", regexp.MustCompile(`^amazon(\d{4})$`), nil, "yum/amazon/{version}/" + rpmRepo},
+	{"debian", regexp.MustCompile(`^debian(\d+)$`), debianCodename, aptRepo},
 	// Majors below 10 are one digit; an optional trailing digit is the RHEL minor, e.g. rhel93 or rhel80.
-	{"rhel", regexp.MustCompile(`^rhel(1\d|[2-9])\d?$`), nil},
-	{"suse", regexp.MustCompile(`^suse(\d+)$`), nil},
-	{"ubuntu", regexp.MustCompile(`^ubuntu(\d{4})$`), ubuntuCodename},
+	{"rhel", regexp.MustCompile(`^rhel(1\d|[2-9])\d?$`), nil, "yum/redhat/{version}/" + rpmRepo},
+	{"suse", regexp.MustCompile(`^suse(\d+)$`), nil, "zypper/suse/{version}/" + rpmRepo},
+	{"ubuntu", regexp.MustCompile(`^ubuntu(\d{4})$`), ubuntuCodename, aptRepo},
 }
 
 // platform is one version of a family, e.g. debian 13 or ubuntu 2604.
@@ -133,7 +140,7 @@ func adopt(ctx context.Context, targets map[string][]map[string]bool, publish []
 	var adopted []newDistro
 	var skipped []notAdopted
 	for _, p := range slices.SortedFunc(maps.Keys(candidateTargets), comparePlatforms) {
-		codename, err := resolveCodename(ctx, p, probeMinor[p])
+		codename, err := confirm(ctx, p, probeMinor[p])
 		if err != nil {
 			for _, t := range slices.Sorted(slices.Values(candidateTargets[p])) {
 				skipped = append(skipped, notAdopted{t, err.Error()})
@@ -145,20 +152,17 @@ func adopt(ctx context.Context, targets map[string][]map[string]bool, publish []
 	return adopted, skipped
 }
 
-// resolveCodename returns p's codename once MongoDB is confirmed to publish minor there. RPM families have none.
-func resolveCodename(ctx context.Context, p platform, minor string) (string, error) {
-	i := slices.IndexFunc(families, func(f family) bool { return f.name == p.family })
-	if families[i].codename == nil {
-		return "", nil
+// confirm returns p's codename, empty for RPM families, once repo.mongodb.org is confirmed to publish minor for p.
+func confirm(ctx context.Context, p platform, minor string) (string, error) {
+	f := families[slices.IndexFunc(families, func(f family) bool { return f.name == p.family })]
+	var codename string
+	if f.codename != nil {
+		var err error
+		if codename, err = f.codename(ctx, p.version); err != nil {
+			return "", err
+		}
 	}
-	codename, err := families[i].codename(ctx, p.version)
-	if err != nil {
-		return "", err
-	}
-	if err := probeAptRepo(ctx, p.family, codename, minor); err != nil {
-		return "", err
-	}
-	return codename, nil
+	return codename, probeRepo(ctx, f, p.version, codename, minor)
 }
 
 // Upstreams for codename resolution and the repo probe; tests point them at fixtures.
@@ -176,36 +180,33 @@ var (
 
 // ubuntuCodename returns the codename of an Ubuntu LTS version, e.g. resolute for 2604.
 func ubuntuCodename(ctx context.Context, version int) (string, error) {
-	b, err := get(ctx, ubuntuReleasesURL)
-	if err != nil {
-		return "", err
-	}
-	want := ubuntuDotted(strconv.Itoa(version))
-	for _, s := range stanzas(b) {
-		got, _, _ := strings.Cut(s["Version"], " ")
-		if got == want || strings.HasPrefix(got, want+".") {
-			return checkCodename(s["Dist"])
-		}
-	}
-	return "", fmt.Errorf("ubuntu %s is not in %s", want, ubuntuReleasesURL)
+	return findCodename(ctx, []string{ubuntuReleasesURL}, ubuntuDotted(strconv.Itoa(version)), "Dist")
 }
 
 // debianCodename returns the codename of a Debian version, e.g. trixie for 13.
 func debianCodename(ctx context.Context, version int) (string, error) {
-	for _, suite := range debianSuites {
-		b, err := get(ctx, debianDistsURL+"/"+suite+"/Release")
+	urls := make([]string, len(debianSuites))
+	for i, suite := range debianSuites {
+		urls[i] = debianDistsURL + "/" + suite + "/Release"
+	}
+	return findCodename(ctx, urls, strconv.Itoa(version), "Codename")
+}
+
+// findCodename returns field from the first stanza in urls whose Version is want or a point release of it, e.g. 26.04.1 for 26.04.
+func findCodename(ctx context.Context, urls []string, want, field string) (string, error) {
+	for _, u := range urls {
+		b, err := get(ctx, u)
 		if err != nil {
 			return "", err
 		}
-		s := stanzas(b)
-		if len(s) == 0 {
-			continue
-		}
-		if major, _, _ := strings.Cut(s[0]["Version"], "."); major == strconv.Itoa(version) {
-			return checkCodename(s[0]["Codename"])
+		for _, s := range stanzas(b) {
+			got, _, _ := strings.Cut(s["Version"], " ")
+			if got == want || strings.HasPrefix(got, want+".") {
+				return checkCodename(s[field])
+			}
 		}
 	}
-	return "", fmt.Errorf("debian %d is not %s", version, strings.Join(debianSuites, " or "))
+	return "", fmt.Errorf("version %s is not in %s", want, strings.Join(urls, ", "))
 }
 
 // checkCodename rejects codenames unsafe to write into URLs and files.
@@ -216,9 +217,10 @@ func checkCodename(c string) (string, error) {
 	return c, nil
 }
 
-// probeAptRepo checks repo.mongodb.org has a mongodb-org repo for minor on codename.
-func probeAptRepo(ctx context.Context, family, codename, minor string) error {
-	_, err := get(ctx, fmt.Sprintf("%s/apt/%s/dists/%s/mongodb-org/%s/Release", mongoRepoURL, family, codename, minor))
+// probeRepo checks repo.mongodb.org has f's mongodb-org repo for minor.
+func probeRepo(ctx context.Context, f family, version int, codename, minor string) error {
+	path := strings.NewReplacer("{family}", f.name, "{version}", strconv.Itoa(version), "{codename}", codename, "{minor}", minor).Replace(f.repo)
+	_, err := get(ctx, mongoRepoURL+"/"+path)
 	return err
 }
 

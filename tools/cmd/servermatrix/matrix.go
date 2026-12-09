@@ -71,13 +71,12 @@ func (r *result) changed() bool {
 }
 
 // update adopts new platform versions, merges feed distros into current, retires pairs the feed dropped and applies exceptions.
-func update(ctx context.Context, current generate.ServerMatrix, f *feed, exceptions []exception) (*result, error) {
+func update(ctx context.Context, current generate.ServerMatrix, f *feed, exceptions []exception, publish []string) (*result, error) {
 	all, err := feedTargets(f)
 	if err != nil {
 		return nil, err
 	}
 	targets := consideredTargets(current, all)
-	publish := generate.PublishDistros()
 	adopted, notAdopted := adopt(ctx, targets, publish)
 	distros := slices.Clone(publish)
 	for _, d := range adopted {

@@ -24,6 +24,7 @@ import (
 	"io"
 	"log"
 	"os"
+	"slices"
 	"strings"
 
 	"github.com/mongodb/mongodb-atlas-cli/atlascli/tools/cmd/genevergreen/generate"
@@ -44,11 +45,15 @@ func run(ctx context.Context, args []string, w io.Writer) error {
 	if err != nil {
 		return err
 	}
+	publish, err := loadDistroIDs()
+	if err != nil {
+		return err
+	}
 	b, err := os.ReadFile(exceptionsPath)
 	if err != nil {
 		return err
 	}
-	exceptions, err := parseExceptions(b)
+	exceptions, err := parseExceptions(b, publish)
 	if err != nil {
 		return fmt.Errorf("%s: %w", exceptionsPath, err)
 	}
@@ -56,7 +61,7 @@ func run(ctx context.Context, args []string, w io.Writer) error {
 	if err != nil {
 		return err
 	}
-	res, err := update(ctx, current, f, exceptions)
+	res, err := update(ctx, current, f, exceptions, publish)
 	if err != nil {
 		return err
 	}
@@ -89,7 +94,25 @@ func run(ctx context.Context, args []string, w io.Writer) error {
 	return nil
 }
 
-// addPlatformFiles adds d to the generator tables, repo config, Dockerfiles and release labels, copied from its template.
+// loadDistroIDs reads the distros Atlas CLI publishes to from distros.json, the file adoption edits.
+func loadDistroIDs() ([]string, error) {
+	b, err := os.ReadFile(generate.DistrosFile)
+	if err != nil {
+		return nil, err
+	}
+	ds, err := generate.ParseDistros(b)
+	if err != nil {
+		return nil, fmt.Errorf("%s: %w", generate.DistrosFile, err)
+	}
+	ids := make([]string, len(ds))
+	for i, d := range ds {
+		ids[i] = d.ID
+	}
+	slices.Sort(ids)
+	return ids, nil
+}
+
+// addPlatformFiles adds d to distros.json, the repo config and the Dockerfiles, copied from its template.
 func addPlatformFiles(ws *workspace, d newDistro) error {
 	from, _ := parsePlatform(d.Template)
 	to, _ := parsePlatform(d.ID)
@@ -102,24 +125,14 @@ func addPlatformFiles(ws *workspace, d newDistro) error {
 	}
 	c := newCopier(from, to, fromCodename, d.Codename)
 
-	b, err := ws.read(generateGo)
+	image, err := addDistro(ws, d, c)
 	if err != nil {
-		return err
-	}
-	image, err := imageOf(string(b), d.Template)
-	if err != nil {
-		return fmt.Errorf("%s: %w", generateGo, err)
-	}
-	if err := addGoTableEntries(ws, d, image, c); err != nil {
 		return err
 	}
 	if err := addRepoConfig(ws, d, c); err != nil {
 		return err
 	}
-	if err := addDockerfiles(ws, image, c); err != nil {
-		return err
-	}
-	return addReleaseLabel(ws, from, to)
+	return addDockerfiles(ws, image, c)
 }
 
 func printSummary(w io.Writer, res *result) {

@@ -25,6 +25,7 @@ import (
 	"strconv"
 	"strings"
 
+	"github.com/mongodb/mongodb-atlas-cli/atlascli/tools/cmd/genevergreen/generate"
 	"gopkg.in/yaml.v3"
 )
 
@@ -258,37 +259,33 @@ func addDockerfiles(ws *workspace, image string, c copier) error {
 	return nil
 }
 
-const (
-	releaseMainGo = "tools/cmd/release/main.go"
-	// labelCount is one deb or rpm label per architecture, x86_64 and arm64.
-	labelCount = 2
-)
-
-// labelPrefixes introduce each family's versions in the deb and rpm download labels.
-var labelPrefixes = map[string]string{
-	"amazon": "Amazon Linux ",
-	"debian": "Debian ",
-	"rhel":   "Red Hat + CentOS ",
-	"suse":   "SUSE ",
-	"ubuntu": "Ubuntu ",
-}
-
-// addReleaseLabel appends to's version after from's in the x86_64 and arm64 labels, e.g. Debian 12, 13 to Debian 12, 13, 14.
-func addReleaseLabel(ws *workspace, from, to platform) error {
-	b, err := ws.read(releaseMainGo)
+// addDistro copies d's template entry in distros.json after it and returns the template's image.
+func addDistro(ws *workspace, d newDistro, c copier) (string, error) {
+	b, err := ws.read(generate.DistrosFile)
 	if err != nil {
-		return err
+		return "", err
 	}
-	re := regexp.MustCompile(`(` + regexp.QuoteMeta(labelPrefixes[from.family]) + `(?:[\d.]+, )*` + regexp.QuoteMeta(labelVersion(from)) + `)( /| \()`)
-	if n := len(re.FindAllIndex(b, -1)); n != labelCount {
-		return fmt.Errorf("%s: want %s%s in %d labels, found %d", releaseMainGo, labelPrefixes[from.family], labelVersion(from), labelCount, n)
+	ds, err := generate.ParseDistros(b)
+	if err != nil {
+		return "", fmt.Errorf("%s: %w", generate.DistrosFile, err)
 	}
-	ws.write(releaseMainGo, re.ReplaceAll(b, []byte("${1}, "+labelVersion(to)+"${2}")))
-	return nil
-}
-
-// labelVersion is the version as users read it, e.g. 26.04 for ubuntu 2604.
-func labelVersion(p platform) string {
-	forms := p.versionForms()
-	return forms[len(forms)-1]
+	i := slices.IndexFunc(ds, func(e generate.Distro) bool { return e.ID == d.Template })
+	if i < 0 {
+		return "", fmt.Errorf("%s: no distro %s", generate.DistrosFile, d.Template)
+	}
+	tmpl := ds[i]
+	e := tmpl
+	e.ID = d.ID
+	e.Image = c.copy(tmpl.Image)
+	e.Version = c.copy(tmpl.Version)
+	e.Architectures = slices.Clone(tmpl.Architectures)
+	out, err := generate.MarshalDistros(slices.Insert(ds, i+1, e))
+	if err != nil {
+		return "", err
+	}
+	if _, err := generate.ParseDistros(out); err != nil {
+		return "", fmt.Errorf("%s: %w", generate.DistrosFile, err)
+	}
+	ws.write(generate.DistrosFile, out)
+	return tmpl.Image, nil
 }

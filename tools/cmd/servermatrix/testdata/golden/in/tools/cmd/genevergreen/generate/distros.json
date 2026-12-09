@@ -1,0 +1,6 @@
+[
+{"id":"amazon2023","ext":"rpm","archs":["x86_64","aarch64"],"image":"amazonlinux2023","tested":false,"family":"Amazon Linux","version":"2023"},
+{"id":"debian12","ext":"deb","archs":["x86_64","arm64"],"image":"debian12","tested":true,"family":"Debian","version":"12"},
+{"id":"debian13","ext":"deb","archs":["x86_64","arm64"],"image":"debian13","tested":true,"family":"Debian","version":"13"},
+{"id":"ubuntu2604","ext":"deb","archs":["x86_64","arm64"],"image":"ubuntu26.04","tested":true,"family":"Ubuntu","version":"26.04"}
+]

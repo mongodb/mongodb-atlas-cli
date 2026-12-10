@@ -54,7 +54,7 @@ func ConvertToHTTPRequest(baseURL string, request CommandRequest) (*http.Request
 	}
 
 	// Add path to base url
-	requestURL = requestURL.JoinPath(path)
+	requestURL = requestURL.JoinPath(path) //nolint:gosec // G125: path elements are url.PathEscape'd in buildPath before joining
 
 	// Build the query parameters
 	query, err := buildQueryParameters(request.Command.RequestParameters.QueryParameters, request.Parameters)

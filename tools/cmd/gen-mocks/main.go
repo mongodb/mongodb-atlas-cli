@@ -60,7 +60,7 @@ func deleteMockFiles(root string) error {
 			return err
 		}
 		if !d.IsDir() && isMockFile(d.Name()) {
-			return os.Remove(path)
+			return os.Remove(path) //nolint:gosec // G122: dev tool operating on the developer's own repository tree, not untrusted input
 		}
 		return nil
 	})
@@ -76,7 +76,7 @@ func findPackagesWithGenerate(root string) ([]string, error) {
 		if d.IsDir() || !strings.HasSuffix(d.Name(), ".go") {
 			return nil
 		}
-		content, err := os.ReadFile(path)
+		content, err := os.ReadFile(path) //nolint:gosec // G122: dev tool operating on the developer's own repository tree, not untrusted input
 		if err != nil {
 			return err
 		}

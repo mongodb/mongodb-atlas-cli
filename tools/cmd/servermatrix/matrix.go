@@ -123,7 +123,7 @@ func fetchFeed(ctx context.Context, url string) (*feed, error) {
 	if err != nil {
 		return nil, err
 	}
-	resp, err := http.DefaultClient.Do(req) //nolint:gosec // G704: URL is the -feed flag set by the operator
+	resp, err := http.DefaultClient.Do(req)
 	if err != nil {
 		return nil, err
 	}

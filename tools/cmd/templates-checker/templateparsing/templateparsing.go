@@ -351,7 +351,7 @@ func pipelineToIdentifiers(pipeline *parse.PipeNode) ([]string, error) {
 }
 
 func IsNil(i any) bool {
-	return i == nil || (reflect.ValueOf(i).Kind() == reflect.Ptr && reflect.ValueOf(i).IsNil())
+	return i == nil || (reflect.ValueOf(i).Kind() == reflect.Pointer && reflect.ValueOf(i).IsNil())
 }
 
 func parseIndexCommand(pipeNode *parse.PipeNode) (*parse.FieldNode, error) {

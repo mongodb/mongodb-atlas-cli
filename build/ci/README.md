@@ -10,8 +10,9 @@ servermatrix maintains these files:
 - `tools/cmd/genevergreen/generate/distros.json`: each distro's package type, architectures, Evergreen image, download label, and whether it gets test tasks. genevergreen and the release tool embed it, so adding a distro needs no Go change.
 - `build/ci/repo_config.yaml`: where each distro and edition is published (bucket, repo paths, codename, signing). `build/package/curator-push.sh` passes it to curator, the release tool that uploads our packages, so it follows curator's format.
 - `build/package/docker/`: the package, meta and repo test Dockerfiles for each tested distro.
+- `build/ci/server-matrix-exceptions.yaml`: version and distro pairs where Atlas CLI deliberately differs from the Server feed, each with a Jira ticket. Maintained by hand; servermatrix reads it but never writes it.
 
-servermatrix changes the last three only when it adopts a platform version. `server-matrix-exceptions.yaml` is the one file it reads but never writes; it's maintained by hand.
+servermatrix updates `server-matrix.json` on every run, and the other files only when it adopts a platform version. Retiring a distro only edits `server-matrix.json`.
 
 ## Updating it
 
@@ -83,6 +84,21 @@ To try it without opening a PR or Jira ticket, run the workflow manually with `f
 
 - support it: add the distro to `distros.json`, `repo_config.yaml` and the Dockerfiles in `build/package/docker/` by hand. For a new family, also add it to `families` in `tools/cmd/servermatrix/platform.go`.
 - ignore it: add it to `skippedTargets` in `tools/cmd/servermatrix/matrix.go`.
+
+## Testing
+
+servermatrix and genevergreen have unit tests that run in CI:
+
+```sh
+go test ./tools/cmd/servermatrix/... ./tools/cmd/genevergreen/...
+```
+
+The golden test runs servermatrix end to end on trimmed copies of the files above. After an intended output change, regenerate it with `go test ./tools/cmd/servermatrix -run TestRunAdoptsPlatform -update`. To try the workflow itself, see the dry run under [Automation](#automation).
+
+genevergreen turns the matrix into Evergreen tasks in `build/ci/release.yml`:
+
+- On commits to master: the snapshot packages are smoke tested on each tested distro (`pkg_test_atlascli_generate`) and published to the testing repos (`push_atlascli_generate`). The meta-package is then installed from them for each version and distro pair (`pkg_test_meta_atlascli_generate`).
+- On release tags: the packages are published to each pair's repo (`push_stable_atlascli_generate`), then installed from repo.mongodb.org and repo.mongodb.com for each pair (`pkg_test_repo_atlascli`).
 
 ## How the tool works
 

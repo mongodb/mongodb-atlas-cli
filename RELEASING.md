@@ -100,4 +100,4 @@ required checks pass.
 
 ## Automated updates
 
-The **Update SDK** and **Update API Commands** workflows open pull requests with auto-merge armed. They still require normal human/CODEOWNERS approval. Once approval is granted and required checks pass, GitHub merges them automatically.
+The **Update SDK**, **Update API Commands** and **Update Server Matrix** workflows open pull requests with auto-merge armed. They still require normal human/CODEOWNERS approval. Once approval is granted and required checks pass, GitHub merges them automatically. See [build/ci/README.md](build/ci/README.md) for what the Update Server Matrix workflow changes.

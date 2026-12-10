@@ -24,6 +24,7 @@ import (
 	"io"
 	"log"
 	"os"
+	"slices"
 	"strings"
 
 	"github.com/mongodb/mongodb-atlas-cli/atlascli/tools/cmd/genevergreen/generate"
@@ -44,11 +45,15 @@ func run(ctx context.Context, args []string, w io.Writer) error {
 	if err != nil {
 		return err
 	}
+	publish, err := loadDistroIDs()
+	if err != nil {
+		return err
+	}
 	b, err := os.ReadFile(exceptionsPath)
 	if err != nil {
 		return err
 	}
-	exceptions, err := parseExceptions(b)
+	exceptions, err := parseExceptions(b, publish)
 	if err != nil {
 		return fmt.Errorf("%s: %w", exceptionsPath, err)
 	}
@@ -56,7 +61,7 @@ func run(ctx context.Context, args []string, w io.Writer) error {
 	if err != nil {
 		return err
 	}
-	res, err := update(current, f, exceptions)
+	res, err := update(ctx, current, f, exceptions, publish)
 	if err != nil {
 		return err
 	}
@@ -64,10 +69,18 @@ func run(ctx context.Context, args []string, w io.Writer) error {
 	if err != nil {
 		return err
 	}
-	const permissions = 0o600
-	if err := os.WriteFile(matrixPath, out, permissions); err != nil {
+	// Paths are relative to the working directory, the repo root.
+	ws := newWorkspace("")
+	ws.write(matrixPath, out)
+	for _, d := range res.Adopted {
+		if err := addPlatformFiles(ws, d); err != nil {
+			return fmt.Errorf("adopting %s: %w", d.ID, err)
+		}
+	}
+	if err := ws.commit(); err != nil {
 		return err
 	}
+	const permissions = 0o600
 	if prTextPath != "" {
 		prJSON, err := json.Marshal(newPRText(res, f.SHA256))
 		if err != nil {
@@ -81,6 +94,47 @@ func run(ctx context.Context, args []string, w io.Writer) error {
 	return nil
 }
 
+// loadDistroIDs reads the distros Atlas CLI publishes to from distros.json, the file adoption edits.
+func loadDistroIDs() ([]string, error) {
+	b, err := os.ReadFile(generate.DistrosFile)
+	if err != nil {
+		return nil, err
+	}
+	ds, err := generate.ParseDistros(b)
+	if err != nil {
+		return nil, fmt.Errorf("%s: %w", generate.DistrosFile, err)
+	}
+	ids := make([]string, len(ds))
+	for i, d := range ds {
+		ids[i] = d.ID
+	}
+	slices.Sort(ids)
+	return ids, nil
+}
+
+// addPlatformFiles adds d to distros.json, the repo config and the Dockerfiles, copied from its template.
+func addPlatformFiles(ws *workspace, d newDistro) error {
+	from, _ := parsePlatform(d.Template)
+	to, _ := parsePlatform(d.ID)
+	var fromCodename string
+	if d.Codename != "" {
+		var err error
+		if fromCodename, err = templateCodename(ws, d.Template); err != nil {
+			return err
+		}
+	}
+	c := newCopier(from, to, fromCodename, d.Codename)
+
+	image, err := addDistro(ws, d, c)
+	if err != nil {
+		return err
+	}
+	if err := addRepoConfig(ws, d, c); err != nil {
+		return err
+	}
+	return addDockerfiles(ws, image, c)
+}
+
 func printSummary(w io.Writer, res *result) {
 	if !res.changed() {
 		fmt.Fprintln(w, "server matrix unchanged")
@@ -91,8 +145,17 @@ func printSummary(w io.Writer, res *result) {
 	for _, p := range res.AddedPairs {
 		fmt.Fprintf(w, "added %s\n", p)
 	}
+	for _, p := range res.RetiredPairs {
+		fmt.Fprintf(w, "retired %s\n", p)
+	}
 	for _, p := range res.RemovedPairs {
 		fmt.Fprintf(w, "removed %s by exception\n", p)
+	}
+	for _, d := range res.Adopted {
+		fmt.Fprintf(w, "adopted %s from %s\n", d.ID, d.Template)
+	}
+	for _, n := range res.NotAdopted {
+		fmt.Fprintf(w, "not adopted %s: %s\n", n.Target, n.Reason)
 	}
 }
 

@@ -34,54 +34,6 @@ const (
 	rpm     = "rpm"
 )
 
-// distros - if updating this list verify build/ci/repo_config.yaml matches.
-var distros = map[string]Platform{
-	"amazon2023": {
-		extension:     rpm,
-		architectures: []string{x86_64, aarch64},
-	},
-	"rhel80": {
-		extension:     rpm,
-		architectures: []string{x86_64, aarch64},
-	},
-	"rhel90": {
-		extension:     rpm,
-		architectures: []string{x86_64, aarch64},
-	},
-	"rhel10": {
-		extension:     rpm,
-		architectures: []string{x86_64, aarch64},
-	},
-	"debian12": {
-		extension:     deb,
-		architectures: []string{x86_64, arm64},
-	},
-	"debian13": {
-		extension:     deb,
-		architectures: []string{x86_64, arm64},
-	},
-	"ubuntu2204": {
-		extension:     deb,
-		architectures: []string{x86_64, arm64},
-	},
-	"ubuntu2404": {
-		extension:     deb,
-		architectures: []string{x86_64, arm64},
-	},
-	"ubuntu2604": {
-		extension:     deb,
-		architectures: []string{x86_64, arm64},
-	},
-	"suse15": {
-		extension:     rpm,
-		architectures: []string{x86_64},
-	},
-	"suse16": {
-		extension:     rpm,
-		architectures: []string{x86_64},
-	},
-}
-
 func newPublishTask(taskName, extension, edition, distro, taskServerVersion, arch string, stable bool, dependency []shrub.TaskDependency) *shrub.Task {
 	t := &shrub.Task{
 		Name: taskName,

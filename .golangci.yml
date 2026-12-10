@@ -107,6 +107,9 @@ linters:
   settings:
     errorlint:
       comparison: false
+    goconst:
+      min-len: 2
+      min-occurrences: 2
     gocyclo:
       min-complexity: 15
     iface:

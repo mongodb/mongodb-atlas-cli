@@ -870,7 +870,7 @@ var metadata = metadatatypes.Metadata{
 	`createGroupClusterFtsIndex`: {
 		Parameters: map[string]metadatatypes.ParameterMetadata{
 			`clusterName`: {
-				Usage: `Name of the cluster that contains the collection on which to create an Atlas Search index.`,
+				Usage: `Name of the cluster that contains the collection on which to create a MongoDB Search index.`,
 			},
 			`envelope`: {
 				Usage: `Flag that indicates whether Application wraps the response in an ` + "`" + `envelope` + "`" + ` JSON object. Some API clients cannot access the HTTP response headers or status code. To remediate this, set envelope=true in the query. Endpoints that return a list of results use the results object as an envelope. Application adds the status parameter to the response body.`,
@@ -1167,7 +1167,7 @@ var metadata = metadatatypes.Metadata{
 	`createGroupClusterSearchIndex`: {
 		Parameters: map[string]metadatatypes.ParameterMetadata{
 			`clusterName`: {
-				Usage: `Name of the cluster that contains the collection on which to create an Atlas Search index.`,
+				Usage: `Name of the cluster that contains the collection on which to create a MongoDB Search index.`,
 			},
 			`envelope`: {
 				Usage: `Flag that indicates whether Application wraps the response in an ` + "`" + `envelope` + "`" + ` JSON object. Some API clients cannot access the HTTP response headers or status code. To remediate this, set envelope=true in the query. Endpoints that return a list of results use the results object as an envelope. Application adds the status parameter to the response body.`,
@@ -2682,7 +2682,7 @@ var metadata = metadatatypes.Metadata{
 **NOTE**: Groups and projects are synonymous terms. Your group id is the same as your project id. For existing groups, your group/project id remains the same. The resource and corresponding endpoints use the term groups.`,
 			},
 			`indexId`: {
-				Usage: `Unique 24-hexadecimal digit string that identifies the Atlas Search index. Use the [Get All Atlas Search Indexes for a Collection API](https://docs.atlas.mongodb.com/reference/api/fts-indexes-get-all/) endpoint to find the IDs of all Atlas Search indexes.`,
+				Usage: `Unique 24-hexadecimal digit string that identifies the MongoDB Search index. Use the [Get All MongoDB Search Indexes for a Collection API](https://docs.atlas.mongodb.com/reference/api/fts-indexes-get-all/) endpoint to find the IDs of all MongoDB Search indexes.`,
 			},
 			`pretty`: {
 				Usage: `Flag that indicates whether the response body should be in the prettyprint format.`,
@@ -2940,7 +2940,7 @@ var metadata = metadatatypes.Metadata{
 **NOTE**: Groups and projects are synonymous terms. Your group id is the same as your project id. For existing groups, your group/project id remains the same. The resource and corresponding endpoints use the term groups.`,
 			},
 			`indexId`: {
-				Usage: `Unique 24-hexadecimal digit string that identifies the Atlas Search index. Use the [Get All Atlas Search Indexes for a Collection API](https://docs.atlas.mongodb.com/reference/api/fts-indexes-get-all/) endpoint to find the IDs of all Atlas Search indexes.`,
+				Usage: `Unique 24-hexadecimal digit string that identifies the MongoDB Search index. Use the [Get All MongoDB Search Indexes for a Collection API](https://docs.atlas.mongodb.com/reference/api/fts-indexes-get-all/) endpoint to find the IDs of all MongoDB Search indexes.`,
 			},
 			`pretty`: {
 				Usage: `Flag that indicates whether the response body should be in the prettyprint format.`,
@@ -2965,10 +2965,10 @@ var metadata = metadatatypes.Metadata{
 				Usage: `Name of the cluster that contains the database and collection with one or more Application Search indexes.`,
 			},
 			`collectionName`: {
-				Usage: `Name of the collection that contains one or more Atlas Search indexes.`,
+				Usage: `Name of the collection that contains one or more MongoDB Search indexes.`,
 			},
 			`databaseName`: {
-				Usage: `Label that identifies the database that contains the collection with one or more Atlas Search indexes.`,
+				Usage: `Label that identifies the database that contains the collection with one or more MongoDB Search indexes.`,
 			},
 			`envelope`: {
 				Usage: `Flag that indicates whether Application wraps the response in an ` + "`" + `envelope` + "`" + ` JSON object. Some API clients cannot access the HTTP response headers or status code. To remediate this, set envelope=true in the query. Endpoints that return a list of results use the results object as an envelope. Application adds the status parameter to the response body.`,
@@ -2979,7 +2979,7 @@ var metadata = metadatatypes.Metadata{
 **NOTE**: Groups and projects are synonymous terms. Your group id is the same as your project id. For existing groups, your group/project id remains the same. The resource and corresponding endpoints use the term groups.`,
 			},
 			`indexName`: {
-				Usage: `Name of the Atlas Search index to delete.`,
+				Usage: `Name of the MongoDB Search index to delete.`,
 			},
 			`pretty`: {
 				Usage: `Flag that indicates whether the response body should be in the prettyprint format.`,
@@ -3306,7 +3306,7 @@ var metadata = metadatatypes.Metadata{
 | ` + "`" + `atlas.project.deployment.clusters` + "`" + ` | Limit on the number of clusters in this project | 25 | 100 |
 | ` + "`" + `atlas.project.deployment.nodesPerPrivateLinkRegion` + "`" + ` | Limit on AWS PrivateLink addressable target nodes per region in this project. For sharded clusters using optimized (load-balanced) connection strings, ` + "`" + `currentUsage` + "`" + ` doesn't grow with the number of ` + "`" + `mongos` + "`" + ` — the load balancer is counted as a single addressable target regardless of how many ` + "`" + `mongos` + "`" + ` sit behind it. | 50 | 90 |
 | ` + "`" + `atlas.project.security.databaseAccess.customRoles` + "`" + ` | Limit on the number of custom roles in this project | 100 | 1400 |
-| ` + "`" + `atlas.project.security.databaseAccess.users` + "`" + ` | Limit on the number of database users in this project | 100 | 900 |
+| ` + "`" + `atlas.project.security.databaseAccess.users` + "`" + ` | Limit on the number of database users in this project | 500 | 900 |
 | ` + "`" + `atlas.project.security.networkAccess.crossRegionEntries` + "`" + ` | Limit on the number of cross-region network access entries in this project | 40 | 220 |
 | ` + "`" + `atlas.project.security.networkAccess.entries` + "`" + ` | Limit on the number of network access entries in this project | 200 | 20 |
 | ` + "`" + `dataFederation.bytesProcessed.query` + "`" + ` | Limit on the number of bytes processed during a single Data Federation query | N/A | N/A |
@@ -5650,7 +5650,7 @@ var metadata = metadatatypes.Metadata{
 			},
 		},
 		Examples: map[string][]metadatatypes.Example{
-			`2024-08-05`: {{
+			`preview`: {{
 				Source: `-`,
 
 				Flags: map[string]string{
@@ -5918,7 +5918,7 @@ var metadata = metadatatypes.Metadata{
 	`getGroupClusterFtsIndex`: {
 		Parameters: map[string]metadatatypes.ParameterMetadata{
 			`clusterName`: {
-				Usage: `Name of the cluster that contains the collection with one or more Atlas Search indexes.`,
+				Usage: `Name of the cluster that contains the collection with one or more MongoDB Search indexes.`,
 			},
 			`envelope`: {
 				Usage: `Flag that indicates whether Application wraps the response in an ` + "`" + `envelope` + "`" + ` JSON object. Some API clients cannot access the HTTP response headers or status code. To remediate this, set envelope=true in the query. Endpoints that return a list of results use the results object as an envelope. Application adds the status parameter to the response body.`,
@@ -6313,7 +6313,7 @@ var metadata = metadatatypes.Metadata{
 	`getGroupClusterSearchIndex`: {
 		Parameters: map[string]metadatatypes.ParameterMetadata{
 			`clusterName`: {
-				Usage: `Name of the cluster that contains the collection with one or more Atlas Search indexes.`,
+				Usage: `Name of the cluster that contains the collection with one or more MongoDB Search indexes.`,
 			},
 			`envelope`: {
 				Usage: `Flag that indicates whether Application wraps the response in an ` + "`" + `envelope` + "`" + ` JSON object. Some API clients cannot access the HTTP response headers or status code. To remediate this, set envelope=true in the query. Endpoints that return a list of results use the results object as an envelope. Application adds the status parameter to the response body.`,
@@ -6346,13 +6346,13 @@ var metadata = metadatatypes.Metadata{
 	`getGroupClusterSearchIndexByName`: {
 		Parameters: map[string]metadatatypes.ParameterMetadata{
 			`clusterName`: {
-				Usage: `Name of the cluster that contains the collection with one or more Atlas Search indexes.`,
+				Usage: `Name of the cluster that contains the collection with one or more MongoDB Search indexes.`,
 			},
 			`collectionName`: {
-				Usage: `Name of the collection that contains one or more Atlas Search indexes.`,
+				Usage: `Name of the collection that contains one or more MongoDB Search indexes.`,
 			},
 			`databaseName`: {
-				Usage: `Label that identifies the database that contains the collection with one or more Atlas Search indexes.`,
+				Usage: `Label that identifies the database that contains the collection with one or more MongoDB Search indexes.`,
 			},
 			`envelope`: {
 				Usage: `Flag that indicates whether Application wraps the response in an ` + "`" + `envelope` + "`" + ` JSON object. Some API clients cannot access the HTTP response headers or status code. To remediate this, set envelope=true in the query. Endpoints that return a list of results use the results object as an envelope. Application adds the status parameter to the response body.`,
@@ -6363,7 +6363,7 @@ var metadata = metadatatypes.Metadata{
 **NOTE**: Groups and projects are synonymous terms. Your group id is the same as your project id. For existing groups, your group/project id remains the same. The resource and corresponding endpoints use the term groups.`,
 			},
 			`indexName`: {
-				Usage: `Name of the Atlas Search index to return.`,
+				Usage: `Name of the MongoDB Search index to return.`,
 			},
 			`pretty`: {
 				Usage: `Flag that indicates whether the response body should be in the prettyprint format.`,
@@ -7312,7 +7312,7 @@ var metadata = metadatatypes.Metadata{
 | ` + "`" + `atlas.project.deployment.clusters` + "`" + ` | Limit on the number of clusters in this project | 25 | 100 |
 | ` + "`" + `atlas.project.deployment.nodesPerPrivateLinkRegion` + "`" + ` | Limit on AWS PrivateLink addressable target nodes per region in this project. For sharded clusters using optimized (load-balanced) connection strings, ` + "`" + `currentUsage` + "`" + ` doesn't grow with the number of ` + "`" + `mongos` + "`" + ` — the load balancer is counted as a single addressable target regardless of how many ` + "`" + `mongos` + "`" + ` sit behind it. | 50 | 90 |
 | ` + "`" + `atlas.project.security.databaseAccess.customRoles` + "`" + ` | Limit on the number of custom roles in this project | 100 | 1400 |
-| ` + "`" + `atlas.project.security.databaseAccess.users` + "`" + ` | Limit on the number of database users in this project | 100 | 900 |
+| ` + "`" + `atlas.project.security.databaseAccess.users` + "`" + ` | Limit on the number of database users in this project | 500 | 900 |
 | ` + "`" + `atlas.project.security.networkAccess.crossRegionEntries` + "`" + ` | Limit on the number of cross-region network access entries in this project | 40 | 220 |
 | ` + "`" + `atlas.project.security.networkAccess.entries` + "`" + ` | Limit on the number of network access entries in this project | 200 | 20 |
 | ` + "`" + `dataFederation.bytesProcessed.query` + "`" + ` | Limit on the number of bytes processed during a single Data Federation query | N/A | N/A |
@@ -10032,6 +10032,32 @@ var metadata = metadatatypes.Metadata{
 			},
 		},
 	},
+	`listGroupBackupSchedule`: {
+		OnlyPrivatePreview: true,
+		Parameters: map[string]metadatatypes.ParameterMetadata{
+			`envelope`: {
+				Usage: `Flag that indicates whether Application wraps the response in an ` + "`" + `envelope` + "`" + ` JSON object. Some API clients cannot access the HTTP response headers or status code. To remediate this, set envelope=true in the query. Endpoints that return a list of results use the results object as an envelope. Application adds the status parameter to the response body.`,
+			},
+			`groupId`: {
+				Usage: `Unique 24-hexadecimal digit string that identifies your project. Use the [/groups](#tag/Projects/operation/listProjects) endpoint to retrieve all projects to which the authenticated user has access.
+
+**NOTE**: Groups and projects are synonymous terms. Your group id is the same as your project id. For existing groups, your group/project id remains the same. The resource and corresponding endpoints use the term groups.`,
+			},
+			`pretty`: {
+				Usage: `Flag that indicates whether the response body should be in the prettyprint format.`,
+			},
+		},
+		Examples: map[string][]metadatatypes.Example{
+			`preview`: {{
+				Source: `-`,
+
+				Flags: map[string]string{
+					`groupId`: `32b6e34b3d91647abb20e7b8`,
+				},
+			},
+			},
+		},
+	},
 	`listGroupCloudProviderAccess`: {
 		Parameters: map[string]metadatatypes.ParameterMetadata{
 			`envelope`: {
@@ -10536,13 +10562,13 @@ var metadata = metadatatypes.Metadata{
 	`listGroupClusterFtsIndex`: {
 		Parameters: map[string]metadatatypes.ParameterMetadata{
 			`clusterName`: {
-				Usage: `Name of the cluster that contains the collection with one or more Atlas Search indexes.`,
+				Usage: `Name of the cluster that contains the collection with one or more MongoDB Search indexes.`,
 			},
 			`collectionName`: {
-				Usage: `Name of the collection that contains one or more Atlas Search indexes.`,
+				Usage: `Name of the collection that contains one or more MongoDB Search indexes.`,
 			},
 			`databaseName`: {
-				Usage: `Human-readable label that identifies the database that contains the collection with one or more Atlas Search indexes.`,
+				Usage: `Human-readable label that identifies the database that contains the collection with one or more MongoDB Search indexes.`,
 			},
 			`envelope`: {
 				Usage: `Flag that indicates whether Application wraps the response in an ` + "`" + `envelope` + "`" + ` JSON object. Some API clients cannot access the HTTP response headers or status code. To remediate this, set envelope=true in the query. Endpoints that return a list of results use the results object as an envelope. Application adds the status parameter to the response body.`,
@@ -10967,13 +10993,13 @@ var metadata = metadatatypes.Metadata{
 	`listGroupClusterSearchIndex`: {
 		Parameters: map[string]metadatatypes.ParameterMetadata{
 			`clusterName`: {
-				Usage: `Name of the cluster that contains the collection with one or more Atlas Search indexes.`,
+				Usage: `Name of the cluster that contains the collection with one or more MongoDB Search indexes.`,
 			},
 			`collectionName`: {
-				Usage: `Name of the collection that contains one or more Atlas Search indexes.`,
+				Usage: `Name of the collection that contains one or more MongoDB Search indexes.`,
 			},
 			`databaseName`: {
-				Usage: `Label that identifies the database that contains the collection with one or more Atlas Search indexes.`,
+				Usage: `Label that identifies the database that contains the collection with one or more MongoDB Search indexes.`,
 			},
 			`envelope`: {
 				Usage: `Flag that indicates whether Application wraps the response in an ` + "`" + `envelope` + "`" + ` JSON object. Some API clients cannot access the HTTP response headers or status code. To remediate this, set envelope=true in the query. Endpoints that return a list of results use the results object as an envelope. Application adds the status parameter to the response body.`,
@@ -11004,7 +11030,7 @@ var metadata = metadatatypes.Metadata{
 	`listGroupClusterSearchIndexes`: {
 		Parameters: map[string]metadatatypes.ParameterMetadata{
 			`clusterName`: {
-				Usage: `Name of the cluster that contains the collection with one or more Atlas Search indexes.`,
+				Usage: `Name of the cluster that contains the collection with one or more MongoDB Search indexes.`,
 			},
 			`envelope`: {
 				Usage: `Flag that indicates whether Application wraps the response in an ` + "`" + `envelope` + "`" + ` JSON object. Some API clients cannot access the HTTP response headers or status code. To remediate this, set envelope=true in the query. Endpoints that return a list of results use the results object as an envelope. Application adds the status parameter to the response body.`,
@@ -13157,6 +13183,30 @@ var metadata = metadatatypes.Metadata{
 			},
 		},
 	},
+	`listOrgBackupSchedule`: {
+		OnlyPrivatePreview: true,
+		Parameters: map[string]metadatatypes.ParameterMetadata{
+			`envelope`: {
+				Usage: `Flag that indicates whether Application wraps the response in an ` + "`" + `envelope` + "`" + ` JSON object. Some API clients cannot access the HTTP response headers or status code. To remediate this, set envelope=true in the query. Endpoints that return a list of results use the results object as an envelope. Application adds the status parameter to the response body.`,
+			},
+			`orgId`: {
+				Usage: `Unique 24-hexadecimal digit string that identifies the organization that contains your projects. Use the [` + "`" + `/orgs` + "`" + `](#tag/Organizations/operation/listOrganizations) endpoint to retrieve all organizations to which the authenticated user has access.`,
+			},
+			`pretty`: {
+				Usage: `Flag that indicates whether the response body should be in the prettyprint format.`,
+			},
+		},
+		Examples: map[string][]metadatatypes.Example{
+			`preview`: {{
+				Source: `-`,
+
+				Flags: map[string]string{
+					`orgId`: `4888442a3354817a7320eb61`,
+				},
+			},
+			},
+		},
+	},
 	`listOrgEvents`: {
 		Parameters: map[string]metadatatypes.ParameterMetadata{
 			`envelope`: {
@@ -14469,7 +14519,7 @@ var metadata = metadatatypes.Metadata{
 | ` + "`" + `atlas.project.deployment.clusters` + "`" + ` | Limit on the number of clusters in this project | 25 | 100 |
 | ` + "`" + `atlas.project.deployment.nodesPerPrivateLinkRegion` + "`" + ` | Limit on AWS PrivateLink addressable target nodes per region in this project. For sharded clusters using optimized (load-balanced) connection strings, ` + "`" + `currentUsage` + "`" + ` doesn't grow with the number of ` + "`" + `mongos` + "`" + ` — the load balancer is counted as a single addressable target regardless of how many ` + "`" + `mongos` + "`" + ` sit behind it. | 50 | 90 |
 | ` + "`" + `atlas.project.security.databaseAccess.customRoles` + "`" + ` | Limit on the number of custom roles in this project | 100 | 1400 |
-| ` + "`" + `atlas.project.security.databaseAccess.users` + "`" + ` | Limit on the number of database users in this project | 100 | 900 |
+| ` + "`" + `atlas.project.security.databaseAccess.users` + "`" + ` | Limit on the number of database users in this project | 500 | 900 |
 | ` + "`" + `atlas.project.security.networkAccess.crossRegionEntries` + "`" + ` | Limit on the number of cross-region network access entries in this project | 40 | 220 |
 | ` + "`" + `atlas.project.security.networkAccess.entries` + "`" + ` | Limit on the number of network access entries in this project | 200 | 20 |
 | ` + "`" + `dataFederation.bytesProcessed.query` + "`" + ` | Limit on the number of bytes processed during a single Data Federation query | N/A | N/A |
@@ -15153,7 +15203,7 @@ var metadata = metadatatypes.Metadata{
 	`updateGroupClusterFtsIndex`: {
 		Parameters: map[string]metadatatypes.ParameterMetadata{
 			`clusterName`: {
-				Usage: `Name of the cluster that contains the collection whose Atlas Search index to update.`,
+				Usage: `Name of the cluster that contains the collection whose MongoDB Search index to update.`,
 			},
 			`envelope`: {
 				Usage: `Flag that indicates whether Application wraps the response in an ` + "`" + `envelope` + "`" + ` JSON object. Some API clients cannot access the HTTP response headers or status code. To remediate this, set envelope=true in the query. Endpoints that return a list of results use the results object as an envelope. Application adds the status parameter to the response body.`,
@@ -15164,7 +15214,7 @@ var metadata = metadatatypes.Metadata{
 **NOTE**: Groups and projects are synonymous terms. Your group id is the same as your project id. For existing groups, your group/project id remains the same. The resource and corresponding endpoints use the term groups.`,
 			},
 			`indexId`: {
-				Usage: `Unique 24-hexadecimal digit string that identifies the Atlas Search [index](https://dochub.mongodb.org/core/index-definitions-fts). Use the [Get All Atlas Search Indexes for a Collection API](https://docs.atlas.mongodb.com/reference/api/fts-indexes-get-all/) endpoint to find the IDs of all Atlas Search indexes.`,
+				Usage: `Unique 24-hexadecimal digit string that identifies the MongoDB Search [index](https://dochub.mongodb.org/core/index-definitions-fts). Use the [Get All MongoDB Search Indexes for a Collection API](https://docs.atlas.mongodb.com/reference/api/fts-indexes-get-all/) endpoint to find the IDs of all MongoDB Search indexes.`,
 			},
 			`pretty`: {
 				Usage: `Flag that indicates whether the response body should be in the prettyprint format.`,
@@ -15279,7 +15329,7 @@ var metadata = metadatatypes.Metadata{
 	`updateGroupClusterSearchIndex`: {
 		Parameters: map[string]metadatatypes.ParameterMetadata{
 			`clusterName`: {
-				Usage: `Name of the cluster that contains the collection whose Atlas Search index you want to update.`,
+				Usage: `Name of the cluster that contains the collection whose MongoDB Search index you want to update.`,
 			},
 			`envelope`: {
 				Usage: `Flag that indicates whether Application wraps the response in an ` + "`" + `envelope` + "`" + ` JSON object. Some API clients cannot access the HTTP response headers or status code. To remediate this, set envelope=true in the query. Endpoints that return a list of results use the results object as an envelope. Application adds the status parameter to the response body.`,
@@ -15290,7 +15340,7 @@ var metadata = metadatatypes.Metadata{
 **NOTE**: Groups and projects are synonymous terms. Your group id is the same as your project id. For existing groups, your group/project id remains the same. The resource and corresponding endpoints use the term groups.`,
 			},
 			`indexId`: {
-				Usage: `Unique 24-hexadecimal digit string that identifies the Atlas Search [index](https://dochub.mongodb.org/core/index-definitions-fts). Use the [Get All Atlas Search Indexes for a Collection API](https://docs.atlas.mongodb.com/reference/api/fts-indexes-get-all/) endpoint to find the IDs of all Atlas Search indexes.`,
+				Usage: `Unique 24-hexadecimal digit string that identifies the MongoDB Search [index](https://dochub.mongodb.org/core/index-definitions-fts). Use the [Get All MongoDB Search Indexes for a Collection API](https://docs.atlas.mongodb.com/reference/api/fts-indexes-get-all/) endpoint to find the IDs of all MongoDB Search indexes.`,
 			},
 			`pretty`: {
 				Usage: `Flag that indicates whether the response body should be in the prettyprint format.`,
@@ -15301,13 +15351,13 @@ var metadata = metadatatypes.Metadata{
 	`updateGroupClusterSearchIndexByName`: {
 		Parameters: map[string]metadatatypes.ParameterMetadata{
 			`clusterName`: {
-				Usage: `Name of the cluster that contains the collection whose Atlas Search index you want to update.`,
+				Usage: `Name of the cluster that contains the collection whose MongoDB Search index you want to update.`,
 			},
 			`collectionName`: {
-				Usage: `Name of the collection that contains one or more Atlas Search indexes.`,
+				Usage: `Name of the collection that contains one or more MongoDB Search indexes.`,
 			},
 			`databaseName`: {
-				Usage: `Label that identifies the database that contains the collection with one or more Atlas Search indexes.`,
+				Usage: `Label that identifies the database that contains the collection with one or more MongoDB Search indexes.`,
 			},
 			`envelope`: {
 				Usage: `Flag that indicates whether Application wraps the response in an ` + "`" + `envelope` + "`" + ` JSON object. Some API clients cannot access the HTTP response headers or status code. To remediate this, set envelope=true in the query. Endpoints that return a list of results use the results object as an envelope. Application adds the status parameter to the response body.`,
@@ -15318,7 +15368,7 @@ var metadata = metadatatypes.Metadata{
 **NOTE**: Groups and projects are synonymous terms. Your group id is the same as your project id. For existing groups, your group/project id remains the same. The resource and corresponding endpoints use the term groups.`,
 			},
 			`indexName`: {
-				Usage: `Name of the Atlas Search index to update.`,
+				Usage: `Name of the MongoDB Search index to update.`,
 			},
 			`pretty`: {
 				Usage: `Flag that indicates whether the response body should be in the prettyprint format.`,

@@ -433,14 +433,16 @@ jobs:
               | ($newDistros - $oldDistros) as $newOS
               | ($oldDistros - $newDistros) as $goneOS
               | select($added != [] or $removed != [])
-              | "Atlas CLI packages in the MongoDB package repositories, since \($tag):",
-                (if $added != [] then "Now available:", ($added[] | "- MongoDB \(.v): \(.added | names)") else empty end),
-                (if $removed != [] then "No longer published:", ($removed[] | "- MongoDB \(.v): \(.removed | names)") else empty end),
-                (if $newOS != [] or $goneOS != [] then
-                  "Please update the [Atlas CLI compatibility page|https://www.mongodb.com/docs/atlas/cli/current/compatibility/]:",
-                  (if $newOS != [] then "- Add \($newOS | names)" else empty end),
-                  (if $goneOS != [] then "- Remove \($goneOS | names)" else empty end)
-                else empty end)
+              | [
+                  (if $added != [] then ["Now available"] + ($added | map("- MongoDB \(.v): \(.added | names)")) else empty end),
+                  (if $removed != [] then ["No longer published"] + ($removed | map("- MongoDB \(.v): \(.removed | names)")) else empty end),
+                  (if $newOS != [] or $goneOS != [] then
+                    ["Please update the [Atlas CLI compatibility page|https://www.mongodb.com/docs/atlas/cli/current/compatibility/]:"]
+                    + (if $newOS != [] then ["- Add \($newOS | names)"] else [] end)
+                    + (if $goneOS != [] then ["- Remove \($goneOS | names)"] else [] end)
+                  else empty end)
+                ]
+              | "Atlas CLI packages in the MongoDB package repositories, since \($tag):", (map(join("\n")) | join("\n\n"))
             ' "${MATRIX}")
           fi
           {

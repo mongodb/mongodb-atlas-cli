@@ -155,7 +155,7 @@ func TestAddPlatformFilesForEveryFamily(t *testing.T) {
 				b, err := os.ReadFile(filepath.Join(repo, f))
 				require.NoError(t, err)
 				require.NoError(t, os.MkdirAll(filepath.Dir(filepath.Join(dir, f)), 0o700))
-				require.NoError(t, os.WriteFile(filepath.Join(dir, f), b, 0o600))
+				require.NoError(t, os.WriteFile(filepath.Join(dir, f), b, 0o600)) //nolint:gosec // test file permissions
 			}
 
 			ws := newWorkspace(dir)

@@ -45,7 +45,7 @@ func listFields(target reflect.Value) []fieldValue {
 }
 
 func findAnswerInStruct(target reflect.Value, name string) (any, error) { // based on https://pkg.go.dev/github.com/AlecAivazis/survey/v2/core#WriteAnswer
-	if target.Kind() == reflect.Ptr {
+	if target.Kind() == reflect.Pointer {
 		target = target.Elem()
 	}
 	if target.Kind() != reflect.Struct {
@@ -63,7 +63,7 @@ func findAnswerInStruct(target reflect.Value, name string) (any, error) { // bas
 
 		fieldType := top.field.Type
 		value := top.value
-		if fieldType.Kind() == reflect.Ptr {
+		if fieldType.Kind() == reflect.Pointer {
 			fieldType = fieldType.Elem()
 			value = value.Elem()
 		}

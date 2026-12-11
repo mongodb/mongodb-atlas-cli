@@ -283,7 +283,7 @@ func (m *Manifest) HasDuplicateCommand(existingCommandsSet set.Set[string]) bool
 func getPathToExecutableBinary(manifest *Manifest) (string, error) {
 	binaryPath := path.Join(manifest.PluginDirectoryPath, manifest.Binary)
 
-	binaryFileInfo, err := os.Stat(binaryPath) //nolint:gosec // G703: path is constructed from a trusted plugin directory joined with the manifest's declared binary name
+	binaryFileInfo, err := os.Stat(binaryPath)
 
 	if err != nil {
 		return "", fmt.Errorf(`binary "%s" does not exists`, binaryPath)
@@ -297,7 +297,7 @@ func getPathToExecutableBinary(manifest *Manifest) (string, error) {
 		return binaryPath, nil
 	}
 
-	if err := os.Chmod(binaryPath, binaryFileMode|executablePermissions); err != nil { //nolint:gosec // G703: path is constructed from a trusted plugin directory joined with the manifest's declared binary name
+	if err := os.Chmod(binaryPath, binaryFileMode|executablePermissions); err != nil {
 		return "", err
 	}
 

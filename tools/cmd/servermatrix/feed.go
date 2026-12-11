@@ -128,7 +128,7 @@ func get(ctx context.Context, url string) ([]byte, error) {
 	if err != nil {
 		return nil, err
 	}
-	resp, err := http.DefaultClient.Do(req) //nolint:gosec // G704: URLs are the -feed flag or fixed upstreams
+	resp, err := http.DefaultClient.Do(req)
 	if err != nil {
 		return nil, err
 	}

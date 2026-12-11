@@ -38,7 +38,7 @@ func TestUserAgentTransport(t *testing.T) {
 	req, err := http.NewRequestWithContext(t.Context(), http.MethodGet, server.URL, nil)
 	require.NoError(t, err)
 
-	resp, err := client.Do(req) //nolint:gosec // G704: the URL comes from httptest.NewServer, not from user input
+	resp, err := client.Do(req)
 	require.NoError(t, err)
 	defer resp.Body.Close()
 

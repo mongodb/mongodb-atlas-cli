@@ -404,12 +404,60 @@ jobs:
           fields: "summary,Release Notes"
           max-results: "1000"
 
+      - name: Diff the server matrix
+        id: matrix-diff
+        env:
+          PREVIOUS_TAG: ${{ steps.previous.outputs.tag }}
+          MATRIX: build/ci/server-matrix.json
+          DISTROS: tools/cmd/genevergreen/generate/distros.json
+        run: |
+          set -Eeou pipefail
+          SECTION=""
+          if [[ -z "${PREVIOUS_TAG}" ]]; then
+            echo "No previous release tag; skipping server matrix changes."
+          elif ! git cat-file -e "${PREVIOUS_TAG}:${MATRIX}" 2>/dev/null; then
+            echo "${PREVIOUS_TAG} has no ${MATRIX}; skipping server matrix changes."
+          else
+            OLD=$(git show "${PREVIOUS_TAG}:${MATRIX}")
+            SECTION=$(jq -r --arg tag "${PREVIOUS_TAG}" --argjson old "${OLD}" --argjson distros "$(cat "${DISTROS}")" '
+              . as $new
+              | ($distros | map({(.id): "\(.family) \(.version)"}) | add) as $names
+              | ($distros | map(.id)) as $order
+              | def names: sort_by(. as $id | $order | index($id) // length) | map($names[.] // .) | join(", ");
+                ($old + $new | keys | sort_by(split(".") | map(tonumber)))
+              | map({v: ., added: (($new[.] // []) - ($old[.] // [])), removed: (($old[.] // []) - ($new[.] // []))})
+              | map(select(.added != [])) as $added
+              | map(select(.removed != [])) as $removed
+              | ([$old[]] | add | unique) as $oldDistros
+              | ([$new[]] | add | unique) as $newDistros
+              | ($newDistros - $oldDistros) as $newOS
+              | ($oldDistros - $newDistros) as $goneOS
+              | select($added != [] or $removed != [])
+              | [
+                  (if $added != [] then ["Now available"] + ($added | map("- MongoDB \(.v): \(.added | names)")) else empty end),
+                  (if $removed != [] then ["No longer published"] + ($removed | map("- MongoDB \(.v): \(.removed | names)")) else empty end),
+                  (if $newOS != [] or $goneOS != [] then
+                    ["Please update the [Atlas CLI compatibility page|https://www.mongodb.com/docs/atlas/cli/current/compatibility/]:"]
+                    + (if $newOS != [] then ["- Add \($newOS | names)"] else [] end)
+                    + (if $goneOS != [] then ["- Remove \($goneOS | names)"] else [] end)
+                  else empty end)
+                ]
+              | "Atlas CLI packages in the MongoDB package repositories, since \($tag):", (map(join("\n")) | join("\n\n"))
+            ' "${MATRIX}")
+          fi
+          {
+            echo "section<<EOF"
+            if [[ -n "${SECTION}" ]]; then echo "${SECTION}"; fi
+            echo "EOF"
+          } >> "$GITHUB_OUTPUT"
+
       - name: Build release notes description
         id: notes-body
         env:
           ISSUES: ${{ steps.notes.outputs.issues }}
           VERSION: ${{ inputs.version }}
           PREVIOUS_TAG: ${{ steps.previous.outputs.tag }}
+          MATRIX_CHANGES: ${{ steps.matrix-diff.outputs.section }}
         run: |
           set -Eeou pipefail
           {
@@ -421,6 +469,10 @@ jobs:
             echo ""
             echo "List of changes extracted from Jira tickets:"
             echo "${ISSUES}" | jq -r '.[] | select((.fields["Release Notes"] // "") != "") | "- " + .fields["Release Notes"]'
+            if [[ -n "${MATRIX_CHANGES}" ]]; then
+              echo ""
+              echo "${MATRIX_CHANGES}"
+            fi
             echo "EOF"
           } >> "$GITHUB_OUTPUT"
 

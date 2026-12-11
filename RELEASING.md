@@ -23,7 +23,8 @@ To cut a release:
    - performs the Jira bookkeeping PCT used to do: creates the `atlascli-<version>` fix
      version (renaming the rolling `next-atlascli-release` and recreating it), creates the
      CLOUDP release ticket, moves any still-open tickets back to `next-atlascli-release`,
-     and opens and links the DOCSP release-notes ticket,
+     and opens and links the DOCSP release-notes ticket, listing server matrix changes
+     since the previous release,
    - pushes the `vX.Y.Z` tag, which triggers the [evergreen](build/ci/release.yml) release
      pipeline to build, sign and publish.
 3. Once the GitHub release is published, [close-release.yaml](.github/workflows/close-release.yaml)

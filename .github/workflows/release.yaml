@@ -424,10 +424,19 @@ jobs:
               | map({v: ., added: (($new[.] // []) - ($old[.] // [])), removed: (($old[.] // []) - ($new[.] // []))})
               | map(select(.added != [])) as $added
               | map(select(.removed != [])) as $removed
+              | ([$old[]] | add | unique) as $oldDistros
+              | ([$new[]] | add | unique) as $newDistros
+              | ($newDistros - $oldDistros) as $newOS
+              | ($oldDistros - $newDistros) as $goneOS
               | select($added != [] or $removed != [])
-              | "Server compatibility changes since \($tag). Please update the [Atlas CLI compatibility page|https://www.mongodb.com/docs/atlas/cli/current/compatibility/]:",
+              | "Server matrix changes since \($tag):",
                 (if $added != [] then "Added:", ($added[] | "- MongoDB \(.v): \(.added | join(", "))") else empty end),
-                (if $removed != [] then "Removed:", ($removed[] | "- MongoDB \(.v): \(.removed | join(", "))") else empty end)
+                (if $removed != [] then "Removed:", ($removed[] | "- MongoDB \(.v): \(.removed | join(", "))") else empty end),
+                (if $newOS != [] or $goneOS != [] then
+                  "Please update the [Atlas CLI compatibility page|https://www.mongodb.com/docs/atlas/cli/current/compatibility/]:",
+                  (if $newOS != [] then "- Add \($newOS | join(", "))" else empty end),
+                  (if $goneOS != [] then "- Remove \($goneOS | join(", "))" else empty end)
+                else empty end)
             ' "${MATRIX}")
           fi
           {

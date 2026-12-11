@@ -409,6 +409,7 @@ jobs:
         env:
           PREVIOUS_TAG: ${{ steps.previous.outputs.tag }}
           MATRIX: build/ci/server-matrix.json
+          DISTROS: tools/cmd/genevergreen/generate/distros.json
         run: |
           set -Eeou pipefail
           SECTION=""
@@ -418,9 +419,12 @@ jobs:
             echo "${PREVIOUS_TAG} has no ${MATRIX}; skipping server matrix changes."
           else
             OLD=$(git show "${PREVIOUS_TAG}:${MATRIX}")
-            SECTION=$(jq -r --arg tag "${PREVIOUS_TAG}" --argjson old "${OLD}" '
+            SECTION=$(jq -r --arg tag "${PREVIOUS_TAG}" --argjson old "${OLD}" --argjson distros "$(cat "${DISTROS}")" '
               . as $new
-              | ($old + $new | keys | sort_by(split(".") | map(tonumber)))
+              | ($distros | map({(.id): "\(.family) \(.version)"}) | add) as $names
+              | ($distros | map(.id)) as $order
+              | def names: sort_by(. as $id | $order | index($id) // length) | map($names[.] // .) | join(", ");
+                ($old + $new | keys | sort_by(split(".") | map(tonumber)))
               | map({v: ., added: (($new[.] // []) - ($old[.] // [])), removed: (($old[.] // []) - ($new[.] // []))})
               | map(select(.added != [])) as $added
               | map(select(.removed != [])) as $removed
@@ -429,13 +433,13 @@ jobs:
               | ($newDistros - $oldDistros) as $newOS
               | ($oldDistros - $newDistros) as $goneOS
               | select($added != [] or $removed != [])
-              | "Server matrix changes since \($tag):",
-                (if $added != [] then "Added:", ($added[] | "- MongoDB \(.v): \(.added | join(", "))") else empty end),
-                (if $removed != [] then "Removed:", ($removed[] | "- MongoDB \(.v): \(.removed | join(", "))") else empty end),
+              | "Atlas CLI packages in the MongoDB package repositories, since \($tag):",
+                (if $added != [] then "Now available:", ($added[] | "- MongoDB \(.v): \(.added | names)") else empty end),
+                (if $removed != [] then "No longer published:", ($removed[] | "- MongoDB \(.v): \(.removed | names)") else empty end),
                 (if $newOS != [] or $goneOS != [] then
                   "Please update the [Atlas CLI compatibility page|https://www.mongodb.com/docs/atlas/cli/current/compatibility/]:",
-                  (if $newOS != [] then "- Add \($newOS | join(", "))" else empty end),
-                  (if $goneOS != [] then "- Remove \($goneOS | join(", "))" else empty end)
+                  (if $newOS != [] then "- Add \($newOS | names)" else empty end),
+                  (if $goneOS != [] then "- Remove \($goneOS | names)" else empty end)
                 else empty end)
             ' "${MATRIX}")
           fi

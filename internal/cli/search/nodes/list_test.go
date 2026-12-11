@@ -34,10 +34,10 @@ func TestList_Run(t *testing.T) {
 	expected := &atlasv2.ApiSearchDeploymentResponse{
 		GroupId: pointer.Get("32b6e34b3d91647abb20e111"),
 		Id:      pointer.Get("32b6e34b3d91647abb20e222"),
-		Specs: &[]atlasv2.ApiSearchDeploymentSpec{
+		EffectiveSpecs: &[]atlasv2.ApiSearchDeploymentEffectiveSpec{
 			{
-				InstanceSize: "S20_HIGHCPU_NVME",
-				NodeCount:    2,
+				InstanceSize: pointer.Get("S20_HIGHCPU_NVME"),
+				NodeCount:    pointer.Get(2),
 			},
 		},
 		StateName: pointer.Get("IDLE"),

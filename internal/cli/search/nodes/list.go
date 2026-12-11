@@ -50,7 +50,7 @@ func (opts *ListOpts) initStore(ctx context.Context) func() error {
 	}
 }
 
-var listTemplate = `ID							STATE		INSTANCE SIZE		NODE COUNT{{ $id:=.Id}}{{ $state:=.StateName }}{{range valueOrEmptySlice .Specs}}
+var listTemplate = `ID							STATE		INSTANCE SIZE		NODE COUNT{{ $id:=.Id}}{{ $state:=.StateName }}{{range valueOrEmptySlice .EffectiveSpecs}}
 {{$id}}	{{$state}}	{{.InstanceSize}}	{{.NodeCount}}{{end}}
 `
 

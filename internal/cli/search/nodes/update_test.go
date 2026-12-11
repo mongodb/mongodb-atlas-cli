@@ -41,9 +41,9 @@ func TestUpdateOpts_Run(t *testing.T) {
 		expected := &atlasv2.ApiSearchDeploymentResponse{
 			GroupId: pointer.Get("32b6e34b3d91647abb20e111"),
 			Id:      pointer.Get("32b6e34b3d91647abb20e222"),
-			Specs: &[]atlasv2.ApiSearchDeploymentSpec{
-				{InstanceSize: "S20_HIGHCPU_NVME", NodeCount: 2},
-				{InstanceSize: "S110_LOWCPU_NVME", NodeCount: 42},
+			EffectiveSpecs: &[]atlasv2.ApiSearchDeploymentEffectiveSpec{
+				{InstanceSize: pointer.Get("S20_HIGHCPU_NVME"), NodeCount: pointer.Get(2)},
+				{InstanceSize: pointer.Get("S110_LOWCPU_NVME"), NodeCount: pointer.Get(42)},
 			},
 			StateName: pointer.Get("UPDATING"),
 		}

@@ -73,11 +73,12 @@ func (opts *InviteOpts) newUserRequest() (*atlasv2.CloudAppUser, error) {
 	}
 
 	user := atlasv2.CloudAppUser{
-		Username:     opts.username,
-		Password:     opts.password,
-		FirstName:    opts.firstName,
-		LastName:     opts.lastName,
-		EmailAddress: opts.email,
+		Username:  opts.username,
+		Password:  opts.password,
+		FirstName: opts.firstName,
+		LastName:  opts.lastName,
+		// EmailAddress is required in the invite request payload but marked read-only in the response model.
+		EmailAddress: opts.email, //nolint:staticcheck // SA1019
 		MobileNumber: opts.mobile,
 		Country:      opts.country,
 		Roles:        roles,

@@ -25,7 +25,7 @@ import (
 	"github.com/mongodb/mongodb-atlas-cli/atlascli/internal/store"
 	"github.com/mongodb/mongodb-atlas-cli/atlascli/internal/usage"
 	"github.com/spf13/cobra"
-	atlasv2 "go.mongodb.org/atlas-sdk/v20250312028/admin"
+	atlasv2 "go.mongodb.org/atlas-sdk/v20250312029/admin"
 )
 
 //go:generate go tool go.uber.org/mock/mockgen -typed -destination=list_mock_test.go -package=nodes -source=list.go
@@ -50,7 +50,7 @@ func (opts *ListOpts) initStore(ctx context.Context) func() error {
 	}
 }
 
-var listTemplate = `ID							STATE		INSTANCE SIZE		NODE COUNT{{ $id:=.Id}}{{ $state:=.StateName }}{{range valueOrEmptySlice .Specs}}
+var listTemplate = `ID							STATE		INSTANCE SIZE		NODE COUNT{{ $id:=.Id}}{{ $state:=.StateName }}{{range valueOrEmptySlice .EffectiveSpecs}}
 {{$id}}	{{$state}}	{{.InstanceSize}}	{{.NodeCount}}{{end}}
 `
 

@@ -30,7 +30,7 @@ import (
 	"github.com/mongodb/mongodb-atlas-cli/atlascli/internal/telemetry"
 	"github.com/mongodb/mongodb-atlas-cli/atlascli/internal/usage"
 	"github.com/spf13/cobra"
-	atlasv2 "go.mongodb.org/atlas-sdk/v20250312028/admin"
+	atlasv2 "go.mongodb.org/atlas-sdk/v20250312029/admin"
 )
 
 var inviteTemplate = `The user '{{.Username}}' has been invited.
@@ -73,11 +73,12 @@ func (opts *InviteOpts) newUserRequest() (*atlasv2.CloudAppUser, error) {
 	}
 
 	user := atlasv2.CloudAppUser{
-		Username:     opts.username,
-		Password:     opts.password,
-		FirstName:    opts.firstName,
-		LastName:     opts.lastName,
-		EmailAddress: opts.email,
+		Username:  opts.username,
+		Password:  opts.password,
+		FirstName: opts.firstName,
+		LastName:  opts.lastName,
+		// EmailAddress is required in the invite request payload but marked read-only in the response model.
+		EmailAddress: opts.email, //nolint:staticcheck // SA1019
 		MobileNumber: opts.mobile,
 		Country:      opts.country,
 		Roles:        roles,

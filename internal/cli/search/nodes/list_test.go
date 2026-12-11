@@ -19,7 +19,7 @@ import (
 
 	"github.com/mongodb/mongodb-atlas-cli/atlascli/internal/pointer"
 	"github.com/mongodb/mongodb-atlas-cli/atlascli/internal/test"
-	atlasv2 "go.mongodb.org/atlas-sdk/v20250312028/admin"
+	atlasv2 "go.mongodb.org/atlas-sdk/v20250312029/admin"
 	"go.uber.org/mock/gomock"
 )
 
@@ -34,10 +34,10 @@ func TestList_Run(t *testing.T) {
 	expected := &atlasv2.ApiSearchDeploymentResponse{
 		GroupId: pointer.Get("32b6e34b3d91647abb20e111"),
 		Id:      pointer.Get("32b6e34b3d91647abb20e222"),
-		Specs: &[]atlasv2.ApiSearchDeploymentSpec{
+		EffectiveSpecs: &[]atlasv2.ApiSearchDeploymentEffectiveSpec{
 			{
-				InstanceSize: "S20_HIGHCPU_NVME",
-				NodeCount:    2,
+				InstanceSize: pointer.Get("S20_HIGHCPU_NVME"),
+				NodeCount:    pointer.Get(2),
 			},
 		},
 		StateName: pointer.Get("IDLE"),

@@ -17,7 +17,7 @@ package invitations
 import (
 	"testing"
 
-	"go.mongodb.org/atlas-sdk/v20250312028/admin"
+	"go.mongodb.org/atlas-sdk/v20250312029/admin"
 	"go.uber.org/mock/gomock"
 )
 

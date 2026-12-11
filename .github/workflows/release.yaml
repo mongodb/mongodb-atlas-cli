@@ -222,7 +222,7 @@ jobs:
       # after a partial failure does not rename the rolling version twice.
       - name: Rename the rolling next fix version to the release fix version
         if: steps.find-release-version.outputs.found != 'true'
-        uses: mongodb/apix-action/update-jira-version@ffeae557463e40aeba423c47b790a1926a455cc4
+        uses: mongodb/apix-action/update-jira-version@e3ecb862b00ff722ab595d0a0d4fbcac3eea0739
         with:
           token: ${{ steps.load-secrets.outputs.JIRA_API_TOKEN }}
           version-id: ${{ steps.next-version.outputs.id }}

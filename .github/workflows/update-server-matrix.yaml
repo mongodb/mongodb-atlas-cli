@@ -222,3 +222,13 @@ jobs:
                 }
               }
             }
+      - name: Slack notification (on failure)
+        if: failure() && env.DRY_RUN != 'true'
+        uses: slackapi/slack-github-action@0bc3581177d9a0f8d555e07689384b376528e8fa
+        with:
+          webhook: ${{ secrets.SLACK_WEBHOOK_URL }}
+          webhook-type: incoming-webhook
+          payload: |
+            {
+              "text": "The <${{ github.server_url }}/${{ github.repository }}/actions/runs/${{ github.run_id }}|update server matrix workflow> failed. ${{ secrets.SLACK_APIX_DEVTOOLS_HELP_TAG }} can you have a look at the cause? :froge-investigate:"
+            }

@@ -1,0 +1,13 @@
+[
+{"id":"rhel80","ext":"rpm","archs":["x86_64","aarch64"],"image":"centos8","tested":true,"family":"Red Hat + CentOS","version":"8"},
+{"id":"rhel90","ext":"rpm","archs":["x86_64","aarch64"],"image":"rhel9","tested":true,"family":"Red Hat + CentOS","version":"9"},
+{"id":"rhel10","ext":"rpm","archs":["x86_64","aarch64"],"image":"rhel10","tested":true,"family":"Red Hat + CentOS","version":"10"},
+{"id":"suse15","ext":"rpm","archs":["x86_64"],"image":"suse15","tested":true,"family":"SUSE","version":"15"},
+{"id":"suse16","ext":"rpm","archs":["x86_64"],"image":"suse16","tested":true,"family":"SUSE","version":"16"},
+{"id":"amazon2023","ext":"rpm","archs":["x86_64","aarch64"],"image":"amazonlinux2023","tested":false,"family":"Amazon Linux","version":"2023"},
+{"id":"debian12","ext":"deb","archs":["x86_64","arm64"],"image":"debian12","tested":true,"family":"Debian","version":"12"},
+{"id":"debian13","ext":"deb","archs":["x86_64","arm64"],"image":"debian13","tested":true,"family":"Debian","version":"13"},
+{"id":"ubuntu2204","ext":"deb","archs":["x86_64","arm64"],"image":"ubuntu22.04","tested":true,"family":"Ubuntu","version":"22.04"},
+{"id":"ubuntu2404","ext":"deb","archs":["x86_64","arm64"],"image":"ubuntu24.04","tested":true,"family":"Ubuntu","version":"24.04"},
+{"id":"ubuntu2604","ext":"deb","archs":["x86_64","arm64"],"image":"ubuntu26.04","tested":true,"family":"Ubuntu","version":"26.04"}
+]

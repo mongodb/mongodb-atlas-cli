@@ -16,10 +16,6 @@ package main
 
 import (
 	"bytes"
-	"crypto/sha256"
-	"encoding/hex"
-	"net/http"
-	"net/http/httptest"
 	"os"
 	"path/filepath"
 	"strings"
@@ -30,14 +26,8 @@ import (
 	"github.com/stretchr/testify/require"
 )
 
-func fixtureFeed(t *testing.T) *feed {
-	t.Helper()
-	srv := httptest.NewServer(http.FileServer(http.Dir("testdata")))
-	t.Cleanup(srv.Close)
-	f, err := fetchFeed(t.Context(), srv.URL+"/full.json")
-	require.NoError(t, err)
-	return f
-}
+// testDistros is a fixed distro list, so tests don't change when distros.json does.
+var testDistros = []string{"amazon2023", "debian12", "debian13", "rhel10", "rhel80", "rhel90", "suse15", "suse16", "ubuntu2204", "ubuntu2404", "ubuntu2604"}
 
 func baseMatrix() generate.ServerMatrix {
 	return generate.ServerMatrix{
@@ -48,7 +38,7 @@ func baseMatrix() generate.ServerMatrix {
 
 func TestUpdate(t *testing.T) {
 	// newos2 is s390x only, so it's not considered and doesn't fail the update.
-	res, err := update(baseMatrix(), fixtureFeed(t), nil)
+	res, err := update(t.Context(), baseMatrix(), fixtureFeed(t), nil, testDistros)
 	require.NoError(t, err)
 
 	assert.Equal(t, generate.ServerMatrix{
@@ -77,22 +67,86 @@ func TestUpdateFailsOnUnknownTarget(t *testing.T) {
 		{Version: "9.0.1", ProductionRelease: true, Downloads: []download{
 			{Arch: "x86_64", Target: "rhel80"},
 			{Arch: "x86_64", Target: "newos1"},
+			// Older than the family's newest distro, so not adopted.
+			{Arch: "x86_64", Target: "debian9"},
 			{Arch: "s390x", Target: "newos2"},
 		}},
 		{Version: "10.0.0", ProductionRelease: true, Downloads: []download{{Arch: "aarch64", Target: "newos3"}}},
 		// 7.0 is older than the matrix's newest version, so its targets aren't considered.
 		{Version: "7.0.1", ProductionRelease: true, Downloads: []download{{Arch: "x86_64", Target: "newos4"}}},
 	}}
-	_, err := update(baseMatrix(), f, nil)
-	require.EqualError(t, err, "unknown feed targets 9.0/newos1, 10.0/newos3: add to distros or skippedTargets")
+	_, err := update(t.Context(), baseMatrix(), f, nil, testDistros)
+	require.EqualError(t, err, "unknown feed targets 9.0/debian9, 9.0/newos1, 10.0/newos3: add to distros or skippedTargets")
 }
 
-func TestUpdateNeverRemoves(t *testing.T) {
+// ga is a GA release listing targets for x86_64.
+func ga(version string, targets ...string) release {
+	r := release{Version: version, ProductionRelease: true}
+	for _, t := range targets {
+		r.Downloads = append(r.Downloads, download{Arch: "x86_64", Target: t})
+	}
+	return r
+}
+
+func TestUpdateKeepsPairsWithFewerPatches(t *testing.T) {
 	current := generate.ServerMatrix{"9.0": {"suse16"}}
-	f := &feed{Versions: []release{{Version: "9.0.1", ProductionRelease: true, Downloads: []download{{Arch: "x86_64", Target: "rhel80"}}}}}
-	res, err := update(current, f, nil)
+	f := &feed{Versions: []release{ga("9.0.1", "rhel80"), ga("9.0.2", "rhel80")}}
+	res, err := update(t.Context(), current, f, nil, testDistros)
 	require.NoError(t, err)
 	assert.Equal(t, generate.ServerMatrix{"9.0": {"rhel80", "suse16"}}, res.Matrix)
+	assert.Empty(t, res.RetiredPairs)
+}
+
+func TestUpdateRetires(t *testing.T) {
+	current := generate.ServerMatrix{"9.0": {"debian12", "debian13", "rhel80", "rhel90"}}
+	f := &feed{Versions: []release{
+		// rhel9 skipped by the two newest patches isn't retired.
+		ga("9.0.10", "debian13", "rhel8"),
+		ga("9.0.1", "debian12", "debian13", "rhel8", "rhel9"),
+		ga("9.0.3", "debian13", "rhel8"),
+		ga("9.0.2", "debian13", "rhel8", "rhel9"),
+	}}
+	res, err := update(t.Context(), current, f, nil, testDistros)
+	require.NoError(t, err)
+	assert.Equal(t, generate.ServerMatrix{"9.0": {"debian13", "rhel80", "rhel90"}}, res.Matrix)
+	assert.Equal(t, []pair{{"9.0", "debian12"}}, res.RetiredPairs)
+	assert.Empty(t, res.RemovedPairs)
+}
+
+func TestUpdateIgnoresPlatformOnlyInOldPatches(t *testing.T) {
+	// No upstreams: a candidate would show up in NotAdopted.
+	fakeUpstreams(t, nil)
+	current := generate.ServerMatrix{"9.0": {"debian13", "rhel80"}}
+	f := &feed{Versions: []release{
+		ga("9.0.1", "debian13", "debian99", "rhel8"),
+		ga("9.0.2", "debian13", "rhel8"),
+		ga("9.0.3", "debian13", "rhel8"),
+		ga("9.0.4", "debian13", "rhel8"),
+	}}
+	res, err := update(t.Context(), current, f, nil, testDistros)
+	require.NoError(t, err)
+	assert.Empty(t, res.Adopted)
+	assert.Empty(t, res.NotAdopted)
+	assert.False(t, res.changed())
+}
+
+func TestUpdateRetiringLastDistroOfFamily(t *testing.T) {
+	current := generate.ServerMatrix{"9.0": {"debian12", "rhel80"}}
+	f := &feed{Versions: []release{ga("9.0.1", "rhel8"), ga("9.0.2", "rhel8"), ga("9.0.3", "rhel8")}}
+
+	_, err := update(t.Context(), current, f, nil, testDistros)
+	require.EqualError(t, err, "retiring 9.0/debian12 leaves no distro of its family: add an exception to keep or remove it")
+
+	res, err := update(t.Context(), current, f, []exception{{Version: "9.0", Distro: "debian12", Action: actionAdd, Jira: "CLOUDP-1"}}, testDistros)
+	require.NoError(t, err)
+	assert.Equal(t, current, res.Matrix)
+	assert.False(t, res.changed())
+
+	res, err = update(t.Context(), current, f, []exception{{Version: "9.0", Distro: "debian12", Action: actionRemove, Jira: "CLOUDP-1"}}, testDistros)
+	require.NoError(t, err)
+	assert.Equal(t, generate.ServerMatrix{"9.0": {"rhel80"}}, res.Matrix)
+	assert.Empty(t, res.RetiredPairs)
+	assert.Equal(t, []pair{{"9.0", "debian12"}}, res.RemovedPairs)
 }
 
 func TestUpdateNewVersionWithoutSupportedDistro(t *testing.T) {
@@ -100,7 +154,7 @@ func TestUpdateNewVersionWithoutSupportedDistro(t *testing.T) {
 		{Arch: "x86_64", Target: "macos"},
 		{Arch: "x86_64", Target: "windows"},
 	}}}}
-	_, err := update(baseMatrix(), f, nil)
+	_, err := update(t.Context(), baseMatrix(), f, nil, testDistros)
 	require.EqualError(t, err, "new version 10.0 has no distro Atlas CLI publishes to")
 }
 
@@ -112,7 +166,7 @@ func TestUpdateRejectsFeed(t *testing.T) {
 	}
 	for name, f := range tests {
 		t.Run(name, func(t *testing.T) {
-			_, err := update(baseMatrix(), f, nil)
+			_, err := update(t.Context(), baseMatrix(), f, nil, testDistros)
 			assert.Error(t, err)
 		})
 	}
@@ -124,7 +178,7 @@ func TestUpdateAppliesExceptions(t *testing.T) {
 		{Version: "9.0", Distro: "suse16", Action: actionAdd, Jira: "CLOUDP-2"},
 		{Version: "8.0", Distro: "rhel80", Action: actionRemove, Jira: "CLOUDP-3"},
 	}
-	res, err := update(baseMatrix(), fixtureFeed(t), exceptions)
+	res, err := update(t.Context(), baseMatrix(), fixtureFeed(t), exceptions, testDistros)
 	require.NoError(t, err)
 	assert.Equal(t, []string{"rhel10"}, res.Matrix["8.0"])
 	assert.Equal(t, []string{"debian12", "debian13", "rhel80", "suse16"}, res.Matrix["9.0"])
@@ -139,67 +193,10 @@ func TestUpdateRejectsExceptions(t *testing.T) {
 	for name, e := range tests {
 		t.Run(name, func(t *testing.T) {
 			f := &feed{Versions: []release{{Version: "10.0.0", ProductionRelease: true, Downloads: []download{{Arch: "x86_64", Target: "amazon2023"}}}}}
-			_, err := update(baseMatrix(), f, []exception{e})
+			_, err := update(t.Context(), baseMatrix(), f, []exception{e}, testDistros)
 			assert.Error(t, err)
 		})
 	}
-}
-
-func TestParseExceptions(t *testing.T) {
-	e, err := parseExceptions([]byte(`
-- {version: "8.2", distro: debian13, action: add, jira: CLOUDP-415313}
-- {version: "7.0", distro: rhel10, action: remove, jira: CLOUDP-452014}
-`))
-	require.NoError(t, err)
-	assert.Equal(t, []exception{
-		{Version: "8.2", Distro: "debian13", Action: actionAdd, Jira: "CLOUDP-415313"},
-		{Version: "7.0", Distro: "rhel10", Action: actionRemove, Jira: "CLOUDP-452014"},
-	}, e)
-
-	e, err = parseExceptions(nil)
-	require.NoError(t, err)
-	assert.Empty(t, e)
-}
-
-func TestParseExceptionsRejects(t *testing.T) {
-	tests := map[string]string{
-		"patch version":  `- {version: "8.2.1", distro: debian13, action: add, jira: CLOUDP-1}`,
-		"unknown distro": `- {version: "8.2", distro: rhel70, action: add, jira: CLOUDP-1}`,
-		"invalid action": `- {version: "8.2", distro: debian13, action: skip, jira: CLOUDP-1}`,
-		"missing jira":   `- {version: "8.2", distro: debian13, action: add}`,
-		"invalid jira":   `- {version: "8.2", distro: debian13, action: add, jira: cloudp-1}`,
-		"unknown field":  `- {version: "8.2", distro: debian13, action: add, jira: CLOUDP-1, reason: x}`,
-		"second document": `- {version: "8.2", distro: debian13, action: add, jira: CLOUDP-1}
----
-- {version: "7.0", distro: rhel10, action: remove, jira: CLOUDP-2}`,
-		"duplicate": `- {version: "8.2", distro: debian13, action: add, jira: CLOUDP-1}
-- {version: "8.2", distro: debian13, action: remove, jira: CLOUDP-2}`,
-	}
-	for name, input := range tests {
-		t.Run(name, func(t *testing.T) {
-			_, err := parseExceptions([]byte(input))
-			assert.Error(t, err)
-		})
-	}
-}
-
-func fixtureFeedSHA256(t *testing.T) string {
-	t.Helper()
-	b, err := os.ReadFile(filepath.Join("testdata", "full.json"))
-	require.NoError(t, err)
-	sum := sha256.Sum256(b)
-	return hex.EncodeToString(sum[:])
-}
-
-func TestFetchFeedHashesBody(t *testing.T) {
-	assert.Equal(t, fixtureFeedSHA256(t), fixtureFeed(t).SHA256)
-}
-
-func TestFetchFeedNotFound(t *testing.T) {
-	srv := httptest.NewServer(http.NotFoundHandler())
-	defer srv.Close()
-	_, err := fetchFeed(t.Context(), srv.URL)
-	require.ErrorContains(t, err, "404")
 }
 
 func TestMarshalMatrixOrdersVersionsNumerically(t *testing.T) {
@@ -214,13 +211,6 @@ func TestMarshalMatrixOrdersVersionsNumerically(t *testing.T) {
 	assert.Equal(t, m, parsed)
 }
 
-func TestCommittedExceptionsAreValid(t *testing.T) {
-	b, err := os.ReadFile(filepath.Join("..", "..", "..", "build", "ci", "server-matrix-exceptions.yaml"))
-	require.NoError(t, err)
-	_, err = parseExceptions(b)
-	require.NoError(t, err)
-}
-
 func TestMarshalMatrixRoundTrips(t *testing.T) {
 	b, err := os.ReadFile(filepath.Join("..", "..", "..", "build", "ci", "server-matrix.json"))
 	require.NoError(t, err)
@@ -229,4 +219,27 @@ func TestMarshalMatrixRoundTrips(t *testing.T) {
 	out, err := marshalMatrix(m)
 	require.NoError(t, err)
 	assert.True(t, bytes.Equal(b, out), "server-matrix.json is not in servermatrix output format")
+}
+
+func TestUpdateAdoptsNewPlatform(t *testing.T) {
+	debian99Upstreams(t)
+	current := generate.ServerMatrix{"9.0": {"debian13", "rhel80"}}
+	f := &feed{Versions: []release{ga("9.0.1", "debian13", "debian99", "rhel8")}}
+	res, err := update(t.Context(), current, f, nil, testDistros)
+	require.NoError(t, err)
+	assert.Equal(t, generate.ServerMatrix{"9.0": {"debian13", "debian99", "rhel80"}}, res.Matrix)
+	assert.Equal(t, []pair{{"9.0", "debian99"}}, res.AddedPairs)
+	assert.Equal(t, []newDistro{{ID: "debian99", Template: "debian13", Codename: "zebra"}}, res.Adopted)
+}
+
+func TestUpdateLeavesOutUnconfirmedPlatform(t *testing.T) {
+	fakeUpstreams(t, nil)
+	current := generate.ServerMatrix{"9.0": {"debian13", "rhel80"}}
+	f := &feed{Versions: []release{ga("9.0.1", "debian13", "debian99", "rhel8")}}
+	res, err := update(t.Context(), current, f, nil, testDistros)
+	require.NoError(t, err)
+	assert.Equal(t, current, res.Matrix)
+	assert.False(t, res.changed())
+	require.Len(t, res.NotAdopted, 1)
+	assert.Equal(t, "debian99", res.NotAdopted[0].Target)
 }

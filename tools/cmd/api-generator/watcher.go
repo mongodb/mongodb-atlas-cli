@@ -189,7 +189,7 @@ func toInt(value any) (int, error) {
 	case int64:
 		return int(v), nil
 	case uint:
-		//nolint:gosec
+
 		return int(v), nil
 	case uint8:
 		return int(v), nil

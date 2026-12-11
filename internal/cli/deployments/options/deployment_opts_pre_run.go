@@ -31,7 +31,7 @@ import (
 var errDeploymentUnexpectedState = errors.New("deployment is in unexpected state")
 
 func (opts *DeploymentOpts) listDeployments(ctx context.Context, projectID string) ([]Deployment, error) {
-	var atlasDeployments, localDeployments []Deployment
+	var atlasDeployments, localDeployments []Deployment //nolint:prealloc // localDeployments is populated by GetLocalDeployments, not by ranging over atlasDeployments
 	var atlasErr, localErr error
 
 	if opts.IsAtlasDeploymentType() || opts.NoDeploymentTypeSet() {

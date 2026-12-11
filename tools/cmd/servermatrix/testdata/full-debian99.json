@@ -1,0 +1,13 @@
+{
+  "versions": [
+    {
+      "version": "9.0.1",
+      "production_release": true,
+      "downloads": [
+        {"arch": "x86_64", "target": "debian13"},
+        {"arch": "x86_64", "target": "debian99"},
+        {"arch": "aarch64", "target": "debian99"}
+      ]
+    }
+  ]
+}

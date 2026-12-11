@@ -174,7 +174,7 @@ jobs:
 
       - name: Find the rolling next fix version
         id: find-next-version
-        uses: mongodb/apix-action/get-jira-version@15dc66a263eeca3c15be67445103cdd6ec26ff0a
+        uses: mongodb/apix-action/get-jira-version@e3ecb862b00ff722ab595d0a0d4fbcac3eea0739
         with:
           token: ${{ steps.load-secrets.outputs.JIRA_API_TOKEN }}
           project-key: CLOUDP
@@ -205,7 +205,7 @@ jobs:
 
       - name: Find the release fix version
         id: find-release-version
-        uses: mongodb/apix-action/get-jira-version@15dc66a263eeca3c15be67445103cdd6ec26ff0a
+        uses: mongodb/apix-action/get-jira-version@e3ecb862b00ff722ab595d0a0d4fbcac3eea0739
         with:
           token: ${{ steps.load-secrets.outputs.JIRA_API_TOKEN }}
           project-key: CLOUDP
@@ -222,7 +222,7 @@ jobs:
       # after a partial failure does not rename the rolling version twice.
       - name: Rename the rolling next fix version to the release fix version
         if: steps.find-release-version.outputs.found != 'true'
-        uses: mongodb/apix-action/update-jira-version@ffeae557463e40aeba423c47b790a1926a455cc4
+        uses: mongodb/apix-action/update-jira-version@e3ecb862b00ff722ab595d0a0d4fbcac3eea0739
         with:
           token: ${{ steps.load-secrets.outputs.JIRA_API_TOKEN }}
           version-id: ${{ steps.next-version.outputs.id }}
@@ -232,7 +232,7 @@ jobs:
       # already there) so the next release has somewhere to go.
       - name: Find the rolling next fix version after the rename
         id: find-next-version-after
-        uses: mongodb/apix-action/get-jira-version@15dc66a263eeca3c15be67445103cdd6ec26ff0a
+        uses: mongodb/apix-action/get-jira-version@e3ecb862b00ff722ab595d0a0d4fbcac3eea0739
         with:
           token: ${{ steps.load-secrets.outputs.JIRA_API_TOKEN }}
           project-key: CLOUDP
@@ -506,7 +506,7 @@ jobs:
         # Only when the notes ticket was just created, so a re-run does not add a
         # duplicate link.
         if: steps.create-notes.outcome == 'success'
-        uses: mongodb/apix-action/link-jira@e7551326cacca665760d81262207259c1ea7330e
+        uses: mongodb/apix-action/link-jira@e3ecb862b00ff722ab595d0a0d4fbcac3eea0739
         with:
           token: ${{ steps.load-secrets.outputs.JIRA_API_TOKEN }}
           inward-issue: ${{ steps.release-ticket.outputs.key }}

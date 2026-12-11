@@ -16,6 +16,12 @@ jobs:
     runs-on: ubuntu-24.04
     env:
       DRY_RUN: ${{ inputs.feed_url != '' }}
+      # Files servermatrix writes. Adopting a platform version adds Dockerfiles and edits the rest.
+      GENERATED_PATHS: |
+        build/ci/server-matrix.json
+        build/ci/repo_config.yaml
+        build/package/docker
+        tools/cmd/genevergreen/generate/distros.json
     steps:
       - uses: GitHubSecurityLab/actions-permissions/monitor@v1
         with:
@@ -43,12 +49,14 @@ jobs:
         id: changes
         run: |
           FILES_CHANGED=false
-          if ! git diff --quiet -- build/ci/server-matrix.json; then
+          # git status, unlike git diff, also sees new Dockerfiles.
+          # shellcheck disable=SC2086 # GENERATED_PATHS is one path per line
+          if [ -n "$(git status --porcelain -- $GENERATED_PATHS)" ]; then
             FILES_CHANGED=true
           fi
           TITLE=$(jq -r .title "$RUNNER_TEMP/pr.json")
           if [ "$FILES_CHANGED" = true ] && [ -z "$TITLE" ]; then
-            echo "::error::server-matrix.json changed but servermatrix reported no added or removed pairs"
+            echo "::error::servermatrix changed files but reported no added, retired or removed pairs"
             exit 1
           fi
           echo "FILES_CHANGED=${FILES_CHANGED}" >> "$GITHUB_ENV"
@@ -69,6 +77,12 @@ jobs:
         run: |
           if [ "$FILES_CHANGED" = true ]; then
             printf '## %s\n\n%s\n' "$TITLE" "$BODY" >> "$GITHUB_STEP_SUMMARY"
+            # Intent-to-add puts new Dockerfiles in the diff; dry runs never commit.
+            # shellcheck disable=SC2086 # GENERATED_PATHS is one path per line
+            {
+              git add --intent-to-add -- $GENERATED_PATHS
+              printf "### Files\n\n\`\`\`diff\n%s\n\`\`\`\n" "$(git diff -- $GENERATED_PATHS)"
+            } >> "$GITHUB_STEP_SUMMARY"
           else
             echo "server matrix unchanged" >> "$GITHUB_STEP_SUMMARY"
           fi
@@ -92,7 +106,7 @@ jobs:
           project-key: CLOUDP
           summary: "[AtlasCLI] Update Server Matrix"
           issuetype: Story
-          description: Update build/ci/server-matrix.json from the Server release feed.
+          description: Update build/ci/server-matrix.json and platform files from the Server release feed.
           components: AtlasCLI
           assignee: ${{ secrets.ASSIGNEE_JIRA_TICKET }}
           extra-data: |
@@ -120,11 +134,11 @@ jobs:
       - name: set Apix Bot token
         if: env.OPEN_PR == 'true'
         id: app-token
-        uses: mongodb/apix-action/token@26969e1bb333b00a8c3a776f4f822a3ce01a667a
+        uses: mongodb/apix-action/token@ca63bdc0f33a15da45755eb6a54c072ba65d3923
         with:
           app-id: ${{ secrets.APIXBOT_APP_ID }}
           private-key: ${{ secrets.APIXBOT_APP_PEM }}
-      - uses: peter-evans/create-pull-request@5f6978faf089d4d20b00c7766989d076bb2fc7f1
+      - uses: peter-evans/create-pull-request@3ffccacd46053766916f087ce41d627c0b8cf2d1
         id: pr
         if: env.OPEN_PR == 'true'
         with:
@@ -133,7 +147,7 @@ jobs:
           author: "${{ steps.app-token.outputs.user-name }} <${{ steps.app-token.outputs.user-email }}>"
           title: "${{ env.JIRA_KEY }}: ${{ steps.changes.outputs.title }}"
           commit-message: "${{ env.JIRA_KEY }}: ${{ steps.changes.outputs.title }}"
-          add-paths: build/ci/server-matrix.json
+          add-paths: ${{ env.GENERATED_PATHS }}
           delete-branch: true
           base: master
           branch: ${{ env.JIRA_KEY }}

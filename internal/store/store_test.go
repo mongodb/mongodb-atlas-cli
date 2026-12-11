@@ -226,7 +226,7 @@ func TestWithAuthentication_UserAccountLegacyRefreshInfersClientID(t *testing.T)
 	require.NoError(t, err)
 	request, err := http.NewRequestWithContext(t.Context(), http.MethodGet, server.URL+"/resource", nil)
 	require.NoError(t, err)
-	response, err := s.httpClient.Do(request) //nolint:gosec // G704: URL comes from httptest.NewServer, not user input
+	response, err := s.httpClient.Do(request)
 	require.NoError(t, err)
 	require.NoError(t, response.Body.Close())
 

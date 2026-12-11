@@ -174,7 +174,7 @@ func completeAuthCodeCallback(ctx context.Context, authorizationCode string) fun
 		if err != nil {
 			return "", err
 		}
-		resp, err := http.DefaultClient.Do(req) //nolint:gosec // test loopback URL
+		resp, err := http.DefaultClient.Do(req)
 		if err != nil {
 			return "", err
 		}

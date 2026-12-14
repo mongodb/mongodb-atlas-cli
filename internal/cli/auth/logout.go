@@ -27,6 +27,7 @@ import (
 	"github.com/mongodb/mongodb-atlas-cli/atlascli/internal/cli/require"
 	"github.com/mongodb/mongodb-atlas-cli/atlascli/internal/flag"
 	"github.com/mongodb/mongodb-atlas-cli/atlascli/internal/log"
+	"github.com/mongodb/mongodb-atlas-cli/atlascli/internal/store"
 	"github.com/mongodb/mongodb-atlas-cli/atlascli/internal/usage"
 	"github.com/mongodb/mongodb-atlas-cli/atlascli/internal/version"
 	"github.com/spf13/cobra"
@@ -56,7 +57,6 @@ type ConfigDeleter interface {
 	PublicAPIKey() string
 	ClientID() string
 	ClientSecret() string
-	AccessTokenSubject() (string, error)
 	RefreshToken() string
 	Save() error
 }
@@ -71,9 +71,20 @@ type logoutOpts struct {
 	OutWriter                 io.Writer
 	config                    ConfigDeleter
 	flow                      Revoker
+	store                     CurrentUserDescriber
 	keepConfig                bool
 	revokeServiceAccountToken func() error
 	revokeUserAccountToken    func() error
+}
+
+// initStore leaves the store unset on failure, since it only serves to name the user in the prompt.
+func (opts *logoutOpts) initStore(ctx context.Context, profile *config.Profile) {
+	if opts.store != nil {
+		return
+	}
+	if s, err := store.New(store.ProfileAuthenticatedPreset(profile), store.WithContext(ctx)); err == nil {
+		opts.store = s
+	}
 }
 
 func (opts *logoutOpts) initFlow(ctx context.Context, profile *config.Profile) error {
@@ -151,6 +162,30 @@ func (opts *logoutOpts) Run(ctx context.Context) error {
 	return nil
 }
 
+func (opts *logoutOpts) confirmationMessage() (string, error) {
+	const logoutMessage = "Are you sure you want to log out of profile %s"
+
+	switch opts.config.AuthType() {
+	case config.APIKeys:
+		return logoutMessage + " with public API key " + opts.config.PublicAPIKey() + "?", nil
+	case config.ServiceAccount:
+		return logoutMessage + " with service account " + opts.config.ClientID() + "?", nil
+	case config.UserAccount, config.UserAccountLegacy:
+		if opts.config.RefreshToken() == "" {
+			return "", ErrUnauthenticated
+		}
+		// Naming the user is best effort; logout must still work when Atlas can't say who it is.
+		if opts.store != nil && !opts.Confirm {
+			if user, err := opts.store.CurrentUser(); err == nil {
+				return logoutMessage + " with user account " + user.GetUsername() + "?", nil
+			}
+		}
+		return logoutMessage + "?", nil
+	case config.NoAuth, "":
+	}
+	return logoutMessage + "?", nil
+}
+
 func LogoutBuilder() *cobra.Command {
 	return newLogoutBuilder(&logoutOpts{
 		DeleteOpts: cli.NewDeleteOpts("Successfully logged out of '%s'\n", " "),
@@ -175,7 +210,10 @@ func newLogoutBuilder(opts *logoutOpts) *cobra.Command {
 
 			// Only initialize OAuth flow if we have OAuth-based auth
 			switch opts.config.AuthType() {
-			case config.UserAccount, config.UserAccountLegacy, config.ServiceAccount:
+			case config.UserAccount, config.UserAccountLegacy:
+				opts.initStore(cmd.Context(), profile)
+				return opts.initFlow(cmd.Context(), profile)
+			case config.ServiceAccount:
 				return opts.initFlow(cmd.Context(), profile)
 			case config.APIKeys, config.NoAuth:
 			}
@@ -188,32 +226,12 @@ func newLogoutBuilder(opts *logoutOpts) *cobra.Command {
 				return nil
 			}
 
-			var message string
-
-			entry := opts.config.Name()
-			logoutMessage := "Are you sure you want to log out of profile %s"
-
-			switch opts.config.AuthType() {
-			case config.APIKeys:
-				message = logoutMessage + " with public API key " + opts.config.PublicAPIKey() + "?"
-			case config.ServiceAccount:
-				message = logoutMessage + " with service account " + opts.config.ClientID() + "?"
-			case config.UserAccount, config.UserAccountLegacy:
-				subject, err := opts.config.AccessTokenSubject()
-				if err != nil {
-					return err
-				}
-
-				if opts.config.RefreshToken() == "" {
-					return ErrUnauthenticated
-				}
-
-				message = logoutMessage + " with user account " + subject + "?"
-			case config.NoAuth, "":
-				message = logoutMessage + "?"
+			message, err := opts.confirmationMessage()
+			if err != nil {
+				return err
 			}
 
-			opts.Entry = entry
+			opts.Entry = opts.config.Name()
 			if err := opts.PromptWithMessage(message); err != nil {
 				return err
 			}

@@ -147,7 +147,7 @@ func Test_loginOpts_LoginRun_UserAccountLegacy(t *testing.T) {
 	mockConfig.EXPECT().SetOpsManagerURL(gomock.Any()).Times(0)
 	mockConfig.EXPECT().OrgID().Return("").AnyTimes()
 	mockConfig.EXPECT().ProjectID().Return("").AnyTimes()
-	mockConfig.EXPECT().AccessTokenSubject().Return("test@10gen.com", nil).Times(1)
+	mockStore.EXPECT().CurrentUser().Return(admin.NewCurrentUserResponse("sub", "user-id", "test@10gen.com"), nil).Times(1)
 	mockConfig.EXPECT().Save().Return(nil).Times(1)
 
 	opts.SkipConfig = true
@@ -246,7 +246,7 @@ func Test_loginOpts_LoginRun_UserAccount(t *testing.T) {
 	mockConfig.EXPECT().SetOpsManagerURL(gomock.Any()).Times(0)
 	mockConfig.EXPECT().OrgID().Return("").AnyTimes()
 	mockConfig.EXPECT().ProjectID().Return("").AnyTimes()
-	mockConfig.EXPECT().AccessTokenSubject().Return("test@10gen.com", nil).Times(1)
+	mockStore.EXPECT().CurrentUser().Return(admin.NewCurrentUserResponse("sub", "user-id", "test@10gen.com"), nil).Times(1)
 	mockConfig.EXPECT().Save().Return(nil).Times(2)
 
 	opts.SkipConfig = true

@@ -42,6 +42,7 @@ type ProjectOrgsLister interface {
 	Organization(id string) (*atlasv2.AtlasOrganization, error)
 	Organizations(*atlasv2.ListOrgsApiParams) (*atlasv2.PaginatedOrganization, error)
 	GetOrgProjects(string, *store.ListOptions) (*atlasv2.PaginatedAtlasGroup, error)
+	CurrentUser() (*atlasv2.CurrentUserResponse, error)
 }
 
 type DefaultSetterOpts struct {

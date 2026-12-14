@@ -66,19 +66,18 @@ func (opts *RegisterOpts) RegisterRun(ctx context.Context) error {
 		return err
 	}
 
-	s, err := opts.config.AccessTokenSubject()
-	if err != nil {
+	if err := opts.checkProfile(ctx); err != nil {
 		return err
 	}
-
-	if err := opts.checkProfile(ctx); err != nil {
+	user, err := opts.Store.CurrentUser()
+	if err != nil {
 		return err
 	}
 
 	if err := opts.config.Save(); err != nil {
 		return err
 	}
-	_, _ = fmt.Fprintf(opts.OutWriter, "Successfully logged in as %s.\n", s)
+	_, _ = fmt.Fprintf(opts.OutWriter, "Successfully logged in as %s.\n", user.GetUsername())
 
 	return opts.setUpProfile(ctx)
 }

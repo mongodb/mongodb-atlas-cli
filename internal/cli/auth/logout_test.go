@@ -25,6 +25,7 @@ import (
 	"github.com/mongodb/mongodb-atlas-cli/atlascli/internal/cli"
 	"github.com/mongodb/mongodb-atlas-cli/atlascli/internal/log"
 	"github.com/stretchr/testify/require"
+	atlasv2 "go.mongodb.org/atlas-sdk/v20250312029/admin"
 	"go.uber.org/mock/gomock"
 )
 
@@ -486,4 +487,92 @@ func captureWarnings(t *testing.T) *bytes.Buffer {
 	log.SetWriter(buf)
 	t.Cleanup(func() { log.SetWriter(os.Stderr) })
 	return buf
+}
+
+func Test_logoutOpts_confirmationMessage_UserAccount(t *testing.T) {
+	const unnamed = "Are you sure you want to log out of profile %s?"
+	tests := []struct {
+		name     string
+		authType config.AuthMechanism
+		user     *atlasv2.CurrentUserResponse
+		userErr  error
+		want     string
+	}{
+		{
+			name:     "names the user",
+			authType: config.UserAccount,
+			user:     atlasv2.NewCurrentUserResponse("sub", "user-id", "user@example.com"),
+			want:     "Are you sure you want to log out of profile %s with user account user@example.com?",
+		},
+		{
+			name:     "names the legacy user",
+			authType: config.UserAccountLegacy,
+			user:     atlasv2.NewCurrentUserResponse("sub", "user-id", "user@example.com"),
+			want:     "Are you sure you want to log out of profile %s with user account user@example.com?",
+		},
+		{
+			name:     "omits the name when the API fails",
+			authType: config.UserAccount,
+			userErr:  errors.New("unauthorized"),
+			want:     unnamed,
+		},
+	}
+	for _, tt := range tests {
+		t.Run(tt.name, func(t *testing.T) {
+			ctrl := gomock.NewController(t)
+			mockConfig := NewMockConfigDeleter(ctrl)
+			mockConfig.EXPECT().AuthType().Return(tt.authType).AnyTimes()
+			mockConfig.EXPECT().RefreshToken().Return("refresh-token").AnyTimes()
+			mockStore := NewMockCurrentUserDescriber(ctrl)
+			mockStore.EXPECT().CurrentUser().Return(tt.user, tt.userErr).Times(1)
+			opts := &logoutOpts{DeleteOpts: &cli.DeleteOpts{}, config: mockConfig, store: mockStore}
+
+			got, err := opts.confirmationMessage()
+			require.NoError(t, err)
+			require.Equal(t, tt.want, got)
+		})
+	}
+
+	t.Run("does not call the API without a store", func(t *testing.T) {
+		ctrl := gomock.NewController(t)
+		mockConfig := NewMockConfigDeleter(ctrl)
+		mockConfig.EXPECT().AuthType().Return(config.UserAccount).AnyTimes()
+		mockConfig.EXPECT().RefreshToken().Return("refresh-token").AnyTimes()
+		opts := &logoutOpts{DeleteOpts: &cli.DeleteOpts{}, config: mockConfig}
+
+		got, err := opts.confirmationMessage()
+		require.NoError(t, err)
+		require.Equal(t, unnamed, got)
+	})
+
+	t.Run("does not call the API when confirmed", func(t *testing.T) {
+		ctrl := gomock.NewController(t)
+		mockConfig := NewMockConfigDeleter(ctrl)
+		mockConfig.EXPECT().AuthType().Return(config.UserAccount).AnyTimes()
+		mockConfig.EXPECT().RefreshToken().Return("refresh-token").AnyTimes()
+		opts := &logoutOpts{
+			DeleteOpts: &cli.DeleteOpts{Confirm: true},
+			config:     mockConfig,
+			store:      NewMockCurrentUserDescriber(ctrl),
+		}
+
+		got, err := opts.confirmationMessage()
+		require.NoError(t, err)
+		require.Equal(t, unnamed, got)
+	})
+
+	t.Run("requires a refresh token", func(t *testing.T) {
+		ctrl := gomock.NewController(t)
+		mockConfig := NewMockConfigDeleter(ctrl)
+		mockConfig.EXPECT().AuthType().Return(config.UserAccountLegacy).AnyTimes()
+		mockConfig.EXPECT().RefreshToken().Return("").AnyTimes()
+		opts := &logoutOpts{
+			DeleteOpts: &cli.DeleteOpts{},
+			config:     mockConfig,
+			store:      NewMockCurrentUserDescriber(ctrl),
+		}
+
+		_, err := opts.confirmationMessage()
+		require.ErrorIs(t, err, ErrUnauthenticated)
+	})
 }

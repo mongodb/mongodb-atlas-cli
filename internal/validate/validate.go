@@ -210,12 +210,10 @@ func NoAccessToken() error {
 	if config.AccessToken() == "" {
 		return nil
 	}
-	subject, _ := config.AccessTokenSubject()
-	return fmt.Errorf(`%w (%s)
+	return fmt.Errorf(`%w
 
 To log out, run: atlas auth logout`,
 		ErrAlreadyAuthenticatedToken,
-		subject,
 	)
 }
 

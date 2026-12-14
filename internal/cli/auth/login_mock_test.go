@@ -576,45 +576,6 @@ func (c *MockLoginConfigAccessTokenCall) DoAndReturn(f func() string) *MockLogin
 	return c
 }
 
-// AccessTokenSubject mocks base method.
-func (m *MockLoginConfig) AccessTokenSubject() (string, error) {
-	m.ctrl.T.Helper()
-	ret := m.ctrl.Call(m, "AccessTokenSubject")
-	ret0, _ := ret[0].(string)
-	ret1, _ := ret[1].(error)
-	return ret0, ret1
-}
-
-// AccessTokenSubject indicates an expected call of AccessTokenSubject.
-func (mr *MockLoginConfigMockRecorder) AccessTokenSubject() *MockLoginConfigAccessTokenSubjectCall {
-	mr.mock.ctrl.T.Helper()
-	call := mr.mock.ctrl.RecordCallWithMethodType(mr.mock, "AccessTokenSubject", reflect.TypeOf((*MockLoginConfig)(nil).AccessTokenSubject))
-	return &MockLoginConfigAccessTokenSubjectCall{Call: call}
-}
-
-// MockLoginConfigAccessTokenSubjectCall wrap *gomock.Call
-type MockLoginConfigAccessTokenSubjectCall struct {
-	*gomock.Call
-}
-
-// Return rewrite *gomock.Call.Return
-func (c *MockLoginConfigAccessTokenSubjectCall) Return(arg0 string, arg1 error) *MockLoginConfigAccessTokenSubjectCall {
-	c.Call = c.Call.Return(arg0, arg1)
-	return c
-}
-
-// Do rewrite *gomock.Call.Do
-func (c *MockLoginConfigAccessTokenSubjectCall) Do(f func() (string, error)) *MockLoginConfigAccessTokenSubjectCall {
-	c.Call = c.Call.Do(f)
-	return c
-}
-
-// DoAndReturn rewrite *gomock.Call.DoAndReturn
-func (c *MockLoginConfigAccessTokenSubjectCall) DoAndReturn(f func() (string, error)) *MockLoginConfigAccessTokenSubjectCall {
-	c.Call = c.Call.DoAndReturn(f)
-	return c
-}
-
 // AuthServerIssuer mocks base method.
 func (m *MockLoginConfig) AuthServerIssuer() string {
 	m.ctrl.T.Helper()

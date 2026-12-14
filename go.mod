@@ -203,3 +203,5 @@ tool (
 	go.uber.org/mock/mockgen
 	gotest.tools/gotestsum
 )
+
+replace go.mongodb.org/atlas-sdk/v20250312029 => ../atlas-sdk-go-CLOUDP-477672

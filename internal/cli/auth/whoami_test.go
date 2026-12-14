@@ -16,14 +16,15 @@ package auth
 
 import (
 	"bytes"
-	"encoding/base64"
-	"strconv"
+	"errors"
+	"net/http"
 	"testing"
-	"time"
 
 	"github.com/mongodb/atlas-cli-core/config"
 	"github.com/stretchr/testify/assert"
 	"github.com/stretchr/testify/require"
+	atlasv2 "go.mongodb.org/atlas-sdk/v20250312029/admin"
+	"go.uber.org/mock/gomock"
 )
 
 func Test_whoOpts_Run(t *testing.T) {
@@ -35,35 +36,6 @@ func Test_whoOpts_Run(t *testing.T) {
 	}
 	require.NoError(t, opts.Run())
 	assert.Equal(t, "Logged in as test@test.com account\n", buf.String())
-}
-
-func Test_authTypeAndSubject_tokenExpiry(t *testing.T) {
-	const expiry = "2026-10-28T12:00:00Z"
-	tests := []struct {
-		authType   config.AuthMechanism
-		wantExpiry string
-	}{
-		{authType: config.UserAccount, wantExpiry: expiry},
-		{authType: config.UserAccountLegacy, wantExpiry: ""},
-	}
-	for _, tt := range tests {
-		t.Run(string(tt.authType), func(t *testing.T) {
-			previous := config.Default()
-			profile := config.NewProfile("test-profile", config.NewInMemoryStore())
-			profile.SetAuthType(tt.authType)
-			profile.SetAccessToken(testAccessTokenWithSubject(t, "user@example.com", time.Now().Add(time.Hour)))
-			profile.SetRefreshToken("refresh-token")
-			profile.SetTokenExpiry(expiry)
-			config.SetDefaultProfile(profile)
-			t.Cleanup(func() { config.SetDefaultProfile(previous) })
-
-			authType, subject, tokenExpiry, err := authTypeAndSubject()
-			require.NoError(t, err)
-			assert.Equal(t, "account", authType)
-			assert.Equal(t, "user@example.com", subject)
-			assert.Equal(t, tt.wantExpiry, tokenExpiry)
-		})
-	}
 }
 
 func Test_whoOpts_Run_tokenExpiry(t *testing.T) {
@@ -79,11 +51,105 @@ func Test_whoOpts_Run_tokenExpiry(t *testing.T) {
 	assert.Equal(t, "Logged in as test@test.com account (token expires "+expiry+")\n", buf.String())
 }
 
-func testAccessTokenWithSubject(t *testing.T, subject string, expiry time.Time) string {
+func setWhoAmITestProfile(t *testing.T, authType config.AuthMechanism) *config.Profile {
 	t.Helper()
-	header := base64.RawURLEncoding.EncodeToString([]byte(`{"alg":"HS256","typ":"JWT"}`))
-	claims := `{"sub":"` + subject + `","exp":` + strconv.FormatInt(expiry.Unix(), 10) + `}`
-	payload := base64.RawURLEncoding.EncodeToString([]byte(claims))
-	signature := base64.RawURLEncoding.EncodeToString([]byte("signature"))
-	return header + "." + payload + "." + signature
+	previous := config.Default()
+	profile := config.NewProfile("test-profile", config.NewInMemoryStore())
+	profile.SetAuthType(authType)
+	config.SetDefaultProfile(profile)
+	t.Cleanup(func() { config.SetDefaultProfile(previous) })
+	return profile
+}
+
+func apiErrorWithStatus(status int) error {
+	err := &atlasv2.GenericOpenAPIError{}
+	err.SetModel(atlasv2.ApiError{Error: status})
+	return err
+}
+
+func Test_authTypeAndSubject_APIKeys(t *testing.T) {
+	profile := setWhoAmITestProfile(t, config.APIKeys)
+	profile.SetPublicAPIKey("public-key")
+	// No store expectations: API keys must not call the API.
+	opts := &whoOpts{store: NewMockCurrentUserDescriber(gomock.NewController(t))}
+
+	authType, subject, tokenExpiry, err := opts.authTypeAndSubject()
+	require.NoError(t, err)
+	assert.Equal(t, "key", authType)
+	assert.Equal(t, "public-key", subject)
+	assert.Empty(t, tokenExpiry)
+}
+
+func Test_authTypeAndSubject_ServiceAccount(t *testing.T) {
+	profile := setWhoAmITestProfile(t, config.ServiceAccount)
+	profile.SetClientID("client-id")
+	opts := &whoOpts{store: NewMockCurrentUserDescriber(gomock.NewController(t))}
+
+	authType, subject, tokenExpiry, err := opts.authTypeAndSubject()
+	require.NoError(t, err)
+	assert.Equal(t, "service account", authType)
+	assert.Equal(t, "client-id", subject)
+	assert.Empty(t, tokenExpiry)
+}
+
+func Test_authTypeAndSubject_UserAccounts(t *testing.T) {
+	const expiry = "2026-10-28T12:00:00Z"
+	tests := []struct {
+		authType   config.AuthMechanism
+		wantExpiry string
+	}{
+		{authType: config.UserAccount, wantExpiry: expiry},
+		{authType: config.UserAccountLegacy, wantExpiry: ""},
+	}
+	for _, tt := range tests {
+		t.Run(string(tt.authType), func(t *testing.T) {
+			profile := setWhoAmITestProfile(t, tt.authType)
+			profile.SetTokenExpiry(expiry)
+			mockStore := NewMockCurrentUserDescriber(gomock.NewController(t))
+			mockStore.EXPECT().CurrentUser().
+				Return(atlasv2.NewCurrentUserResponse("sub", "user-id", "user@example.com"), nil).Times(1)
+			opts := &whoOpts{store: mockStore}
+
+			authType, subject, tokenExpiry, err := opts.authTypeAndSubject()
+			require.NoError(t, err)
+			assert.Equal(t, "account", authType)
+			assert.Equal(t, "user@example.com", subject)
+			assert.Equal(t, tt.wantExpiry, tokenExpiry)
+		})
+	}
+}
+
+func Test_authTypeAndSubject_Unauthorized(t *testing.T) {
+	setWhoAmITestProfile(t, config.UserAccount)
+	mockStore := NewMockCurrentUserDescriber(gomock.NewController(t))
+	mockStore.EXPECT().CurrentUser().Return(nil, apiErrorWithStatus(http.StatusUnauthorized)).Times(1)
+	opts := &whoOpts{store: mockStore}
+
+	authType, _, _, err := opts.authTypeAndSubject()
+	require.ErrorIs(t, err, ErrUnauthenticated)
+	assert.Empty(t, authType)
+}
+
+func Test_authTypeAndSubject_OtherError(t *testing.T) {
+	setWhoAmITestProfile(t, config.UserAccountLegacy)
+	mockStore := NewMockCurrentUserDescriber(gomock.NewController(t))
+	tests := []error{errors.New("network down"), apiErrorWithStatus(http.StatusInternalServerError)}
+	for _, want := range tests {
+		mockStore.EXPECT().CurrentUser().Return(nil, want).Times(1)
+		opts := &whoOpts{store: mockStore}
+
+		authType, _, _, err := opts.authTypeAndSubject()
+		assert.Empty(t, authType)
+		require.ErrorIs(t, err, want)
+		assert.NotErrorIs(t, err, ErrUnauthenticated)
+	}
+}
+
+func Test_authTypeAndSubject_NoAuth(t *testing.T) {
+	setWhoAmITestProfile(t, config.NoAuth)
+	opts := &whoOpts{store: NewMockCurrentUserDescriber(gomock.NewController(t))}
+
+	authType, _, _, err := opts.authTypeAndSubject()
+	require.ErrorIs(t, err, ErrUnauthenticated)
+	assert.Empty(t, authType)
 }

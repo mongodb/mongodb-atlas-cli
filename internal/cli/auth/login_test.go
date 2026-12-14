@@ -81,7 +81,7 @@ func Test_loginOpts_SyncWithOAuthAccessProfile(t *testing.T) {
 
 func Test_loginOpts_LoginRun_UserAccountLegacy(t *testing.T) {
 	t.Setenv("MCLI_CLIENT_ID", "")
-	profile := setDefaultProfile(t, "", "")
+	profile := setDefaultProfile(t, "", "", time.Time{})
 	profile.SetOpsManagerURL("https://cloud-dev.mongodb.com/")
 
 	ctrl := gomock.NewController(t)
@@ -1076,7 +1076,8 @@ func Test_loginOpts_LoginPreRun_UserAccountRefresh(t *testing.T) {
 			previous := config.Default()
 			profile := config.NewProfile("test-profile", config.NewInMemoryStore())
 			profile.SetAuthType(config.UserAccount)
-			profile.SetAccessToken(testAccessTokenWithExpiry(time.Now().Add(-time.Hour)))
+			profile.SetAccessToken("access-token")
+			profile.SetTokenExpiry(time.Now().Add(-time.Hour).UTC().Format(time.RFC3339))
 			profile.SetRefreshToken("refresh-token")
 			config.SetDefaultProfile(profile)
 			t.Cleanup(func() { config.SetDefaultProfile(previous) })

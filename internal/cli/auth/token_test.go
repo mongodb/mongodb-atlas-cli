@@ -17,9 +17,7 @@ package auth
 import (
 	"bytes"
 	"context"
-	"encoding/base64"
 	"errors"
-	"strconv"
 	"testing"
 	"time"
 
@@ -83,7 +81,7 @@ func TestTokenBuilder_PreRunE_DefaultConfig(t *testing.T) {
 }
 
 func TestTokenBuilder_RefreshesExpiredTokenBeforePrinting(t *testing.T) {
-	profile := setDefaultProfile(t, testAccessTokenWithExpiry(time.Now().Add(-time.Hour)), "old-refresh-token")
+	profile := setDefaultProfile(t, "access-token", "old-refresh-token", time.Now().Add(-time.Hour))
 	profile.SetAuthType(config.UserAccountLegacy)
 	ctrl := gomock.NewController(t)
 	flow := mocks.NewMockRefresher(ctrl)
@@ -108,10 +106,11 @@ func TestTokenBuilder_RefreshesExpiredTokenBeforePrinting(t *testing.T) {
 }
 
 func TestTokenBuilder_UsesContextProfileAndDoesNotRefreshValidToken(t *testing.T) {
-	setDefaultProfile(t, testAccessTokenWithExpiry(time.Now().Add(-time.Hour)), "default-refresh-token")
-	accessToken := testAccessTokenWithExpiry(time.Now().Add(time.Hour))
+	setDefaultProfile(t, "access-token", "default-refresh-token", time.Now().Add(-time.Hour))
+	accessToken := "context-access-token"
 	profile := config.NewProfile("context-profile", config.NewInMemoryStore())
 	profile.SetAccessToken(accessToken)
+	profile.SetTokenExpiry(time.Now().Add(time.Hour).UTC().Format(time.RFC3339))
 	ctrl := gomock.NewController(t)
 	flow := mocks.NewMockRefresher(ctrl)
 
@@ -129,7 +128,7 @@ func TestTokenBuilder_UsesContextProfileAndDoesNotRefreshValidToken(t *testing.T
 }
 
 func TestTokenBuilder_ExpiredTokenWithoutRefreshTokenDoesNotPrint(t *testing.T) {
-	profile := setDefaultProfile(t, testAccessTokenWithExpiry(time.Now().Add(-time.Hour)), "")
+	profile := setDefaultProfile(t, "access-token", "", time.Now().Add(-time.Hour))
 	ctrl := gomock.NewController(t)
 	flow := mocks.NewMockRefresher(ctrl)
 
@@ -147,7 +146,7 @@ func TestTokenBuilder_ExpiredTokenWithoutRefreshTokenDoesNotPrint(t *testing.T) 
 }
 
 func TestTokenBuilder_RefreshErrorDoesNotPrintExpiredToken(t *testing.T) {
-	profile := setDefaultProfile(t, testAccessTokenWithExpiry(time.Now().Add(-time.Hour)), "refresh-token")
+	profile := setDefaultProfile(t, "access-token", "refresh-token", time.Now().Add(-time.Hour))
 	profile.SetAuthType(config.UserAccountLegacy)
 	ctrl := gomock.NewController(t)
 	flow := mocks.NewMockRefresher(ctrl)
@@ -167,13 +166,16 @@ func TestTokenBuilder_RefreshErrorDoesNotPrintExpiredToken(t *testing.T) {
 	assert.Empty(t, buf.String())
 }
 
-func setDefaultProfile(t *testing.T, accessToken, refreshToken string) *config.Profile {
+func setDefaultProfile(t *testing.T, accessToken, refreshToken string, expiry time.Time) *config.Profile {
 	t.Helper()
 
 	previousProfile := config.Default()
 	profile := config.NewProfile("test-profile", config.NewInMemoryStore())
 	profile.SetAccessToken(accessToken)
 	profile.SetRefreshToken(refreshToken)
+	if !expiry.IsZero() {
+		profile.SetTokenExpiry(expiry.UTC().Format(time.RFC3339))
+	}
 	config.SetDefaultProfile(profile)
 	t.Cleanup(func() {
 		config.SetDefaultProfile(previousProfile)
@@ -188,14 +190,6 @@ func setDefaultProfile(t *testing.T, accessToken, refreshToken string) *config.P
 	return profile
 }
 
-func testAccessTokenWithExpiry(expiry time.Time) string {
-	header := base64.RawURLEncoding.EncodeToString([]byte(`{"alg":"HS256","typ":"JWT"}`))
-	claims := `{"exp":` + strconv.FormatInt(expiry.Unix(), 10) + `}`
-	payload := base64.RawURLEncoding.EncodeToString([]byte(claims))
-	signature := base64.RawURLEncoding.EncodeToString([]byte("signature"))
-	return header + "." + payload + "." + signature
-}
-
 func TestTokenBuilder_UserAccountRefreshesThroughAuthServer(t *testing.T) {
 	tests := []struct {
 		name       string
@@ -206,7 +200,7 @@ func TestTokenBuilder_UserAccountRefreshesThroughAuthServer(t *testing.T) {
 	}
 	for _, tt := range tests {
 		t.Run(tt.name, func(t *testing.T) {
-			profile := setDefaultProfile(t, testAccessTokenWithExpiry(time.Now().Add(-time.Hour)), "refresh-token")
+			profile := setDefaultProfile(t, "access-token", "refresh-token", time.Now().Add(-time.Hour))
 			profile.SetAuthType(config.UserAccount)
 			ctrl := gomock.NewController(t)
 			// The device flow must never receive Authorization Code tokens.
@@ -245,7 +239,7 @@ func TestTokenBuilder_UserAccountRefreshesThroughAuthServer(t *testing.T) {
 }
 
 func TestTokenBuilder_UserAccountLegacyRefreshesThroughDeviceFlow(t *testing.T) {
-	profile := setDefaultProfile(t, testAccessTokenWithExpiry(time.Now().Add(-time.Hour)), "old-refresh-token")
+	profile := setDefaultProfile(t, "access-token", "old-refresh-token", time.Now().Add(-time.Hour))
 	profile.SetAuthType(config.UserAccountLegacy)
 	newExpiry := time.Now().Add(time.Hour).UTC().Truncate(time.Second)
 	ctrl := gomock.NewController(t)
@@ -275,10 +269,8 @@ func TestTokenBuilder_UserAccountLegacyRefreshesThroughDeviceFlow(t *testing.T) 
 }
 
 func TestTokenBuilder_UserAccountLegacyRefreshClearsStaleExpiry(t *testing.T) {
-	profile := setDefaultProfile(t, testAccessTokenWithExpiry(time.Now().Add(time.Hour)), "old-refresh-token")
+	profile := setDefaultProfile(t, "access-token", "old-refresh-token", time.Now().Add(-time.Hour))
 	profile.SetAuthType(config.UserAccountLegacy)
-	// The stored expiry, not the JWT exp, decides that this token needs a refresh.
-	profile.SetTokenExpiry(time.Now().Add(-time.Hour).UTC().Format(time.RFC3339))
 	ctrl := gomock.NewController(t)
 	flow := mocks.NewMockRefresher(ctrl)
 	flow.EXPECT().RefreshToken(gomock.Any(), "old-refresh-token").Return(&atlasauth.Token{
@@ -333,7 +325,7 @@ func TestRefresherOpts_SkipsLegacyRefreshForOtherAuthTypes(t *testing.T) {
 			t.Setenv("MCLI_CLIENT_SECRET", "")
 			t.Setenv("MCLI_PUBLIC_API_KEY", "")
 			t.Setenv("MCLI_PRIVATE_API_KEY", "")
-			profile := setDefaultProfile(t, testAccessTokenWithExpiry(time.Now().Add(-time.Hour)), "stale-refresh-token")
+			profile := setDefaultProfile(t, "access-token", "stale-refresh-token", time.Now().Add(-time.Hour))
 			profile.SetAuthType(tt.authType)
 			if tt.setup != nil {
 				tt.setup(profile)

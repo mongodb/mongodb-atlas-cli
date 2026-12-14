@@ -3598,6 +3598,13 @@ components:
                         - DESCENDING
                     type: string
             type: object
+        ApiSearchAutoScalingRequestView:
+            description: Settings that let Atlas change the Search Node tier on its own. Bounds apply to the whole deployment, and Atlas scales each region and shard independently within them. Omit to preserve existing settings. Set to null to disable autoscaling and remove its settings. New deployments start with autoscaling off unless configured.
+            nullable: true
+            properties:
+                compute:
+                    $ref: '#/components/schemas/ApiSearchComputeAutoScalingView'
+            type: object
         ApiSearchAutoScalingView:
             description: Settings that let Atlas change the Search Node tier on its own. Bounds apply to the whole deployment, and Atlas scales each region and shard independently within them. Omit to keep autoscaling off.
             properties:
@@ -3880,9 +3887,7 @@ components:
         ApiSearchDeploymentRequestView:
             properties:
                 autoScaling:
-                    allOf:
-                        - $ref: '#/components/schemas/ApiSearchAutoScalingView'
-                    description: Settings that let Atlas change the Search Node tier on its own. Bounds apply to the whole deployment, and Atlas scales each region and shard independently within them. Omit to keep autoscaling off.
+                    $ref: '#/components/schemas/ApiSearchAutoScalingRequestView'
                 defaultNodeCount:
                     description: Default number of Search Nodes per region. Applied to a region without an explicit override.
                     example: 2
@@ -49133,7 +49138,7 @@ info:
     termsOfService: https://www.mongodb.com/mongodb-management-service-terms-and-conditions
     title: MongoDB Atlas Administration API
     version: "2.0"
-    x-xgen-sha: 1f3657bad0d16f18a89f5e82634c8cb66200c0b0
+    x-xgen-sha: 023aed379a03ae2b0a8bab8f8c2074cea3c9ee89
 openapi: 3.0.1
 paths:
     /api/atlas/v2:
@@ -50042,7 +50047,7 @@ paths:
             x-xgen-operation-id-override: getIdentityProvider
         patch:
             description: |-
-                Updates one identity provider in the specified federation. To use this resource, the requesting Service Account or API Key must have the Organization Owner role in one of the connected organizations.
+                Updates one identity provider in the specified federation. The requesting Service Account or API Key must have the Organization Owner role in every organization connected to the identity provider. If the identity provider has no connected organizations, the caller must have this role in at least one organization connected to the federation.
 
                 **Note**: Changing authorization types and/or updating authorization claims can prevent current users and/or groups from accessing the database.
 
@@ -50109,7 +50114,10 @@ paths:
             x-xgen-operation-id-override: updateIdentityProvider
     /api/atlas/v2/federationSettings/{federationSettingsId}/identityProviders/{identityProviderId}/jwks:
         delete:
-            description: "Revokes the JWKS tokens from the requested OIDC identity provider. To use this resource, the requesting Service Account or API Key must have the Organization Owner role in one of the connected organizations. \n\n**Note**: Revoking your JWKS tokens immediately refreshes your IdP public keys from all your Atlas clusters, invalidating previously signed access tokens and logging out all users. You may need to restart your MongoDB clients. All organizations connected to the identity provider will be affected."
+            description: |-
+                Revokes the JWKS tokens from the requested OIDC identity provider. To use this resource, the requesting Service Account or API Key must have the Organization Owner role in every organization connected to the identity provider. If the identity provider has no connected organizations, the caller must have this role in at least one organization connected to the federation.
+
+                **Note**: Revoking your JWKS tokens immediately refreshes your IdP public keys from all your Atlas clusters, invalidating previously signed access tokens and logging out all users. You may need to restart your MongoDB clients. All organizations connected to the identity provider will be affected.
             externalDocs:
                 description: Configure OIDC Authorization
                 url: https://www.mongodb.com/docs/atlas/security-oidc/#revoke-jwks
@@ -75609,6 +75617,12 @@ paths:
                             schema:
                                 $ref: '#/components/schemas/AtlasOrganization'
                             x-xgen-version: "2023-01-01"
+                        application/vnd.atlas.preview+json:
+                            schema:
+                                $ref: '#/components/schemas/AtlasOrganization'
+                            x-xgen-preview:
+                                name: deleted-organization-lookup
+                            x-xgen-version: preview
                     description: OK
                     headers:
                         RateLimit-Limit:

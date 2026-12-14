@@ -746,7 +746,7 @@ func (opts *LoginOpts) legacyDeviceCodeFlow(ctx context.Context) error {
 
 		opts.AccessToken = accessToken.AccessToken
 		opts.RefreshToken = accessToken.RefreshToken
-		return nil
+		return transport.SaveUserAccountLegacyToken(opts.config, accessToken)
 	}
 }
 

@@ -205,3 +205,7 @@ tool (
 )
 
 replace go.mongodb.org/atlas-sdk/v20250312029 => ../atlas-sdk-go-CLOUDP-477672
+
+replace github.com/mongodb/atlas-cli-core => ../atlas-cli-core
+
+replace go.mongodb.org/atlas => ../go-client-mongodb-atlas

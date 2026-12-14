@@ -77,12 +77,7 @@ func (opts *whoOpts) authTypeAndSubject() (string, string, string, error) {
 			}
 			return "", "", "", err
 		}
-		// token_expiry is only written by the Authorization Code flow; a legacy profile may hold a stale one.
-		var tokenExpiry string
-		if config.AuthType() == config.UserAccount {
-			tokenExpiry = config.TokenExpiry()
-		}
-		return "account", user.GetUsername(), tokenExpiry, nil
+		return "account", user.GetUsername(), config.TokenExpiry(), nil
 	case config.NoAuth:
 		return "", "", "", ErrUnauthenticated
 	}

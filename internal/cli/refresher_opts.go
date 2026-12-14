@@ -110,9 +110,7 @@ func (opts *RefresherOpts) refreshProfileAccessToken(ctx context.Context, profil
 	if err != nil {
 		return err
 	}
-	profile.SetAccessToken(t.AccessToken)
-	profile.SetRefreshToken(t.RefreshToken)
-	if err := profile.Save(); err != nil {
+	if err := transport.SaveUserAccountLegacyToken(profile, t); err != nil {
 		return err
 	}
 	TokenRefreshed = true

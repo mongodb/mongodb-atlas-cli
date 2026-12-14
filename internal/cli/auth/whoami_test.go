@@ -94,16 +94,9 @@ func Test_authTypeAndSubject_ServiceAccount(t *testing.T) {
 
 func Test_authTypeAndSubject_UserAccounts(t *testing.T) {
 	const expiry = "2026-10-28T12:00:00Z"
-	tests := []struct {
-		authType   config.AuthMechanism
-		wantExpiry string
-	}{
-		{authType: config.UserAccount, wantExpiry: expiry},
-		{authType: config.UserAccountLegacy, wantExpiry: ""},
-	}
-	for _, tt := range tests {
-		t.Run(string(tt.authType), func(t *testing.T) {
-			profile := setWhoAmITestProfile(t, tt.authType)
+	for _, authType := range []config.AuthMechanism{config.UserAccount, config.UserAccountLegacy} {
+		t.Run(string(authType), func(t *testing.T) {
+			profile := setWhoAmITestProfile(t, authType)
 			profile.SetTokenExpiry(expiry)
 			mockStore := NewMockCurrentUserDescriber(gomock.NewController(t))
 			mockStore.EXPECT().CurrentUser().
@@ -114,7 +107,7 @@ func Test_authTypeAndSubject_UserAccounts(t *testing.T) {
 			require.NoError(t, err)
 			assert.Equal(t, "account", authType)
 			assert.Equal(t, "user@example.com", subject)
-			assert.Equal(t, tt.wantExpiry, tokenExpiry)
+			assert.Equal(t, expiry, tokenExpiry)
 		})
 	}
 }

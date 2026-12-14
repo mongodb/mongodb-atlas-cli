@@ -247,11 +247,13 @@ func TestTokenBuilder_UserAccountRefreshesThroughAuthServer(t *testing.T) {
 func TestTokenBuilder_UserAccountLegacyRefreshesThroughDeviceFlow(t *testing.T) {
 	profile := setDefaultProfile(t, testAccessTokenWithExpiry(time.Now().Add(-time.Hour)), "old-refresh-token")
 	profile.SetAuthType(config.UserAccountLegacy)
+	newExpiry := time.Now().Add(time.Hour).UTC().Truncate(time.Second)
 	ctrl := gomock.NewController(t)
 	flow := mocks.NewMockRefresher(ctrl)
 	flow.EXPECT().RefreshToken(gomock.Any(), "old-refresh-token").Return(&atlasauth.Token{
 		AccessToken:  "new-access-token",
 		RefreshToken: "new-refresh-token",
+		Expiry:       newExpiry,
 	}, nil, nil)
 
 	refresher := &cli.RefresherOpts{}
@@ -269,6 +271,33 @@ func TestTokenBuilder_UserAccountLegacyRefreshesThroughDeviceFlow(t *testing.T) 
 
 	require.NoError(t, cmd.Execute())
 	assert.Equal(t, "new-access-token\n", buf.String())
+	assert.Equal(t, newExpiry.Format(time.RFC3339), profile.TokenExpiry())
+}
+
+func TestTokenBuilder_UserAccountLegacyRefreshClearsStaleExpiry(t *testing.T) {
+	profile := setDefaultProfile(t, testAccessTokenWithExpiry(time.Now().Add(time.Hour)), "old-refresh-token")
+	profile.SetAuthType(config.UserAccountLegacy)
+	// The stored expiry, not the JWT exp, decides that this token needs a refresh.
+	profile.SetTokenExpiry(time.Now().Add(-time.Hour).UTC().Format(time.RFC3339))
+	ctrl := gomock.NewController(t)
+	flow := mocks.NewMockRefresher(ctrl)
+	flow.EXPECT().RefreshToken(gomock.Any(), "old-refresh-token").Return(&atlasauth.Token{
+		AccessToken:  "new-access-token",
+		RefreshToken: "new-refresh-token",
+	}, nil, nil)
+
+	refresher := &cli.RefresherOpts{}
+	refresher.WithFlow(flow)
+	cmd := newTokenBuilder(refresher)
+	cmd.SetContext(config.WithProfile(t.Context(), profile))
+	cmd.SilenceErrors = true
+	cmd.SilenceUsage = true
+	buf := new(bytes.Buffer)
+	cmd.SetOut(buf)
+
+	require.NoError(t, cmd.Execute())
+	assert.Equal(t, "new-access-token\n", buf.String())
+	assert.Empty(t, profile.TokenExpiry())
 }
 
 func TestRefresherOpts_SkipsLegacyRefreshForOtherAuthTypes(t *testing.T) {

@@ -8666,7 +8666,7 @@ var metadata = metadatatypes.Metadata{
 			},
 		},
 		Examples: map[string][]metadatatypes.Example{
-			`2023-01-01`: {{
+			`preview`: {{
 				Source: `-`,
 
 				Flags: map[string]string{

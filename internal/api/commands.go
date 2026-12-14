@@ -16774,7 +16774,7 @@ For more information and examples, see: https://www.mongodb.com/docs/atlas/cli/c
 				OperationID:      `revokeFederationSettingIdentityProviderJwks`,
 				ShortOperationID: `revokeIdentityProviderJwks`,
 				Aliases:          nil,
-				Description: `Revokes the JWKS tokens from the requested OIDC identity provider. To use this resource, the requesting Service Account or API Key must have the Organization Owner role in one of the connected organizations.
+				Description: `Revokes the JWKS tokens from the requested OIDC identity provider. To use this resource, the requesting Service Account or API Key must have the Organization Owner role in every organization connected to the identity provider. If the identity provider has no connected organizations, the caller must have this role in at least one organization connected to the federation.
 
 
 Note: Revoking your JWKS tokens immediately refreshes your IdP public keys from all your Atlas clusters, invalidating previously signed access tokens and logging out all users. You may need to restart your MongoDB clients. All organizations connected to the identity provider will be affected.
@@ -16970,7 +16970,7 @@ For more information and examples, see: https://www.mongodb.com/docs/atlas/cli/c
 				OperationID:      `updateFederationSettingIdentityProvider`,
 				ShortOperationID: `updateIdentityProvider`,
 				Aliases:          nil,
-				Description: `Updates one identity provider in the specified federation. To use this resource, the requesting Service Account or API Key must have the Organization Owner role in one of the connected organizations.
+				Description: `Updates one identity provider in the specified federation. The requesting Service Account or API Key must have the Organization Owner role in every organization connected to the identity provider. If the identity provider has no connected organizations, the caller must have this role in at least one organization connected to the federation.
 
 
 Note: Changing authorization types and/or updating authorization claims can prevent current users and/or groups from accessing the database.
@@ -26606,6 +26606,13 @@ For more information and examples, see: https://www.mongodb.com/docs/atlas/cli/c
 				Versions: []shared_api.CommandVersion{
 					{
 						Version:            shared_api.NewStableVersion(2023, 1, 1),
+						RequestContentType: ``,
+						ResponseContentTypes: []string{
+							`json`,
+						},
+					},
+					{
+						Version:            shared_api.NewPreviewVersion(),
 						RequestContentType: ``,
 						ResponseContentTypes: []string{
 							`json`,

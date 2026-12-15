@@ -33,7 +33,7 @@ require (
 	github.com/creack/pty v1.1.24
 	github.com/denisbrodbeck/machineid v1.0.1
 	github.com/evergreen-ci/shrub v0.0.0-20250506131348-39cf0eb2b3dc
-	github.com/getkin/kin-openapi v0.153.0
+	github.com/getkin/kin-openapi v0.154.0
 	github.com/go-test/deep v1.1.2
 	github.com/golang-jwt/jwt/v5 v5.4.0
 	github.com/google/go-github/v61 v61.0.0

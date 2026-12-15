@@ -315,7 +315,7 @@ jobs:
       - name: Move release ticket to In Progress
         # Skip when the ticket is already In Progress, so a re-run is a no-op.
         if: steps.release-status.outputs.status != 'In Progress'
-        uses: mongodb/apix-action/transition-jira@ffeae557463e40aeba423c47b790a1926a455cc4
+        uses: mongodb/apix-action/transition-jira@e3ecb862b00ff722ab595d0a0d4fbcac3eea0739
         with:
           token: ${{ steps.load-secrets.outputs.JIRA_API_TOKEN }}
           issue-key: ${{ steps.release-ticket.outputs.key }}

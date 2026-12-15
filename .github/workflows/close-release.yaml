@@ -102,7 +102,7 @@ jobs:
 
       - name: Resolve the release ticket
         if: steps.find-release.outputs.found == 'true' && steps.release-status.outputs.status != 'Resolved' && steps.release-status.outputs.status != 'Closed'
-        uses: mongodb/apix-action/transition-jira@ffeae557463e40aeba423c47b790a1926a455cc4
+        uses: mongodb/apix-action/transition-jira@e3ecb862b00ff722ab595d0a0d4fbcac3eea0739
         with:
           token: ${{ steps.load-secrets.outputs.JIRA_API_TOKEN }}
           issue-key: ${{ steps.find-release.outputs.issue-key }}

@@ -15,20 +15,44 @@
 package compass
 
 import (
+	"fmt"
 	"os"
-	"path/filepath"
 	"strings"
 	"testing"
 
 	"github.com/stretchr/testify/require"
 )
 
-// fakeCompass writes a stand-in Compass binary that records its arguments, one per line.
+// fakeCompassEnv and fakeCompassArgsFileEnv make the test binary re-exec itself
+// as a stand-in Compass.
+const (
+	fakeCompassEnv         = "ATLAS_CLI_TEST_FAKE_COMPASS"           //nolint:gosec // env var name, not a credential
+	fakeCompassArgsFileEnv = "ATLAS_CLI_TEST_FAKE_COMPASS_ARGS_FILE" //nolint:gosec // env var name, not a credential
+)
+
+func TestMain(m *testing.M) {
+	if os.Getenv(fakeCompassEnv) == "1" {
+		f, err := os.OpenFile(os.Getenv(fakeCompassArgsFileEnv), os.O_APPEND|os.O_CREATE|os.O_WRONLY, 0o600) //nolint:gosec // test-controlled path from t.TempDir()
+		if err != nil {
+			os.Exit(1)
+		}
+		for _, a := range os.Args[1:] {
+			fmt.Fprintln(f, a)
+		}
+		f.Close()
+		os.Exit(0)
+	}
+	os.Exit(m.Run())
+}
+
+// fakeCompass returns the path to a stand-in Compass binary (the test binary itself,
+// re-exec'd) that records its arguments, one per line, to argsFile.
 func fakeCompass(t *testing.T, argsFile string) string {
 	t.Helper()
-	bin := filepath.Join(t.TempDir(), "compass")
-	script := "#!/bin/sh\nfor a in \"$@\"; do printf '%s\\n' \"$a\" >> '" + argsFile + "'; done\n"
-	require.NoError(t, os.WriteFile(bin, []byte(script), 0o700)) //nolint:gosec // test helper must be executable
+	bin, err := os.Executable()
+	require.NoError(t, err)
+	t.Setenv(fakeCompassEnv, "1")
+	t.Setenv(fakeCompassArgsFileEnv, argsFile)
 	return bin
 }
 
@@ -45,8 +69,8 @@ func TestCompassCmd_DoesNotExecuteShellMetacharacters(t *testing.T) {
 	for _, p := range payloads {
 		t.Run(p, func(t *testing.T) {
 			dir := t.TempDir()
-			marker := filepath.Join(dir, "pwned")
-			argsFile := filepath.Join(dir, "args")
+			marker := dir + string(os.PathSeparator) + "pwned"
+			argsFile := dir + string(os.PathSeparator) + "args"
 			uri := strings.ReplaceAll(p, "%s", marker)
 
 			cmd := compassCmd(fakeCompass(t, argsFile), "user", "p@ss $word", uri)
@@ -62,7 +86,7 @@ func TestCompassCmd_DoesNotExecuteShellMetacharacters(t *testing.T) {
 }
 
 func TestCompassCmd_NoCredentials(t *testing.T) {
-	argsFile := filepath.Join(t.TempDir(), "args")
+	argsFile := t.TempDir() + string(os.PathSeparator) + "args"
 	cmd := compassCmd(fakeCompass(t, argsFile), "", "", "mongodb://localhost:27017")
 	require.NoError(t, cmd.Run())
 

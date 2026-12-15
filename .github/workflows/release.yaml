@@ -138,7 +138,7 @@ jobs:
           } >> "$GITHUB_OUTPUT"
       - name: Set Apix Bot token
         id: app-token
-        uses: mongodb/apix-action/token@ca63bdc0f33a15da45755eb6a54c072ba65d3923
+        uses: mongodb/apix-action/token@ca63bdc0f33a15da45755eb6a54c072ba65d3923 # v19
         with:
           app-id: ${{ steps.load-secrets.outputs.APP_ID }}
           private-key: ${{ steps.decode-app-secret.outputs.APP_PEM }}
@@ -174,7 +174,7 @@ jobs:
 
       - name: Find the rolling next fix version
         id: find-next-version
-        uses: mongodb/apix-action/get-jira-version@e3ecb862b00ff722ab595d0a0d4fbcac3eea0739
+        uses: mongodb/apix-action/get-jira-version@ca63bdc0f33a15da45755eb6a54c072ba65d3923 # v19
         with:
           token: ${{ steps.load-secrets.outputs.JIRA_API_TOKEN }}
           project-key: CLOUDP
@@ -183,7 +183,7 @@ jobs:
       - name: Create the rolling next fix version
         id: create-next-version
         if: steps.find-next-version.outputs.found != 'true'
-        uses: mongodb/apix-action/create-jira-version@635b0b6b26553163d8de7d0c97e1279937e60b13
+        uses: mongodb/apix-action/create-jira-version@ca63bdc0f33a15da45755eb6a54c072ba65d3923 # v19
         with:
           token: ${{ steps.load-secrets.outputs.JIRA_API_TOKEN }}
           project-key: CLOUDP
@@ -205,7 +205,7 @@ jobs:
 
       - name: Find the release fix version
         id: find-release-version
-        uses: mongodb/apix-action/get-jira-version@e3ecb862b00ff722ab595d0a0d4fbcac3eea0739
+        uses: mongodb/apix-action/get-jira-version@ca63bdc0f33a15da45755eb6a54c072ba65d3923 # v19
         with:
           token: ${{ steps.load-secrets.outputs.JIRA_API_TOKEN }}
           project-key: CLOUDP
@@ -222,7 +222,7 @@ jobs:
       # after a partial failure does not rename the rolling version twice.
       - name: Rename the rolling next fix version to the release fix version
         if: steps.find-release-version.outputs.found != 'true'
-        uses: mongodb/apix-action/update-jira-version@e3ecb862b00ff722ab595d0a0d4fbcac3eea0739
+        uses: mongodb/apix-action/update-jira-version@ca63bdc0f33a15da45755eb6a54c072ba65d3923 # v19
         with:
           token: ${{ steps.load-secrets.outputs.JIRA_API_TOKEN }}
           version-id: ${{ steps.next-version.outputs.id }}
@@ -232,7 +232,7 @@ jobs:
       # already there) so the next release has somewhere to go.
       - name: Find the rolling next fix version after the rename
         id: find-next-version-after
-        uses: mongodb/apix-action/get-jira-version@e3ecb862b00ff722ab595d0a0d4fbcac3eea0739
+        uses: mongodb/apix-action/get-jira-version@ca63bdc0f33a15da45755eb6a54c072ba65d3923 # v19
         with:
           token: ${{ steps.load-secrets.outputs.JIRA_API_TOKEN }}
           project-key: CLOUDP
@@ -240,7 +240,7 @@ jobs:
 
       - name: Create a new rolling next fix version
         if: steps.find-next-version-after.outputs.found != 'true'
-        uses: mongodb/apix-action/create-jira-version@635b0b6b26553163d8de7d0c97e1279937e60b13
+        uses: mongodb/apix-action/create-jira-version@ca63bdc0f33a15da45755eb6a54c072ba65d3923 # v19
         with:
           token: ${{ steps.load-secrets.outputs.JIRA_API_TOKEN }}
           project-key: CLOUDP
@@ -250,7 +250,7 @@ jobs:
 
       - name: Find existing release ticket
         id: find-release
-        uses: mongodb/apix-action/find-jira@ca63bdc0f33a15da45755eb6a54c072ba65d3923
+        uses: mongodb/apix-action/find-jira@ca63bdc0f33a15da45755eb6a54c072ba65d3923 # v19
         with:
           token: ${{ steps.load-secrets.outputs.JIRA_API_TOKEN }}
           jql: 'project = CLOUDP AND issuetype = Story AND summary ~ "AtlasCLI ${{ inputs.version }} Release" AND component = "AtlasCLI" AND "Assigned Teams" = "APIx DevTools"'
@@ -259,7 +259,7 @@ jobs:
       - name: Create release ticket
         id: create-release
         if: steps.find-release.outputs.found != 'true'
-        uses: mongodb/apix-action/create-jira@ca63bdc0f33a15da45755eb6a54c072ba65d3923
+        uses: mongodb/apix-action/create-jira@ca63bdc0f33a15da45755eb6a54c072ba65d3923 # v19
         with:
           token: ${{ steps.load-secrets.outputs.JIRA_API_TOKEN }}
           project-key: CLOUDP
@@ -315,7 +315,7 @@ jobs:
       - name: Move release ticket to In Progress
         # Skip when the ticket is already In Progress, so a re-run is a no-op.
         if: steps.release-status.outputs.status != 'In Progress'
-        uses: mongodb/apix-action/transition-jira@ffeae557463e40aeba423c47b790a1926a455cc4
+        uses: mongodb/apix-action/transition-jira@ca63bdc0f33a15da45755eb6a54c072ba65d3923 # v19
         with:
           token: ${{ steps.load-secrets.outputs.JIRA_API_TOKEN }}
           issue-key: ${{ steps.release-ticket.outputs.key }}
@@ -333,7 +333,7 @@ jobs:
 
       - name: Find still-open tickets on the release fix version
         id: to-move
-        uses: mongodb/apix-action/find-jira@ca63bdc0f33a15da45755eb6a54c072ba65d3923
+        uses: mongodb/apix-action/find-jira@ca63bdc0f33a15da45755eb6a54c072ba65d3923 # v19
         with:
           token: ${{ steps.load-secrets.outputs.JIRA_API_TOKEN }}
           # Key off status, not resolution: a reopened ticket keeps its last
@@ -357,7 +357,7 @@ jobs:
 
       - name: Move still-open tickets back to the rolling next fix version
         if: steps.to-move.outputs.found == 'true'
-        uses: mongodb/apix-action/update-jira@e3ecb862b00ff722ab595d0a0d4fbcac3eea0739
+        uses: mongodb/apix-action/update-jira@ca63bdc0f33a15da45755eb6a54c072ba65d3923 # v19
         with:
           token: ${{ steps.load-secrets.outputs.JIRA_API_TOKEN }}
           issue-keys: ${{ steps.to-move-keys.outputs.keys }}
@@ -365,7 +365,7 @@ jobs:
 
       - name: Find shipped tickets still on the rolling next fix version
         id: to-move-shipped
-        uses: mongodb/apix-action/find-jira@ca63bdc0f33a15da45755eb6a54c072ba65d3923
+        uses: mongodb/apix-action/find-jira@ca63bdc0f33a15da45755eb6a54c072ba65d3923 # v19
         with:
           token: ${{ steps.load-secrets.outputs.JIRA_API_TOKEN }}
           jql: 'project = CLOUDP AND fixVersion = "${{ steps.meta.outputs.next-fix-version }}" AND status IN (Resolved, Closed)'
@@ -386,7 +386,7 @@ jobs:
 
       - name: Move shipped tickets to the release fix version
         if: steps.to-move-shipped.outputs.found == 'true'
-        uses: mongodb/apix-action/update-jira@e3ecb862b00ff722ab595d0a0d4fbcac3eea0739
+        uses: mongodb/apix-action/update-jira@ca63bdc0f33a15da45755eb6a54c072ba65d3923 # v19
         with:
           token: ${{ steps.load-secrets.outputs.JIRA_API_TOKEN }}
           issue-keys: ${{ steps.to-move-shipped-keys.outputs.keys }}
@@ -396,7 +396,7 @@ jobs:
 
       - name: Extract release notes
         id: notes
-        uses: mongodb/apix-action/find-jira@ca63bdc0f33a15da45755eb6a54c072ba65d3923
+        uses: mongodb/apix-action/find-jira@ca63bdc0f33a15da45755eb6a54c072ba65d3923 # v19
         with:
           token: ${{ steps.load-secrets.outputs.JIRA_API_TOKEN }}
           # JQL has no `!=` for summary; exclude the release ticket by key instead.
@@ -478,7 +478,7 @@ jobs:
 
       - name: Find existing release notes ticket
         id: find-notes
-        uses: mongodb/apix-action/find-jira@ca63bdc0f33a15da45755eb6a54c072ba65d3923
+        uses: mongodb/apix-action/find-jira@ca63bdc0f33a15da45755eb6a54c072ba65d3923 # v19
         with:
           token: ${{ steps.load-secrets.outputs.JIRA_API_TOKEN }}
           jql: 'project = DOCSP AND issuetype = Task AND summary ~ "AtlasCLI ${{ inputs.version }} Release Notes"'
@@ -486,7 +486,7 @@ jobs:
       - name: Create release notes ticket
         id: create-notes
         if: steps.find-notes.outputs.found != 'true'
-        uses: mongodb/apix-action/create-jira@ca63bdc0f33a15da45755eb6a54c072ba65d3923
+        uses: mongodb/apix-action/create-jira@ca63bdc0f33a15da45755eb6a54c072ba65d3923 # v19
         with:
           token: ${{ steps.load-secrets.outputs.JIRA_API_TOKEN }}
           project-key: DOCSP
@@ -512,7 +512,7 @@ jobs:
         # Only when the notes ticket was just created, so a re-run does not add a
         # duplicate link.
         if: steps.create-notes.outcome == 'success'
-        uses: mongodb/apix-action/link-jira@e3ecb862b00ff722ab595d0a0d4fbcac3eea0739
+        uses: mongodb/apix-action/link-jira@ca63bdc0f33a15da45755eb6a54c072ba65d3923 # v19
         with:
           token: ${{ steps.load-secrets.outputs.JIRA_API_TOKEN }}
           inward-issue: ${{ steps.release-ticket.outputs.key }}

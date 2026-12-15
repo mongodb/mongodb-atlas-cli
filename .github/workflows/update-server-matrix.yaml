@@ -89,7 +89,7 @@ jobs:
       - name: Find JIRA ticket
         id: find
         if: env.OPEN_PR == 'true'
-        uses: mongodb/apix-action/find-jira@ca63bdc0f33a15da45755eb6a54c072ba65d3923
+        uses: mongodb/apix-action/find-jira@ca63bdc0f33a15da45755eb6a54c072ba65d3923 # v19
         with:
           token: ${{ secrets.JIRA_API_TOKEN }}
           jql: project = CLOUDP AND status NOT IN (Closed, Resolved) AND summary ~ "Update Server Matrix" AND summary !~ "Workflow Failed"
@@ -98,7 +98,7 @@ jobs:
         run: |
           echo "JIRA_KEY=${{steps.find.outputs.issue-key}}" >> "$GITHUB_ENV"
       - name: Create JIRA ticket
-        uses: mongodb/apix-action/create-jira@ca63bdc0f33a15da45755eb6a54c072ba65d3923
+        uses: mongodb/apix-action/create-jira@ca63bdc0f33a15da45755eb6a54c072ba65d3923 # v19
         id: create
         if: env.OPEN_PR == 'true' && steps.find.outputs.found == 'false'
         with:
@@ -134,7 +134,7 @@ jobs:
       - name: set Apix Bot token
         if: env.OPEN_PR == 'true'
         id: app-token
-        uses: mongodb/apix-action/token@ca63bdc0f33a15da45755eb6a54c072ba65d3923
+        uses: mongodb/apix-action/token@ca63bdc0f33a15da45755eb6a54c072ba65d3923 # v19
         with:
           app-id: ${{ secrets.APIXBOT_APP_ID }}
           private-key: ${{ secrets.APIXBOT_APP_PEM }}
@@ -182,12 +182,12 @@ jobs:
       - name: Find JIRA ticket (on failure)
         id: find-failure
         if: failure() && env.DRY_RUN != 'true'
-        uses: mongodb/apix-action/find-jira@ca63bdc0f33a15da45755eb6a54c072ba65d3923
+        uses: mongodb/apix-action/find-jira@ca63bdc0f33a15da45755eb6a54c072ba65d3923 # v19
         with:
           token: ${{ secrets.JIRA_API_TOKEN }}
           jql: project = CLOUDP AND status NOT IN (Closed, Resolved) AND summary ~ "Update Server Matrix - Workflow Failed"
       - name: Create JIRA ticket (on failure)
-        uses: mongodb/apix-action/create-jira@ca63bdc0f33a15da45755eb6a54c072ba65d3923
+        uses: mongodb/apix-action/create-jira@ca63bdc0f33a15da45755eb6a54c072ba65d3923 # v19
         if: failure() && env.DRY_RUN != 'true' && steps.find-failure.outputs.found == 'false'
         with:
           token: ${{ secrets.JIRA_API_TOKEN }}

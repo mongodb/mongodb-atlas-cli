@@ -36,6 +36,13 @@ func (s *Store) UserByName(username string) (*atlasv2.CloudAppUser, error) {
 	return result, err
 }
 
+// CurrentUser returns the user the request is authenticated as.
+// API keys and service accounts are not users, so Atlas answers 404 for them.
+func (s *Store) CurrentUser() (*atlasv2.CurrentUserResponse, error) {
+	result, _, err := s.clientv2.MongoDBCloudUsersAPI.GetCurrentUser(s.ctx).Execute()
+	return result, err
+}
+
 // OrganizationUsers encapsulates the logic to manage different cloud providers.
 func (s *Store) OrganizationUsers(organizationID string, opts *ListOptions) (*atlasv2.PaginatedOrgUser, error) {
 	res := s.clientv2.MongoDBCloudUsersAPI.ListOrgUsers(s.ctx, organizationID)

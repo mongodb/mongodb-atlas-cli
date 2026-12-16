@@ -67,7 +67,6 @@ type SetSaver interface {
 type LoginConfig interface {
 	SetSaver
 	transport.ProfileProvider
-	AccessTokenSubject() (string, error)
 	OrgID() string
 	ProjectID() string
 }
@@ -310,19 +309,19 @@ func (opts *LoginOpts) setUserAccountCredentials(ctx context.Context) error {
 	if err := opts.SyncWithOAuthAccessProfile(opts.config)(); err != nil {
 		return err
 	}
-	s, err := opts.config.AccessTokenSubject()
-	if err != nil {
-		return err
-	}
 
 	if err := opts.checkProfile(ctx); err != nil {
+		return err
+	}
+	user, err := opts.Store.CurrentUser()
+	if err != nil {
 		return err
 	}
 
 	if err := opts.config.Save(); err != nil {
 		return err
 	}
-	_, _ = fmt.Fprintf(opts.OutWriter, "Successfully logged in as %s.\n", s)
+	_, _ = fmt.Fprintf(opts.OutWriter, "Successfully logged in as %s.\n", user.GetUsername())
 
 	return nil
 }
@@ -747,7 +746,7 @@ func (opts *LoginOpts) legacyDeviceCodeFlow(ctx context.Context) error {
 
 		opts.AccessToken = accessToken.AccessToken
 		opts.RefreshToken = accessToken.RefreshToken
-		return nil
+		return transport.SaveUserAccountLegacyToken(opts.config, accessToken)
 	}
 }
 

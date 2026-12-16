@@ -81,7 +81,7 @@ func Test_loginOpts_SyncWithOAuthAccessProfile(t *testing.T) {
 
 func Test_loginOpts_LoginRun_UserAccountLegacy(t *testing.T) {
 	t.Setenv("MCLI_CLIENT_ID", "")
-	profile := setDefaultProfile(t, "", "")
+	profile := setDefaultProfile(t, "", "", time.Time{})
 	profile.SetOpsManagerURL("https://cloud-dev.mongodb.com/")
 
 	ctrl := gomock.NewController(t)
@@ -125,6 +125,7 @@ func Test_loginOpts_LoginRun_UserAccountLegacy(t *testing.T) {
 		Return(expectedCode, nil, nil).
 		Times(1)
 
+	tokenExpiry := time.Now().Add(time.Hour).UTC()
 	expectedToken := &auth.Token{
 		AccessToken:  "asdf",
 		RefreshToken: "querty",
@@ -132,6 +133,7 @@ func Test_loginOpts_LoginRun_UserAccountLegacy(t *testing.T) {
 		IDToken:      "1",
 		TokenType:    "Bearer",
 		ExpiresIn:    3600,
+		Expiry:       tokenExpiry,
 	}
 	mockFlow.
 		EXPECT().
@@ -141,14 +143,15 @@ func Test_loginOpts_LoginRun_UserAccountLegacy(t *testing.T) {
 
 	mockConfig.EXPECT().SetAuthType(config.UserAccountLegacy).Times(1)
 	mockConfig.EXPECT().SetService("cloud").Times(1)
-	mockConfig.EXPECT().SetAccessToken("asdf").Times(1)
-	mockConfig.EXPECT().SetRefreshToken("querty").Times(1)
+	mockConfig.EXPECT().SetAccessToken("asdf").AnyTimes()
+	mockConfig.EXPECT().SetRefreshToken("querty").AnyTimes()
+	mockConfig.EXPECT().SetTokenExpiry(tokenExpiry.Format(time.RFC3339)).Times(1)
 	mockConfig.EXPECT().SetClientID(gomock.Any()).Times(0)
 	mockConfig.EXPECT().SetOpsManagerURL(gomock.Any()).Times(0)
 	mockConfig.EXPECT().OrgID().Return("").AnyTimes()
 	mockConfig.EXPECT().ProjectID().Return("").AnyTimes()
-	mockConfig.EXPECT().AccessTokenSubject().Return("test@10gen.com", nil).Times(1)
-	mockConfig.EXPECT().Save().Return(nil).Times(1)
+	mockStore.EXPECT().CurrentUser().Return(admin.NewCurrentUserResponse("sub", "user-id", "test@10gen.com"), nil).Times(1)
+	mockConfig.EXPECT().Save().Return(nil).Times(2)
 
 	opts.SkipConfig = true
 
@@ -246,7 +249,7 @@ func Test_loginOpts_LoginRun_UserAccount(t *testing.T) {
 	mockConfig.EXPECT().SetOpsManagerURL(gomock.Any()).Times(0)
 	mockConfig.EXPECT().OrgID().Return("").AnyTimes()
 	mockConfig.EXPECT().ProjectID().Return("").AnyTimes()
-	mockConfig.EXPECT().AccessTokenSubject().Return("test@10gen.com", nil).Times(1)
+	mockStore.EXPECT().CurrentUser().Return(admin.NewCurrentUserResponse("sub", "user-id", "test@10gen.com"), nil).Times(1)
 	mockConfig.EXPECT().Save().Return(nil).Times(2)
 
 	opts.SkipConfig = true
@@ -1073,7 +1076,8 @@ func Test_loginOpts_LoginPreRun_UserAccountRefresh(t *testing.T) {
 			previous := config.Default()
 			profile := config.NewProfile("test-profile", config.NewInMemoryStore())
 			profile.SetAuthType(config.UserAccount)
-			profile.SetAccessToken(testAccessTokenWithExpiry(time.Now().Add(-time.Hour)))
+			profile.SetAccessToken("access-token")
+			profile.SetTokenExpiry(time.Now().Add(-time.Hour).UTC().Format(time.RFC3339))
 			profile.SetRefreshToken("refresh-token")
 			config.SetDefaultProfile(profile)
 			t.Cleanup(func() { config.SetDefaultProfile(previous) })

@@ -41,6 +41,21 @@ func (m *MockProjectOrgsLister) EXPECT() *MockProjectOrgsListerMockRecorder {
 	return m.recorder
 }
 
+// CurrentUser mocks base method.
+func (m *MockProjectOrgsLister) CurrentUser() (*admin.CurrentUserResponse, error) {
+	m.ctrl.T.Helper()
+	ret := m.ctrl.Call(m, "CurrentUser")
+	ret0, _ := ret[0].(*admin.CurrentUserResponse)
+	ret1, _ := ret[1].(error)
+	return ret0, ret1
+}
+
+// CurrentUser indicates an expected call of CurrentUser.
+func (mr *MockProjectOrgsListerMockRecorder) CurrentUser() *gomock.Call {
+	mr.mock.ctrl.T.Helper()
+	return mr.mock.ctrl.RecordCallWithMethodType(mr.mock, "CurrentUser", reflect.TypeOf((*MockProjectOrgsLister)(nil).CurrentUser))
+}
+
 // GetOrgProjects mocks base method.
 func (m *MockProjectOrgsLister) GetOrgProjects(arg0 string, arg1 *store.ListOptions) (*admin.PaginatedAtlasGroup, error) {
 	m.ctrl.T.Helper()

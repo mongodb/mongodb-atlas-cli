@@ -101,7 +101,7 @@ func Test_registerOpts_Run(t *testing.T) {
 	mockConfig.EXPECT().SetOpsManagerURL(gomock.Any()).Times(0)
 	mockConfig.EXPECT().OrgID().Return("").AnyTimes()
 	mockConfig.EXPECT().ProjectID().Return("").AnyTimes()
-	mockConfig.EXPECT().AccessTokenSubject().Return("test@10gen.com", nil).Times(1)
+	mockStore.EXPECT().CurrentUser().Return(admin.NewCurrentUserResponse("sub", "user-id", "test@10gen.com"), nil).Times(1)
 	mockConfig.EXPECT().Save().Return(nil).Times(3)
 
 	orgsBody, err := json.Marshal(&admin.PaginatedOrganization{

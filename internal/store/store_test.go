@@ -214,10 +214,8 @@ func TestWithAuthentication_UserAccountLegacyRefreshInfersClientID(t *testing.T)
 	profile.SetAuthType(config.UserAccountLegacy)
 	profile.SetOpsManagerURL("https://cloud-dev.mongodb.com/")
 	profile.Set(config.AccountURLField, server.URL+"/")
-	claims := fmt.Sprintf(`{"sub":"user","exp":%d}`, time.Now().Add(-time.Hour).Unix())
-	accessToken := base64.RawURLEncoding.EncodeToString([]byte(`{"alg":"none"}`)) + "." +
-		base64.RawURLEncoding.EncodeToString([]byte(claims)) + "."
-	profile.SetAccessToken(accessToken)
+	profile.SetAccessToken("old-access")
+	profile.SetTokenExpiry(time.Now().Add(-time.Hour).UTC().Format(time.RFC3339))
 	profile.SetRefreshToken("old-refresh")
 	config.SetDefaultProfile(profile)
 	t.Cleanup(func() { config.SetDefaultProfile(previous) })
@@ -238,6 +236,9 @@ func TestWithAuthentication_UserAccountLegacyRefreshInfersClientID(t *testing.T)
 	require.Equal(t, "Bearer refreshed-access", authorization)
 	require.Equal(t, "refreshed-access", profile.AccessToken())
 	require.Equal(t, "refreshed-refresh", profile.RefreshToken())
+	expiry, err := time.Parse(time.RFC3339, profile.TokenExpiry())
+	require.NoError(t, err)
+	require.WithinDuration(t, time.Now().Add(time.Hour), expiry, time.Minute)
 }
 
 func TestWithContext(t *testing.T) {

@@ -117,8 +117,12 @@ type CredentialsGetter interface {
 
 // WithAuthentication sets the store credentials.
 func WithAuthentication() Option {
+	return withProfileAuthentication(config.Default())
+}
+
+func withProfileAuthentication(profile transport.ProfileProvider) Option {
 	return func(s *Store) error {
-		client, err := transport.HTTPClientFromProfile(config.Default(), version.Version, s.transport())
+		client, err := transport.HTTPClientFromProfile(profile, version.Version, s.transport())
 		if err != nil {
 			return err
 		}
@@ -230,6 +234,15 @@ type AuthenticatedConfig interface {
 func AuthenticatedPreset(c AuthenticatedConfig) Option {
 	options := []Option{Service(c.Service()), WithAuthentication()}
 	if baseURLOpt := baseURLOption(c); baseURLOpt != nil {
+		options = append(options, baseURLOpt)
+	}
+	return Options(options...)
+}
+
+// ProfileAuthenticatedPreset is AuthenticatedPreset for a profile that may not be the default one.
+func ProfileAuthenticatedPreset(profile *config.Profile) Option {
+	options := []Option{Service(profile.Service()), withProfileAuthentication(profile)}
+	if baseURLOpt := baseURLOption(profile); baseURLOpt != nil {
 		options = append(options, baseURLOpt)
 	}
 	return Options(options...)

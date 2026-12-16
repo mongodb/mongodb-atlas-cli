@@ -15500,6 +15500,8 @@ components:
                             - HOST_SEARCH_NODE_INDEX_FAILED
                             - HOST_SEARCH_PROCESS_THROTTLING
                             - HOST_EXTERNAL_LOG_SINK_EXPORT_DOWN
+                            - HOST_EXTERNAL_LOG_SINK_DROPPING_RECORDS
+                            - HOST_EXTERNAL_LOG_SINK_STOPPED_DROPPING_RECORDS
                             - HOST_NOT_ENOUGH_DISK_SPACE
                             - SSH_KEY_NDS_HOST_ACCESS_REQUESTED
                             - SSH_KEY_NDS_HOST_ACCESS_REFRESHED
@@ -15813,6 +15815,8 @@ components:
                             - HOST_SEARCH_NODE_INDEX_FAILED
                             - HOST_SEARCH_PROCESS_THROTTLING
                             - HOST_EXTERNAL_LOG_SINK_EXPORT_DOWN
+                            - HOST_EXTERNAL_LOG_SINK_DROPPING_RECORDS
+                            - HOST_EXTERNAL_LOG_SINK_STOPPED_DROPPING_RECORDS
                             - HOST_NOT_ENOUGH_DISK_SPACE
                             - SSH_KEY_NDS_HOST_ACCESS_REQUESTED
                             - SSH_KEY_NDS_HOST_ACCESS_REFRESHED
@@ -19734,6 +19738,8 @@ components:
                     - HOST_SEARCH_PROCESS_THROTTLING
                     - HOST_EXTERNAL_LOG_SINK_EXPORT_DOWN
                     - HOST_EXTERNAL_LOG_SINK_EXPORT_RESUMED
+                    - HOST_EXTERNAL_LOG_SINK_DROPPING_RECORDS
+                    - HOST_EXTERNAL_LOG_SINK_STOPPED_DROPPING_RECORDS
                     - HOST_ENOUGH_DISK_SPACE
                     - HOST_NOT_ENOUGH_DISK_SPACE
                     - SSH_KEY_NDS_HOST_ACCESS_REQUESTED
@@ -25463,6 +25469,8 @@ components:
                 - HOST_SEARCH_PROCESS_THROTTLING
                 - HOST_EXTERNAL_LOG_SINK_EXPORT_DOWN
                 - HOST_EXTERNAL_LOG_SINK_EXPORT_RESUMED
+                - HOST_EXTERNAL_LOG_SINK_DROPPING_RECORDS
+                - HOST_EXTERNAL_LOG_SINK_STOPPED_DROPPING_RECORDS
                 - HOST_ENOUGH_DISK_SPACE
                 - HOST_NOT_ENOUGH_DISK_SPACE
                 - SSH_KEY_NDS_HOST_ACCESS_REQUESTED
@@ -25497,6 +25505,8 @@ components:
                 - HOST_SEARCH_NODE_INDEX_FAILED
                 - HOST_SEARCH_PROCESS_THROTTLING
                 - HOST_EXTERNAL_LOG_SINK_EXPORT_DOWN
+                - HOST_EXTERNAL_LOG_SINK_DROPPING_RECORDS
+                - HOST_EXTERNAL_LOG_SINK_STOPPED_DROPPING_RECORDS
                 - HOST_NOT_ENOUGH_DISK_SPACE
                 - SSH_KEY_NDS_HOST_ACCESS_REQUESTED
                 - SSH_KEY_NDS_HOST_ACCESS_REFRESHED
@@ -49138,7 +49148,7 @@ info:
     termsOfService: https://www.mongodb.com/mongodb-management-service-terms-and-conditions
     title: MongoDB Atlas Administration API
     version: "2.0"
-    x-xgen-sha: 023aed379a03ae2b0a8bab8f8c2074cea3c9ee89
+    x-xgen-sha: d53e0f3f3fdd2a6e489d7d64550cca85d5f38722
 openapi: 3.0.1
 paths:
     /api/atlas/v2:
@@ -60648,7 +60658,7 @@ paths:
             x-xgen-docs-url: https://mongodb.com/docs/atlas/reference/api-resources-spec/v2/#tag/Shard-Key-Analyzer/operation/listGroupClusterShardKeyAnalyses
             x-xgen-operation-id-override: listShardKeyAnalyses
         post:
-            description: 'Analyzes how well one candidate shard key would distribute one collection across the shards of the specified cluster. This endpoint accepts the request and returns immediately: the `Location` header carries the URI of the operation that tracks the analysis. Poll that operation until its `status` is terminal, then follow its `resultHref` to read the analysis. MongoDB Cloud validates and authorizes the request before accepting it, so a rejected submission returns a `4xx` status and never an operation in a failed state. A namespace that is well formed but absent cannot be detected before the analysis runs and surfaces as a failed operation.'
+            description: 'Analyzes how well one candidate shard key would distribute one collection across the shards of the specified cluster. This endpoint accepts the request and returns immediately: the `Location` header carries the URI of the operation that tracks the analysis. Poll that operation until its `status` is terminal, then follow its `resultHref` to read the analysis. MongoDB Cloud validates and authorizes the request before accepting it, so a rejected submission returns a `4xx` status and never an operation in a failed state. A namespace that is well formed but absent cannot be detected before the analysis runs and surfaces as a failed operation. The analysis evaluates each sampled read and write on its own and does not account for multi-document transactions: a shard key that routes every operation to a single shard can still spread one transaction''s operations across shards.'
             operationId: createGroupClusterShardKeyAnalysis
             parameters:
                 - $ref: '#/components/parameters/envelope'

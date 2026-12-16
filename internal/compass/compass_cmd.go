@@ -12,23 +12,16 @@
 // See the License for the specific language governing permissions and
 // limitations under the License.
 
-//go:build !windows
-
 package compass
 
 import (
 	"context"
-	"fmt"
 	"os/exec"
 )
 
 func compassCmd(binPath, username, password, mongoURI string) *exec.Cmd {
 	if username != "" && password != "" {
-		c := fmt.Sprintf(`"%s" --username "%s" --password "$DBPWD" %s`, binPath, username, mongoURI)
-		cmd := exec.CommandContext(context.Background(), "sh", "-c", c)
-		cmd.Env = append(cmd.Env, "DBPWD="+password)
-		return cmd
+		return exec.CommandContext(context.Background(), binPath, "--username", username, "--password", password, mongoURI)
 	}
-
 	return exec.CommandContext(context.Background(), binPath, mongoURI)
 }

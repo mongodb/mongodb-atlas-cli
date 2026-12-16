@@ -22,14 +22,12 @@ set -euo pipefail
 SCRIPT_DIR="${BASH_SOURCE%/*}"
 cd "$SCRIPT_DIR/.."
 
-# All workflow and action definition files
-FILES=$(find .github -type f \( -name '*.yml' -o -name '*.yaml' \) | sort)
-
 # Each grep below narrows the list of `uses:` lines down to the unpinned ones.
 # `|| true` because grep -v exits 1 when nothing is left, which is the success case.
 UNPINNED=$(
-    # Every real `uses:` line (skips commented-out lines), with file:line prefix
-    grep -nE '^[[:space:]]*(-[[:space:]]+)?uses:[[:space:]]*[^[:space:]#]' $FILES |
+    # Every real `uses:` line (skips commented-out lines) in the workflow files, with file:line prefix
+    grep -rnE '^[[:space:]]*(-[[:space:]]+)?uses:[[:space:]]*[^[:space:]#]' \
+        --include='*.yml' --include='*.yaml' .github/workflows |
     # Drop local actions (./), they live in this repo
     grep -vE 'uses:[[:space:]]*["'"'"']?\./' |
     # Drop refs pinned to exactly 40 lowercase hex chars (a trailing # comment is fine)

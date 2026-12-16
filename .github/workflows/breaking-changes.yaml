@@ -29,7 +29,7 @@ jobs:
           set -e
           go run ./tools/cmd/breakvalidator generate > main.json
       - name: Upload manifest
-        uses: actions/upload-artifact@v7
+        uses: actions/upload-artifact@cf430e030ddbb5b0abf93d22962f4752f3646cd9 # v7.0.2
         with:
           name: breaking-changes-manifest
           path: main.json
@@ -48,7 +48,7 @@ jobs:
         with:
           go-version-file: go.mod
       - name: Download manifest
-        uses: actions/download-artifact@v8
+        uses: actions/download-artifact@9000827ccba6bdab643e8b6fd33ac0654aef8333 # v8.0.2
         with:
           name: breaking-changes-manifest
       - name: Run breaking changes validator

@@ -84,6 +84,11 @@ check: test fix-lint ## Run tests and linters
 check-templates: ## Verify templates
 	go run ./tools/cmd/templates-checker
 
+.PHONY: check-actions-pinned
+check-actions-pinned: ## Check that all GitHub Actions are pinned to a commit SHA
+	@echo "==> Check GitHub Actions are pinned"
+	./scripts/check-actions-pinned.sh
+
 .PHONY: addcopy
 addcopy: ## Add missing license to files
 	@scripts/add-copy.sh

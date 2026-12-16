@@ -166,6 +166,8 @@ jobs:
           echo "::add-matcher::.github/actionlint-matcher.json"
           ${{ steps.get_actionlint.outputs.executable }} -color
         shell: bash
+      - name: Check actions are pinned to commit SHAs
+        run: make check-actions-pinned
   mocks:
     runs-on: ubuntu-24.04
     steps:

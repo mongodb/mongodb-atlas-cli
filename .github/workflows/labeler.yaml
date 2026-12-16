@@ -11,11 +11,11 @@ jobs:
       pull-requests: write # Needed by labeler
       issues: write # Needed by labeler
     steps:
-      - uses: GitHubSecurityLab/actions-permissions/monitor@v1
+      - uses: GitHubSecurityLab/actions-permissions/monitor@bf82d13b9b10051d224345ab9184f5ede0a94289 # v1
         with:
           config: ${{ vars.PERMISSIONS_CONFIG }}
       - name: Checkout repo
-        uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1
+        uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
       - name: Add Labels
         uses: srvaroa/labeler@bf262763a8a8e191f5847873aecc0f29df84f957
         env:

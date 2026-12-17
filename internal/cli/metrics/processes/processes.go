@@ -21,6 +21,7 @@ import (
 
 	"github.com/mongodb/atlas-cli-core/config"
 	"github.com/mongodb/mongodb-atlas-cli/atlascli/internal/cli"
+	"github.com/mongodb/mongodb-atlas-cli/atlascli/internal/cli/processes"
 	"github.com/mongodb/mongodb-atlas-cli/atlascli/internal/cli/require"
 	"github.com/mongodb/mongodb-atlas-cli/atlascli/internal/convert"
 	"github.com/mongodb/mongodb-atlas-cli/atlascli/internal/flag"
@@ -107,6 +108,13 @@ atlas processes list
 ` + fmt.Sprintf(usage.RequiredRole, "Project Read Only"),
 		Aliases: []string{"process"},
 		Args:    require.ExactArgs(1),
+		ValidArgsFunction: func(cmd *cobra.Command, args []string, toComplete string) ([]string, cobra.ShellCompDirective) {
+			if len(args) > 0 {
+				return nil, cobra.ShellCompDirectiveNoFileComp
+			}
+			autocomplete := &processes.AutoCompleteOpts{}
+			return autocomplete.AutocompleteProcesses()(cmd, args, toComplete)
+		},
 		Annotations: map[string]string{
 			"hostname:portDesc": "Hostname and port number of the instance running the MongoDB process.",
 		},
@@ -116,6 +124,7 @@ atlas processes list
 			return opts.PreRunE(
 				opts.ValidateProjectID,
 				opts.ValidatePeriodStartEnd,
+				opts.ValidateMeasurementTypes,
 				opts.initStore(cmd.Context()),
 				opts.InitOutput(cmd.OutOrStdout(), metricTemplate),
 			)
@@ -134,6 +143,7 @@ atlas processes list
 
 	opts.AddMetricsOptsFlags(cmd)
 	cmd.Flag(flag.TypeFlag).Usage = usage.MetricsMeasurementType
+	_ = cmd.RegisterFlagCompletionFunc(flag.TypeFlag, cobra.FixedCompletions(validMeasurementTypes, cobra.ShellCompDirectiveNoFileComp))
 
 	opts.AddProjectOptsFlags(cmd)
 	opts.AddOutputOptFlags(cmd)

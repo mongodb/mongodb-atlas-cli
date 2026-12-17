@@ -41,6 +41,9 @@ func TestCheck(t *testing.T) {
 
 	invalidRefreshTokenErr := &atlas.ErrorResponse{ErrorCode: invalidRefreshTokenErrorCode}
 
+	regionalModeFrozenErr := &atlasv2.GenericOpenAPIError{}
+	regionalModeFrozenErr.SetModel(atlasv2.ApiError{ErrorCode: regionalModeFrozenErrorCode})
+
 	testCases := []struct {
 		name string
 		err  error
@@ -75,6 +78,11 @@ func TestCheck(t *testing.T) {
 			name: "invalid refresh token error",
 			err:  invalidRefreshTokenErr,
 			want: ErrInvalidRefreshToken,
+		},
+		{
+			name: "regional mode frozen error",
+			err:  regionalModeFrozenErr,
+			want: errRegionalModeFrozen,
 		},
 	}
 

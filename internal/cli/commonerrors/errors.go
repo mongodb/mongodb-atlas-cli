@@ -33,6 +33,7 @@ var (
 	errClusterUnsupported         = errors.New("atlas supports this command only for M10+ clusters. You can upgrade your cluster by running the 'atlas cluster upgrade' command")
 	errOutsideVPN                 = errors.New("forbidden action outside access allow list, if you are a MongoDB employee double check your VPN connection")
 	errAsymmetricShardUnsupported = errors.New("trying to run a cluster wide scaling command on an independent shard scaling cluster. Use --autoScalingMode 'independentShardScaling' instead")
+	errRegionalModeFrozen         = errors.New(`this project selects private endpoints per connection string, so the regionalized mode setting is frozen. To manage private endpoint connection strings, run "atlas api clusters listGroupClusterPrivateEndpointConnectionStrings --help"`)
 	ErrUnauthorized               = errors.New(`unauthorized
 
 To log in using your Atlas username and password or to set credentials using a Service account or API keys, run: atlas auth login`)
@@ -51,6 +52,7 @@ const (
 	unauthorizedErrorCode                   = "UNAUTHORIZED"
 	invalidRefreshTokenErrorCode            = "INVALID_REFRESH_TOKEN"
 	invalidServiceAccountClient             = "invalid_client"
+	regionalModeFrozenErrorCode             = "CANNOT_MODIFY_REGIONALIZED_PRIVATE_LINK_WITH_CONNECTION_STRING_SELECTION"
 
 	// EnvVarsDocsURL documents which environment variables the CLI reads and their precedence.
 	EnvVarsDocsURL = "https://www.mongodb.com/docs/atlas/cli/current/atlas-cli-env-variables/#precedence"
@@ -100,6 +102,8 @@ func Check(err error) error {
 		return errOutsideVPN
 	case asymmetricShardUnsupportedErrorCode:
 		return errAsymmetricShardUnsupported
+	case regionalModeFrozenErrorCode:
+		return errRegionalModeFrozen
 	case invalidServiceAccountClient: // oauth2 error
 		// Environment variables take precedence over profile credentials, so they are the
 		// likely source of the rejected client even when the profile looks correct.

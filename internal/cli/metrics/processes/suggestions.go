@@ -46,18 +46,6 @@ var wrongTypeSuggestions = []struct {
 	{"MEM_RESIDENT", []string{"MEMORY_RESIDENT"}},
 }
 
-// wrongTypeRewrites fixes a wrong word order or abbreviation and keeps the rest of the name,
-// so NORMALIZED_SYSTEM_CPU_USER becomes SYSTEM_NORMALIZED_CPU_USER. A bare prefix with
-// nothing to keep gets the fallback names instead.
-var wrongTypeRewrites = []struct {
-	from, to string
-	fallback []string
-}{
-	{"MAX_NORMALIZED_SYSTEM_CPU", "MAX_SYSTEM_NORMALIZED_CPU", []string{"MAX_SYSTEM_NORMALIZED_CPU_USER", "MAX_SYSTEM_NORMALIZED_CPU_KERNEL"}},
-	{"NORMALIZED_SYSTEM_CPU", "SYSTEM_NORMALIZED_CPU", []string{"SYSTEM_NORMALIZED_CPU_USER", "SYSTEM_NORMALIZED_CPU_KERNEL"}},
-	{"OPERATION_EXECUTION_TIME", "OP_EXECUTION_TIME", []string{"OP_EXECUTION_TIME_READS", "OP_EXECUTION_TIME_WRITES", "OP_EXECUTION_TIME_COMMANDS"}},
-}
-
 // diskTypePrefixes are disk measurements, which only "atlas metrics disks describe" returns.
 var diskTypePrefixes = []string{"DISK_PARTITION_", "MAX_DISK_PARTITION_", "DISK_QUEUE_"}
 
@@ -85,17 +73,6 @@ func checkMeasurementType(t string) error {
 		if strings.HasPrefix(t, r.prefix) {
 			return didYouMean(t, r.suggestions)
 		}
-	}
-
-	for _, r := range wrongTypeRewrites {
-		if !strings.HasPrefix(t, r.from) {
-			continue
-		}
-		rest := strings.TrimPrefix(t, r.from)
-		if rest == "" || rest == "_" {
-			return didYouMean(t, r.fallback)
-		}
-		return didYouMean(t, []string{r.to + rest})
 	}
 
 	return nil

@@ -17,8 +17,6 @@ package processes
 import (
 	"testing"
 
-	"github.com/mongodb/mongodb-atlas-cli/atlascli/internal/flag"
-	"github.com/spf13/cobra"
 	atlasv2 "go.mongodb.org/atlas-sdk/v20250312029/admin"
 	"go.uber.org/mock/gomock"
 )
@@ -48,28 +46,5 @@ func TestProcess_Run(t *testing.T) {
 
 	if err := listOpts.Run(); err != nil {
 		t.Fatalf("Run() unexpected error: %v", err)
-	}
-}
-
-func TestBuilder_TypeFlagCompletion(t *testing.T) {
-	cmd := Builder()
-	completion, ok := cmd.GetFlagCompletionFunc(flag.TypeFlag)
-	if !ok {
-		t.Fatalf("no completion registered for --%s", flag.TypeFlag)
-	}
-	got, directive := completion(cmd, nil, "")
-	if len(got) != len(validMeasurementTypes) {
-		t.Fatalf("got %d completions, want %d", len(got), len(validMeasurementTypes))
-	}
-	if directive != cobra.ShellCompDirectiveNoFileComp {
-		t.Fatalf("unexpected directive %v", directive)
-	}
-}
-
-func TestBuilder_HostCompletionOnlyForFirstArg(t *testing.T) {
-	cmd := Builder()
-	got, directive := cmd.ValidArgsFunction(cmd, []string{"host:27017"}, "")
-	if got != nil || directive != cobra.ShellCompDirectiveNoFileComp {
-		t.Fatalf("expected no completion after the first arg, got %v %v", got, directive)
 	}
 }

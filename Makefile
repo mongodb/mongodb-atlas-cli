@@ -105,7 +105,6 @@ apply-overlay: ## Apply overlay on openapi spec
 gen-api-commands: apply-overlay ## Generate api commands
 	@echo "==> Generating api commands"
 	go run ./tools/cmd/api-generator --spec ./tools/internal/specs/spec-with-overlays.yaml --output-type commands > ./internal/api/commands.go
-	go run ./tools/cmd/enum-generator --spec ./tools/internal/specs/spec-with-overlays.yaml --operation-id getGroupProcessMeasurements --param m --package processes --var validMeasurementTypes > ./internal/cli/metrics/processes/measurement_types.go
 
 .PHONY: gen-docs-metadata
 gen-docs-metadata: apply-overlay ## Generate docs metadata

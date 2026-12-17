@@ -17,7 +17,6 @@ package processes
 import (
 	"errors"
 	"fmt"
-	"slices"
 	"strings"
 
 	"github.com/mongodb/mongodb-atlas-cli/atlascli/internal/flag"
@@ -26,6 +25,7 @@ import (
 // The rules below cover the --type values that AI agents most often guess wrong,
 // based on INVALID_METRIC_NAME errors in CLI telemetry. Matching is by prefix
 // because agents vary the suffix (for example SYSTEM_MEMORY_PERCENT_USED).
+// No valid process measurement starts with any of these prefixes.
 
 // wrongTypeSuggestions maps a wrong prefix to the valid names to suggest instead.
 var wrongTypeSuggestions = []struct {
@@ -46,20 +46,23 @@ var wrongTypeSuggestions = []struct {
 	{"MEM_RESIDENT", []string{"MEMORY_RESIDENT"}},
 }
 
-// wrongTypePrefixes rewrites a wrong word order or abbreviation into the valid one.
-var wrongTypePrefixes = []struct {
+// wrongTypeRewrites fixes a wrong word order or abbreviation and keeps the rest of the name,
+// so NORMALIZED_SYSTEM_CPU_USER becomes SYSTEM_NORMALIZED_CPU_USER. A bare prefix with
+// nothing to keep gets the fallback names instead.
+var wrongTypeRewrites = []struct {
 	from, to string
+	fallback []string
 }{
-	{"MAX_NORMALIZED_SYSTEM_", "MAX_SYSTEM_NORMALIZED_"},
-	{"NORMALIZED_SYSTEM_", "SYSTEM_NORMALIZED_"},
-	{"OPERATION_EXECUTION_TIME_", "OP_EXECUTION_TIME_"},
+	{"MAX_NORMALIZED_SYSTEM_CPU", "MAX_SYSTEM_NORMALIZED_CPU", []string{"MAX_SYSTEM_NORMALIZED_CPU_USER", "MAX_SYSTEM_NORMALIZED_CPU_KERNEL"}},
+	{"NORMALIZED_SYSTEM_CPU", "SYSTEM_NORMALIZED_CPU", []string{"SYSTEM_NORMALIZED_CPU_USER", "SYSTEM_NORMALIZED_CPU_KERNEL"}},
+	{"OPERATION_EXECUTION_TIME", "OP_EXECUTION_TIME", []string{"OP_EXECUTION_TIME_READS", "OP_EXECUTION_TIME_WRITES", "OP_EXECUTION_TIME_COMMANDS"}},
 }
 
 // diskTypePrefixes are disk measurements, which only "atlas metrics disks describe" returns.
 var diskTypePrefixes = []string{"DISK_PARTITION_", "MAX_DISK_PARTITION_", "DISK_QUEUE_"}
 
 // ValidateMeasurementTypes fails before calling the API when --type holds a known wrong guess.
-// Other unknown names still go to the API so a metric added there isn't blocked by the CLI.
+// Other names go to the API unchanged.
 func (opts *Opts) ValidateMeasurementTypes() error {
 	var errs []error
 	for _, t := range opts.MeasurementType {
@@ -71,10 +74,6 @@ func (opts *Opts) ValidateMeasurementTypes() error {
 }
 
 func checkMeasurementType(t string) error {
-	if slices.Contains(validMeasurementTypes, t) {
-		return nil
-	}
-
 	for _, p := range diskTypePrefixes {
 		if strings.HasPrefix(t, p) {
 			return fmt.Errorf("--%s %s is a disk measurement, which 'atlas metrics processes' doesn't return; run 'atlas metrics disks describe <hostname:port> <diskName> --%s %s' instead",
@@ -88,32 +87,18 @@ func checkMeasurementType(t string) error {
 		}
 	}
 
-	for _, r := range wrongTypePrefixes {
+	for _, r := range wrongTypeRewrites {
 		if !strings.HasPrefix(t, r.from) {
 			continue
 		}
-		rewritten := r.to + strings.TrimPrefix(t, r.from)
-		if slices.Contains(validMeasurementTypes, rewritten) {
-			return didYouMean(t, []string{rewritten})
+		rest := strings.TrimPrefix(t, r.from)
+		if rest == "" || rest == "_" {
+			return didYouMean(t, r.fallback)
 		}
-		candidates := matchingPrefix(rewritten)
-		if len(candidates) == 0 {
-			candidates = matchingPrefix(r.to)
-		}
-		return didYouMean(t, candidates)
+		return didYouMean(t, []string{r.to + rest})
 	}
 
 	return nil
-}
-
-func matchingPrefix(prefix string) []string {
-	var out []string
-	for _, v := range validMeasurementTypes {
-		if strings.HasPrefix(v, prefix) {
-			out = append(out, v)
-		}
-	}
-	return out
 }
 
 func didYouMean(t string, suggestions []string) error {

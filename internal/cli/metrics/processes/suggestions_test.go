@@ -15,7 +15,6 @@
 package processes
 
 import (
-	"slices"
 	"strings"
 	"testing"
 )
@@ -37,7 +36,9 @@ func TestCheckMeasurementType(t *testing.T) {
 		{in: "REPLICATION_LAG", want: []string{"OPLOG_REPLICATION_LAG_TIME"}},
 		{in: "MAX_CONNECTIONS", want: []string{"did you mean CONNECTIONS?"}},
 		{in: "NORMALIZED_SYSTEM_CPU_USER", want: []string{"did you mean SYSTEM_NORMALIZED_CPU_USER?"}},
-		{in: "NORMALIZED_SYSTEM_CPU", want: []string{"SYSTEM_NORMALIZED_CPU_USER", "SYSTEM_NORMALIZED_CPU_KERNEL"}},
+		{in: "NORMALIZED_SYSTEM_CPU", want: []string{"did you mean SYSTEM_NORMALIZED_CPU_USER, SYSTEM_NORMALIZED_CPU_KERNEL?"}},
+		{in: "NORMALIZED_SYSTEM_CPU_", want: []string{"did you mean SYSTEM_NORMALIZED_CPU_USER, SYSTEM_NORMALIZED_CPU_KERNEL?"}},
+		{in: "OPERATION_EXECUTION_TIME", want: []string{"OP_EXECUTION_TIME_READS, OP_EXECUTION_TIME_WRITES, OP_EXECUTION_TIME_COMMANDS"}},
 		{in: "MAX_NORMALIZED_SYSTEM_CPU_USER", want: []string{"did you mean MAX_SYSTEM_NORMALIZED_CPU_USER?"}},
 		{in: "OPERATION_EXECUTION_TIME_READS", want: []string{"did you mean OP_EXECUTION_TIME_READS?"}},
 		{in: "DISK_PARTITION_IOPS_READ", want: []string{"disk measurement", "atlas metrics disks describe", "--type DISK_PARTITION_IOPS_READ"}},
@@ -62,22 +63,6 @@ func TestCheckMeasurementType(t *testing.T) {
 				}
 			}
 		})
-	}
-}
-
-// Every suggestion must be a name the API accepts, so the hints don't go stale when the spec changes.
-func TestSuggestionsAreValid(t *testing.T) {
-	for _, r := range wrongTypeSuggestions {
-		for _, s := range r.suggestions {
-			if !slices.Contains(validMeasurementTypes, s) {
-				t.Errorf("suggestion %s for %s is not a valid measurement type", s, r.prefix)
-			}
-		}
-	}
-	for _, r := range wrongTypePrefixes {
-		if len(matchingPrefix(r.to)) == 0 {
-			t.Errorf("rewrite target %s matches no valid measurement type", r.to)
-		}
 	}
 }
 

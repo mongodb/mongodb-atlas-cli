@@ -68,6 +68,8 @@ type Parameter struct {
 type ParameterType struct {
 	IsArray bool
 	Type    ParameterConcreteType
+	// Enum lists the values the OpenAPI spec allows; for arrays it applies to each item.
+	Enum []string
 }
 
 type ParameterConcreteType string

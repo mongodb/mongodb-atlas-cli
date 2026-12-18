@@ -116,6 +116,7 @@ atlas processes list
 			return opts.PreRunE(
 				opts.ValidateProjectID,
 				opts.ValidatePeriodStartEnd,
+				opts.ValidateMeasurementTypes,
 				opts.initStore(cmd.Context()),
 				opts.InitOutput(cmd.OutOrStdout(), metricTemplate),
 			)

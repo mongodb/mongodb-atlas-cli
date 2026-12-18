@@ -17,68 +17,60 @@ package processes
 import (
 	"errors"
 	"fmt"
+	"slices"
 	"strings"
 
+	"github.com/mongodb/mongodb-atlas-cli/atlascli/internal/api"
 	"github.com/mongodb/mongodb-atlas-cli/atlascli/internal/flag"
+	"github.com/mongodb/mongodb-atlas-cli/atlascli/internal/suggest"
+	atlasv2 "go.mongodb.org/atlas-sdk/v20250312029/admin"
 )
 
-// The rules below cover the --type values that AI agents most often guess wrong,
-// based on INVALID_METRIC_NAME errors in CLI telemetry. Matching is by prefix
-// because agents vary the suffix (for example SYSTEM_MEMORY_PERCENT_USED).
-// No valid process measurement starts with any of these prefixes.
+const (
+	processMeasurementsOperationID = "getGroupProcessMeasurements"
+	diskMeasurementsOperationID    = "getGroupProcessDiskMeasurements"
+	measurementParam               = "m"
+	invalidMetricNameErrorCode     = "INVALID_METRIC_NAME"
+)
 
-// wrongTypeSuggestions maps a wrong prefix to the valid names to suggest instead.
-var wrongTypeSuggestions = []struct {
-	prefix      string
-	suggestions []string
-}{
-	{"OPCOUNTER_COMMAND", []string{"OPCOUNTER_CMD"}},
-	{"LOGICAL_SIZE", []string{"DB_DATA_SIZE_TOTAL"}},
-	{"MAX_SYSTEM_MEMORY_PERCENT", []string{"MAX_SYSTEM_MEMORY_USED", "MAX_SYSTEM_MEMORY_AVAILABLE"}},
-	{"SYSTEM_MEMORY_PERCENT", []string{"SYSTEM_MEMORY_USED", "SYSTEM_MEMORY_AVAILABLE"}},
-	{"CACHE_USAGE_USED", []string{"CACHE_USED_BYTES"}},
-	{"CACHE_BYTES_USED", []string{"CACHE_USED_BYTES"}},
-	{"CACHE_USAGE_DIRTY", []string{"CACHE_DIRTY_BYTES"}},
-	{"SYSTEM_NETWORK_BYTES_IN", []string{"SYSTEM_NETWORK_IN"}},
-	{"SYSTEM_NETWORK_BYTES_OUT", []string{"SYSTEM_NETWORK_OUT"}},
-	{"REPLICATION_LAG", []string{"OPLOG_REPLICATION_LAG_TIME"}},
-	{"MAX_CONNECTIONS", []string{"CONNECTIONS"}},
-	{"MEM_RESIDENT", []string{"MEMORY_RESIDENT"}},
-}
-
-// diskTypePrefixes are disk measurements, which only "atlas metrics disks describe" returns.
-var diskTypePrefixes = []string{"DISK_PARTITION_", "MAX_DISK_PARTITION_", "DISK_QUEUE_"}
-
-// ValidateMeasurementTypes fails before calling the API when --type holds a known wrong guess.
-// Other names go to the API unchanged.
+// ValidateMeasurementTypes fails before calling the API when --type holds a disk
+// measurement, which only "atlas metrics disks describe" returns.
+// Other names go to the API unchanged so the CLI never blocks a metric that is
+// newer than its copy of the OpenAPI spec.
 func (opts *Opts) ValidateMeasurementTypes() error {
+	processTypes := api.ParameterEnum(processMeasurementsOperationID, measurementParam)
+	diskTypes := api.ParameterEnum(diskMeasurementsOperationID, measurementParam)
+
 	var errs []error
 	for _, t := range opts.MeasurementType {
-		if err := checkMeasurementType(t); err != nil {
-			errs = append(errs, err)
+		if slices.Contains(diskTypes, t) && !slices.Contains(processTypes, t) {
+			errs = append(errs, fmt.Errorf("--%s %s is a disk measurement, which 'atlas metrics processes' doesn't return; run 'atlas metrics disks describe <hostname:port> <diskName> --%s %s' instead",
+				flag.TypeFlag, t, flag.TypeFlag, t))
 		}
 	}
 	return errors.Join(errs...)
 }
 
-func checkMeasurementType(t string) error {
-	for _, p := range diskTypePrefixes {
-		if strings.HasPrefix(t, p) {
-			return fmt.Errorf("--%s %s is a disk measurement, which 'atlas metrics processes' doesn't return; run 'atlas metrics disks describe <hostname:port> <diskName> --%s %s' instead",
-				flag.TypeFlag, t, flag.TypeFlag, t)
-		}
+// withSuggestions adds the closest valid names from the OpenAPI spec to an
+// INVALID_METRIC_NAME error. Other errors, and names with no close match, are left as they are.
+func withSuggestions(err error, types []string) error {
+	if !atlasv2.IsErrorCode(err, invalidMetricNameErrorCode) {
+		return err
 	}
 
-	for _, r := range wrongTypeSuggestions {
-		if strings.HasPrefix(t, r.prefix) {
-			return didYouMean(t, r.suggestions)
+	valid := api.ParameterEnum(processMeasurementsOperationID, measurementParam)
+	var hints []string
+	for _, t := range types {
+		if slices.Contains(valid, t) {
+			continue
+		}
+		if s := suggest.Closest(t, valid); len(s) > 0 {
+			hints = append(hints, fmt.Sprintf("--%s %s is not a valid process measurement; did you mean %s?",
+				flag.TypeFlag, t, strings.Join(s, ", ")))
 		}
 	}
-
-	return nil
-}
-
-func didYouMean(t string, suggestions []string) error {
-	return fmt.Errorf("--%s %s is not a valid process measurement; did you mean %s?",
-		flag.TypeFlag, t, strings.Join(suggestions, ", "))
+	if len(hints) == 0 {
+		return err
+	}
+	return fmt.Errorf("%w\n%s", err, strings.Join(hints, "\n"))
 }

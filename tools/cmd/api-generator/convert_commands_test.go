@@ -423,3 +423,37 @@ func TestAddContentTypeToVersion_NotDeprecated(t *testing.T) {
 		t.Error("Expected version not to be deprecated when no deprecation indicators are present")
 	}
 }
+
+func TestGetParameterTypeEnum(t *testing.T) {
+	stringSchema := func(enum ...any) *openapi3.Schema {
+		return &openapi3.Schema{Type: &openapi3.Types{"string"}, Enum: enum}
+	}
+	tests := []struct {
+		name   string
+		schema *openapi3.Schema
+		want   *api.ParameterType
+	}{
+		{
+			name:   "scalar enum",
+			schema: stringSchema("PRIMARY", "SECONDARY"),
+			want:   &api.ParameterType{Type: api.TypeString, Enum: []string{"PRIMARY", "SECONDARY"}},
+		},
+		{
+			name:   "array item enum",
+			schema: &openapi3.Schema{Type: &openapi3.Types{"array"}, Items: openapi3.NewSchemaRef("", stringSchema("A", "B"))},
+			want:   &api.ParameterType{IsArray: true, Type: api.TypeString, Enum: []string{"A", "B"}},
+		},
+		{
+			name:   "no enum",
+			schema: stringSchema(),
+			want:   &api.ParameterType{Type: api.TypeString},
+		},
+	}
+	for _, tt := range tests {
+		t.Run(tt.name, func(t *testing.T) {
+			got, err := getParameterType(&openapi3.Parameter{Schema: openapi3.NewSchemaRef("", tt.schema)})
+			require.NoError(t, err)
+			assert.Equal(t, tt.want, got)
+		})
+	}
+}

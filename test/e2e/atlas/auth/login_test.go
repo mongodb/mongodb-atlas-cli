@@ -92,11 +92,6 @@ func TestLoginFlagValidation(t *testing.T) {
 			wantErr: "--authType is required",
 		},
 		{
-			name:    "authType without output",
-			args:    []string{"--authType", "ServiceAccount", "--clientId", "id", "--clientSecret", "secret"},
-			wantErr: "--output is required when --authType is set",
-		},
-		{
 			name:    "service account without clientSecret",
 			args:    []string{"--authType", "ServiceAccount", "--clientId", "id", "--output", "plaintext"},
 			wantErr: "--clientId and --clientSecret are required when --authType is ServiceAccount",
@@ -325,11 +320,11 @@ func TestLoginMultipleProjectsNoFlags(t *testing.T) {
 	isolateLoginEnv(t)
 	seedLoginEnv(t, seed)
 
+	// No --output either, so login falls back to plaintext for this new profile.
 	out, err := runLogin(t, cliPath,
 		"--authType", "ServiceAccount",
 		"--clientId", g.ClientID,
 		"--clientSecret", g.ClientSecret,
-		"--output", "plaintext",
 		"-P", profile,
 	)
 	require.NoError(t, err, out)
@@ -344,6 +339,7 @@ func TestLoginMultipleProjectsNoFlags(t *testing.T) {
 	require.NoError(t, json.Unmarshal(resp, &saved), string(resp))
 	assert.Equal(t, seed.orgID, saved["org_id"])
 	assert.Empty(t, saved["project_id"])
+	assert.Equal(t, "plaintext", saved["output"])
 }
 
 func TestLoginInaccessibleOrg(t *testing.T) {

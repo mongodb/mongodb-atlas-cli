@@ -31,6 +31,16 @@ step() {
     fi
 }
 
+# Cheaper than `make setup`: no go mod tidy, no hook relinking (which breaks in
+# worktrees), and golangci-lint is only installed when missing or the wrong version.
+ensure_deps() {
+    go mod download
+    want=$(sed -n 's/^GOLANGCI_VERSION=//p' Makefile)
+    if ! golangci-lint --version 2>/dev/null | grep -q "version ${want#v} "; then
+        make devtools
+    fi
+}
+
 branch=$(git rev-parse --abbrev-ref HEAD)
 if [[ "$branch" =~ ^CLOUDP-[0-9]+$ ]]; then
     printf "%-40s %b\n" "verify branch naming ($branch):" "$PASS"
@@ -42,7 +52,7 @@ else
     failed=1
 fi
 
-step "get dependencies (make setup)" make setup
+step "get dependencies" ensure_deps
 step "format code (make fmt)" make fmt
 step "lint (make lint)" make lint
 step "build (make build)" make build

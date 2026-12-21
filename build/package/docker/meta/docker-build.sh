@@ -16,12 +16,13 @@
 
 # Meta package test: validates that the mongodb-atlas meta package was published by
 # installing it from the repository it was published to.
-#   - atlas_repo_version=testing: snapshot mode, runs on every master push; installs the
+#   - is_snapshot=true: snapshot mode, runs on every master push; installs the
 #     <version>~next build from the testing repo.
-#   - atlas_repo_version=<server version>: release mode, runs post-release; installs the
-#     released build from the production repo.
-# mongodb-mongosh is not published to the testing repo, so mongosh_repo_version is always
-# a production repo path.
+#   - is_snapshot=false: release mode, runs post-release; installs the released build
+#     from the production repo for server_version.
+# mongodb-mongosh is not published to the testing repo, so snapshot mode also adds the
+# production repo (server_version) to install mongodb-mongosh from. In release mode the
+# production repo serves both, so only one repo is added.
 
 set -Eeou pipefail
 
@@ -31,7 +32,7 @@ VERSION="$("$(dirname "${BASH_SOURCE[0]}")/../../git-version.sh")"
 # released one, so an unpinned install would silently pick the production build instead
 # of the one under test.
 PKG_VERSION="${VERSION}"
-if [[ "${atlas_repo_version-}" == "testing" ]]; then
+if [[ "${is_snapshot-}" == "true" ]]; then
 	PKG_VERSION="${VERSION}~next"
 fi
 ENTRYPOINT=atlas
@@ -39,8 +40,8 @@ ENTRYPOINT=atlas
 docker build \
 	--build-arg mongo_repo="${mongo_repo-}" \
 	--build-arg mongo_package="${mongo_package-}" \
-	--build-arg atlas_repo_version="${atlas_repo_version-}" \
-	--build-arg mongosh_repo_version="${mongosh_repo_version-}" \
+	--build-arg server_version="${server_version-}" \
+	--build-arg is_snapshot="${is_snapshot-}" \
 	--build-arg pkg_version="${PKG_VERSION-}" \
 	--build-arg entrypoint="${ENTRYPOINT-}" \
 	--build-arg pgp_server_version="${pgp_server_version-}" \

@@ -172,8 +172,8 @@ func TestPostPkgMetaTasks(t *testing.T) {
 	for _, task := range c.Tasks {
 		assert.Equal(t, []shrub.TaskDependency{expectedDeps[task.Name]}, task.Dependencies, task.Name)
 		vars := commandVars(t, task, metaBuildFunc)
-		assert.Equal(t, "testing", vars["atlas_repo_version"], task.Name)
-		assert.Equal(t, newest, vars["mongosh_repo_version"], task.Name)
+		assert.Equal(t, newest, vars["server_version"], task.Name)
+		assert.Equal(t, "true", vars["is_snapshot"], task.Name)
 		assert.Equal(t, getGpgServerVersion(newest), vars["pgp_server_version"], task.Name)
 		assert.NotEmpty(t, vars["mongo_repo"], task.Name)
 		assert.NotEmpty(t, vars["mongo_package"], task.Name)
@@ -213,11 +213,11 @@ func TestRepoTasks(t *testing.T) {
 					mongoRepo = mongoRepoOrg
 				}
 				expectedMetaVars[metaName] = map[string]string{
-					"atlas_repo_version":   sv,
-					"mongosh_repo_version": sv,
-					"mongo_repo":           mongoRepo,
-					"mongo_package":        "mongodb-" + r,
-					"pgp_server_version":   getGpgServerVersion(sv),
+					"server_version":     sv,
+					"is_snapshot":        "false",
+					"mongo_repo":         mongoRepo,
+					"mongo_package":      "mongodb-" + r,
+					"pgp_server_version": getGpgServerVersion(sv),
 				}
 			}
 		}

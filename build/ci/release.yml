@@ -273,8 +273,8 @@ functions:
           - image
           - mongo_repo
           - mongo_package
-          - atlas_repo_version
-          - mongosh_repo_version
+          - server_version
+          - is_snapshot
           - pgp_server_version
         working_dir: src/github.com/mongodb/mongodb-atlas-cli/build/package/docker/meta
         binary: ./docker-build.sh

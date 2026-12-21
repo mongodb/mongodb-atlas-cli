@@ -20,8 +20,11 @@ import (
 	"testing"
 	"time"
 
+	"github.com/mongodb/mongodb-atlas-cli/atlascli/internal/container"
+	"github.com/mongodb/mongodb-atlas-cli/atlascli/internal/mocks"
 	"github.com/stretchr/testify/assert"
 	"github.com/stretchr/testify/require"
+	"go.uber.org/mock/gomock"
 )
 
 func TestWaitFor(t *testing.T) {
@@ -88,5 +91,48 @@ func TestWaitForStable(t *testing.T) {
 			return errNotReady
 		})
 		require.Error(t, err)
+	})
+}
+
+func TestWaitForContainerHealthy(t *testing.T) {
+	const name = "test-nocli"
+
+	t.Run("returns when healthy", func(t *testing.T) {
+		engine := mocks.NewMockEngine(gomock.NewController(t))
+		engine.EXPECT().ContainerHealthStatus(gomock.Any(), name).Return(container.DockerHealthcheckStatusHealthy, nil)
+
+		require.NoError(t, WaitForContainerHealthy(t.Context(), engine, name))
+	})
+
+	t.Run("polls while starting", func(t *testing.T) {
+		engine := mocks.NewMockEngine(gomock.NewController(t))
+		gomock.InOrder(
+			engine.EXPECT().ContainerHealthStatus(gomock.Any(), name).Return(container.DockerHealthcheckStatusStarting, nil),
+			engine.EXPECT().ContainerHealthStatus(gomock.Any(), name).Return(container.DockerHealthcheckStatusHealthy, nil),
+		)
+
+		require.NoError(t, WaitForContainerHealthy(t.Context(), engine, name))
+	})
+
+	t.Run("fails fast when unhealthy", func(t *testing.T) {
+		engine := mocks.NewMockEngine(gomock.NewController(t))
+		engine.EXPECT().ContainerHealthStatus(gomock.Any(), name).Return(container.DockerHealthcheckStatusUnhealthy, nil).Times(1)
+
+		require.ErrorIs(t, WaitForContainerHealthy(t.Context(), engine, name), errUnhealthy)
+	})
+
+	t.Run("fails fast without healthcheck", func(t *testing.T) {
+		engine := mocks.NewMockEngine(gomock.NewController(t))
+		engine.EXPECT().ContainerHealthStatus(gomock.Any(), name).Return(container.DockerHealthcheckStatusNone, nil).Times(1)
+
+		require.ErrorIs(t, WaitForContainerHealthy(t.Context(), engine, name), errNoHealthcheck)
+	})
+
+	t.Run("fails fast on engine error", func(t *testing.T) {
+		errEngine := errors.New("engine down")
+		engine := mocks.NewMockEngine(gomock.NewController(t))
+		engine.EXPECT().ContainerHealthStatus(gomock.Any(), name).Return(container.DockerHealthcheckStatus(""), errEngine).Times(1)
+
+		require.ErrorIs(t, WaitForContainerHealthy(t.Context(), engine, name), errEngine)
 	})
 }

@@ -18,10 +18,9 @@ import (
 	"context"
 	"errors"
 	"fmt"
-	"os/exec"
-	"strings"
 	"time"
 
+	"github.com/mongodb/mongodb-atlas-cli/atlascli/internal/container"
 	"go.mongodb.org/mongo-driver/mongo"
 	"go.mongodb.org/mongo-driver/mongo/options"
 )
@@ -35,11 +34,15 @@ const (
 )
 
 var (
-	errNotHealthy = errors.New("container not healthy")
-	errNotStable  = errors.New("not stable yet")
+	errNotHealthy    = errors.New("container not healthy")
+	errUnhealthy     = errors.New("container reported unhealthy")
+	errNoHealthcheck = errors.New("container has no healthcheck")
+	errNotStable     = errors.New("not stable yet")
+	errStopWaiting   = errors.New("stop waiting")
 )
 
 // WaitFor polls check every interval until it succeeds or timeout elapses.
+// An error wrapping errStopWaiting ends the wait immediately.
 func WaitFor(ctx context.Context, timeout, interval time.Duration, check func(context.Context) error) error {
 	ctx, cancel := context.WithTimeout(ctx, timeout)
 	defer cancel()
@@ -51,6 +54,9 @@ func WaitFor(ctx context.Context, timeout, interval time.Duration, check func(co
 		lastErr := check(ctx)
 		if lastErr == nil {
 			return nil
+		}
+		if errors.Is(lastErr, errStopWaiting) {
+			return lastErr
 		}
 
 		select {
@@ -96,20 +102,29 @@ func WaitForMongoStable(ctx context.Context, uri string) error {
 	})
 }
 
-// WaitForContainerHealthy blocks until the container's healthcheck reports healthy.
+// WaitForContainerHealthy blocks until the container's healthcheck reports healthy,
+// using the same engine logic as `atlas deployments setup`.
 // `docker run -d` returns while the atlas-local image is still initializing: mongod
 // restarts several times during init, and a client that connects in that window can
 // fail with InterruptedAtShutdown. Pinging mongod is not enough, because an init-phase
 // mongod answers pings and then shuts down.
-func WaitForContainerHealthy(ctx context.Context, bin, container string) error {
+func WaitForContainerHealthy(ctx context.Context, engine container.Engine, name string) error {
 	return WaitFor(ctx, healthyTimeout, healthyPollInterval, func(ctx context.Context) error {
-		out, err := exec.CommandContext(ctx, bin, "inspect", "-f", "{{.State.Health.Status}}", container).Output()
+		status, err := engine.ContainerHealthStatus(ctx, name)
 		if err != nil {
-			return err
+			return fmt.Errorf("%w: %w", errStopWaiting, err)
 		}
-		if status := strings.TrimSpace(string(out)); status != "healthy" {
+
+		switch status {
+		case container.DockerHealthcheckStatusHealthy:
+			return nil
+		case container.DockerHealthcheckStatusUnhealthy:
+			return fmt.Errorf("%w: %w", errStopWaiting, errUnhealthy)
+		case container.DockerHealthcheckStatusNone:
+			return fmt.Errorf("%w: %w", errStopWaiting, errNoHealthcheck)
+		case container.DockerHealthcheckStatusStarting:
 			return fmt.Errorf("%w: status %q", errNotHealthy, status)
 		}
-		return nil
+		return fmt.Errorf("%w: status %q", errNotHealthy, status)
 	})
 }

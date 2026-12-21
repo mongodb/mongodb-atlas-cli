@@ -26,6 +26,7 @@ import (
 	"strings"
 	"testing"
 
+	"github.com/mongodb/mongodb-atlas-cli/atlascli/internal/container"
 	"github.com/mongodb/mongodb-atlas-cli/atlascli/test/internal"
 	"github.com/stretchr/testify/assert"
 	"github.com/stretchr/testify/require"
@@ -119,7 +120,7 @@ func TestDeploymentsLocalWithNoCLI(t *testing.T) {
 	})
 
 	t.Run("Wait for healthy", func(t *testing.T) {
-		require.NoError(t, internal.WaitForContainerHealthy(t.Context(), bin, deploymentName))
+		require.NoError(t, internal.WaitForContainerHealthy(t.Context(), container.New(), deploymentName))
 	})
 
 	t.Run("List deployments", func(t *testing.T) {

@@ -55,7 +55,7 @@ require (
 	github.com/stretchr/testify v1.12.1
 	github.com/tangzero/inflector v1.0.0
 	github.com/yuin/goldmark v1.8.8
-	github.com/zalando/go-keyring v0.2.8
+	github.com/zalando/go-keyring v0.2.9
 	go.mongodb.org/atlas v0.38.0
 	go.mongodb.org/atlas-sdk/v20240530005 v20240530005.0.0
 	go.mongodb.org/atlas-sdk/v20250312029 v20250312029.0.0

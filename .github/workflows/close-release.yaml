@@ -78,7 +78,7 @@ jobs:
 
       - name: Find the release ticket
         id: find-release
-        uses: mongodb/apix-action/find-jira@ca63bdc0f33a15da45755eb6a54c072ba65d3923 # v19
+        uses: mongodb/apix-action/find-jira@5b66184ccae0e0eb9b83d020c64ca2383a594f67 # v20
         with:
           token: ${{ steps.load-secrets.outputs.JIRA_API_TOKEN }}
           jql: 'project = CLOUDP AND issuetype = Story AND summary ~ "AtlasCLI ${{ steps.meta.outputs.version }} Release" AND component = "AtlasCLI" AND "Assigned Teams" = "APIx DevTools"'
@@ -108,7 +108,7 @@ jobs:
 
       - name: Mark the fix version released
         if: steps.find-version.outputs.found == 'true'
-        uses: mongodb/apix-action/update-jira-version@ca63bdc0f33a15da45755eb6a54c072ba65d3923 # v19
+        uses: mongodb/apix-action/update-jira-version@5b66184ccae0e0eb9b83d020c64ca2383a594f67 # v20
         with:
           token: ${{ steps.load-secrets.outputs.JIRA_API_TOKEN }}
           version-id: ${{ steps.find-version.outputs.version-id }}

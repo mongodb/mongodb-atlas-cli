@@ -37,7 +37,6 @@ import (
 	"github.com/mongodb/mongodb-atlas-cli/atlascli/internal/prerun"
 	"github.com/mongodb/mongodb-atlas-cli/atlascli/internal/prompt"
 	"github.com/mongodb/mongodb-atlas-cli/atlascli/internal/telemetry"
-	"github.com/mongodb/mongodb-atlas-cli/atlascli/internal/terminal"
 	"github.com/mongodb/mongodb-atlas-cli/atlascli/internal/usage"
 	"github.com/mongodb/mongodb-atlas-cli/atlascli/internal/validate"
 	"github.com/mongodb/mongodb-atlas-cli/atlascli/internal/version"
@@ -92,13 +91,9 @@ const (
 var (
 	ErrProjectIDNotFound = errors.New("project is inaccessible. You either don't have access to this project or the project doesn't exist")
 	ErrOrgIDNotFound     = errors.New("organization is inaccessible. You don't have access to this organization or the organization doesn't exist")
-	errNoTerminal        = errors.New("cannot prompt for an authentication type because stdin is not a terminal; to log in without a prompt, run one of:\n" +
-		"  atlas auth login --authType ServiceAccount --clientId <clientId> --clientSecret <clientSecret> --output plaintext\n" +
-		"  atlas auth login --authType APIKeys --publicApiKey <publicApiKey> --privateApiKey <privateApiKey> --output plaintext\n" +
-		"  atlas auth login --authType UserAccount --output plaintext   (then finish signing in through a browser on this machine)")
-	authTypeOptions     = []string{userAccountAuth, userAccountLegacyAuth, prompt.ServiceAccountAuth, prompt.APIKeysAuth}
-	outputFormatOptions = []string{"plaintext", "json"}
-	authTypeDescription = map[string]string{
+	authTypeOptions      = []string{userAccountAuth, userAccountLegacyAuth, prompt.ServiceAccountAuth, prompt.APIKeysAuth}
+	outputFormatOptions  = []string{"plaintext", "json"}
+	authTypeDescription  = map[string]string{
 		userAccountAuth:           "(best for getting started)",
 		userAccountLegacyAuth:     "(deprecated device-code flow)",
 		prompt.ServiceAccountAuth: "(best for automation)",
@@ -184,12 +179,10 @@ type LoginOpts struct {
 	authTypeFromFlag bool
 	force            bool
 	SkipConfig       bool
-	// NonInteractive is set when stdin is not a terminal, where survey prompts fail with a bare EOF.
-	NonInteractive bool
-	config         LoginConfig
-	Asker          TrackAsker
-	authCode       AuthorizationCodeFlow
-	savedProfile   func() (validate.ProfileValueGetter, error)
+	config           LoginConfig
+	Asker            TrackAsker
+	authCode         AuthorizationCodeFlow
+	savedProfile     func() (validate.ProfileValueGetter, error)
 }
 
 func defaultSavedProfile() (validate.ProfileValueGetter, error) {
@@ -283,9 +276,6 @@ func (opts *LoginOpts) promptAuthType() error {
 		opts.authType = userAccountAuth
 		return nil
 	}
-	if opts.NonInteractive {
-		return errNoTerminal
-	}
 	authTypePrompt := &survey.Select{
 		Message: "Select authentication type:",
 		Options: authTypeOptions,
@@ -294,10 +284,7 @@ func (opts *LoginOpts) promptAuthType() error {
 			return authTypeDescription[value]
 		},
 	}
-	if err := opts.Asker.TrackAskOne(authTypePrompt, &opts.authType); err != nil {
-		return fmt.Errorf("failed to select authentication type: %w", err)
-	}
-	return nil
+	return opts.Asker.TrackAskOne(authTypePrompt, &opts.authType)
 }
 
 func (opts *LoginOpts) promptOutput() error {
@@ -464,18 +451,28 @@ func (opts *LoginOpts) SyncWithOAuthAccessProfile(c LoginConfig) func() error {
 	}
 }
 
-// explainNetworkError adds a retry hint when the connection to Atlas drops mid-request, which Go
-// otherwise reports as a bare EOF. Stdin EOF is not a *url.Error, so it passes through unchanged.
+// networkDropError replaces Go's `Post "<url>": EOF` with a retry hint. The cause stays reachable
+// through errors.Is and errors.As, but Error() leaves it out so the failed URL is not printed.
+type networkDropError struct {
+	cause error
+}
+
+func (*networkDropError) Error() string {
+	return "lost the connection to MongoDB Atlas before login finished; this is usually a temporary network issue, so try again"
+}
+
+func (e *networkDropError) Unwrap() error {
+	return e.cause
+}
+
+// explainNetworkError rewrites errors where the connection to Atlas dropped mid-request. Stdin EOF is
+// not a *url.Error, so it passes through unchanged.
 func explainNetworkError(err error) error {
 	var urlErr *url.Error
 	if !errors.As(err, &urlErr) || (!errors.Is(urlErr.Err, io.EOF) && !errors.Is(urlErr.Err, io.ErrUnexpectedEOF)) {
 		return err
 	}
-	host := "MongoDB Atlas"
-	if u, parseErr := url.Parse(urlErr.URL); parseErr == nil && u.Hostname() != "" {
-		host = u.Hostname()
-	}
-	return fmt.Errorf("lost the connection to %s before login finished; this is usually a temporary network issue, so try again: %w", host, err)
+	return &networkDropError{cause: err}
 }
 
 func (opts *LoginOpts) LoginRun(ctx context.Context) (err error) {
@@ -486,7 +483,7 @@ func (opts *LoginOpts) LoginRun(ctx context.Context) (err error) {
 	}
 
 	if err := opts.promptAuthType(); err != nil {
-		return err
+		return fmt.Errorf("failed to select authentication type: %w", err)
 	}
 
 	var authType config.AuthMechanism
@@ -905,7 +902,6 @@ Without --orgId or --projectId, a default is saved only if the credentials can a
 `,
 		PreRunE: func(cmd *cobra.Command, _ []string) error {
 			opts.OutWriter = cmd.OutOrStdout()
-			opts.NonInteractive = !terminal.IsTerminalInput(cmd.InOrStdin())
 			defaultProfile := config.Default()
 			return prerun.ExecuteE(
 				opts.SyncWithOAuthAccessProfile(defaultProfile),

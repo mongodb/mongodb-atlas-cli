@@ -39,7 +39,6 @@ import (
 	"github.com/mongodb/mongodb-atlas-cli/atlascli/internal/sighandle"
 	"github.com/mongodb/mongodb-atlas-cli/atlascli/internal/store"
 	"github.com/mongodb/mongodb-atlas-cli/atlascli/internal/telemetry"
-	"github.com/mongodb/mongodb-atlas-cli/atlascli/internal/terminal"
 	"github.com/mongodb/mongodb-atlas-cli/atlascli/internal/usage"
 	"github.com/mongodb/mongodb-atlas-cli/atlascli/internal/validate"
 	"github.com/mongodb/mongodb-atlas-cli/atlascli/internal/vscode"
@@ -670,7 +669,6 @@ func Builder() *cobra.Command {
 			opts.config = defaultProfile
 			opts.OutWriter = cmd.OutOrStdout()
 			opts.login.OutWriter = opts.OutWriter
-			opts.login.NonInteractive = !terminal.IsTerminalInput(cmd.InOrStdin())
 
 			if err := opts.login.SyncWithOAuthAccessProfile(defaultProfile)(); err != nil {
 				return err

@@ -398,61 +398,16 @@ func Test_loginOpts_promptAuthType(t *testing.T) {
 		assert.Equal(t, prompt.APIKeysAuth, opts.authType)
 		assert.False(t, opts.authTypeFromFlag)
 	})
-
-	t.Run("prompt failure names the step that failed", func(t *testing.T) {
-		ctrl := gomock.NewController(t)
-		mockAsker := NewMockTrackAsker(ctrl)
-		mockAsker.EXPECT().TrackAskOne(gomock.Any(), gomock.Any()).Return(io.EOF).Times(1)
-		opts := &LoginOpts{Asker: mockAsker}
-
-		err := opts.promptAuthType()
-		require.ErrorIs(t, err, io.EOF)
-		assert.Contains(t, err.Error(), "failed to select authentication type")
-	})
-
-	t.Run("non-interactive without authType errors without prompting", func(t *testing.T) {
-		ctrl := gomock.NewController(t)
-		mockAsker := NewMockTrackAsker(ctrl)
-		opts := &LoginOpts{Asker: mockAsker, NonInteractive: true}
-
-		err := opts.promptAuthType()
-		require.ErrorIs(t, err, errNoTerminal)
-		assert.Contains(t, err.Error(), "--authType ServiceAccount --clientId <clientId> --clientSecret <clientSecret>")
-		assert.Contains(t, err.Error(), "--authType APIKeys --publicApiKey <publicApiKey> --privateApiKey <privateApiKey>")
-		assert.Contains(t, err.Error(), "--authType UserAccount --output plaintext")
-	})
-
-	t.Run("non-interactive with authType flag does not need a terminal", func(t *testing.T) {
-		ctrl := gomock.NewController(t)
-		mockAsker := NewMockTrackAsker(ctrl)
-		opts := &LoginOpts{Asker: mockAsker, NonInteractive: true, authType: prompt.ServiceAccountAuth}
-
-		require.NoError(t, opts.promptAuthType())
-		assert.Equal(t, prompt.ServiceAccountAuth, opts.authType)
-	})
-
-	t.Run("non-interactive with force defaults to UserAccount", func(t *testing.T) {
-		ctrl := gomock.NewController(t)
-		mockAsker := NewMockTrackAsker(ctrl)
-		opts := &LoginOpts{Asker: mockAsker, NonInteractive: true, force: true}
-
-		require.NoError(t, opts.promptAuthType())
-		assert.Equal(t, userAccountAuth, opts.authType)
-	})
 }
 
-func Test_loginOpts_LoginRun_NonInteractiveWithoutAuthType(t *testing.T) {
-	ctrl := gomock.NewController(t)
-	// Strict mocks: any prompt or config write fails the test.
-	opts := &LoginOpts{
-		config:         NewMockLoginConfig(ctrl),
-		Asker:          NewMockTrackAsker(ctrl),
-		NonInteractive: true,
-	}
+const connectionDroppedMessage = "lost the connection to MongoDB Atlas before login finished; this is usually a temporary network issue, so try again"
 
-	err := opts.LoginRun(t.Context())
-	require.ErrorIs(t, err, errNoTerminal)
-	assert.NotContains(t, err.Error(), "failed to select authentication type")
+// assertHidesFailedRequest checks that none of Go's `Post "<url>": EOF` text reaches the user.
+func assertHidesFailedRequest(t *testing.T, err error) {
+	t.Helper()
+	for _, s := range []string{"http", "Post", "EOF"} {
+		assert.NotContains(t, err.Error(), s)
+	}
 }
 
 func Test_loginOpts_LoginRun_ConnectionDropped(t *testing.T) {
@@ -478,9 +433,9 @@ func Test_loginOpts_LoginRun_ConnectionDropped(t *testing.T) {
 
 	err := opts.LoginRun(ctx)
 	require.ErrorIs(t, err, io.EOF)
-	assert.Equal(t,
-		`lost the connection to cloud.mongodb.com before login finished; this is usually a temporary network issue, so try again: Post "https://cloud.mongodb.com/api/private/unauth/account/device/code": EOF`,
-		err.Error())
+	require.ErrorIs(t, err, dropped)
+	assert.Equal(t, connectionDroppedMessage, err.Error())
+	assertHidesFailedRequest(t, err)
 }
 
 func Test_explainNetworkError(t *testing.T) {
@@ -488,27 +443,31 @@ func Test_explainNetworkError(t *testing.T) {
 	tlsErr := errors.New("tls: failed to verify certificate")
 
 	tests := []struct {
-		name     string
-		err      error
-		wantHint bool
+		name  string
+		err   error
+		cause error // set when the error should be rewritten
 	}{
 		{name: "nil stays nil", err: nil},
-		{name: "connection closed mid-request", err: &url.Error{Op: "Post", URL: pollURL, Err: io.EOF}, wantHint: true},
-		{name: "connection closed mid-response", err: &url.Error{Op: "Post", URL: pollURL, Err: io.ErrUnexpectedEOF}, wantHint: true},
-		{name: "wrapped connection drop", err: fmt.Errorf("polling token: %w", &url.Error{Op: "Post", URL: pollURL, Err: io.EOF}), wantHint: true},
+		{name: "connection closed mid-request", err: &url.Error{Op: "Post", URL: pollURL, Err: io.EOF}, cause: io.EOF},
+		{name: "connection closed mid-response", err: &url.Error{Op: "Post", URL: pollURL, Err: io.ErrUnexpectedEOF}, cause: io.ErrUnexpectedEOF},
+		{name: "wrapped connection drop", err: fmt.Errorf("polling token: %w", &url.Error{Op: "Post", URL: pollURL, Err: io.EOF}), cause: io.EOF},
 		{name: "stdin EOF is not a network error", err: io.EOF},
 		{name: "other transport errors are left alone", err: &url.Error{Op: "Post", URL: pollURL, Err: tlsErr}},
 	}
 	for _, tt := range tests {
 		t.Run(tt.name, func(t *testing.T) {
 			got := explainNetworkError(tt.err)
-			if !tt.wantHint {
+			if tt.cause == nil {
 				assert.Equal(t, tt.err, got)
 				return
 			}
+			assert.Equal(t, connectionDroppedMessage, got.Error())
+			assertHidesFailedRequest(t, got)
+			require.ErrorIs(t, got, tt.cause)
 			require.ErrorIs(t, got, tt.err)
-			assert.Contains(t, got.Error(), "lost the connection to cloud.mongodb.com before login finished")
-			assert.Contains(t, got.Error(), "so try again")
+			var urlErr *url.Error
+			require.ErrorAs(t, got, &urlErr)
+			assert.Equal(t, pollURL, urlErr.URL)
 		})
 	}
 }

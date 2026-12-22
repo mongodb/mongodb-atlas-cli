@@ -512,7 +512,7 @@ jobs:
         # Only when the notes ticket was just created, so a re-run does not add a
         # duplicate link.
         if: steps.create-notes.outcome == 'success'
-        uses: mongodb/apix-action/link-jira@ca63bdc0f33a15da45755eb6a54c072ba65d3923 # v19
+        uses: mongodb/apix-action/link-jira@5b66184ccae0e0eb9b83d020c64ca2383a594f67 # v20
         with:
           token: ${{ steps.load-secrets.outputs.JIRA_API_TOKEN }}
           inward-issue: ${{ steps.release-ticket.outputs.key }}

@@ -2,7 +2,7 @@ pkg:golang/cloud.google.com/go/auth/oauth2adapt@v0.3.1
 pkg:golang/cloud.google.com/go/auth@v0.24.7
 pkg:golang/cloud.google.com/go/compute/metadata@v0.10.0
 pkg:golang/cloud.google.com/go/iam@v1.15.1
-pkg:golang/cloud.google.com/go/kms@v1.37.0
+pkg:golang/cloud.google.com/go/kms@v1.38.0
 pkg:golang/cloud.google.com/go/longrunning@v1.5.0
 pkg:golang/github.com/AlecAivazis/survey/v2@v2.3.7
 pkg:golang/github.com/Azure/azure-sdk-for-go/sdk/azcore@v1.24.1
@@ -100,7 +100,7 @@ pkg:golang/github.com/xdg-go/scram@v1.1.2
 pkg:golang/github.com/xdg-go/stringprep@v1.0.4
 pkg:golang/github.com/youmark/pkcs8@v0.0.0-20240726163527-a2c0da244d78
 pkg:golang/github.com/yusufpapurcu/wmi@v1.2.4
-pkg:golang/github.com/zalando/go-keyring@v0.2.8
+pkg:golang/github.com/zalando/go-keyring@v0.2.9
 pkg:golang/go.mongodb.org/atlas-sdk/v20240530005@v20240530005.0.0
 pkg:golang/go.mongodb.org/atlas-sdk/v20250312006@v20250312006.1.0
 pkg:golang/go.mongodb.org/atlas-sdk/v20250312024@v20250312024.0.0
@@ -127,7 +127,7 @@ pkg:golang/golang.org/x/term@v0.49.0
 pkg:golang/golang.org/x/text@v0.45.0
 pkg:golang/golang.org/x/time@v0.16.0
 pkg:golang/google.golang.org/api@v0.319.0
-pkg:golang/google.golang.org/genproto/googleapis/api@v0.0.0-20261123191846-1e707ab9fbc2
+pkg:golang/google.golang.org/genproto/googleapis/api@v0.0.0-20261208174415-ec42e8b014cb
 pkg:golang/google.golang.org/genproto/googleapis/rpc@v0.0.0-20261208174415-ec42e8b014cb
 pkg:golang/google.golang.org/genproto@v0.0.0-20261123191846-1e707ab9fbc2
 pkg:golang/google.golang.org/grpc@v1.86.0

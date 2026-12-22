@@ -16,11 +16,11 @@ Authenticate with MongoDB Atlas.
 
 This command allows you to authenticate with MongoDB Atlas using User Account, Service Account, or API Key authentication methods.
 
-User Account login uses the Authorization Code and PKCE flow with a local callback server. To use the deprecated device-code flow instead, run `atlas auth login --authType=UserAccountLegacy`.
+User Account login uses the Authorization Code and PKCE flow with a local callback server. To use the deprecated device-code flow instead, run `atlas auth login --authType=UserAccountLegacy --output plaintext`.
 
 Note: If you have credentials set in environment variables, they take precedence over the values you provide during authentication. To learn more, see https://www.mongodb.com/docs/atlas/cli/current/atlas-cli-env-variables/#precedence.
 
-To log in non-interactively, set --authType and the credential flags that type requires (--clientId and --clientSecret for ServiceAccount, or --publicApiKey and --privateApiKey for APIKeys). Using a credential flag without the others needed to complete the flow returns an error instead of prompting. Without --output, the profile keeps its saved output format, or plaintext if it has none.
+To log in non-interactively, set --authType, --output, and the credential flags that type requires (--clientId and --clientSecret for ServiceAccount, or --publicApiKey and --privateApiKey for APIKeys). Using any one of these flags without the others needed to complete the flow returns an error instead of prompting.
 
 Without --orgId or --projectId, a default is saved only if the credentials can access exactly one organization or project.
 
@@ -76,7 +76,7 @@ Options
    * - -o, --output
      - string
      - false
-     - Default output format to save to the profile. Valid values are plaintext or json. If set, skips the output format prompt. With --authType and no --output, the profile keeps its saved format, or plaintext if it has none.
+     - Default output format to save to the profile. Valid values are plaintext or json. If set, skips the output format prompt.
    * - --privateApiKey
      - string
      - false
@@ -120,19 +120,19 @@ Examples
    :copyable: false
 
    # Log in non-interactively with a Service Account:
-   atlas auth login --authType ServiceAccount --clientId <clientId> --clientSecret <clientSecret>
+   atlas auth login --authType ServiceAccount --clientId <clientId> --clientSecret <clientSecret> --output plaintext
 
    
 .. code-block::
    :copyable: false
 
    # Log in non-interactively with a Service Account and store the default organization and project:
-   atlas auth login --authType ServiceAccount --clientId <clientId> --clientSecret <clientSecret> --orgId <orgId> --projectId <projectId>
+   atlas auth login --authType ServiceAccount --clientId <clientId> --clientSecret <clientSecret> --output plaintext --orgId <orgId> --projectId <projectId>
 
    
 .. code-block::
    :copyable: false
 
    # Log in non-interactively with API Keys:
-   atlas auth login --authType APIKeys --publicApiKey <publicApiKey> --privateApiKey <privateApiKey>
+   atlas auth login --authType APIKeys --publicApiKey <publicApiKey> --privateApiKey <privateApiKey> --output plaintext
 

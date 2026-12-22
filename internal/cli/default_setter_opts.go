@@ -382,22 +382,18 @@ func atlasProjects(projects []atlasv2.Group) (ids, names []string) {
 	return ids, names
 }
 
-// DefaultOutput is the profile's saved output format, or plaintext when none is saved.
-func (*DefaultSetterOpts) DefaultOutput() string {
-	if o := config.Output(); o != "" {
-		return o
+func (*DefaultSetterOpts) DefaultQuestions() []*survey.Question {
+	defaultOutput := config.Output()
+	if defaultOutput == "" {
+		defaultOutput = plaintextFormat
 	}
-	return plaintextFormat
-}
-
-func (opts *DefaultSetterOpts) DefaultQuestions() []*survey.Question {
 	q := []*survey.Question{
 		{
 			Name: "output",
 			Prompt: &survey.Select{
 				Message: "Default Output Format:",
 				Options: []string{plaintextFormat, jsonFormat},
-				Default: opts.DefaultOutput(),
+				Default: defaultOutput,
 			},
 		},
 	}

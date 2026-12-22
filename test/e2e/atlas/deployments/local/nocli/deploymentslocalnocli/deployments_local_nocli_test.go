@@ -26,6 +26,7 @@ import (
 	"strings"
 	"testing"
 
+	"github.com/mongodb/mongodb-atlas-cli/atlascli/internal/container"
 	"github.com/mongodb/mongodb-atlas-cli/atlascli/test/internal"
 	"github.com/stretchr/testify/assert"
 	"github.com/stretchr/testify/require"
@@ -118,6 +119,10 @@ func TestDeploymentsLocalWithNoCLI(t *testing.T) {
 		require.NoError(t, delErr, string(r))
 	})
 
+	t.Run("Wait for healthy", func(t *testing.T) {
+		require.NoError(t, internal.WaitForContainerHealthy(t.Context(), container.New(), deploymentName))
+	})
+
 	t.Run("List deployments", func(t *testing.T) {
 		cmd := exec.Command(cliPath,
 			deploymentEntity,
@@ -170,6 +175,10 @@ func TestDeploymentsLocalWithNoCLI(t *testing.T) {
 		require.NoError(t, err, string(r))
 
 		connectionString = strings.TrimSpace(string(r))
+	})
+
+	t.Run("Wait for stable connection", func(t *testing.T) {
+		require.NoError(t, internal.WaitForMongoStable(t.Context(), connectionString))
 	})
 
 	t.Run("Download sample dataset", func(t *testing.T) {

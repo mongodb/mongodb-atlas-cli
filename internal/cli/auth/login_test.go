@@ -449,6 +449,25 @@ func Test_loginOpts_promptOutput(t *testing.T) {
 
 		require.NoError(t, opts.promptOutput())
 	})
+
+	t.Run("authType flag without output keeps the profile's saved output", func(t *testing.T) {
+		profile := setDefaultProfile(t, "", "")
+		profile.SetOutput("json")
+		ctrl := gomock.NewController(t)
+		opts := &LoginOpts{Asker: NewMockTrackAsker(ctrl), authTypeFromFlag: true}
+
+		require.NoError(t, opts.promptOutput())
+		assert.Equal(t, "json", opts.Output)
+	})
+
+	t.Run("authType flag without output defaults to plaintext for a new profile", func(t *testing.T) {
+		setDefaultProfile(t, "", "")
+		ctrl := gomock.NewController(t)
+		opts := &LoginOpts{Asker: NewMockTrackAsker(ctrl), authTypeFromFlag: true}
+
+		require.NoError(t, opts.promptOutput())
+		assert.Equal(t, "plaintext", opts.Output)
+	})
 }
 
 func Test_loginOpts_validateLoginFlags(t *testing.T) {
@@ -460,7 +479,8 @@ func Test_loginOpts_validateLoginFlags(t *testing.T) {
 		{name: "no flags set is valid (fully interactive)"},
 		{name: "credential flag set without authType errors", clientID: "id", wantErr: true},
 		{name: "output set without authType errors", output: "json", wantErr: true},
-		{name: "authType set without output errors", authType: userAccountAuth, wantErr: true},
+		{name: "authType set without output is valid", authType: userAccountAuth},
+		{name: "authType ServiceAccount with full credentials and no output is valid", authType: prompt.ServiceAccountAuth, clientID: "id", clientSecret: "secret"},
 		{name: "authType UserAccount with output is valid", authType: userAccountAuth, output: "json"},
 		{name: "authType UserAccount with invalid output errors", authType: userAccountAuth, output: "xml", wantErr: true},
 		{name: "authType ServiceAccount without credentials errors", authType: prompt.ServiceAccountAuth, output: "json", wantErr: true},

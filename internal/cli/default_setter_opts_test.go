@@ -24,7 +24,6 @@ import (
 	"strings"
 	"testing"
 
-	"github.com/mongodb/atlas-cli-core/config"
 	"github.com/mongodb/mongodb-atlas-cli/atlascli/internal/api"
 	"github.com/mongodb/mongodb-atlas-cli/atlascli/internal/cli/commonerrors"
 	"github.com/mongodb/mongodb-atlas-cli/atlascli/internal/mocks"
@@ -68,25 +67,6 @@ func TestDefaultOpts_DefaultQuestions(t *testing.T) {
 			assert.Len(t, opts.DefaultQuestions(), tt.want)
 		})
 	}
-}
-
-func TestDefaultOpts_DefaultOutput(t *testing.T) {
-	previous := config.Default()
-	t.Cleanup(func() { config.SetDefaultProfile(previous) })
-
-	t.Run("saved output is kept", func(t *testing.T) {
-		profile := config.NewProfile("test-profile", config.NewInMemoryStore())
-		profile.SetOutput("json")
-		config.SetDefaultProfile(profile)
-
-		assert.Equal(t, "json", (&DefaultSetterOpts{}).DefaultOutput())
-	})
-
-	t.Run("no saved output defaults to plaintext", func(t *testing.T) {
-		config.SetDefaultProfile(config.NewProfile("test-profile", config.NewInMemoryStore()))
-
-		assert.Equal(t, "plaintext", (&DefaultSetterOpts{}).DefaultOutput())
-	})
 }
 
 func TestDefaultOpts_Projects(t *testing.T) {

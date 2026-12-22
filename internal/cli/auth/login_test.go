@@ -450,24 +450,44 @@ func Test_loginOpts_promptOutput(t *testing.T) {
 		require.NoError(t, opts.promptOutput())
 	})
 
-	t.Run("authType flag without output keeps the profile's saved output", func(t *testing.T) {
-		profile := setDefaultProfile(t, "", "")
-		profile.SetOutput("json")
+	t.Run("authType flag without output skips the prompt and leaves output unset", func(t *testing.T) {
 		ctrl := gomock.NewController(t)
 		opts := &LoginOpts{Asker: NewMockTrackAsker(ctrl), authTypeFromFlag: true}
 
 		require.NoError(t, opts.promptOutput())
-		assert.Equal(t, "json", opts.Output)
+		assert.Empty(t, opts.Output)
 	})
+}
 
-	t.Run("authType flag without output defaults to plaintext for a new profile", func(t *testing.T) {
-		setDefaultProfile(t, "", "")
-		ctrl := gomock.NewController(t)
-		opts := &LoginOpts{Asker: NewMockTrackAsker(ctrl), authTypeFromFlag: true}
+func TestLoginOpts_setUpProfile_Programmatic_NoOutputFlag(t *testing.T) {
+	tests := []struct {
+		name        string
+		savedOutput string
+	}{
+		{name: "keeps the profile's saved output", savedOutput: "json"},
+		{name: "leaves a new profile without an output", savedOutput: ""},
+	}
+	for _, tt := range tests {
+		t.Run(tt.name, func(t *testing.T) {
+			profile := setDefaultProfile(t, "", "")
+			profile.SetOutput(tt.savedOutput)
 
-		require.NoError(t, opts.promptOutput())
-		assert.Equal(t, "plaintext", opts.Output)
-	})
+			opts, mockConfig, mockStore, mockExecutor := programmaticLoginOpts(t)
+			opts.Output = ""
+			orgsResponse(t, mockExecutor, admin.AtlasOrganization{Id: pointer.Get(testOrgID)})
+			mockConfig.EXPECT().OrgID().Return("").Times(1)
+			mockConfig.EXPECT().SetOrgID("").Times(1)
+			projectsResponse(mockStore, admin.Group{Id: pointer.Get(testProjectID)})
+			mockConfig.EXPECT().ProjectID().Return("").Times(1)
+			mockConfig.EXPECT().SetProjectID("").Times(1)
+			mockConfig.EXPECT().Save().Return(nil).Times(1)
+			mockConfig.EXPECT().OrgID().Return(testOrgID).Times(1)
+			mockConfig.EXPECT().ProjectID().Return(testProjectID).Times(1)
+
+			require.NoError(t, opts.setUpProfile(t.Context()))
+			assert.Equal(t, tt.savedOutput, profile.Output())
+		})
+	}
 }
 
 func Test_loginOpts_validateLoginFlags(t *testing.T) {

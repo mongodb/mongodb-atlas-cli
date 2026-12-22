@@ -290,7 +290,6 @@ func (opts *LoginOpts) promptOutput() error {
 		return opts.validateOutput()
 	}
 	if opts.authTypeFromFlag {
-		opts.Output = opts.DefaultOutput()
 		return nil
 	}
 	return opts.Asker.TrackAsk(opts.DefaultQuestions(), opts)
@@ -548,7 +547,10 @@ func (opts *LoginOpts) setUpProfile(ctx context.Context) error {
 	if err := opts.promptOutput(); err != nil {
 		return err
 	}
-	opts.SetUpOutput()
+	// Empty when --authType was set without --output, so the profile keeps its saved format.
+	if opts.Output != "" {
+		opts.SetUpOutput()
+	}
 
 	if err := opts.config.Save(); err != nil {
 		return err

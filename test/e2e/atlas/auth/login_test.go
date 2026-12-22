@@ -320,7 +320,7 @@ func TestLoginMultipleProjectsNoFlags(t *testing.T) {
 	isolateLoginEnv(t)
 	seedLoginEnv(t, seed)
 
-	// No --output either, so login falls back to plaintext for this new profile.
+	// No --output either, so login leaves this new profile without one; commands then print plaintext.
 	out, err := runLogin(t, cliPath,
 		"--authType", "ServiceAccount",
 		"--clientId", g.ClientID,
@@ -339,7 +339,7 @@ func TestLoginMultipleProjectsNoFlags(t *testing.T) {
 	require.NoError(t, json.Unmarshal(resp, &saved), string(resp))
 	assert.Equal(t, seed.orgID, saved["org_id"])
 	assert.Empty(t, saved["project_id"])
-	assert.Equal(t, "plaintext", saved["output"])
+	assert.Empty(t, saved["output"])
 }
 
 func TestLoginInaccessibleOrg(t *testing.T) {

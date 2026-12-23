@@ -19,12 +19,12 @@ import (
 
 	"github.com/mongodb/mongodb-atlas-cli/atlascli/internal/file"
 	"github.com/spf13/afero"
-	atlasv2 "go.mongodb.org/atlas-sdk/v20261209001/admin"
+	atlasSearchPinned "go.mongodb.org/atlas-sdk/v20250312029/admin"
 )
 
-// Load *atlasv2.ApiSearchDeploymentRequest from a given file.
-func loadAPISearchDeploymentSpec(fs afero.Fs, filename string) (*atlasv2.ApiSearchDeploymentRequest, error) {
-	spec := new(atlasv2.ApiSearchDeploymentRequest)
+// Load *atlasSearchPinned.ApiSearchDeploymentRequest from a given file.
+func loadAPISearchDeploymentSpec(fs afero.Fs, filename string) (*atlasSearchPinned.ApiSearchDeploymentRequest, error) {
+	spec := new(atlasSearchPinned.ApiSearchDeploymentRequest)
 	if err := file.Load(fs, filename, spec); err != nil {
 		return nil, fmt.Errorf("failed to parse JSON file due to: %w", err)
 	}

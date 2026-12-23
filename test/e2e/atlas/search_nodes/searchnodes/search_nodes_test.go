@@ -26,7 +26,7 @@ import (
 	"github.com/mongodb/mongodb-atlas-cli/atlascli/test/internal"
 	"github.com/stretchr/testify/assert"
 	"github.com/stretchr/testify/require"
-	atlasv2 "go.mongodb.org/atlas-sdk/v20261209001/admin"
+	atlasSearchPinned "go.mongodb.org/atlas-sdk/v20250312029/admin"
 )
 
 const (
@@ -91,11 +91,11 @@ func TestSearchNodes(t *testing.T) {
 		resp = bytes.TrimLeft(resp, ".")
 
 		require.NoError(t, err, resp)
-		var searchNode atlasv2.ApiSearchDeploymentResponse
+		var searchNode atlasSearchPinned.ApiSearchDeploymentResponse
 		require.NoError(t, json.Unmarshal(resp, &searchNode))
 
 		assert.Equal(t, g.ProjectID, searchNode.GetGroupId())
-		assert.Equal(t, []atlasv2.ApiSearchDeploymentSpec{
+		assert.Equal(t, []atlasSearchPinned.ApiSearchDeploymentSpec{
 			{
 				InstanceSize: "S30_LOWCPU_NVME",
 				NodeCount:    2,
@@ -121,11 +121,11 @@ func TestSearchNodes(t *testing.T) {
 		resp = bytes.TrimLeft(resp, ".")
 
 		require.NoError(t, err, resp)
-		var searchNode atlasv2.ApiSearchDeploymentResponse
+		var searchNode atlasSearchPinned.ApiSearchDeploymentResponse
 		require.NoError(t, json.Unmarshal(resp, &searchNode))
 
 		assert.Equal(t, g.ProjectID, searchNode.GetGroupId())
-		assert.Equal(t, []atlasv2.ApiSearchDeploymentSpec{
+		assert.Equal(t, []atlasSearchPinned.ApiSearchDeploymentSpec{
 			{
 				InstanceSize: "S30_LOWCPU_NVME",
 				NodeCount:    2,
@@ -153,11 +153,11 @@ func TestSearchNodes(t *testing.T) {
 		resp = bytes.TrimLeft(resp, ".")
 
 		require.NoError(t, err, resp)
-		var searchNode atlasv2.ApiSearchDeploymentResponse
+		var searchNode atlasSearchPinned.ApiSearchDeploymentResponse
 		require.NoError(t, json.Unmarshal(resp, &searchNode))
 
 		assert.Equal(t, g.ProjectID, searchNode.GetGroupId())
-		assert.Equal(t, []atlasv2.ApiSearchDeploymentSpec{
+		assert.Equal(t, []atlasSearchPinned.ApiSearchDeploymentSpec{
 			{
 				InstanceSize: "S20_HIGHCPU_NVME",
 				NodeCount:    3,
@@ -183,11 +183,11 @@ func TestSearchNodes(t *testing.T) {
 		resp = bytes.TrimLeft(resp, ".")
 
 		require.NoError(t, err, resp)
-		var searchNode atlasv2.ApiSearchDeploymentResponse
+		var searchNode atlasSearchPinned.ApiSearchDeploymentResponse
 		require.NoError(t, json.Unmarshal(resp, &searchNode))
 
 		assert.Equal(t, g.ProjectID, searchNode.GetGroupId())
-		assert.Equal(t, []atlasv2.ApiSearchDeploymentSpec{
+		assert.Equal(t, []atlasSearchPinned.ApiSearchDeploymentSpec{
 			{
 				InstanceSize: "S20_HIGHCPU_NVME",
 				NodeCount:    3,

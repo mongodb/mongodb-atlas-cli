@@ -26,14 +26,14 @@ import (
 	"github.com/mongodb/mongodb-atlas-cli/atlascli/internal/usage"
 	"github.com/spf13/afero"
 	"github.com/spf13/cobra"
-	atlasv2 "go.mongodb.org/atlas-sdk/v20261209001/admin"
+	atlasSearchPinned "go.mongodb.org/atlas-sdk/v20250312029/admin"
 )
 
 //go:generate go tool go.uber.org/mock/mockgen -typed -destination=update_mock_test.go -package=nodes -source=update.go
 
 type SearchNodesUpdater interface {
-	UpdateSearchNodes(string, string, *atlasv2.ApiSearchDeploymentRequest) (*atlasv2.ApiSearchDeploymentResponse, error)
-	SearchNodes(string, string) (*atlasv2.ApiSearchDeploymentResponse, error)
+	UpdateSearchNodes(string, string, *atlasSearchPinned.ApiSearchDeploymentRequest) (*atlasSearchPinned.ApiSearchDeploymentResponse, error)
+	SearchNodes(string, string) (*atlasSearchPinned.ApiSearchDeploymentResponse, error)
 }
 
 type UpdateOpts struct {
@@ -73,7 +73,7 @@ func (opts *UpdateOpts) Run() error {
 			return err
 		}
 		opts.Template = updateWatchTemplate
-		r = watchResult.(*atlasv2.ApiSearchDeploymentResponse)
+		r = watchResult.(*atlasSearchPinned.ApiSearchDeploymentResponse)
 	}
 
 	return opts.Print(r)

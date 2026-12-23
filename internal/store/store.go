@@ -28,6 +28,7 @@ import (
 	"github.com/mongodb/mongodb-atlas-cli/atlascli/internal/log"
 	"github.com/mongodb/mongodb-atlas-cli/atlascli/internal/version"
 	atlasClustersPinned "go.mongodb.org/atlas-sdk/v20240530005/admin"
+	atlasSearchPinned "go.mongodb.org/atlas-sdk/v20250312029/admin"
 	atlasv2 "go.mongodb.org/atlas-sdk/v20261209001/admin"
 	atlasauth "go.mongodb.org/atlas/auth"
 	atlas "go.mongodb.org/atlas/mongodbatlas"
@@ -50,7 +51,9 @@ type Store struct {
 	clientv2 *atlasv2.APIClient
 	// Pinnned version to the most recent version that's working for clusters
 	clientClusters *atlasClustersPinned.APIClient
-	ctx            context.Context
+	// Pinned to API versions before 2026-12-09, where search deployment effectiveSpecs became per shard
+	clientSearch *atlasSearchPinned.APIClient
+	ctx          context.Context
 }
 
 func (s *Store) transport() *http.Transport {
@@ -159,6 +162,11 @@ func (s *Store) setAtlasClient() error {
 		return err
 	}
 
+	err = s.createSearchClient(s.httpClient)
+	if err != nil {
+		return err
+	}
+
 	c.OnResponseProcessed(func(resp *atlas.Response) {
 		var respHeaders strings.Builder
 		for key, value := range resp.Header {
@@ -211,6 +219,23 @@ func (s *Store) createClustersClient(client *http.Client) error {
 		return err
 	}
 	s.clientClusters = c
+	return nil
+}
+
+func (s *Store) createSearchClient(client *http.Client) error {
+	opts := []atlasSearchPinned.ClientModifier{
+		atlasSearchPinned.UseHTTPClient(client),
+		atlasSearchPinned.UseUserAgent(config.UserAgent(version.Version)),
+		atlasSearchPinned.UseDebug(log.IsDebugLevel())}
+
+	if s.baseURL != "" {
+		opts = append(opts, atlasSearchPinned.UseBaseURL(s.baseURL))
+	}
+	c, err := atlasSearchPinned.NewClient(opts...)
+	if err != nil {
+		return err
+	}
+	s.clientSearch = c
 	return nil
 }
 

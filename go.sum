@@ -334,8 +334,8 @@ github.com/mongodb-forks/digest v1.2.1 h1:0luzO2o6pYTRKssS6nXQNW3IJhy9zEUWhgJjc7
 github.com/mongodb-forks/digest v1.2.1/go.mod h1:2DybgaymXifU4fyhwS/aBr83nBAvFUpbnb9THQ0VIvU=
 github.com/mongodb-labs/cobra2snooty v1.19.1 h1:GDEQZWy8f/DeJlImNgVvStu6sgNi8nuSOR1Oskcw8BI=
 github.com/mongodb-labs/cobra2snooty v1.19.1/go.mod h1:Hyq4YadN8dwdOiz56MXwTuVN63p0WlkQwxdLxOSGdX8=
-github.com/mongodb/atlas-cli-core v0.0.0-20261211164441-02b93ef31cdc h1:4eyJdKhuyDiQS9JMCqQOT72oer0r4mZdE5eoK2l+m8I=
-github.com/mongodb/atlas-cli-core v0.0.0-20261211164441-02b93ef31cdc/go.mod h1:abTF4qUumbX4cAXbTrSIQU95Dm2Y91Ab0/myF0HoVME=
+github.com/mongodb/atlas-cli-core v0.0.0-20261223092525-faa3cf23439f h1:HvSNqyGl5Vi6ZgGSCxAgsVb2cnC7uoeUtcgG1ZQjFcE=
+github.com/mongodb/atlas-cli-core v0.0.0-20261223092525-faa3cf23439f/go.mod h1:SiO97/7bUi86hKTrgzN5+cLTrILInKy0iDPJMpYQHTE=
 github.com/montanaflynn/stats v0.7.1 h1:etflOAAHORrCC44V+aR6Ftzort912ZU+YLiSTuV8eaE=
 github.com/montanaflynn/stats v0.7.1/go.mod h1:etXPPgVO6n31NxCd9KQUMvCM+ve0ruNzt6R8Bnaayow=
 github.com/nwaples/rardecode/v2 v2.2.0 h1:4ufPGHiNe1rYJxYfehALLjup4Ls3ck42CWwjKiOqu0A=

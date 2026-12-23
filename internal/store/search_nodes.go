@@ -15,25 +15,25 @@
 package store
 
 import (
-	atlasv2 "go.mongodb.org/atlas-sdk/v20261209001/admin"
+	atlasSearchPinned "go.mongodb.org/atlas-sdk/v20250312029/admin"
 )
 
 // SearchNodes encapsulate the logic to manage different cloud providers.
-func (s *Store) SearchNodes(projectID, clusterName string) (*atlasv2.ApiSearchDeploymentResponse, error) {
-	result, _, err := s.clientv2.AtlasSearchAPI.GetClusterSearchDeployment(s.ctx, projectID, clusterName).Execute()
+func (s *Store) SearchNodes(projectID, clusterName string) (*atlasSearchPinned.ApiSearchDeploymentResponse, error) {
+	result, _, err := s.clientSearch.AtlasSearchAPI.GetClusterSearchDeployment(s.ctx, projectID, clusterName).Execute()
 	return result, err
 }
-func (s *Store) CreateSearchNodes(projectID, clusterName string, spec *atlasv2.ApiSearchDeploymentRequest) (*atlasv2.ApiSearchDeploymentResponse, error) {
-	result, _, err := s.clientv2.AtlasSearchAPI.CreateClusterSearchDeployment(s.ctx, projectID, clusterName, spec).Execute()
+func (s *Store) CreateSearchNodes(projectID, clusterName string, spec *atlasSearchPinned.ApiSearchDeploymentRequest) (*atlasSearchPinned.ApiSearchDeploymentResponse, error) {
+	result, _, err := s.clientSearch.AtlasSearchAPI.CreateClusterSearchDeployment(s.ctx, projectID, clusterName, spec).Execute()
 	return result, err
 }
 
-func (s *Store) UpdateSearchNodes(projectID, clusterName string, spec *atlasv2.ApiSearchDeploymentRequest) (*atlasv2.ApiSearchDeploymentResponse, error) {
-	result, _, err := s.clientv2.AtlasSearchAPI.UpdateClusterSearchDeployment(s.ctx, projectID, clusterName, spec).Execute()
+func (s *Store) UpdateSearchNodes(projectID, clusterName string, spec *atlasSearchPinned.ApiSearchDeploymentRequest) (*atlasSearchPinned.ApiSearchDeploymentResponse, error) {
+	result, _, err := s.clientSearch.AtlasSearchAPI.UpdateClusterSearchDeployment(s.ctx, projectID, clusterName, spec).Execute()
 	return result, err
 }
 
 func (s *Store) DeleteSearchNodes(projectID, clusterName string) error {
-	_, err := s.clientv2.AtlasSearchAPI.DeleteClusterSearchDeployment(s.ctx, projectID, clusterName).Execute()
+	_, err := s.clientSearch.AtlasSearchAPI.DeleteClusterSearchDeployment(s.ctx, projectID, clusterName).Execute()
 	return err
 }

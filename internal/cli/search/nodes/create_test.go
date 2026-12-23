@@ -20,7 +20,7 @@ import (
 
 	"github.com/mongodb/mongodb-atlas-cli/atlascli/internal/pointer"
 	"github.com/spf13/afero"
-	atlasv2 "go.mongodb.org/atlas-sdk/v20250312029/admin"
+	atlasSearchPinned "go.mongodb.org/atlas-sdk/v20250312029/admin"
 	"go.uber.org/mock/gomock"
 )
 
@@ -28,8 +28,8 @@ const testJSON = `{"Specs":[{"instanceSize": "S20_HIGHCPU_NVME", "nodeCount": 2}
 const testInvalidJSON = `(╯°□°)╯︵ ┻━┻`
 const fileName = "spec.json"
 
-var testJSONParsed = atlasv2.ApiSearchDeploymentRequest{
-	Specs: []atlasv2.ApiSearchDeploymentRequestSpec{
+var testJSONParsed = atlasSearchPinned.ApiSearchDeploymentRequest{
+	Specs: []atlasSearchPinned.ApiSearchDeploymentRequestSpec{
 		{InstanceSize: "S20_HIGHCPU_NVME", NodeCount: pointer.Get(2)},
 		{InstanceSize: "S110_LOWCPU_NVME", NodeCount: pointer.Get(42)},
 	},
@@ -49,10 +49,10 @@ func TestCreateOpts_Run(t *testing.T) {
 		opts.filename = fileName
 		opts.fs = appFS
 
-		expected := &atlasv2.ApiSearchDeploymentResponse{
+		expected := &atlasSearchPinned.ApiSearchDeploymentResponse{
 			GroupId: pointer.Get("32b6e34b3d91647abb20e111"),
 			Id:      pointer.Get("32b6e34b3d91647abb20e222"),
-			EffectiveSpecs: &[]atlasv2.ApiSearchDeploymentEffectiveSpec{
+			EffectiveSpecs: &[]atlasSearchPinned.ApiSearchDeploymentEffectiveSpec{
 				{InstanceSize: pointer.Get("S20_HIGHCPU_NVME"), NodeCount: pointer.Get(2)},
 				{InstanceSize: pointer.Get("S110_LOWCPU_NVME"), NodeCount: pointer.Get(42)},
 			},

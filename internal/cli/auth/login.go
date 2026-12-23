@@ -42,7 +42,7 @@ import (
 	"github.com/pkg/browser"
 	"github.com/spf13/cobra"
 	atlasv2 "go.mongodb.org/atlas-sdk/v20250312029/admin"
-	authcode "go.mongodb.org/atlas-sdk/v20250312029/auth/code"
+	authcode "go.mongodb.org/atlas-sdk/v20261209001/auth/code"
 	"go.mongodb.org/atlas/auth"
 )
 

@@ -129,7 +129,7 @@ linters:
           alias: atlas
         - pkg: go.mongodb.org/atlas/auth
           alias: atlasauth
-        - pkg: go.mongodb.org/atlas-sdk/v20250312029/auth/code
+        - pkg: go.mongodb.org/atlas-sdk/v20261209001/auth/code
           alias: authcode
         - pkg: github.com/AlecAivazis/survey/v2/core
           alias: survey

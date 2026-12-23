@@ -5,15 +5,11 @@ description: Pre-PR validation and pull request creation workflow for the mongod
 
 # Atlas CLI - Open Pull Request
 
-## Step 1: Run pre-PR checks
+## Step 1: Format and commit
 
-Run the validation script. It formats, lints, builds, tests, and regenerates docs — printing only errors:
+Run `make fmt`, then commit. The git pre-commit hook runs the Go tests, lint and doc generation on commit, and CI runs the full checks on the PR, so do not run `make lint`, `make unit-test` or `make setup` separately.
 
-```bash
-./scripts/agent-pr-hook.sh
-```
-
-If any check fails, fix the reported issues and re-run until all checks pass. Stage and commit any files modified by formatting or doc generation.
+The hook's `make fix-lint` can modify files you did not change (for example `internal/api/httprequest.go`). Check `git status` after committing and discard changes you did not make.
 
 ## Step 2: Verify unit test coverage
 

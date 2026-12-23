@@ -12,6 +12,6 @@ jobs:
     permissions:
       contents: read
       issues: read
-    uses: mongodb/apix-action/.github/workflows/_issue-reopened.yaml@5b66184ccae0e0eb9b83d020c64ca2383a594f67 # v20
+    uses: mongodb/apix-action/.github/workflows/_issue-reopened.yaml@a7a3aa04f72c8c90d0b34a79d5725dc3cd865482 # v21
     secrets:
       op_service_account_token: ${{ secrets.OP_SERVICE_ACCOUNT_TOKEN }}

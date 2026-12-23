@@ -3,6 +3,9 @@ on:
   schedule:
    - cron: 30 8 * * TUE
   workflow_dispatch:
+permissions:
+  contents: write # the purls.txt commit is pushed with GITHUB_TOKEN
+
 jobs:
   update-sdk:
     runs-on: ubuntu-latest

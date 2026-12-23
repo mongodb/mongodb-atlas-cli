@@ -109,10 +109,16 @@ func WaitForMongoStable(ctx context.Context, uri string) error {
 // fail with InterruptedAtShutdown. Pinging mongod is not enough, because an init-phase
 // mongod answers pings and then shuts down.
 func WaitForContainerHealthy(ctx context.Context, engine container.Engine, name string) error {
-	return WaitFor(ctx, healthyTimeout, healthyPollInterval, func(ctx context.Context) error {
+	return pollContainerHealthy(ctx, healthyTimeout, healthyPollInterval, engine, name)
+}
+
+func pollContainerHealthy(ctx context.Context, timeout, interval time.Duration, engine container.Engine, name string) error {
+	return WaitFor(ctx, timeout, interval, func(ctx context.Context) error {
 		status, err := engine.ContainerHealthStatus(ctx, name)
 		if err != nil {
-			return fmt.Errorf("%w: %w", errStopWaiting, err)
+			// Podman (including behind a `docker` shim) fails `inspect` with a nil pointer
+			// on .State.Health until the first healthcheck has run, so keep polling.
+			return fmt.Errorf("health status unavailable: %w", err)
 		}
 
 		switch status {

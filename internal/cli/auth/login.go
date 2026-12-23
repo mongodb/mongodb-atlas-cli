@@ -239,11 +239,10 @@ func (opts *LoginOpts) validateLoginFlags() error {
 		}
 		return nil
 	}
-	if opts.Output == "" {
-		return fmt.Errorf("--%s is required when --%s is set", flag.Output, flag.AuthType)
-	}
-	if err := opts.validateOutput(); err != nil {
-		return err
+	if opts.Output != "" {
+		if err := opts.validateOutput(); err != nil {
+			return err
+		}
 	}
 
 	return opts.validateCredentials()
@@ -289,6 +288,9 @@ func (opts *LoginOpts) promptAuthType() error {
 func (opts *LoginOpts) promptOutput() error {
 	if opts.Output != "" {
 		return opts.validateOutput()
+	}
+	if opts.authTypeFromFlag {
+		return nil
 	}
 	return opts.Asker.TrackAsk(opts.DefaultQuestions(), opts)
 }
@@ -545,7 +547,10 @@ func (opts *LoginOpts) setUpProfile(ctx context.Context) error {
 	if err := opts.promptOutput(); err != nil {
 		return err
 	}
-	opts.SetUpOutput()
+	// Empty when --authType was set without --output, so the profile keeps its saved format.
+	if opts.Output != "" {
+		opts.SetUpOutput()
+	}
 
 	if err := opts.config.Save(); err != nil {
 		return err
@@ -854,24 +859,24 @@ func LoginBuilder() *cobra.Command {
 		Short: "Authenticate with MongoDB Atlas.",
 		Long: `This command allows you to authenticate with MongoDB Atlas using User Account, Service Account, or API Key authentication methods.
 
-User Account login uses the Authorization Code and PKCE flow with a local callback server. To use the deprecated device-code flow instead, run ` + "`atlas auth login --authType=UserAccountLegacy --output plaintext`" + `.
+User Account login uses the Authorization Code and PKCE flow with a local callback server. To use the deprecated device-code flow instead, run ` + "`atlas auth login --authType=UserAccountLegacy`" + `.
 
 Note: If you have credentials set in environment variables, they take precedence over the values you provide during authentication. To learn more, see ` + commonerrors.EnvVarsDocsURL + `.
 
-To log in non-interactively, set --authType, --output, and the credential flags that type requires (--clientId and --clientSecret for ServiceAccount, or --publicApiKey and --privateApiKey for APIKeys). Using any one of these flags without the others needed to complete the flow returns an error instead of prompting.
+To log in non-interactively, set --authType and the credential flags that type requires (--clientId and --clientSecret for ServiceAccount, or --publicApiKey and --privateApiKey for APIKeys). Using a credential flag without the others needed to complete the flow returns an error instead of prompting. Without --output, the profile keeps its saved output format, or plaintext if it has none.
 
 Without --orgId or --projectId, a default is saved only if the credentials can access exactly one organization or project.`,
 		Example: `  # Log in to your MongoDB Atlas account in interactive mode:
   atlas auth login
 
   # Log in non-interactively with a Service Account:
-  atlas auth login --authType ServiceAccount --clientId <clientId> --clientSecret <clientSecret> --output plaintext
+  atlas auth login --authType ServiceAccount --clientId <clientId> --clientSecret <clientSecret>
 
   # Log in non-interactively with a Service Account and store the default organization and project:
-  atlas auth login --authType ServiceAccount --clientId <clientId> --clientSecret <clientSecret> --output plaintext --orgId <orgId> --projectId <projectId>
+  atlas auth login --authType ServiceAccount --clientId <clientId> --clientSecret <clientSecret> --orgId <orgId> --projectId <projectId>
 
   # Log in non-interactively with API Keys:
-  atlas auth login --authType APIKeys --publicApiKey <publicApiKey> --privateApiKey <privateApiKey> --output plaintext
+  atlas auth login --authType APIKeys --publicApiKey <publicApiKey> --privateApiKey <privateApiKey>
 `,
 		PreRunE: func(cmd *cobra.Command, _ []string) error {
 			opts.OutWriter = cmd.OutOrStdout()

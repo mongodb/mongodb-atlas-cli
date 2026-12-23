@@ -32,6 +32,7 @@ import (
 	"github.com/mongodb/atlas-cli-core/transport"
 	"github.com/mongodb/mongodb-atlas-cli/atlascli/internal/api"
 	"github.com/mongodb/mongodb-atlas-cli/atlascli/internal/cli/commonerrors"
+	"github.com/mongodb/mongodb-atlas-cli/atlascli/internal/flag"
 	"github.com/mongodb/mongodb-atlas-cli/atlascli/internal/mocks"
 	"github.com/mongodb/mongodb-atlas-cli/atlascli/internal/pointer"
 	"github.com/mongodb/mongodb-atlas-cli/atlascli/internal/prompt"
@@ -449,6 +450,45 @@ func Test_loginOpts_promptOutput(t *testing.T) {
 
 		require.NoError(t, opts.promptOutput())
 	})
+
+	t.Run("authType flag without output skips the prompt and leaves output unset", func(t *testing.T) {
+		ctrl := gomock.NewController(t)
+		opts := &LoginOpts{Asker: NewMockTrackAsker(ctrl), authTypeFromFlag: true}
+
+		require.NoError(t, opts.promptOutput())
+		assert.Empty(t, opts.Output)
+	})
+}
+
+func TestLoginOpts_setUpProfile_Programmatic_NoOutputFlag(t *testing.T) {
+	tests := []struct {
+		name        string
+		savedOutput string
+	}{
+		{name: "keeps the profile's saved output", savedOutput: "json"},
+		{name: "leaves a new profile without an output", savedOutput: ""},
+	}
+	for _, tt := range tests {
+		t.Run(tt.name, func(t *testing.T) {
+			profile := setDefaultProfile(t, "", "")
+			profile.SetOutput(tt.savedOutput)
+
+			opts, mockConfig, mockStore, mockExecutor := programmaticLoginOpts(t)
+			opts.Output = ""
+			orgsResponse(t, mockExecutor, admin.AtlasOrganization{Id: pointer.Get(testOrgID)})
+			mockConfig.EXPECT().OrgID().Return("").Times(1)
+			mockConfig.EXPECT().SetOrgID("").Times(1)
+			projectsResponse(mockStore, admin.Group{Id: pointer.Get(testProjectID)})
+			mockConfig.EXPECT().ProjectID().Return("").Times(1)
+			mockConfig.EXPECT().SetProjectID("").Times(1)
+			mockConfig.EXPECT().Save().Return(nil).Times(1)
+			mockConfig.EXPECT().OrgID().Return(testOrgID).Times(1)
+			mockConfig.EXPECT().ProjectID().Return(testProjectID).Times(1)
+
+			require.NoError(t, opts.setUpProfile(t.Context()))
+			assert.Equal(t, tt.savedOutput, profile.Output())
+		})
+	}
 }
 
 func Test_loginOpts_validateLoginFlags(t *testing.T) {
@@ -460,7 +500,8 @@ func Test_loginOpts_validateLoginFlags(t *testing.T) {
 		{name: "no flags set is valid (fully interactive)"},
 		{name: "credential flag set without authType errors", clientID: "id", wantErr: true},
 		{name: "output set without authType errors", output: "json", wantErr: true},
-		{name: "authType set without output errors", authType: userAccountAuth, wantErr: true},
+		{name: "authType set without output is valid", authType: userAccountAuth},
+		{name: "authType ServiceAccount with full credentials and no output is valid", authType: prompt.ServiceAccountAuth, clientID: "id", clientSecret: "secret"},
 		{name: "authType UserAccount with output is valid", authType: userAccountAuth, output: "json"},
 		{name: "authType UserAccount with invalid output errors", authType: userAccountAuth, output: "xml", wantErr: true},
 		{name: "authType ServiceAccount without credentials errors", authType: prompt.ServiceAccountAuth, output: "json", wantErr: true},
@@ -1133,4 +1174,12 @@ func Test_loginOpts_LoginRun_OtherCredentialsBlocksBeforeFlow(t *testing.T) {
 
 	// No config writes and no device code request expected.
 	require.ErrorIs(t, opts.LoginRun(t.Context()), validate.ErrAlreadyAuthenticatedSA)
+}
+
+func TestLoginBuilder_credentialFlagsDoNotRequireOutput(t *testing.T) {
+	cmd := LoginBuilder()
+
+	for _, name := range []string{flag.ClientID, flag.ClientSecret, flag.PublicAPIKey, flag.PrivateAPIKey} {
+		assert.NotContains(t, cmd.Flags().Lookup(name).Usage, "--"+flag.Output, name)
+	}
 }

@@ -128,11 +128,40 @@ func TestWaitForContainerHealthy(t *testing.T) {
 		require.ErrorIs(t, WaitForContainerHealthy(t.Context(), engine, name), errNoHealthcheck)
 	})
 
-	t.Run("fails fast on engine error", func(t *testing.T) {
+	t.Run("retries on engine error", func(t *testing.T) {
+		engine := mocks.NewMockEngine(gomock.NewController(t))
+		gomock.InOrder(
+			engine.EXPECT().ContainerHealthStatus(gomock.Any(), name).Return(container.DockerHealthcheckStatus(""), errors.New("nil pointer evaluating .State.Health.Status")),
+			engine.EXPECT().ContainerHealthStatus(gomock.Any(), name).Return(container.DockerHealthcheckStatusHealthy, nil),
+		)
+
+		require.NoError(t, WaitForContainerHealthy(t.Context(), engine, name))
+	})
+
+	t.Run("reports persistent engine error on timeout", func(t *testing.T) {
 		errEngine := errors.New("engine down")
 		engine := mocks.NewMockEngine(gomock.NewController(t))
-		engine.EXPECT().ContainerHealthStatus(gomock.Any(), name).Return(container.DockerHealthcheckStatus(""), errEngine).Times(1)
+		engine.EXPECT().ContainerHealthStatus(gomock.Any(), name).Return(container.DockerHealthcheckStatus(""), errEngine).MinTimes(1)
 
-		require.ErrorIs(t, WaitForContainerHealthy(t.Context(), engine, name), errEngine)
+		err := pollContainerHealthy(t.Context(), 50*time.Millisecond, 10*time.Millisecond, engine, name)
+		require.ErrorIs(t, err, errEngine)
+	})
+}
+
+func TestPodmanHealthcheckArgs(t *testing.T) {
+	t.Run("defines a healthcheck on podman", func(t *testing.T) {
+		engine := mocks.NewMockEngine(gomock.NewController(t))
+		engine.EXPECT().Name().Return("podman")
+
+		args := PodmanHealthcheckArgs(engine)
+		require.Contains(t, args, `--health-cmd=["/usr/local/bin/runner","healthcheck"]`)
+		require.Contains(t, args, "--health-interval")
+	})
+
+	t.Run("leaves docker to the image healthcheck", func(t *testing.T) {
+		engine := mocks.NewMockEngine(gomock.NewController(t))
+		engine.EXPECT().Name().Return("docker")
+
+		require.Empty(t, PodmanHealthcheckArgs(engine))
 	})
 }

@@ -52,11 +52,11 @@ Options
    * - --clientId
      - string
      - false
-     - Service Account client ID. Must be set together with --clientSecret, --authType, and --output. If all are set, skips the credential prompt.
+     - Service Account client ID. Must be set together with --clientSecret and --authType. If all are set, skips the credential prompt.
    * - --clientSecret
      - string
      - false
-     - Service Account client secret. Must be set together with --clientId, --authType, and --output. If all are set, skips the credential prompt.
+     - Service Account client secret. Must be set together with --clientId and --authType. If all are set, skips the credential prompt.
    * - --gov
      - 
      - false
@@ -80,7 +80,7 @@ Options
    * - --privateApiKey
      - string
      - false
-     - Private API key. Must be set together with --publicApiKey, --authType, and --output. If all are set, skips the credential prompt.
+     - Private API key. Must be set together with --publicApiKey and --authType. If all are set, skips the credential prompt.
    * - --projectId
      - string
      - false
@@ -88,7 +88,7 @@ Options
    * - --publicApiKey
      - string
      - false
-     - Public API key. Must be set together with --privateApiKey, --authType, and --output. If all are set, skips the credential prompt.
+     - Public API key. Must be set together with --privateApiKey and --authType. If all are set, skips the credential prompt.
 
 Inherited Options
 -----------------

@@ -32,6 +32,7 @@ import (
 	"github.com/mongodb/atlas-cli-core/transport"
 	"github.com/mongodb/mongodb-atlas-cli/atlascli/internal/api"
 	"github.com/mongodb/mongodb-atlas-cli/atlascli/internal/cli/commonerrors"
+	"github.com/mongodb/mongodb-atlas-cli/atlascli/internal/flag"
 	"github.com/mongodb/mongodb-atlas-cli/atlascli/internal/mocks"
 	"github.com/mongodb/mongodb-atlas-cli/atlascli/internal/pointer"
 	"github.com/mongodb/mongodb-atlas-cli/atlascli/internal/prompt"
@@ -1173,4 +1174,12 @@ func Test_loginOpts_LoginRun_OtherCredentialsBlocksBeforeFlow(t *testing.T) {
 
 	// No config writes and no device code request expected.
 	require.ErrorIs(t, opts.LoginRun(t.Context()), validate.ErrAlreadyAuthenticatedSA)
+}
+
+func TestLoginBuilder_credentialFlagsDoNotRequireOutput(t *testing.T) {
+	cmd := LoginBuilder()
+
+	for _, name := range []string{flag.ClientID, flag.ClientSecret, flag.PublicAPIKey, flag.PrivateAPIKey} {
+		assert.NotContains(t, cmd.Flags().Lookup(name).Usage, "--"+flag.Output, name)
+	}
 }

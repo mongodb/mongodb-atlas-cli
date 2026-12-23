@@ -25,6 +25,9 @@ updates:
         patterns:
           - "go.opentelemetry.io/otel*"
   - package-ecosystem: github-actions
+    # Bumped by the apix-action sync on each release.
+    ignore:
+      - dependency-name: "mongodb/apix-action/.github/workflows/*"
     directory: "/"
     target-branch: master
     schedule:

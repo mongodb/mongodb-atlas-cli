@@ -102,6 +102,25 @@ func WaitForMongoStable(ctx context.Context, uri string) error {
 	})
 }
 
+// PodmanHealthcheckArgs returns the `run` flags that define the atlas-local healthcheck
+// when engine is Podman. Podman drops the image's HEALTHCHECK
+// (https://github.com/containers/podman/issues/18904), so a plain `podman run` leaves the
+// container without one and nothing can wait for it. `atlas deployments setup` passes the
+// same flags. Docker keeps the image healthcheck, so it needs none.
+func PodmanHealthcheckArgs(engine container.Engine) []string {
+	if engine.Name() != "podman" {
+		return nil
+	}
+
+	return []string{
+		`--health-cmd=["/usr/local/bin/runner","healthcheck"]`,
+		"--health-interval", "30000ms",
+		"--health-start-period", "1000ms",
+		"--health-timeout", "30000ms",
+		"--health-retries", "3",
+	}
+}
+
 // WaitForContainerHealthy blocks until the container's healthcheck reports healthy,
 // using the same engine logic as `atlas deployments setup`.
 // `docker run -d` returns while the atlas-local image is still initializing: mongod

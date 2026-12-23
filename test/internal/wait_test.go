@@ -147,3 +147,21 @@ func TestWaitForContainerHealthy(t *testing.T) {
 		require.ErrorIs(t, err, errEngine)
 	})
 }
+
+func TestPodmanHealthcheckArgs(t *testing.T) {
+	t.Run("defines a healthcheck on podman", func(t *testing.T) {
+		engine := mocks.NewMockEngine(gomock.NewController(t))
+		engine.EXPECT().Name().Return("podman")
+
+		args := PodmanHealthcheckArgs(engine)
+		require.Contains(t, args, `--health-cmd=["/usr/local/bin/runner","healthcheck"]`)
+		require.Contains(t, args, "--health-interval")
+	})
+
+	t.Run("leaves docker to the image healthcheck", func(t *testing.T) {
+		engine := mocks.NewMockEngine(gomock.NewController(t))
+		engine.EXPECT().Name().Return("docker")
+
+		require.Empty(t, PodmanHealthcheckArgs(engine))
+	})
+}

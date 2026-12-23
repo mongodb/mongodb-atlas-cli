@@ -23,6 +23,7 @@ import (
 	"net/http"
 	"os"
 	"os/exec"
+	"slices"
 	"strings"
 	"testing"
 
@@ -74,6 +75,7 @@ func TestDeploymentsLocalWithNoCLI(t *testing.T) {
 	}
 
 	image := internal.LocalDevImage()
+	engine := container.New()
 
 	t.Run("Pull", func(t *testing.T) {
 		cmd := exec.Command(bin,
@@ -85,15 +87,16 @@ func TestDeploymentsLocalWithNoCLI(t *testing.T) {
 	})
 
 	t.Run("Setup", func(t *testing.T) {
-		cmd := exec.Command(bin,
+		args := slices.Concat([]string{
 			"run",
 			"-d",
 			"--name", deploymentName,
 			"-p", "127.0.0.1::27017",
-			"-e", "MONGODB_INITDB_ROOT_USERNAME="+dbUsername,
-			"-e", "MONGODB_INITDB_ROOT_PASSWORD="+dbUserPassword,
-			image,
-		)
+			"-e", "MONGODB_INITDB_ROOT_USERNAME=" + dbUsername,
+			"-e", "MONGODB_INITDB_ROOT_PASSWORD=" + dbUserPassword,
+		}, internal.PodmanHealthcheckArgs(engine), []string{image})
+
+		cmd := exec.Command(bin, args...)
 
 		cmd.Env = os.Environ()
 
@@ -120,7 +123,7 @@ func TestDeploymentsLocalWithNoCLI(t *testing.T) {
 	})
 
 	t.Run("Wait for healthy", func(t *testing.T) {
-		require.NoError(t, internal.WaitForContainerHealthy(t.Context(), container.New(), deploymentName))
+		require.NoError(t, internal.WaitForContainerHealthy(t.Context(), engine, deploymentName))
 	})
 
 	t.Run("List deployments", func(t *testing.T) {

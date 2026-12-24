@@ -16,6 +16,7 @@ package api
 
 import (
 	"context"
+	"errors"
 	"fmt"
 	"os"
 	"time"
@@ -34,21 +35,28 @@ const (
 // Watcher provides the functionality to wait until a certain operation is in the expected state
 //
 // The main goal of this watcher is to:
-// - Call the API layer watcher
+// - Build the watch request from the preceding call (see buildWatcherRequest)
+// - Execute one operation over and over and verify that the output matches the expectation
 // - Handle sleeps and cancellations
 // - Handle an optional spinner to Stdout if the terminal is not piped.
 type Watcher struct {
-	apiWatcher api.Watcher
-	spinner    *spinner.Spinner
+	executor api.CommandExecutor
+	request  *api.CommandRequest
+	expect   *shared_api.WatcherExpectProperties
+	spinner  *spinner.Spinner
 }
 
 // Construct a new CLI layer watcher
 //
-// See api.NewWatcher for docs on arguments.
+//   - executor: executor used to make the API calls
+//   - requestParams: parameters used for the preceding call
+//   - responseBody: the body from the preceding call
+//   - props: the watcher configuration, this is generated using the api-generator tool
 func NewWatcher(executor api.CommandExecutor, requestParams map[string][]string, responseBody []byte, props shared_api.WatcherProperties) (*Watcher, error) {
-	apiWatcher, err := api.NewWatcher(executor, requestParams, responseBody, props)
-	if err != nil {
-		return nil, err
+	// We're making the same request over and over again, so we only have to build it once
+	request, err := buildWatcherRequest(requestParams, responseBody, props)
+	if err != nil || request == nil {
+		return nil, errors.Join(ErrWatcherFailedToBuildRequest, err)
 	}
 
 	// We only want to spin when Stderr is not piped
@@ -59,8 +67,10 @@ func NewWatcher(executor api.CommandExecutor, requestParams map[string][]string,
 	}
 
 	return &Watcher{
-		apiWatcher: *apiWatcher,
-		spinner:    s,
+		executor: executor,
+		request:  request,
+		expect:   props.Expect,
+		spinner:  s,
 	}, nil
 }
 
@@ -77,7 +87,7 @@ func (w *Watcher) Wait(ctx context.Context, timeout time.Duration) error {
 		ctx = watchCtx
 	}
 
-	// Keep calling WatchOne until one of the following events happens
+	// Keep calling watchOnce until one of the following events happens
 	// - watcher completes successfully
 	// - watcher returns an error
 	// - the context is cancelled (example user presses crtl+c)
@@ -90,7 +100,7 @@ func (w *Watcher) Wait(ctx context.Context, timeout time.Duration) error {
 			}
 			return ctx.Err()
 		default:
-			done, err := w.apiWatcher.WatchOne(ctx)
+			done, err := watchOnce(ctx, w.executor, w.expect, *w.request)
 			if err != nil {
 				return err
 			}

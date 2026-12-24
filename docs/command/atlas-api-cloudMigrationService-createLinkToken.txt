@@ -44,6 +44,10 @@ Options
      - Type
      - Required
      - Description
+   * - --access-list-ips
+     - stringArray
+     - false
+     - iP address access list entries associated with the API key
    * - --envelope
      - envelope
      - false

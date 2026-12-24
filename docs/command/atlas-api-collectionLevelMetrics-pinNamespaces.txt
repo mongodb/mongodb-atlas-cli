@@ -66,6 +66,10 @@ Options
      - 
      - false
      - help for pinNamespaces
+   * - --namespaces
+     - stringArray
+     - false
+     - list of namespace strings (combination of database and collection) on the specified host or cluster
    * - -o, --output
      - string
      - false

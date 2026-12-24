@@ -44,6 +44,10 @@ Options
      - Type
      - Required
      - Description
+   * - --cloud-provider
+     - string
+     - false
+     - human-readable label that identifies the cloud service provider for the private endpoint service which you want to update
    * - --endpointServiceId
      - string
      - true
@@ -78,6 +82,10 @@ Options
      - 
      - false
      - Flag that indicates whether the response body should be in the prettyprint format.
+   * - --supported-remote-regions
+     - stringArray
+     - false
+     - list of regions that the endpoint service supports
    * - --version
      - string
      - false

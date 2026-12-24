@@ -52,6 +52,10 @@ Options
      - Type
      - Required
      - Description
+   * - --cluster-name
+     - string
+     - false
+     - human-readable label that identifies the Ephemeral cluster
    * - --file
      - string
      - false

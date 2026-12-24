@@ -48,6 +48,14 @@ Options
      - string
      - true
      - Name of the cluster for which to update the inference scope.
+   * - --configured-cloud
+     - string
+     - false
+     - cloud provider scope
+   * - --configured-geography
+     - string
+     - false
+     - geographic scope
    * - --envelope
      - envelope
      - false

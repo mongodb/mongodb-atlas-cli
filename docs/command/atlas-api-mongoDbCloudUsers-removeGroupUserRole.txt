@@ -55,6 +55,10 @@ Options
      - string
      - false
      - path to your API request file. Leave empty to use standard input instead - you must provide one or the other, but not both.
+   * - --group-role
+     - string
+     - false
+     - project-level role to assign to or remove from the MongoDB Cloud user
    * - --groupId
      - string
      - true

@@ -44,6 +44,18 @@ Options
      - Type
      - Required
      - Description
+   * - --destination-org-id
+     - string
+     - false
+     - unique 24-hexadecimal digit string that identifies the organization to move the specified project to
+   * - --destination-org-private-api-key
+     - string
+     - false
+     - unique string that identifies the private part of the API Key used to verify access to the destination organization
+   * - --destination-org-public-api-key
+     - string
+     - false
+     - unique string that identifies the public part of the API Key used to verify access to the destination organization
    * - --envelope
      - envelope
      - false

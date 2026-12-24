@@ -28,16 +28,22 @@ func NewCommandRequestFromCobraCommand(cobraCommand *cobra.Command, apiCommand s
 		Command:    apiCommand,
 		Content:    content,
 		Format:     format,
-		Parameters: cobraFlagsToRequestParameters(cobraCommand),
+		Parameters: cobraFlagsToRequestParameters(cobraCommand, apiCommand),
 		Version:    version,
 	}, nil
 }
 
-func cobraFlagsToRequestParameters(cobraCommand *cobra.Command) map[string][]string {
+func cobraFlagsToRequestParameters(cobraCommand *cobra.Command, apiCommand shared_api.Command) map[string][]string {
 	parameters := make(map[string][]string)
-	var flagsToIgnore = map[string]struct{}{
+	flagsToIgnore := map[string]struct{}{
 		"file":    {},
 		"version": {},
+	}
+
+	// Body flags are not URL or query parameters; they are consumed separately
+	// to build the request body.
+	for _, bodyParameter := range apiCommand.RequestParameters.BodyParameters {
+		flagsToIgnore[bodyParameter.Name] = struct{}{}
 	}
 
 	cobraCommand.LocalFlags().VisitAll(func(flag *pflag.Flag) {

@@ -54,6 +54,10 @@ Options
      - string
      - true
      - Unique 24-hexadecimal digit string that identifies the alert configuration that triggered this alert.
+   * - --enabled
+     - 
+     - false
+     - flag that indicates whether to enable or disable the specified alert configuration in the specified project
    * - --envelope
      - envelope
      - false

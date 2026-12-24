@@ -84,6 +84,14 @@ Options
      - 
      - false
      - Flag that indicates whether the response body should be in the prettyprint format.
+   * - --requests-per-minute-limit
+     - int
+     - false
+     - the number of requests per minute allowed for this model group
+   * - --tokens-per-minute-limit
+     - int
+     - false
+     - the number of tokens per minute allowed for this model group
    * - --version
      - string
      - false

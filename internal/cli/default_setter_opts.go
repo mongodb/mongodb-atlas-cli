@@ -24,7 +24,7 @@ import (
 	"github.com/briandowns/spinner"
 	"github.com/mongodb/atlas-cli-core/config"
 	"github.com/mongodb/mongodb-atlas-cli/atlascli/internal/api"
-	"github.com/mongodb/mongodb-atlas-cli/atlascli/internal/api/orgsapi"
+	apiCmd "github.com/mongodb/mongodb-atlas-cli/atlascli/internal/cli/api"
 	"github.com/mongodb/mongodb-atlas-cli/atlascli/internal/cli/commonerrors"
 	"github.com/mongodb/mongodb-atlas-cli/atlascli/internal/prompt"
 	"github.com/mongodb/mongodb-atlas-cli/atlascli/internal/store"
@@ -126,17 +126,17 @@ func (opts *DefaultSetterOpts) orgs(ctx context.Context, filter string) (results
 	spin := newSpinner()
 	spin.Start()
 	defer spin.Stop()
-	orgs, err := orgsapi.ListOrgs(ctx, opts.OrgExecutor, orgsapi.ListOrgsOptions{
+	orgs, err := apiCmd.ListOrgs(ctx, opts.OrgExecutor, apiCmd.ListOrgsOptions{
 		Name:          filter,
 		ItemsPerPage:  resultsLimit,
 		IncludeCount:  true,
 		IncludeGlobal: false,
 	})
 	if err != nil {
-		if errors.Is(err, orgsapi.ErrNotFound) {
+		if errors.Is(err, apiCmd.ErrNotFound) {
 			return nil, errNoResults
 		}
-		if errors.Is(err, orgsapi.ErrUnauthorized) {
+		if errors.Is(err, apiCmd.ErrUnauthorized) {
 			return nil, commonerrors.ErrUnauthorized
 		}
 		return nil, err

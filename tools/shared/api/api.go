@@ -44,7 +44,12 @@ type RequestParameters struct {
 	URL             string
 	QueryParameters []Parameter
 	URLParameters   []Parameter
-	Verb            string
+	// BodyParameters contains the request body fields flattened into flags.
+	// It is empty when the body is not simple (contains an array of objects,
+	// a oneOf/anyOf, a free-form map, ...) or when versions disagree; commands
+	// without body parameters fall back to --file/stdin input.
+	BodyParameters []Parameter
+	Verb           string
 }
 
 type CommandVersion struct {
@@ -63,6 +68,10 @@ type Parameter struct {
 	Description string
 	Required    bool
 	Type        ParameterType
+	// Property is the dot-separated JSON path of the field inside the request
+	// body (e.g. "serviceAccount.description"). It is only set for body
+	// parameters; URL and query parameters leave it empty.
+	Property string
 }
 
 type ParameterType struct {
@@ -76,6 +85,7 @@ const (
 	TypeString ParameterConcreteType = "string"
 	TypeInt    ParameterConcreteType = "int"
 	TypeBool   ParameterConcreteType = "bool"
+	TypeFloat  ParameterConcreteType = "float"
 )
 
 type HTTPVerb string

@@ -44,6 +44,14 @@ Options
      - Type
      - Required
      - Description
+   * - --delegated-mcp-access
+     - string
+     - false
+     - policy that controls how MCP (Model Context Protocol) delegated access is permitted within this organization
+   * - --delegated-partner-access
+     - string
+     - false
+     - policy that controls whether partner delegated access is permitted within this organization
    * - --envelope
      - envelope
      - false
@@ -56,6 +64,14 @@ Options
      - 
      - false
      - help for updateOrgDelegationSettings
+   * - --idle-refresh-token-lifetime
+     - int
+     - false
+     - maximum number of seconds a refresh token may be idle before it expires
+   * - --maximum-refresh-token-lifetime
+     - int
+     - false
+     - maximum lifetime of a refresh token in seconds, regardless of activity
    * - --orgId
      - /orgs
      - true

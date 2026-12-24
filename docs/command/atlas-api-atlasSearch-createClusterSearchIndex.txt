@@ -48,6 +48,14 @@ Options
      - string
      - true
      - Name of the cluster that contains the collection on which to create a MongoDB Search index.
+   * - --collection-name
+     - string
+     - false
+     - label that identifies the collection to create a MongoDB Search index in
+   * - --database
+     - string
+     - false
+     - label that identifies the database that contains the collection to create a MongoDB Search index in
    * - --envelope
      - envelope
      - false
@@ -66,6 +74,10 @@ Options
      - 
      - false
      - help for createClusterSearchIndex
+   * - --name
+     - string
+     - false
+     - label that identifies this index
    * - -o, --output
      - string
      - false
@@ -78,6 +90,10 @@ Options
      - 
      - false
      - Flag that indicates whether the response body should be in the prettyprint format.
+   * - --type
+     - string
+     - false
+     - type of the index
    * - --version
      - string
      - false

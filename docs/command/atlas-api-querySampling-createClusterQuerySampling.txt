@@ -66,6 +66,10 @@ Options
      - 
      - false
      - help for createClusterQuerySampling
+   * - --namespace
+     - string
+     - false
+     - human-readable label that identifies the namespace (<database>.<collection>) on which to sample queries
    * - -o, --output
      - string
      - false

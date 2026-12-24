@@ -48,6 +48,10 @@ Options
      - string
      - true
      - Human-readable label that identifies the cluster on which to start the overload protection simulation.
+   * - --duration-seconds
+     - int
+     - false
+     - duration of the overload protection simulation in seconds
    * - --envelope
      - envelope
      - false

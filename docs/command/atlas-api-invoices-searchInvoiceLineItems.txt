@@ -52,6 +52,38 @@ Options
      - string
      - false
      - path to your API request file. Leave empty to use standard input instead - you must provide one or the other, but not both.
+   * - --filters-bill-end-date
+     - string
+     - false
+     - the inclusive billing start date for usage details filter
+   * - --filters-bill-start-date
+     - string
+     - false
+     - the inclusive billing start date for usage details filter
+   * - --filters-cluster-ids
+     - stringArray
+     - false
+     - the list of unique cluster ids to be included in the Usage Details filter
+   * - --filters-group-ids
+     - stringArray
+     - false
+     - the list of groups to be included in the Usage Details filter
+   * - --filters-include-zero-cent-line-items
+     - 
+     - false
+     - whether zero cent line items should be included
+   * - --filters-sku-services
+     - stringArray
+     - false
+     - the list of projects to be included in the Cost Explorer Query
+   * - --filters-usage-end-date
+     - string
+     - false
+     - the inclusive billing start date for usage details filter
+   * - --filters-usage-start-date
+     - string
+     - false
+     - the inclusive usage start date for usage details filter
    * - -h, --help
      - 
      - false
@@ -80,6 +112,14 @@ Options
      - int
      - false
      - Number of the page that displays the current set of the total objects that the response returns.
+   * - --sort-field
+     - string
+     - false
+     - specify the field used to specify how to sort query results
+   * - --sort-order
+     - string
+     - false
+     - specify the sort order (ascending / descending) used to specify how to sort query results
    * - --version
      - string
      - false

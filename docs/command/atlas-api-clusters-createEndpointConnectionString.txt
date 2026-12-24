@@ -68,6 +68,14 @@ Options
      - 
      - false
      - help for createEndpointConnectionString
+   * - --name
+     - string
+     - false
+     - human-readable label of at most 64 characters that identifies this private endpoint connection string
+   * - --optimized-mode-enabled
+     - 
+     - false
+     - flag that indicates whether this private endpoint connection string uses the optimized load-balanced mode
    * - -o, --output
      - string
      - false
@@ -80,6 +88,10 @@ Options
      - 
      - false
      - Flag that indicates whether the response body should be in the prettyprint format.
+   * - --private-endpoint-ids
+     - stringArray
+     - false
+     - set of private endpoints that this connection string covers
    * - --version
      - string
      - false

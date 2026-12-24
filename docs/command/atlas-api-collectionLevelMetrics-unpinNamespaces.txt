@@ -64,6 +64,10 @@ Options
      - 
      - false
      - help for unpinNamespaces
+   * - --namespaces
+     - stringArray
+     - false
+     - list of namespace strings (combination of database and collection) on the specified host or cluster
    * - -o, --output
      - string
      - false

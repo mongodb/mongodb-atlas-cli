@@ -24,7 +24,7 @@ import (
 	"strconv"
 	"strings"
 
-	"github.com/mongodb/mongodb-atlas-cli/atlascli/internal/cli"
+	apiCmd "github.com/mongodb/mongodb-atlas-cli/atlascli/internal/cli/api"
 	pluginCmd "github.com/mongodb/mongodb-atlas-cli/atlascli/internal/cli/plugin"
 	"github.com/mongodb/mongodb-atlas-cli/atlascli/internal/plugin"
 	"github.com/mongodb/mongodb-atlas-cli/atlascli/tools/internal/metadatatypes"
@@ -61,7 +61,7 @@ func markAPICommands(cmd *cobra.Command) {
 	if cmd.CommandPath() == "atlas api" {
 		return // Skip the root command
 	}
-	cmd.Long = cli.APICommandText + cmd.Long
+	cmd.Long = apiCmd.APICommandText + cmd.Long
 }
 
 func updateAPICommandDescription(cmd *cobra.Command) {

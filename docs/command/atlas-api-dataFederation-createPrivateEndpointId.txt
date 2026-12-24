@@ -44,10 +44,34 @@ Options
      - Type
      - Required
      - Description
+   * - --azure-link-id
+     - string
+     - false
+     - link ID that identifies the Azure private endpoint connection
+   * - --comment
+     - string
+     - false
+     - human-readable string to associate with this private endpoint
+   * - --customer-endpoint-dns-name
+     - string
+     - false
+     - human-readable label to identify customer's VPC endpoint DNS name
+   * - --customer-endpoint-ip-address
+     - string
+     - false
+     - iP address used to connect to the Azure private endpoint
+   * - --endpoint-id
+     - string
+     - false
+     - unique string that identifies the private endpoint
    * - --envelope
      - envelope
      - false
      - Flag that indicates whether Application wraps the response in an envelope JSON object. Some API clients cannot access the HTTP response headers or status code. To remediate this, set envelope=true in the query. Endpoints that return a list of results use the results object as an envelope. Application adds the status parameter to the response body.
+   * - --error-message
+     - string
+     - false
+     - error message describing a failure approving the private endpoint request
    * - --file
      - string
      - false
@@ -74,6 +98,22 @@ Options
      - 
      - false
      - Flag that indicates whether the response body should be in the prettyprint format.
+   * - --provider
+     - string
+     - false
+     - human-readable label that identifies the cloud service provider
+   * - --region
+     - string
+     - false
+     - human-readable label to identify the region of customer's VPC endpoint
+   * - --status
+     - string
+     - false
+     - status of the private endpoint connection request
+   * - --type
+     - string
+     - false
+     - human-readable label that identifies the resource type associated with this private endpoint
    * - --version
      - string
      - false

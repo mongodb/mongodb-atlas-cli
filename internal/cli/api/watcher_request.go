@@ -23,10 +23,10 @@ import (
 	"reflect"
 	"slices"
 	"strings"
-	"time"
 
 	"github.com/PaesslerAG/jsonpath"
-	"github.com/mongodb/mongodb-atlas-cli/atlascli/tools/shared/api"
+	"github.com/mongodb/mongodb-atlas-cli/atlascli/internal/api"
+	shared_api "github.com/mongodb/mongodb-atlas-cli/atlascli/tools/shared/api"
 )
 
 var (
@@ -41,58 +41,17 @@ var (
 	ErrWatcherFailedToApplyJSONPathToWatcherResponse         = errors.New("failed to apply json path to watcher response")
 )
 
-const (
-	WatcherWatchInterval = 1 * time.Second
-)
-
-// Watcher provides the functionality to watch a certain operation
+// buildWatcherRequest builds the request we're going to send over and over again until it returns what we expect
 //
-// The main goal of the watcher is to execute one operation over and verify that the output matches `expect`
-// This is the API layer watcher, so this watcher struct is only responsible for execting the operation and verifying operation output.
-type Watcher struct {
-	executor CommandExecutor
-	request  *CommandRequest
-	expect   *api.WatcherExpectProperties
-}
-
-// Create a new watcher
-//
-//   - executor: executor used to make the API calls
 //   - requestParams: parameters used for the preceding call
 //     for example we're watching until a cluster is deleted then requestParams would contain the parameters which
 //     were used to execute the deleteCluster operation.
 //   - responseBody: the body from the preceding call
 //   - props: the watcher configuration, this is generated using the api-generator tool
-func NewWatcher(executor CommandExecutor, requestParams map[string][]string, responseBody []byte, props api.WatcherProperties) (*Watcher, error) {
-	// We're making the same request over and over again, so we only have to build it once
-	request, err := buildRequest(Commands, requestParams, responseBody, props)
-	if err != nil || request == nil {
-		return nil, errors.Join(ErrWatcherFailedToBuildRequest, err)
-	}
-
-	return &Watcher{
-		executor: executor,
-		request:  request,
-		expect:   props.Expect,
-	}, nil
-}
-
-// Builds the request we're going to send over and over again until it returns what we expect
-//
-// - `allCommands`, array with all command definitions, realistically this will always be the static `Commands` variable, but this allows easier unit testing
-// See `NewWatcher` for other parameter descriptions.
-func buildRequest(allCommands api.GroupedAndSortedCommands, requestParams map[string][]string, responseBody []byte, props api.WatcherProperties) (*CommandRequest, error) {
-	// Search for the command definition that we're expected to execute
-	var command *api.Command
-	for _, commandGroup := range allCommands {
-		for _, loopCommand := range commandGroup.Commands {
-			if loopCommand.OperationID == props.Get.OperationID {
-				command = &loopCommand
-			}
-		}
-	}
-
-	if command == nil {
+func buildWatcherRequest(requestParams map[string][]string, responseBody []byte, props shared_api.WatcherProperties) (*api.CommandRequest, error) {
+	// Look up the command definition that we're expected to execute
+	command, ok := findCommand(props.Get.OperationID)
+	if !ok {
 		return nil, fmt.Errorf("%w (OperationID=%s)", ErrWatcherGetCommandNotFound, props.Get.OperationID)
 	}
 
@@ -102,8 +61,8 @@ func buildRequest(allCommands api.GroupedAndSortedCommands, requestParams map[st
 		return nil, errors.Join(ErrWatcherFailedToBuildRequestParameters, err)
 	}
 
-	return &CommandRequest{
-		Command:    *command,
+	return &api.CommandRequest{
+		Command:    command,
 		Format:     "json",
 		Parameters: watcherRequestParams,
 		Version:    props.Get.Version,
@@ -157,15 +116,10 @@ func buildRequestParameters(requestParams map[string][]string, responseBody []by
 	return watcherRequestParams, nil
 }
 
-// This function will make the API request once and return true if the expected output was returned.
+// watchOnce will make the API request once and return true if the expected output was returned.
 // - This function does not sleep
 // - This function only fails when the HTTP call fails, not when the endpoint returns a non-OK response.
-func (w *Watcher) WatchOne(ctx context.Context) (bool, error) {
-	return watchInner(ctx, w.executor, w.expect, *w.request)
-}
-
-// Actual watcher logic without handling.
-func watchInner(ctx context.Context, executor CommandExecutor, expect *api.WatcherExpectProperties, commandRequest CommandRequest) (bool, error) {
+func watchOnce(ctx context.Context, executor api.CommandExecutor, expect *shared_api.WatcherExpectProperties, commandRequest api.CommandRequest) (bool, error) {
 	// execute the command using the executor
 	response, err := executor.ExecuteCommand(ctx, commandRequest)
 	if err != nil {

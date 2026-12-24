@@ -42,6 +42,10 @@ Options
      - Type
      - Required
      - Description
+   * - --customer-dns-name
+     - string
+     - false
+     - dNS name of your VPC endpoint
    * - --envelope
      - envelope
      - false
@@ -60,6 +64,10 @@ Options
      - 
      - false
      - help for createWorkspacePrivateEndpoint
+   * - --id
+     - string
+     - false
+     - unique identifier of your VPC endpoint
    * - -o, --output
      - string
      - false
@@ -72,6 +80,10 @@ Options
      - 
      - false
      - Flag that indicates whether the response body should be in the prettyprint format.
+   * - --region
+     - string
+     - false
+     - human-readable label identifying the region of your VPC endpoint
    * - --version
      - string
      - false

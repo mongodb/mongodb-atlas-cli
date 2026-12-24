@@ -44,6 +44,14 @@ Options
      - Type
      - Required
      - Description
+   * - --clusters
+     - stringArray
+     - false
+     - the list of clusters to be included in the Cost Explorer Query
+   * - --end-date
+     - string
+     - false
+     - the exclusive ending date for the Cost Explorer query
    * - --envelope
      - envelope
      - false
@@ -52,14 +60,26 @@ Options
      - string
      - false
      - path to your API request file. Leave empty to use standard input instead - you must provide one or the other, but not both.
+   * - --group-by
+     - string
+     - false
+     - the dimension to group the returned usage results by
    * - -h, --help
      - 
      - false
      - help for createCostExplorerProcess
+   * - --include-partial-matches
+     - 
+     - false
+     - flag to control whether usage that matches the filter criteria, but does not have values for all filter criteria is included in response
    * - --orgId
      - /orgs
      - true
      - Unique 24-hexadecimal digit string that identifies the organization that contains your projects. Use the [/orgs](#tag/Organizations/operation/listOrganizations) endpoint to retrieve all organizations to which the authenticated user has access.
+   * - --organizations
+     - stringArray
+     - false
+     - the list of organizations to be included in the Cost Explorer Query
    * - -o, --output
      - string
      - false
@@ -68,6 +88,18 @@ Options
      - string
      - false
      - file to write the api output to. This flag is required when the output of an endpoint is binary (ex: gzip) and the command is not piped (ex: atlas command > out.zip)
+   * - --projects
+     - stringArray
+     - false
+     - the list of projects to be included in the Cost Explorer Query
+   * - --services
+     - stringArray
+     - false
+     - the list of SKU services to be included in the Cost Explorer Query
+   * - --start-date
+     - string
+     - false
+     - the inclusive starting date for the Cost Explorer query
    * - --version
      - string
      - false

@@ -44,6 +44,10 @@ Options
      - Type
      - Required
      - Description
+   * - --desc
+     - string
+     - false
+     - purpose or explanation provided when someone created this organization API key
    * - --envelope
      - envelope
      - false
@@ -72,6 +76,10 @@ Options
      - 
      - false
      - Flag that indicates whether the response body should be in the prettyprint format.
+   * - --roles
+     - stringArray
+     - false
+     - list of roles to grant this API key
    * - --version
      - string
      - false

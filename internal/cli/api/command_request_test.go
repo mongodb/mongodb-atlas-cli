@@ -18,6 +18,7 @@ import (
 	"strings"
 	"testing"
 
+	shared_api "github.com/mongodb/mongodb-atlas-cli/atlascli/tools/shared/api"
 	"github.com/spf13/cobra"
 	"github.com/stretchr/testify/require"
 )
@@ -89,7 +90,7 @@ func TestCobraFlagsToRequestParameters(t *testing.T) {
 
 	for _, tt := range tests {
 		t.Run(tt.name, func(t *testing.T) {
-			parameters := cobraFlagsToRequestParameters(tt.command)
+			parameters := cobraFlagsToRequestParameters(tt.command, shared_api.Command{})
 			require.Equal(t, tt.expectedParameters, parameters)
 		})
 	}

@@ -104,7 +104,7 @@ apply-overlay: ## Apply overlay on openapi spec
 .PHONY: gen-api-commands
 gen-api-commands: apply-overlay ## Generate api commands
 	@echo "==> Generating api commands"
-	go run ./tools/cmd/api-generator --spec ./tools/internal/specs/spec-with-overlays.yaml --output-type commands > ./internal/api/commands.go
+	go run ./tools/cmd/api-generator --spec ./tools/internal/specs/spec-with-overlays.yaml --output-type commands > ./internal/cli/api/commands_gen.go
 
 .PHONY: gen-docs-metadata
 gen-docs-metadata: apply-overlay ## Generate docs metadata

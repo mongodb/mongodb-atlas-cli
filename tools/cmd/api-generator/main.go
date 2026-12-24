@@ -28,14 +28,16 @@ import (
 	"strings"
 	"text/template"
 	"time"
+	"unicode"
 
 	"github.com/getkin/kin-openapi/openapi3"
+	"github.com/iancoleman/strcase"
 	"github.com/mongodb/mongodb-atlas-cli/atlascli/tools/internal/metadatatypes"
 	"github.com/mongodb/mongodb-atlas-cli/atlascli/tools/shared/api"
 	"github.com/spf13/cobra"
 )
 
-//go:embed commands.go.tmpl
+//go:embed commands_gen.go.tmpl
 var commandsTemplateContent string
 
 //go:embed metadata.go.tmpl
@@ -216,6 +218,18 @@ func loadSpec(r io.Reader) (*openapi3.T, error) {
 	return loader.LoadFromIoReader(r)
 }
 
+// goVarName converts a tag name into a Go identifier for the generated tree,
+// e.g. "Atlas Search" -> "atlasSearchCmd".
+func goVarName(tag string) string {
+	var builder strings.Builder
+	for _, r := range tag {
+		if unicode.IsLetter(r) || unicode.IsDigit(r) {
+			builder.WriteRune(r)
+		}
+	}
+	return strcase.ToLowerCamel(builder.String()) + "Cmd"
+}
+
 func sortedKeys(v any) []string {
 	if reflect.TypeOf(v).Kind() != reflect.Map {
 		return nil
@@ -243,6 +257,7 @@ func writeCommands[T any](now time.Time, w io.Writer, templateContent string, da
 		"replace": func(o, n, s string) string {
 			return strings.ReplaceAll(s, o, n)
 		},
+		"goVarName":  goVarName,
 		"sortedKeys": sortedKeys,
 		"createVersion": func(version api.Version) string {
 			switch v := version.(type) {

@@ -44,6 +44,10 @@ Options
      - Type
      - Required
      - Description
+   * - --enabled
+     - 
+     - false
+     - flag that indicates whether someone enabled the regionalized private endpoint setting for the specified project
    * - --envelope
      - envelope
      - false

@@ -48,6 +48,10 @@ Options
      - string
      - false
      - path to your API request file. Leave empty to use standard input instead - you must provide one or the other, but not both.
+   * - --format-spec-version
+     - string
+     - false
+     - version of the report format specification
    * - -h, --help
      - 
      - false
@@ -68,6 +72,14 @@ Options
      - string
      - false
      - file to write the api output to. This flag is required when the output of an endpoint is binary (ex: gzip) and the command is not piped (ex: atlas command > out.zip)
+   * - --report-format
+     - string
+     - false
+     - format of the report
+   * - --report-type
+     - string
+     - false
+     - type of report to generate
    * - --version
      - string
      - false

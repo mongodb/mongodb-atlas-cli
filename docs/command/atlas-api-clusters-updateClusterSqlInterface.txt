@@ -80,6 +80,10 @@ Options
      - 
      - false
      - Flag that indicates whether the response body should be in the prettyprint format.
+   * - --status
+     - string
+     - false
+     - current or desired SQL Interface status for the cluster
    * - --version
      - string
      - false

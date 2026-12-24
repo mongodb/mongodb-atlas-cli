@@ -42,6 +42,10 @@ Options
      - Type
      - Required
      - Description
+   * - --cloud
+     - string
+     - false
+     - cloud provider scope for this API key
    * - --envelope
      - envelope
      - false
@@ -50,6 +54,10 @@ Options
      - string
      - false
      - path to your API request file. Leave empty to use standard input instead - you must provide one or the other, but not both.
+   * - --geography
+     - string
+     - false
+     - geography scope for this API key
    * - --groupId
      - string
      - true
@@ -60,6 +68,10 @@ Options
      - 
      - false
      - help for createGroupModelKey
+   * - --name
+     - string
+     - false
+     - a name for the new API key that will be created
    * - -o, --output
      - string
      - false

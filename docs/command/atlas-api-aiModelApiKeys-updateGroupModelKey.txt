@@ -66,6 +66,10 @@ Options
      - 
      - false
      - help for updateGroupModelKey
+   * - --name
+     - string
+     - false
+     - a new name for the API key
    * - -o, --output
      - string
      - false

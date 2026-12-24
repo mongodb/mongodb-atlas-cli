@@ -12,13 +12,14 @@
 // See the License for the specific language governing permissions and
 // limitations under the License.
 
-// Package orgsapi lists organizations through the generated API command definitions so that
+// Orgs API helpers: list organizations through the generated API command definitions so that
 // the hidden includeGlobal query parameter can be sent.
 //
 // includeGlobal is declared in MMS as @Parameter(hidden = true) on listOrgs, so it is absent
-// from the OpenAPI spec and therefore from both atlas-sdk-go and api.Commands. It defaults to
+// from the OpenAPI spec and therefore from the generated command tree. It defaults to
 // true and only gates a global role check, making it a no-op for customers. See CLOUDP-432111.
-package orgsapi
+
+package api
 
 import (
 	"context"
@@ -35,8 +36,8 @@ import (
 	atlasv2 "go.mongodb.org/atlas-sdk/v20261209001/admin"
 )
 
-// Neither identifier is compiler checked: listOrgsOperationID must match api.Commands and
-// includeGlobalParam must match MMS. Both are covered by tests.
+// Neither identifier is compiler checked: listOrgsOperationID must match the generated command
+// tree and includeGlobalParam must match MMS. Both are covered by tests.
 const (
 	listOrgsOperationID = "listOrgs"
 	includeGlobalParam  = "includeGlobal"
@@ -65,23 +66,10 @@ type ListOrgsOptions struct {
 	IncludeGlobal bool
 }
 
-// findCommand looks up a command by its operation ID in the generated definitions.
-func findCommand(operationID string) (shared_api.Command, error) {
-	for _, group := range api.Commands {
-		for _, command := range group.Commands {
-			if command.OperationID == operationID {
-				return command, nil
-			}
-		}
-	}
-
-	return shared_api.Command{}, fmt.Errorf("%w: %q", ErrCommandNotFound, operationID)
-}
-
 // withIncludeGlobal returns a copy of a command with the includeGlobal parameter appended.
 // Copying a Command only copies the slice header, so the parameters are cloned before
 // appending: without that, appending to a slice with spare capacity would write into the
-// backing array of api.Commands, which is global state backing the cobra tree.
+// backing array of commandsByOperationID, which is global state backing the cobra tree.
 func withIncludeGlobal(command shared_api.Command) shared_api.Command {
 	queryParameters := slices.Clone(command.RequestParameters.QueryParameters)
 	queryParameters = append(queryParameters, shared_api.Parameter{
@@ -97,9 +85,9 @@ func withIncludeGlobal(command shared_api.Command) shared_api.Command {
 // listOrgsCommand returns a copy of the generated listOrgs command with the includeGlobal
 // parameter appended.
 func listOrgsCommand() (shared_api.Command, error) {
-	command, err := findCommand(listOrgsOperationID)
-	if err != nil {
-		return shared_api.Command{}, err
+	command, ok := findCommand(listOrgsOperationID)
+	if !ok {
+		return shared_api.Command{}, fmt.Errorf("%w: %q", ErrCommandNotFound, listOrgsOperationID)
 	}
 
 	return withIncludeGlobal(command), nil

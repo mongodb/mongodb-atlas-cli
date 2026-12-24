@@ -47,6 +47,90 @@ Options
      - Type
      - Required
      - Description
+   * - --aws-kms-access-key-id
+     - string
+     - false
+     - unique alphanumeric string that identifies an Identity and Access Management (IAM) access key with permissions required to access your Amazon Web Services (AWS) Customer Master Key (CMK)
+   * - --aws-kms-customer-master-key-id
+     - string
+     - false
+     - unique alphanumeric string that identifies the Amazon Web Services (AWS) Customer Master Key (CMK) you used to encrypt and decrypt the MongoDB master keys
+   * - --aws-kms-enabled
+     - 
+     - false
+     - flag that indicates whether someone enabled encryption at rest for the specified project through Amazon Web Services (AWS) Key Management Service (KMS)
+   * - --aws-kms-region
+     - string
+     - false
+     - physical location where MongoDB Cloud deploys your AWS-hosted MongoDB cluster nodes
+   * - --aws-kms-require-private-networking
+     - 
+     - false
+     - enable connection to your Amazon Web Services (AWS) Key Management Service (KMS) over private networking
+   * - --aws-kms-role-id
+     - string
+     - false
+     - unique 24-hexadecimal digit string that identifies an Amazon Web Services (AWS) Identity and Access Management (IAM) role
+   * - --aws-kms-secret-access-key
+     - string
+     - false
+     - human-readable label of the Identity and Access Management (IAM) secret access key with permissions required to access your Amazon Web Services (AWS) customer master key
+   * - --aws-kms-valid
+     - 
+     - false
+     - flag that indicates whether the Amazon Web Services (AWS) Key Management Service (KMS) encryption key can encrypt and decrypt data
+   * - --azure-key-vault-azure-environment
+     - string
+     - false
+     - azure environment in which your account credentials reside
+   * - --azure-key-vault-client-id
+     - string
+     - false
+     - unique 36-hexadecimal character string that identifies an Azure application associated with your Azure Active Directory tenant
+   * - --azure-key-vault-enabled
+     - 
+     - false
+     - flag that indicates whether someone enabled encryption at rest for the specified  project
+   * - --azure-key-vault-key-identifier
+     - string
+     - false
+     - web address with a unique key that identifies for your Azure Key Vault
+   * - --azure-key-vault-key-vault-name
+     - string
+     - false
+     - unique string that identifies the Azure Key Vault that contains your key
+   * - --azure-key-vault-require-private-networking
+     - 
+     - false
+     - enable connection to your Azure Key Vault over private networking
+   * - --azure-key-vault-resource-group-name
+     - string
+     - false
+     - name of the Azure resource group that contains your Azure Key Vault
+   * - --azure-key-vault-role-id
+     - string
+     - false
+     - unique 24-hexadecimal digit string that identifies the Azure Service Principal that MongoDB Cloud uses to access the Azure Key Vault
+   * - --azure-key-vault-secret
+     - string
+     - false
+     - private data that you need secured and that belongs to the specified Azure Key Vault (AKV) tenant (azureKeyVault.tenantID)
+   * - --azure-key-vault-subscription-id
+     - string
+     - false
+     - unique 36-hexadecimal character string that identifies your Azure subscription
+   * - --azure-key-vault-tenant-id
+     - string
+     - false
+     - unique 36-hexadecimal character string that identifies the Azure Active Directory tenant within your Azure subscription
+   * - --azure-key-vault-valid
+     - 
+     - false
+     - flag that indicates whether the Azure encryption key can encrypt and decrypt data
+   * - --enabled-for-search-nodes
+     - 
+     - false
+     - flag that indicates whether Encryption at Rest for Dedicated Search Nodes is enabled in the specified project
    * - --envelope
      - envelope
      - false
@@ -55,6 +139,26 @@ Options
      - string
      - false
      - path to your API request file. Leave empty to use standard input instead - you must provide one or the other, but not both.
+   * - --google-cloud-kms-enabled
+     - 
+     - false
+     - flag that indicates whether someone enabled encryption at rest for the specified  project
+   * - --google-cloud-kms-key-version-resource-id
+     - string
+     - false
+     - resource path that displays the key version resource ID for your Google Cloud KMS
+   * - --google-cloud-kms-role-id
+     - string
+     - false
+     - unique 24-hexadecimal digit string that identifies the Google Cloud Provider Access Role that MongoDB Cloud uses to access the Google Cloud KMS
+   * - --google-cloud-kms-service-account-key
+     - string
+     - false
+     - javaScript Object Notation (JSON) object that contains the Google Cloud Key Management Service (KMS)
+   * - --google-cloud-kms-valid
+     - 
+     - false
+     - flag that indicates whether the Google Cloud Key Management Service (KMS) encryption key can encrypt and decrypt data
    * - --groupId
      - string
      - true

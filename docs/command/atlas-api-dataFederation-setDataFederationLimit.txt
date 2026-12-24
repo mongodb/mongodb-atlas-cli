@@ -42,6 +42,14 @@ Options
      - Type
      - Required
      - Description
+   * - --current-usage
+     - int
+     - false
+     - amount that indicates the current usage of the limit
+   * - --default-limit
+     - int
+     - false
+     - default value of the limit
    * - --envelope
      - envelope
      - false
@@ -60,6 +68,10 @@ Options
      - 
      - false
      - help for setDataFederationLimit
+   * - --last-modified-date
+     - string
+     - false
+     - only used for Data Federation limits
    * - --limitName
      - bytesProcessed.query
      - true
@@ -72,6 +84,14 @@ Options
        | `bytesProcessed.weekly` | Limit on the number of bytes processed for the data federation instance for the current week | N/A |
        | `bytesProcessed.monthly` | Limit on the number of bytes processed for the data federation instance for the current month | N/A |
        
+   * - --maximum-limit
+     - int
+     - false
+     - maximum value of the limit
+   * - --name
+     - string
+     - false
+     - human-readable label that identifies the user-managed limit to modify
    * - -o, --output
      - string
      - false
@@ -80,10 +100,22 @@ Options
      - string
      - false
      - file to write the api output to. This flag is required when the output of an endpoint is binary (ex: gzip) and the command is not piped (ex: atlas command > out.zip)
+   * - --overrun-policy
+     - string
+     - false
+     - only used for Data Federation limits
+   * - --tenant-name
+     - string
+     - false
+     - human-readable label that identifies the Federated Database Instance
    * - --tenantName
      - string
      - true
      - Human-readable label that identifies the federated database instance to which the query limit applies.
+   * - --value
+     - int
+     - false
+     - amount to set the limit to
    * - --version
      - string
      - false

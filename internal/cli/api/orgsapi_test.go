@@ -12,7 +12,7 @@
 // See the License for the specific language governing permissions and
 // limitations under the License.
 
-package orgsapi
+package api
 
 import (
 	"context"
@@ -33,15 +33,15 @@ import (
 const testBaseURL = "https://cloud.mongodb.com"
 
 func TestFindCommand_ListOrgsExists(t *testing.T) {
-	command, err := findCommand(listOrgsOperationID)
-	require.NoError(t, err)
+	command, ok := findCommand(listOrgsOperationID)
+	require.True(t, ok)
 	assert.Equal(t, listOrgsOperationID, command.OperationID)
 	assert.NotEmpty(t, command.Versions)
 }
 
 func TestFindCommand_Unknown(t *testing.T) {
-	_, err := findCommand("thisOperationDoesNotExist")
-	require.ErrorIs(t, err, ErrCommandNotFound)
+	_, ok := findCommand("thisOperationDoesNotExist")
+	require.False(t, ok)
 }
 
 // The generated definitions currently have len == cap, so append would reallocate even
@@ -67,19 +67,19 @@ func TestWithIncludeGlobal_DoesNotWriteIntoCallersBackingArray(t *testing.T) {
 }
 
 func TestListOrgsCommand_DoesNotMutateGlobalCommands(t *testing.T) {
-	before, err := findCommand(listOrgsOperationID)
-	require.NoError(t, err)
+	before, ok := findCommand(listOrgsOperationID)
+	require.True(t, ok)
 	originalCount := len(before.RequestParameters.QueryParameters)
 
 	command, err := listOrgsCommand()
 	require.NoError(t, err)
 	assert.Len(t, command.RequestParameters.QueryParameters, originalCount+1)
 
-	after, err := findCommand(listOrgsOperationID)
-	require.NoError(t, err)
+	after, ok := findCommand(listOrgsOperationID)
+	require.True(t, ok)
 	assert.Len(t, after.RequestParameters.QueryParameters, originalCount)
 	for _, parameter := range after.RequestParameters.QueryParameters {
-		assert.NotEqual(t, includeGlobalParam, parameter.Name, "includeGlobal leaked into api.Commands")
+		assert.NotEqual(t, includeGlobalParam, parameter.Name, "includeGlobal leaked into the command registry")
 	}
 }
 

@@ -44,6 +44,22 @@ Options
      - Type
      - Required
      - Description
+   * - --audit-authorization-success
+     - 
+     - false
+     - flag that indicates whether someone set auditing to track successful authentications
+   * - --audit-filter
+     - string
+     - false
+     - jSON document that specifies which events to record
+   * - --configuration-type
+     - string
+     - false
+     - human-readable label that displays how to configure the audit filter
+   * - --enabled
+     - 
+     - false
+     - flag that indicates whether someone enabled database auditing for the specified project
    * - --envelope
      - envelope
      - false

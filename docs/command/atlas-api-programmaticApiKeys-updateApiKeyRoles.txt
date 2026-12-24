@@ -48,6 +48,10 @@ Options
      - string
      - true
      - Unique 24-hexadecimal digit string that identifies this organization API key that you want to unassign from one project.
+   * - --desc
+     - string
+     - false
+     - purpose or explanation provided when someone creates this project API key
    * - --envelope
      - envelope
      - false
@@ -90,6 +94,10 @@ Options
      - 
      - false
      - Flag that indicates whether the response body should be in the prettyprint format.
+   * - --roles
+     - stringArray
+     - false
+     - list of roles to grant this API key
    * - --version
      - string
      - false

@@ -20,7 +20,8 @@ import (
 	"strings"
 	"testing"
 
-	"github.com/mongodb/mongodb-atlas-cli/atlascli/tools/shared/api"
+	"github.com/mongodb/mongodb-atlas-cli/atlascli/internal/api"
+	shared_api "github.com/mongodb/mongodb-atlas-cli/atlascli/tools/shared/api"
 	"github.com/stretchr/testify/assert"
 	"github.com/stretchr/testify/require"
 	"go.uber.org/mock/gomock"
@@ -246,9 +247,9 @@ func (m *mockFailingReader) Read(_ []byte) (n int, err error) {
 }
 
 func TestWatchInner(t *testing.T) {
-	fixedResponse := func(commandResponse *CommandResponse, err error) func(ctrl *gomock.Controller) CommandExecutor {
-		return func(ctrl *gomock.Controller) CommandExecutor {
-			executor := NewMockCommandExecutor(ctrl)
+	fixedResponse := func(commandResponse *api.CommandResponse, err error) func(ctrl *gomock.Controller) api.CommandExecutor {
+		return func(ctrl *gomock.Controller) api.CommandExecutor {
+			executor := api.NewMockCommandExecutor(ctrl)
 			executor.EXPECT().ExecuteCommand(gomock.Any(), gomock.Any()).Return(commandResponse, err).AnyTimes()
 
 			return executor
@@ -257,24 +258,24 @@ func TestWatchInner(t *testing.T) {
 
 	tests := []struct {
 		name              string
-		executor          func(ctrl *gomock.Controller) CommandExecutor
-		expect            *api.WatcherExpectProperties
-		commandRequest    CommandRequest
+		executor          func(ctrl *gomock.Controller) api.CommandExecutor
+		expect            *shared_api.WatcherExpectProperties
+		commandRequest    api.CommandRequest
 		expectedCompleted bool
 		expectedErr       error
 	}{
 		{
 			name: "Delete cluster - waiting for 404",
-			executor: fixedResponse(&CommandResponse{
+			executor: fixedResponse(&api.CommandResponse{
 				IsSuccess: false,
 				HTTPCode:  404,
 				Output:    io.NopCloser(strings.NewReader(`{"status": "IDLE"}`)),
 			}, nil),
-			expect: &api.WatcherExpectProperties{
+			expect: &shared_api.WatcherExpectProperties{
 				HTTPCode: 404,
 			},
-			commandRequest: CommandRequest{
-				Command: api.Command{
+			commandRequest: api.CommandRequest{
+				Command: shared_api.Command{
 					OperationID: "GetCluster",
 				},
 			},
@@ -283,20 +284,20 @@ func TestWatchInner(t *testing.T) {
 		},
 		{
 			name: "Create cluster - wait for IDLE status",
-			executor: fixedResponse(&CommandResponse{
+			executor: fixedResponse(&api.CommandResponse{
 				IsSuccess: true,
 				HTTPCode:  200,
 				Output:    io.NopCloser(strings.NewReader(`{"status": "IDLE"}`)),
 			}, nil),
-			expect: &api.WatcherExpectProperties{
+			expect: &shared_api.WatcherExpectProperties{
 				HTTPCode: 200,
-				Match: &api.WatcherMatchProperties{
+				Match: &shared_api.WatcherMatchProperties{
 					Path:   "$.status",
 					Values: []string{"IDLE"},
 				},
 			},
-			commandRequest: CommandRequest{
-				Command: api.Command{
+			commandRequest: api.CommandRequest{
+				Command: shared_api.Command{
 					OperationID: "GetCluster",
 				},
 			},
@@ -305,20 +306,20 @@ func TestWatchInner(t *testing.T) {
 		},
 		{
 			name: "Create cluster - wait for IDLE or DONE status",
-			executor: fixedResponse(&CommandResponse{
+			executor: fixedResponse(&api.CommandResponse{
 				IsSuccess: true,
 				HTTPCode:  200,
 				Output:    io.NopCloser(strings.NewReader(`{"status": "DONE"}`)),
 			}, nil),
-			expect: &api.WatcherExpectProperties{
+			expect: &shared_api.WatcherExpectProperties{
 				HTTPCode: 200,
-				Match: &api.WatcherMatchProperties{
+				Match: &shared_api.WatcherMatchProperties{
 					Path:   "$.status",
 					Values: []string{"IDLE", "DONE"},
 				},
 			},
-			commandRequest: CommandRequest{
-				Command: api.Command{
+			commandRequest: api.CommandRequest{
+				Command: shared_api.Command{
 					OperationID: "GetCluster",
 				},
 			},
@@ -328,11 +329,11 @@ func TestWatchInner(t *testing.T) {
 		{
 			name:     "Executor returns error",
 			executor: fixedResponse(nil, errors.New("execution failed")),
-			expect: &api.WatcherExpectProperties{
+			expect: &shared_api.WatcherExpectProperties{
 				HTTPCode: 200,
 			},
-			commandRequest: CommandRequest{
-				Command: api.Command{
+			commandRequest: api.CommandRequest{
+				Command: shared_api.Command{
 					OperationID: "GetCluster",
 				},
 			},
@@ -341,16 +342,16 @@ func TestWatchInner(t *testing.T) {
 		},
 		{
 			name: "HTTP code mismatch",
-			executor: fixedResponse(&CommandResponse{
+			executor: fixedResponse(&api.CommandResponse{
 				IsSuccess: false,
 				HTTPCode:  400,
 				Output:    io.NopCloser(strings.NewReader(`{}`)),
 			}, nil),
-			expect: &api.WatcherExpectProperties{
+			expect: &shared_api.WatcherExpectProperties{
 				HTTPCode: 200,
 			},
-			commandRequest: CommandRequest{
-				Command: api.Command{
+			commandRequest: api.CommandRequest{
+				Command: shared_api.Command{
 					OperationID: "GetCluster",
 				},
 			},
@@ -359,14 +360,14 @@ func TestWatchInner(t *testing.T) {
 		},
 		{
 			name: "Default HTTP code (200)",
-			executor: fixedResponse(&CommandResponse{
+			executor: fixedResponse(&api.CommandResponse{
 				IsSuccess: true,
 				HTTPCode:  200,
 				Output:    io.NopCloser(strings.NewReader(`{}`)),
 			}, nil),
 			expect: nil,
-			commandRequest: CommandRequest{
-				Command: api.Command{
+			commandRequest: api.CommandRequest{
+				Command: shared_api.Command{
 					OperationID: "GetCluster",
 				},
 			},
@@ -375,20 +376,20 @@ func TestWatchInner(t *testing.T) {
 		},
 		{
 			name: "Invalid JSON in response",
-			executor: fixedResponse(&CommandResponse{
+			executor: fixedResponse(&api.CommandResponse{
 				IsSuccess: true,
 				HTTPCode:  200,
 				Output:    io.NopCloser(strings.NewReader(`invalid json`)),
 			}, nil),
-			expect: &api.WatcherExpectProperties{
+			expect: &shared_api.WatcherExpectProperties{
 				HTTPCode: 200,
-				Match: &api.WatcherMatchProperties{
+				Match: &shared_api.WatcherMatchProperties{
 					Path:   "$.status",
 					Values: []string{"IDLE"},
 				},
 			},
-			commandRequest: CommandRequest{
-				Command: api.Command{
+			commandRequest: api.CommandRequest{
+				Command: shared_api.Command{
 					OperationID: "GetCluster",
 				},
 			},
@@ -397,20 +398,20 @@ func TestWatchInner(t *testing.T) {
 		},
 		{
 			name: "Status not in expected values",
-			executor: fixedResponse(&CommandResponse{
+			executor: fixedResponse(&api.CommandResponse{
 				IsSuccess: true,
 				HTTPCode:  200,
 				Output:    io.NopCloser(strings.NewReader(`{"status": "CREATING"}`)),
 			}, nil),
-			expect: &api.WatcherExpectProperties{
+			expect: &shared_api.WatcherExpectProperties{
 				HTTPCode: 200,
-				Match: &api.WatcherMatchProperties{
+				Match: &shared_api.WatcherMatchProperties{
 					Path:   "$.status",
 					Values: []string{"IDLE", "DONE"},
 				},
 			},
-			commandRequest: CommandRequest{
-				Command: api.Command{
+			commandRequest: api.CommandRequest{
+				Command: shared_api.Command{
 					OperationID: "GetCluster",
 				},
 			},
@@ -424,7 +425,7 @@ func TestWatchInner(t *testing.T) {
 			ctx := t.Context()
 			ctrl := gomock.NewController(t)
 
-			result, err := watchInner(ctx, tt.executor(ctrl), tt.expect, tt.commandRequest)
+			result, err := watchOnce(ctx, tt.executor(ctrl), tt.expect, tt.commandRequest)
 
 			// Check error
 			if tt.expectedErr != nil {

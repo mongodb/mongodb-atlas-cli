@@ -46,6 +46,10 @@ Options
      - string
      - true
      - Unique ID that identifies the Private Link connection.
+   * - --dns-domain
+     - string
+     - false
+     - the domain hostname for the AWS Confluent Serverless Private Link connection
    * - --envelope
      - envelope
      - false

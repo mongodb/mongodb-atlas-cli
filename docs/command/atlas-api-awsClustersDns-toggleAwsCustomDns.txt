@@ -44,6 +44,10 @@ Options
      - Type
      - Required
      - Description
+   * - --enabled
+     - 
+     - false
+     - flag that indicates whether the project's clusters deployed to Amazon Web Services (AWS) use a custom Domain Name System (DNS)
    * - --envelope
      - envelope
      - false

@@ -62,6 +62,10 @@ Options
      - 
      - false
      - help for removeOrgRole
+   * - --org-role
+     - string
+     - false
+     - organization-level role
    * - --orgId
      - /orgs
      - true

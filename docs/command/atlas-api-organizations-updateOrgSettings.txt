@@ -42,6 +42,18 @@ Options
      - Type
      - Required
      - Description
+   * - --api-access-list-required
+     - 
+     - false
+     - flag that indicates whether to require API operations to originate from an IP Address added to the API access list for the specified organization
+   * - --custom-session-timeouts-absolute-session-timeout-in-seconds
+     - int
+     - false
+     - specifies the absolute session timeout duration in seconds
+   * - --custom-session-timeouts-idle-session-timeout-in-seconds
+     - int
+     - false
+     - specifies the idle session timeout duration in seconds
    * - --envelope
      - envelope
      - false
@@ -50,10 +62,34 @@ Options
      - string
      - false
      - path to your API request file. Leave empty to use standard input instead - you must provide one or the other, but not both.
+   * - --gen-ai-features-enabled
+     - 
+     - false
+     - flag that indicates whether this organization has access to generative AI features
    * - -h, --help
      - 
      - false
      - help for updateOrgSettings
+   * - --max-service-account-secret-validity-in-hours
+     - int
+     - false
+     - number that represents the maximum period before expiry in hours for new Atlas Admin API Service Account secrets within the specified organization
+   * - --multi-factor-auth-required
+     - 
+     - false
+     - flag that indicates whether to require users to set up Multi-Factor Authentication (MFA) before accessing the specified organization
+   * - --operations-contact
+     - string
+     - false
+     - string that specifies a distribution list email address for the specified organization to receive proactive notifications about its infrastructure
+   * - --operations-contact-alerts-enabled
+     - 
+     - false
+     - flag that indicates whether Atlas alerts are enabled for organization operations contacts
+   * - --operations-contacts
+     - stringArray
+     - false
+     - set of email addresses for proactive organization infrastructure notifications
    * - --orgId
      - /orgs
      - true
@@ -70,6 +106,18 @@ Options
      - 
      - false
      - Flag that indicates whether the response body should be in the prettyprint format.
+   * - --restrict-employee-access
+     - 
+     - false
+     - flag that indicates whether to block MongoDB Support from accessing Atlas infrastructure and cluster logs for any deployment in the specified organization without explicit permission
+   * - --security-contact
+     - string
+     - false
+     - string that specifies a single email address for the specified organization to receive security-related notifications
+   * - --streams-cross-group-enabled
+     - 
+     - false
+     - flag that indicates whether a group's Atlas Stream Processing workspaces in this organization can create connections to other group's clusters in the same organization
    * - --version
      - string
      - false

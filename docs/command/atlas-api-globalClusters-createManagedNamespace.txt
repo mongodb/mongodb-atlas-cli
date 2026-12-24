@@ -48,6 +48,18 @@ Options
      - string
      - true
      - Human-readable label that identifies this cluster.
+   * - --collection
+     - string
+     - false
+     - human-readable label of the collection to manage for this Global Cluster
+   * - --custom-shard-key
+     - string
+     - false
+     - database parameter used to divide the collection into shards
+   * - --db
+     - string
+     - false
+     - human-readable label of the database to manage for this Global Cluster
    * - --envelope
      - envelope
      - false
@@ -66,6 +78,18 @@ Options
      - 
      - false
      - help for createManagedNamespace
+   * - --is-custom-shard-key-hashed
+     - 
+     - false
+     - flag that indicates whether someone hashed the custom shard key for the specified collection
+   * - --is-shard-key-unique
+     - 
+     - false
+     - flag that indicates whether someone hashed the custom shard key
+   * - --num-initial-chunks
+     - int
+     - false
+     - minimum number of chunks to create initially when sharding an empty collection with a hashed shard key
    * - -o, --output
      - string
      - false
@@ -74,6 +98,10 @@ Options
      - string
      - false
      - file to write the api output to. This flag is required when the output of an endpoint is binary (ex: gzip) and the command is not piped (ex: atlas command > out.zip)
+   * - --presplit-hashed-zones
+     - 
+     - false
+     - flag that indicates whether MongoDB Cloud should create and distribute initial chunks for an empty or non-existing collection
    * - --pretty
      - 
      - false

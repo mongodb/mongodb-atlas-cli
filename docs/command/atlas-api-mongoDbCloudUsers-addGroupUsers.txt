@@ -83,6 +83,14 @@ Options
      - 
      - false
      - Flag that indicates whether the response body should be in the prettyprint format.
+   * - --roles
+     - stringArray
+     - false
+     - one or more project-level roles to assign the MongoDB Cloud user
+   * - --username
+     - string
+     - false
+     - email address that represents the username of the MongoDB Cloud user
    * - --version
      - string
      - false

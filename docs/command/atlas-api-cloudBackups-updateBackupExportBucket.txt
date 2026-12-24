@@ -78,6 +78,10 @@ Options
      - 
      - false
      - Flag that indicates whether the response body should be in the prettyprint format.
+   * - --require-private-networking
+     - 
+     - false
+     - true to require private networking; false to disable it
    * - --version
      - string
      - false

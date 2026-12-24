@@ -59,6 +59,10 @@ Options
      - 
      - false
      - help for removeOrgTeamUser
+   * - --id
+     - string
+     - false
+     - unique 24-hexadecimal digit string that identifies the MongoDB Cloud user
    * - --orgId
      - /orgs
      - true

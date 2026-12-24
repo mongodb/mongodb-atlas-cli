@@ -82,6 +82,10 @@ Options
      - $queryStats
      - true
      - A SHA256 hash of a query shape, output by MongoDB commands like $queryStats and `$explain` or slow query logs.
+   * - --status
+     - string
+     - false
+     - the rejection status of a query shape
    * - --version
      - string
      - false

@@ -70,10 +70,26 @@ Options
      - string
      - false
      - file to write the api output to. This flag is required when the output of an endpoint is binary (ex: gzip) and the command is not piped (ex: atlas command > out.zip)
+   * - --port-mapping-enabled
+     - 
+     - false
+     - flag that indicates whether this endpoint service uses PSC port-mapping
    * - --pretty
      - 
      - false
      - Flag that indicates whether the response body should be in the prettyprint format.
+   * - --provider-name
+     - string
+     - false
+     - human-readable label that identifies the cloud service provider for which you want to create the private endpoint service
+   * - --region
+     - string
+     - false
+     - cloud provider region in which you want to create the private endpoint service
+   * - --supported-remote-regions
+     - stringArray
+     - false
+     - list of regions that the endpoint service supports
    * - --version
      - string
      - false

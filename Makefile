@@ -51,7 +51,10 @@ deps:  ## Download go module dependencies
 .PHONY: devtools
 devtools:  ## Install dev tools
 	@echo "==> Installing dev tools..."
-	curl -sSfL https://golangci-lint.run/install.sh | sh -s -- -b $(shell go env GOPATH)/bin $(GOLANGCI_VERSION)
+	curl -OsSfL https://golangci-lint.run/install.sh
+	chmod +x install.sh
+	./install.sh -b $(shell go env GOPATH)/bin $(GOLANGCI_VERSION)
+	rm install.sh
 
 .PHONY: setup
 setup: deps devtools link-git-hooks ## Set up dev env

@@ -1,0 +1,472 @@
+# Manual CLI hierarchy: group -> entity -> operation slots.
+# Mirrors the hierarchy model of atlas-cli-plugin-v2 (models::hierarchy::Hierarchy).
+# Operation ids are spec operationIds; slots may also carry Nickel templates
+# (templates: [./file.ncl]) once templates exist for complex request bodies.
+#
+# Scope: the top 10 curated command categories from the PD+Scope
+# "Auto-generated curated L2 CLI commands" (CLOUDP-429017).
+groups:
+  # Categories: new environment setup, local development, aggregation pipeline
+  # generation (search indexes live in the Atlas Search group).
+  Clusters:
+    description: Manage your Atlas clusters.
+    entities:
+      Cluster:
+        description: Manage cluster lifecycle and configurations.
+        crud:
+          create: createGroupCluster
+          read: getGroupCluster
+          update: updateGroupCluster
+          delete: deleteGroupCluster
+          list: listGroupClusters
+        actions:
+          status: getGroupClusterStatus
+          restartPrimaries: restartGroupClusterPrimaries
+          validateConfiguration: validateGroupClusterConfigurations
+          upgradeToFlexCluster: upgradeGroupClusterTenantUpgrade
+          upgradeToServerless: upgradeGroupClusterTenantUpgradeToServerless
+          listProviderRegions: listGroupClusterProviderRegions
+          listDetails: listClusterDetails
+        components:
+          ConnectionString:
+            description: Manage private endpoint connection strings for your cluster.
+            crud:
+              create: createGroupClusterPrivateEndpointConnectionString
+              read: getGroupClusterPrivateEndpointConnectionString
+              update: updateGroupClusterPrivateEndpointConnectionString
+              delete: deleteGroupClusterPrivateEndpointConnectionString
+              list: listGroupClusterPrivateEndpointConnectionStrings
+          SampleDataset:
+            description: Load a sample dataset into your cluster.
+            actions:
+              load: requestGroupSampleDatasetLoad
+              status: getGroupSampleDatasetLoad
+          AdvancedConfigurationOptions:
+            description: Read and update your cluster's advanced configuration.
+            actions:
+              read: getGroupClusterProcessArgs
+              update: updateGroupClusterProcessArgs
+          SqlInterface:
+            description: Manage the SQL interface for your cluster.
+            actions:
+              read: getGroupClusterSqlInterface
+              update: updateGroupClusterSqlInterface
+          FeatureCompatibilityVersion:
+            description: Pin and unpin the MongoDB feature compatibility version.
+            actions:
+              pin: pinGroupClusterFeatureCompatibilityVersion
+              unpin: unpinGroupClusterFeatureCompatibilityVersion
+          MongoDBEmployeeAccess:
+            description: Grant and revoke MongoDB employee access to your cluster.
+            actions:
+              grant: grantGroupClusterMongoDbEmployeeAccess
+              revoke: revokeGroupClusterMongoDbEmployeeAccess
+          AdaptiveSettings:
+            description: Read and update your cluster's adaptive settings.
+            actions:
+              read: getGroupClusterAdaptiveSettings
+              update: updateGroupClusterAdaptiveSettings
+          AutoEmbeddingInference:
+            description: Manage auto-embedding inference for your cluster.
+            actions:
+              read: getGroupClusterAutoEmbeddingInference
+              update: updateGroupClusterAutoEmbeddingInference
+              reset: resetGroupClusterAutoEmbeddingInference
+              readOperation: getGroupClusterAutoEmbeddingInferenceOperation
+              listOperations: listGroupClusterAutoEmbeddingInferenceOperations
+          ScalingConfiguration:
+            description: Read and update your cluster's auto-scaling configuration.
+            actions:
+              auto: autoGroupClusterScalingConfiguration
+      MongosTopology:
+        description: Manage mongos topologies for your cluster.
+        crud:
+          create: createGroupMongosTopology
+          read: getGroupMongosTopology
+          update: updateGroupMongosTopology
+          delete: deleteGroupMongosTopology
+          list: listGroupMongosTopologies
+
+  # Category: new environment setup.
+  Projects:
+    description: Manage your Atlas projects.
+    entities:
+      Project:
+        description: Manage project lifecycle and settings.
+        crud:
+          create: createGroup
+          read: getGroup
+          update: updateGroup
+          delete: deleteGroup
+          list: listGroups
+        actions:
+          readByName: getGroupByName
+          readIpAddresses: getGroupIpAddresses
+          readMongoDbVersions: getGroupMongoDbVersions
+        components:
+          Settings:
+            description: Read and update your project's settings.
+            actions:
+              read: getGroupSettings
+              update: updateGroupSettings
+          Invite:
+            description: Manage invitations to your project.
+            crud:
+              create: createGroupInvite
+              read: getGroupInvite
+              update: updateGroupInviteById
+              delete: deleteGroupInvite
+              list: listGroupInvites
+            actions:
+              updateAll: updateGroupInvites
+          Limit:
+            description: Manage user-configurable project limits.
+            actions:
+              read: getGroupLimit
+              list: listGroupLimits
+              set: setGroupLimit
+              delete: deleteGroupLimit
+          AccessUser:
+            description: Manage users with access to your project.
+            actions:
+              add: addGroupAccessUser
+              updateRoles: updateGroupUserRoles
+
+  # Category: new environment setup.
+  Organizations:
+    description: Manage your Atlas organizations.
+    entities:
+      Organization:
+        description: Manage organization lifecycle and settings.
+        crud:
+          create: createOrg
+          read: getOrg
+          update: updateOrg
+          delete: deleteOrg
+          list: listOrgs
+        components:
+          Settings:
+            description: Read and update your organization's settings.
+            actions:
+              read: getOrgSettings
+              update: updateOrgSettings
+          Invite:
+            description: Manage invitations to your organization.
+            crud:
+              create: createOrgInvite
+              read: getOrgInvite
+              update: updateOrgInviteById
+              delete: deleteOrgInvite
+              list: listOrgInvites
+            actions:
+              updateAll: updateOrgInvites
+          DelegationSettings:
+            description: Read and update your organization's delegation settings.
+            actions:
+              read: getOrgDelegationSettings
+              update: updateOrgDelegationSettings
+          MaintenanceSettings:
+            description: Manage your organization's maintenance settings.
+            actions:
+              read: getOrgMaintenanceSettings
+              update: updateOrgMaintenanceSettings
+              reset: resetOrgMaintenanceSettings
+          Groups:
+            description: Read the groups in your organization.
+            actions:
+              read: getOrgGroups
+
+  # Category: provisioning cloud environment with users.
+  Database Users:
+    description: Manage database users in your project.
+    entities:
+      DatabaseUser:
+        description: Manage database user lifecycle.
+        crud:
+          create: createGroupDatabaseUser
+          read: getGroupDatabaseUser
+          update: updateGroupDatabaseUser
+          delete: deleteGroupDatabaseUser
+          list: listGroupDatabaseUsers
+
+  # Category: hardening security.
+  Project IP Access List:
+    description: Manage the IP access list of your project.
+    entities:
+      AccessListEntry:
+        description: Manage entries of your project's IP access list.
+        crud:
+          create: createGroupAccessListEntry
+          read: getGroupAccessListEntry
+          delete: deleteGroupAccessListEntry
+          list: listGroupAccessListEntries
+        actions:
+          status: getGroupAccessListStatus
+
+  # Category: debugging / performance.
+  Monitoring and Logs:
+    description: Monitor your database deployments and download logs.
+    entities:
+      Process:
+        description: Monitor processes of your database deployments.
+        crud:
+          read: getGroupProcess
+          list: listGroupProcesses
+        components:
+          Measurements:
+            description: Read measurements of a process.
+            actions:
+              read: getGroupProcessMeasurements
+          Database:
+            description: Monitor databases of a process.
+            crud:
+              read: getGroupProcessDatabase
+              list: listGroupProcessDatabases
+            components:
+              Measurements:
+                description: Read measurements of a database.
+                actions:
+                  read: getGroupProcessDatabaseMeasurements
+          Disk:
+            description: Monitor disks of a process.
+            crud:
+              read: getGroupProcessDisk
+              list: listGroupProcessDisks
+            components:
+              Measurements:
+                description: Read measurements of a disk.
+                actions:
+                  read: getGroupProcessDiskMeasurements
+      Log:
+        description: Download logs of your database deployments.
+        actions:
+          download: downloadGroupClusterLog
+
+  # Category: debugging / performance.
+  Performance Advisor:
+    description: Get performance advice for your database deployments.
+    entities:
+      PerformanceAdvisor:
+        description: Read performance advice and manage advisor settings.
+        components:
+          SuggestedIndexes:
+            description: Get index suggestions.
+            actions:
+              list: listGroupProcessPerformanceAdvisorSuggestedIndexes
+          SlowQueryLogs:
+            description: Read slow query logs.
+            actions:
+              list: listGroupProcessPerformanceAdvisorSlowQueryLogs
+          Namespaces:
+            description: List namespaces with performance advice.
+            actions:
+              list: listGroupProcessPerformanceAdvisorNamespaces
+          DropIndexSuggestions:
+            description: Get drop-index suggestions.
+            actions:
+              list: listGroupClusterPerformanceAdvisorDropIndexSuggestions
+          SchemaAdvice:
+            description: Get schema advice.
+            actions:
+              list: listGroupClusterPerformanceAdvisorSchemaAdvice
+          ManagedSlowMs:
+            description: Manage the managed slow query threshold.
+            actions:
+              read: getGroupManagedSlowMs
+              enable: enableGroupManagedSlowMs
+              disable: disableGroupManagedSlowMs
+          AutoIndexing:
+            description: Manage serverless auto-indexing.
+            actions:
+              read: getGroupServerlessPerformanceAdvisorAutoIndexing
+              set: setGroupServerlessPerformanceAdvisorAutoIndexing
+
+  # Category: debugging / performance.
+  Alerts:
+    description: Manage alerts of your project.
+    entities:
+      Alert:
+        description: Read and acknowledge alerts.
+        crud:
+          read: getGroupAlert
+          list: listGroupAlerts
+        actions:
+          acknowledge: acknowledgeGroupAlert
+        components:
+          ConfigAlerts:
+            description: Read alerts of an alert configuration.
+            actions:
+              read: getGroupAlertConfigAlerts
+
+  # Category: back-ups, restores and recovery validation; compliance, auditing.
+  Cloud Backups:
+    description: Manage cloud backup snapshots, schedules, restores and exports.
+    entities:
+      BackupSnapshot:
+        description: Manage backup snapshots of your cluster.
+        crud:
+          read: getGroupClusterBackupSnapshot
+          update: updateGroupClusterBackupSnapshot
+          delete: deleteGroupClusterBackupSnapshot
+          list: listGroupClusterBackupSnapshots
+        actions:
+          take: takeGroupClusterBackupSnapshots
+      BackupSchedule:
+        description: Manage the backup schedule of your cluster.
+        crud:
+          read: getGroupClusterBackupSchedule
+          update: updateGroupClusterBackupSchedule
+          delete: deleteGroupClusterBackupSchedule
+          list: listGroupBackupSchedule
+        actions:
+          listOrg: listOrgBackupSchedule
+      BackupRestoreJob:
+        description: Restore your cluster from a backup snapshot.
+        crud:
+          create: createGroupClusterBackupRestoreJob
+          read: getGroupClusterBackupRestoreJob
+          list: listGroupClusterBackupRestoreJobs
+        actions:
+          cancel: cancelGroupClusterBackupRestoreJob
+      BackupExportBucket:
+        description: Manage backup export buckets.
+        crud:
+          create: createGroupBackupExportBucket
+          read: getGroupBackupExportBucket
+          update: updateGroupBackupExportBucket
+          delete: deleteGroupBackupExportBucket
+          list: listGroupBackupExportBuckets
+      BackupExport:
+        description: Manage backup exports of your cluster.
+        crud:
+          create: createGroupClusterBackupExport
+          read: getGroupClusterBackupExport
+          list: listGroupClusterBackupExports
+      BackupPrivateEndpoint:
+        description: Manage backup private endpoints.
+        crud:
+          create: createGroupBackupPrivateEndpoint
+          read: getGroupBackupPrivateEndpoint
+          delete: deleteGroupBackupPrivateEndpoint
+          list: listGroupBackupPrivateEndpoints
+      BackupCompliancePolicy:
+        description: Manage the backup compliance policy of your project.
+        crud:
+          read: getGroupBackupCompliancePolicy
+          update: updateGroupBackupCompliancePolicy
+        actions:
+          disable: disableGroupBackupCompliancePolicy
+      ShardedClusterBackupSnapshot:
+        description: Manage backup snapshots of sharded clusters.
+        crud:
+          read: getGroupClusterBackupSnapshotShardedCluster
+          delete: deleteGroupClusterBackupSnapshotShardedCluster
+          list: listGroupClusterBackupSnapshotShardedClusters
+      CollectionRestoreJob:
+        description: Restore collections of your cluster from a backup snapshot.
+        crud:
+          create: createGroupClusterCollectionRestoreJob
+          read: getGroupClusterCollectionRestoreJob
+          list: listGroupClusterCollectionRestoreJobs
+        components:
+          Collection:
+            description: Read the collections of a collection restore job.
+            actions:
+              read: getGroupClusterCollectionRestoreJobCollection
+              list: listGroupClusterCollectionRestoreJobCollections
+      BackupSnapshotDatabase:
+        description: Read databases of a backup snapshot.
+        crud:
+          read: getGroupClusterBackupSnapshotDatabase
+          list: listGroupClusterBackupSnapshotDatabases
+        components:
+          Collection:
+            description: Read collections of a backup snapshot database.
+            actions:
+              read: getGroupClusterBackupSnapshotDatabaseCollection
+              list: listGroupClusterBackupSnapshotDatabaseCollections
+
+  # Category: incident response, security remediation.
+  Events:
+    description: Read events of your projects and organizations.
+    entities:
+      Event:
+        description: Read events.
+        crud:
+          read: getGroupEvent
+          list: listGroupEvents
+        actions:
+          readOrg: getOrgEvent
+          listOrg: listOrgEvents
+          listTypes: listEventTypes
+
+  # Category: incident response, security remediation.
+  Access Tracking:
+    description: Read access logs of your database deployments.
+    entities:
+      AccessLog:
+        description: Read database access history.
+        actions:
+          readCluster: getGroupDbAccessHistoryCluster
+          readProcess: getGroupDbAccessHistoryProcess
+
+  # Category: aggregation pipeline generation.
+  Atlas Search:
+    description: Manage MongoDB Search indexes and deployments.
+    entities:
+      SearchIndex:
+        description: Manage MongoDB Search indexes.
+        crud:
+          create: createGroupClusterSearchIndex
+          read: getGroupClusterSearchIndex
+          update: updateGroupClusterSearchIndex
+          delete: deleteGroupClusterSearchIndex
+          list: listGroupClusterSearchIndexes
+        actions:
+          readByName: getGroupClusterSearchIndexByName
+          updateByName: updateGroupClusterSearchIndexByName
+          deleteByName: deleteGroupClusterSearchIndexByName
+        components:
+          FtsIndex:
+            description: Manage Atlas Search (FTS) indexes.
+            crud:
+              create: createGroupClusterFtsIndex
+              read: getGroupClusterFtsIndex
+              update: updateGroupClusterFtsIndex
+              delete: deleteGroupClusterFtsIndex
+              list: listGroupClusterFtsIndex
+      SearchDeployment:
+        description: Manage MongoDB Search deployments.
+        crud:
+          create: createGroupClusterSearchDeployment
+          read: getGroupClusterSearchDeployment
+          update: updateGroupClusterSearchDeployment
+          delete: deleteGroupClusterSearchDeployment
+
+  # Category: debugging / performance.
+  Collection Level Metrics:
+    description: Read collection level metrics and manage pinned namespaces.
+    entities:
+      PinnedNamespace:
+        description: Manage pinned namespaces for collection level metrics.
+        crud:
+          update: updateGroupClusterCollStatPinnedNamespaces
+          list: listGroupClusterCollStatPinnedNamespaces
+        actions:
+          pin: pinGroupClusterCollStatPinnedNamespaces
+          unpin: unpinGroupClusterCollStatUnpinNamespaces
+        components:
+          Measurements:
+            description: Read collection level measurements.
+            actions:
+              list: listGroupClusterCollStatMeasurements
+              listProcess: listGroupProcessCollStatMeasurements
+          Metrics:
+            description: Read collection level metrics.
+            actions:
+              list: listGroupCollStatMetrics
+          Namespaces:
+            description: Read namespaces with collection level metrics.
+            actions:
+              read: getGroupClusterCollStatNamespaces
+              readProcess: getGroupProcessCollStatNamespaces

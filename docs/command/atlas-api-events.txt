@@ -12,12 +12,12 @@ atlas api events
    :depth: 1
    :class: singlecol
 
-Returns events.
+Read events of your projects and organizations.
 
 The atlas api sub-command is automatically generated from the MongoDB Atlas Admin API and offers full coverage of the Admin API.
 Admin API capabilities have their own release lifecycle, which you can check via the provided API endpoint documentation link.
 
-This collection remains under revision and may change.
+
 
 Options
 -------
@@ -54,19 +54,19 @@ Inherited Options
 Related Commands
 ----------------
 
-* :ref:`atlas-api-events-getGroupEvent` - Returns one event for the specified project.
-* :ref:`atlas-api-events-getOrgEvent` - Returns one event for the specified organization.
-* :ref:`atlas-api-events-listEventTypes` - Returns a list of all event types, along with a description and additional metadata about each event.
-* :ref:`atlas-api-events-listGroupEvents` - Returns events for the specified project.
-* :ref:`atlas-api-events-listOrgEvents` - Returns events for the specified organization.
+* :ref:`atlas-api-events-list` - Returns events for the specified project.
+* :ref:`atlas-api-events-list-org` - Returns events for the specified organization.
+* :ref:`atlas-api-events-list-types` - Returns a list of all event types, along with a description and additional metadata about each event.
+* :ref:`atlas-api-events-read` - Returns one event for the specified project.
+* :ref:`atlas-api-events-read-org` - Returns one event for the specified organization.
 
 
 .. toctree::
    :titlesonly:
 
-   getGroupEvent </command/atlas-api-events-getGroupEvent>
-   getOrgEvent </command/atlas-api-events-getOrgEvent>
-   listEventTypes </command/atlas-api-events-listEventTypes>
-   listGroupEvents </command/atlas-api-events-listGroupEvents>
-   listOrgEvents </command/atlas-api-events-listOrgEvents>
+   list </command/atlas-api-events-list>
+   list-org </command/atlas-api-events-list-org>
+   list-types </command/atlas-api-events-list-types>
+   read </command/atlas-api-events-read>
+   read-org </command/atlas-api-events-read-org>
 

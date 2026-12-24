@@ -1,0 +1,72 @@
+.. _atlas-api-cloud-backups-backup-export-bucket:
+
+============================================
+atlas api cloud-backups backup-export-bucket
+============================================
+
+.. default-domain:: mongodb
+
+.. contents:: On this page
+   :local:
+   :backlinks: none
+   :depth: 1
+   :class: singlecol
+
+Manage backup export buckets.
+
+The atlas api sub-command is automatically generated from the MongoDB Atlas Admin API and offers full coverage of the Admin API.
+Admin API capabilities have their own release lifecycle, which you can check via the provided API endpoint documentation link.
+
+
+
+Options
+-------
+
+.. list-table::
+   :header-rows: 1
+   :widths: 20 10 10 60
+
+   * - Name
+     - Type
+     - Required
+     - Description
+   * - -h, --help
+     - 
+     - false
+     - help for backup-export-bucket
+
+Inherited Options
+-----------------
+
+.. list-table::
+   :header-rows: 1
+   :widths: 20 10 10 60
+
+   * - Name
+     - Type
+     - Required
+     - Description
+   * - -P, --profile
+     - string
+     - false
+     - Name of the profile to use from your configuration file. To learn about profiles for the Atlas CLI, see https://dochub.mongodb.org/core/atlas-cli-save-connection-settings.
+
+Related Commands
+----------------
+
+* :ref:`atlas-api-cloud-backups-backup-export-bucket-create` - Creates a Snapshot Export Bucket for an AWS S3 Bucket, Azure Blob Storage Container, or Google Cloud Storage Bucket.
+* :ref:`atlas-api-cloud-backups-backup-export-bucket-delete` - Deletes an Export Bucket.
+* :ref:`atlas-api-cloud-backups-backup-export-bucket-list` - Returns all Export Buckets associated with the specified Project.
+* :ref:`atlas-api-cloud-backups-backup-export-bucket-read` - Returns one Export Bucket associated with the specified Project.
+* :ref:`atlas-api-cloud-backups-backup-export-bucket-update` - Updates the private networking settings for one snapshot export bucket in the specified project.
+
+
+.. toctree::
+   :titlesonly:
+
+   create </command/atlas-api-cloud-backups-backup-export-bucket-create>
+   delete </command/atlas-api-cloud-backups-backup-export-bucket-delete>
+   list </command/atlas-api-cloud-backups-backup-export-bucket-list>
+   read </command/atlas-api-cloud-backups-backup-export-bucket-read>
+   update </command/atlas-api-cloud-backups-backup-export-bucket-update>
+

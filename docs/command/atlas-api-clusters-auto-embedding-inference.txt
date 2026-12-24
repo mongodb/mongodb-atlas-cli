@@ -1,0 +1,72 @@
+.. _atlas-api-clusters-auto-embedding-inference:
+
+===========================================
+atlas api clusters auto-embedding-inference
+===========================================
+
+.. default-domain:: mongodb
+
+.. contents:: On this page
+   :local:
+   :backlinks: none
+   :depth: 1
+   :class: singlecol
+
+Manage auto-embedding inference for your cluster.
+
+The atlas api sub-command is automatically generated from the MongoDB Atlas Admin API and offers full coverage of the Admin API.
+Admin API capabilities have their own release lifecycle, which you can check via the provided API endpoint documentation link.
+
+
+
+Options
+-------
+
+.. list-table::
+   :header-rows: 1
+   :widths: 20 10 10 60
+
+   * - Name
+     - Type
+     - Required
+     - Description
+   * - -h, --help
+     - 
+     - false
+     - help for auto-embedding-inference
+
+Inherited Options
+-----------------
+
+.. list-table::
+   :header-rows: 1
+   :widths: 20 10 10 60
+
+   * - Name
+     - Type
+     - Required
+     - Description
+   * - -P, --profile
+     - string
+     - false
+     - Name of the profile to use from your configuration file. To learn about profiles for the Atlas CLI, see https://dochub.mongodb.org/core/atlas-cli-save-connection-settings.
+
+Related Commands
+----------------
+
+* :ref:`atlas-api-clusters-auto-embedding-inference-list-operations` - Returns tracked Auto-Embedding inference scope operations for one cluster.
+* :ref:`atlas-api-clusters-auto-embedding-inference-read` - Returns the configured and effective inference scope for Auto-Embedding indexes on the specified cluster.
+* :ref:`atlas-api-clusters-auto-embedding-inference-read-operation` - Returns one tracked Auto-Embedding inference scope operation.
+* :ref:`atlas-api-clusters-auto-embedding-inference-reset` - Resets the explicit inference scope so that Atlas manages the Auto-Embedding scope.
+* :ref:`atlas-api-clusters-auto-embedding-inference-update` - Updates the explicit inference scope for Auto-Embedding indexes on the specified cluster.
+
+
+.. toctree::
+   :titlesonly:
+
+   list-operations </command/atlas-api-clusters-auto-embedding-inference-list-operations>
+   read </command/atlas-api-clusters-auto-embedding-inference-read>
+   read-operation </command/atlas-api-clusters-auto-embedding-inference-read-operation>
+   reset </command/atlas-api-clusters-auto-embedding-inference-reset>
+   update </command/atlas-api-clusters-auto-embedding-inference-update>
+

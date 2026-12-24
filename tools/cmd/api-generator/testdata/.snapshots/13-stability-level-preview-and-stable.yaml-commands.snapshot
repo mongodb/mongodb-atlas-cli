@@ -27,7 +27,7 @@ import (
 // newAPICommandTree builds the cobra command tree of the generated api commands.
 func newAPICommandTree() *cobra.Command {
 	apiCmd := createRootAPICommand()
-	chartsDashboardsCmd := newAPICommandGroup(`Charts Dashboards`, `Returns, adds, and edits Charts Dashboard instances. This resource applies only to projects with a Charts tenant, and requires your Project ID.`)
+	chartsDashboardsCmd := newAPICommandGroup(`chartsDashboards`, `Returns, adds, and edits Charts Dashboard instances. This resource applies only to projects with a Charts tenant, and requires your Project ID.`)
 	addAPICommand(chartsDashboardsCmd, shared_api.Command{
 		OperationID:      `exportChartsDashboard`,
 		ShortOperationID: ``,

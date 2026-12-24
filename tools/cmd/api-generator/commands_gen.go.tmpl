@@ -29,10 +29,13 @@ import (
 func newAPICommandTree() *cobra.Command {
 	apiCmd := createRootAPICommand()
 {{- range . }}
-	{{- $groupName := .Name }}
-	{{ goVarName .Name }} := newAPICommandGroup(`{{ .Name }}`, `{{ .Description }}`)
+	{{- $varName := .VarName }}
+	{{ .VarName }} := newAPICommandGroup(`{{ .Name }}`, `{{ .Description }}`)
 	{{- range .Commands }}
-	addAPICommand({{ goVarName $groupName }}, shared_api.Command{
+	addAPICommand({{ $varName }}, shared_api.Command{
+		{{- if .Name }}
+		Name:             `{{ .Name }}`,
+		{{- end }}
 		OperationID:      `{{ .OperationID }}`,
 		ShortOperationID: `{{ .ShortOperationID }}`,
 		Aliases:          {{if not .Aliases}} nil {{else}} []string{ {{ range $i, $alias := .Aliases }}{{if $i}},{{end}}`{{ $alias }}`{{end}} } {{end}},
@@ -138,7 +141,7 @@ func newAPICommandTree() *cobra.Command {
 		},{{end}}
 	})
 	{{- end }}
-	apiCmd.AddCommand({{ goVarName .Name }})
+	{{ .ParentVar }}.AddCommand({{ .VarName }})
 {{- end }}
 	return apiCmd
 }

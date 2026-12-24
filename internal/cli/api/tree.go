@@ -17,7 +17,6 @@ package api
 import (
 	"sync"
 
-	"github.com/iancoleman/strcase"
 	"github.com/mongodb/mongodb-atlas-cli/atlascli/internal/log"
 	shared_api "github.com/mongodb/mongodb-atlas-cli/atlascli/tools/shared/api"
 	"github.com/spf13/cobra"
@@ -49,11 +48,12 @@ func findCommand(operationID string) (shared_api.Command, bool) {
 }
 
 // newAPICommandGroup builds the cobra command holding the generated commands of one tag.
+// The generator decides the naming (camelCase for tag groups, kebab-case for curated groups).
 func newAPICommandGroup(name, description string) *cobra.Command {
 	shortDescription, longDescription := splitShortAndLongDescription(description)
 
 	return &cobra.Command{
-		Use:   strcase.ToLowerCamel(name),
+		Use:   name,
 		Short: shortDescription,
 		Long:  longDescription,
 	}

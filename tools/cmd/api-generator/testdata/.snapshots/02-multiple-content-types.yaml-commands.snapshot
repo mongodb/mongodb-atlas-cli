@@ -27,7 +27,7 @@ import (
 // newAPICommandTree builds the cobra command tree of the generated api commands.
 func newAPICommandTree() *cobra.Command {
 	apiCmd := createRootAPICommand()
-	clustersCmd := newAPICommandGroup(`Clusters`, `Returns, adds, edits, and removes database deployments. Changes to cluster configurations can affect costs. This resource requires your Project ID.`)
+	clustersCmd := newAPICommandGroup(`clusters`, `Returns, adds, edits, and removes database deployments. Changes to cluster configurations can affect costs. This resource requires your Project ID.`)
 	addAPICommand(clustersCmd, shared_api.Command{
 		OperationID:      `createCluster`,
 		ShortOperationID: ``,

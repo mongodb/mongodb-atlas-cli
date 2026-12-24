@@ -58,6 +58,7 @@ func AllOutputTypes() []OutputType {
 func main() {
 	var (
 		specPath      string
+		hierarchyPath string
 		outputTypeStr string
 	)
 
@@ -70,12 +71,15 @@ func main() {
 				return fmt.Errorf("'%s' is not a valid output type", outputType)
 			}
 
-			return run(command.Context(), specPath, outputType, command.OutOrStdout())
+			return run(command.Context(), specPath, hierarchyPath, outputType, command.OutOrStdout())
 		},
 	}
 
 	rootCmd.Flags().StringVar(&specPath, "spec", "", "Path to spec file")
 	_ = rootCmd.MarkFlagFilename("spec")
+
+	rootCmd.Flags().StringVar(&hierarchyPath, "hierarchy", "", "Path to hierarchy file (optional, drives curated commands)")
+	_ = rootCmd.MarkFlagFilename("hierarchy")
 
 	rootCmd.Flags().StringVar(&outputTypeStr, "output-type", "", "Set output type [commands/metadata]")
 
@@ -85,7 +89,7 @@ func main() {
 	}
 }
 
-func run(ctx context.Context, specPath string, outputType OutputType, w io.Writer) error {
+func run(ctx context.Context, specPath, hierarchyPath string, outputType OutputType, w io.Writer) error {
 	var spec io.Reader = os.Stdin
 	if specPath != "" {
 		specFile, err := os.OpenFile(specPath, os.O_RDONLY, os.ModePerm)
@@ -100,7 +104,7 @@ func run(ctx context.Context, specPath string, outputType OutputType, w io.Write
 
 	switch outputType {
 	case Commands:
-		return convertSpecToAPICommands(ctx, now, spec, w)
+		return convertSpecToAPICommandsWithHierarchy(ctx, now, spec, w, hierarchyPath)
 	case Metadata:
 		return convertSpecToMetadata(ctx, now, spec, w)
 	default:
@@ -109,7 +113,27 @@ func run(ctx context.Context, specPath string, outputType OutputType, w io.Write
 }
 
 func convertSpecToAPICommands(ctx context.Context, now time.Time, r io.Reader, w io.Writer) error {
-	return convertSpec(ctx, now, r, w, specToCommands, commandsTemplateContent)
+	return convertSpecToAPICommandsWithHierarchy(ctx, now, r, w, "")
+}
+
+func convertSpecToAPICommandsWithHierarchy(ctx context.Context, now time.Time, r io.Reader, w io.Writer, hierarchyPath string) error {
+	var hierarchy *Hierarchy
+	if hierarchyPath != "" {
+		var err error
+		hierarchy, err = loadHierarchy(hierarchyPath)
+		if err != nil {
+			return err
+		}
+	}
+
+	return convertSpec(ctx, now, r, w, func(now time.Time, spec *openapi3.T) ([]*TreeGroup, error) {
+		groups, err := specToCommands(now, spec)
+		if err != nil {
+			return nil, err
+		}
+
+		return buildCommandTree(groups, hierarchy)
+	}, commandsTemplateContent)
 }
 
 func convertSpecToMetadata(ctx context.Context, now time.Time, r io.Reader, w io.Writer) error {

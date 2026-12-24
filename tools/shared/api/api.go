@@ -30,6 +30,10 @@ type Group struct {
 }
 
 type Command struct {
+	// Name overrides the command name derived from the operation ID. It is set
+	// for curated commands driven by the hierarchy file (e.g. "create",
+	// "restart-primaries"); the operation ID becomes an alias.
+	Name              string
 	OperationID       string
 	ShortOperationID  string
 	Aliases           []string

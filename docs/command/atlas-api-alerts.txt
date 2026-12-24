@@ -12,12 +12,12 @@ atlas api alerts
    :depth: 1
    :class: singlecol
 
-Returns and acknowledges alerts that MongoDB Cloud triggers based on the alert conditions that you define.
+Manage alerts of your project.
 
 The atlas api sub-command is automatically generated from the MongoDB Atlas Admin API and offers full coverage of the Admin API.
 Admin API capabilities have their own release lifecycle, which you can check via the provided API endpoint documentation link.
 
-This collection remains under revision and may change.
+
 
 Options
 -------
@@ -54,17 +54,17 @@ Inherited Options
 Related Commands
 ----------------
 
-* :ref:`atlas-api-alerts-acknowledgeAlert` - Confirms receipt of one existing alert.
-* :ref:`atlas-api-alerts-getAlert` - Returns one alert.
-* :ref:`atlas-api-alerts-getAlertConfigAlerts` - Returns all open alerts that the specified alert configuration triggers.
-* :ref:`atlas-api-alerts-listAlerts` - Returns all alerts.
+* :ref:`atlas-api-alerts-acknowledge` - Confirms receipt of one existing alert.
+* :ref:`atlas-api-alerts-config-alerts` - Read alerts of an alert configuration.
+* :ref:`atlas-api-alerts-list` - Returns all alerts.
+* :ref:`atlas-api-alerts-read` - Returns one alert.
 
 
 .. toctree::
    :titlesonly:
 
-   acknowledgeAlert </command/atlas-api-alerts-acknowledgeAlert>
-   getAlert </command/atlas-api-alerts-getAlert>
-   getAlertConfigAlerts </command/atlas-api-alerts-getAlertConfigAlerts>
-   listAlerts </command/atlas-api-alerts-listAlerts>
+   acknowledge </command/atlas-api-alerts-acknowledge>
+   config-alerts </command/atlas-api-alerts-config-alerts>
+   list </command/atlas-api-alerts-list>
+   read </command/atlas-api-alerts-read>
 

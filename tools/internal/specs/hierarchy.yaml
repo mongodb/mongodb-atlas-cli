@@ -24,7 +24,6 @@ groups:
           restartPrimaries: restartGroupClusterPrimaries
           validateConfiguration: validateGroupClusterConfigurations
           upgradeToFlexCluster: upgradeGroupClusterTenantUpgrade
-          upgradeToServerless: upgradeGroupClusterTenantUpgradeToServerless
           listProviderRegions: listGroupClusterProviderRegions
           listDetails: listClusterDetails
         components:
@@ -275,11 +274,6 @@ groups:
               read: getGroupManagedSlowMs
               enable: enableGroupManagedSlowMs
               disable: disableGroupManagedSlowMs
-          AutoIndexing:
-            description: Manage serverless auto-indexing.
-            actions:
-              read: getGroupServerlessPerformanceAdvisorAutoIndexing
-              set: setGroupServerlessPerformanceAdvisorAutoIndexing
 
   # Category: debugging / performance.
   Alerts:

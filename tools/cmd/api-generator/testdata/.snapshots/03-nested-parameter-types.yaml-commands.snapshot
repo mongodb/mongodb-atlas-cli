@@ -27,7 +27,7 @@ import (
 // newAPICommandTree builds the cobra command tree of the generated api commands.
 func newAPICommandTree() *cobra.Command {
 	apiCmd := createRootAPICommand()
-	collectionLevelMetricsCmd := newAPICommandGroup(`Collection Level Metrics`, `Returns, adds, edits, and removes database deployments. Changes to cluster configurations can affect costs. This resource requires your Project ID.`)
+	collectionLevelMetricsCmd := newAPICommandGroup(`collectionLevelMetrics`, `Returns, adds, edits, and removes database deployments. Changes to cluster configurations can affect costs. This resource requires your Project ID.`)
 	addAPICommand(collectionLevelMetricsCmd, shared_api.Command{
 		OperationID:      `getCollStatsLatencyNamespaceClusterMeasurements`,
 		ShortOperationID: ``,

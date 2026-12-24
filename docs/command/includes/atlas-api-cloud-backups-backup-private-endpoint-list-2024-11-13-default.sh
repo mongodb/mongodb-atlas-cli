@@ -1,0 +1,1 @@
+atlas api cloud-backups backup-private-endpoint list --version 2024-11-13 --cloudProvider [cloudProvider] --groupId 32b6e34b3d91647abb20e7b8

@@ -1,0 +1,68 @@
+.. _atlas-api-monitoring-and-logs-process-database:
+
+==============================================
+atlas api monitoring-and-logs process database
+==============================================
+
+.. default-domain:: mongodb
+
+.. contents:: On this page
+   :local:
+   :backlinks: none
+   :depth: 1
+   :class: singlecol
+
+Monitor databases of a process.
+
+The atlas api sub-command is automatically generated from the MongoDB Atlas Admin API and offers full coverage of the Admin API.
+Admin API capabilities have their own release lifecycle, which you can check via the provided API endpoint documentation link.
+
+
+
+Options
+-------
+
+.. list-table::
+   :header-rows: 1
+   :widths: 20 10 10 60
+
+   * - Name
+     - Type
+     - Required
+     - Description
+   * - -h, --help
+     - 
+     - false
+     - help for database
+
+Inherited Options
+-----------------
+
+.. list-table::
+   :header-rows: 1
+   :widths: 20 10 10 60
+
+   * - Name
+     - Type
+     - Required
+     - Description
+   * - -P, --profile
+     - string
+     - false
+     - Name of the profile to use from your configuration file. To learn about profiles for the Atlas CLI, see https://dochub.mongodb.org/core/atlas-cli-save-connection-settings.
+
+Related Commands
+----------------
+
+* :ref:`atlas-api-monitoring-and-logs-process-database-list` - Returns the list of databases running on the specified host for the specified project.
+* :ref:`atlas-api-monitoring-and-logs-process-database-measurements` - Read measurements of a database.
+* :ref:`atlas-api-monitoring-and-logs-process-database-read` - Returns one database running on the specified host for the specified project.
+
+
+.. toctree::
+   :titlesonly:
+
+   list </command/atlas-api-monitoring-and-logs-process-database-list>
+   measurements </command/atlas-api-monitoring-and-logs-process-database-measurements>
+   read </command/atlas-api-monitoring-and-logs-process-database-read>
+

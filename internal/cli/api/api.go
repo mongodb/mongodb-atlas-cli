@@ -76,6 +76,13 @@ func convertAPIToCobraCommand(command shared_api.Command) (*cobra.Command, error
 		commandName = strcase.ToLowerCamel(command.ShortOperationID)
 	}
 
+	// A curated command name from the hierarchy file wins; the operation ID
+	// stays available as an alias.
+	if command.Name != "" {
+		commandAliases = append(commandAliases, commandName)
+		commandName = command.Name
+	}
+
 	shortDescription, longDescription := splitShortAndLongDescription(command.Description)
 
 	// flag values

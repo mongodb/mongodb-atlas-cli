@@ -28,10 +28,12 @@ import (
 func newAPICommandTree() *cobra.Command {
 	apiCmd := createRootAPICommand()
 	accessTrackingCmd := newAPICommandGroup(`access-tracking`, `Read access logs of your database deployments.`)
-	apiCmd.AddCommand(accessTrackingCmd)
+	addAPIGroup(apiCmd, accessTrackingCmd)
 	accessTrackingAccessLogCmd := newAPICommandGroup(`access-log`, `Read database access history.`)
+	accessTrackingAccessLogCmd.GroupID = `components`
 	addAPICommand(accessTrackingAccessLogCmd, shared_api.Command{
 		Name:             `read-cluster`,
+		GroupID:          `actions`,
 		OperationID:      `getGroupDbAccessHistoryCluster`,
 		ShortOperationID: `getAccessHistoryCluster`,
 		Aliases:          nil,
@@ -164,6 +166,7 @@ NOTE: Groups and projects are synonymous terms. Your group id is the same as you
 	})
 	addAPICommand(accessTrackingAccessLogCmd, shared_api.Command{
 		Name:             `read-process`,
+		GroupID:          `actions`,
 		OperationID:      `getGroupDbAccessHistoryProcess`,
 		ShortOperationID: `getAccessHistoryProcess`,
 		Aliases:          nil,
@@ -294,7 +297,7 @@ NOTE: Groups and projects are synonymous terms. Your group id is the same as you
 			},
 		},
 	})
-	accessTrackingCmd.AddCommand(accessTrackingAccessLogCmd)
+	addAPIGroup(accessTrackingCmd, accessTrackingAccessLogCmd)
 	activityFeedCmd := newAPICommandGroup(`activityFeed`, `Returns pre-filtered activity feed links for projects and organizations. The returned links can be shared and opened to view the activity feed with the specified filters applied.`)
 	addAPICommand(activityFeedCmd, shared_api.Command{
 		OperationID:      `getGroupActivityFeed`,
@@ -483,7 +486,7 @@ IMPORTANT: The complete list of event type values changes frequently.`,
 			},
 		},
 	})
-	apiCmd.AddCommand(activityFeedCmd)
+	addAPIGroup(apiCmd, activityFeedCmd)
 	aimodelApikeysCmd := newAPICommandGroup(`aiModelApiKeys`, `Returns, adds, edits, and removes API Keys for your AI Models.`)
 	addAPICommand(aimodelApikeysCmd, shared_api.Command{
 		OperationID:      `createGroupAiModelApiKey`,
@@ -1066,7 +1069,7 @@ NOTE: Groups and projects are synonymous terms. Your group id is the same as you
 			},
 		},
 	})
-	apiCmd.AddCommand(aimodelApikeysCmd)
+	addAPIGroup(apiCmd, aimodelApikeysCmd)
 	aimodelRateLimitsCmd := newAPICommandGroup(`aiModelRateLimits`, `Returns, adds, edits, and removes Rate Limits for your AI Models.`)
 	addAPICommand(aimodelRateLimitsCmd, shared_api.Command{
 		OperationID:      `getGroupAiModelApiCloudGeographyModelGroupNameRateLimits`,
@@ -1714,7 +1717,7 @@ NOTE: Groups and projects are synonymous terms. Your group id is the same as you
 			},
 		},
 	})
-	apiCmd.AddCommand(aimodelRateLimitsCmd)
+	addAPIGroup(apiCmd, aimodelRateLimitsCmd)
 	alertConfigurationsCmd := newAPICommandGroup(`alertConfigurations`, `Returns and edits the conditions that trigger alerts and how MongoDB Cloud notifies users. This collection remains under revision and may change.`)
 	addAPICommand(alertConfigurationsCmd, shared_api.Command{
 		OperationID:      `createGroupAlertConfig`,
@@ -2380,10 +2383,11 @@ NOTE: Groups and projects are synonymous terms. Your group id is the same as you
 			},
 		},
 	})
-	apiCmd.AddCommand(alertConfigurationsCmd)
+	addAPIGroup(apiCmd, alertConfigurationsCmd)
 	alertsCmd := newAPICommandGroup(`alerts`, `Manage alerts of your project.`)
 	addAPICommand(alertsCmd, shared_api.Command{
 		Name:             `read`,
+		GroupID:          `crud`,
 		OperationID:      `getGroupAlert`,
 		ShortOperationID: `getAlert`,
 		Aliases:          nil,
@@ -2464,6 +2468,7 @@ NOTE: Groups and projects are synonymous terms. Your group id is the same as you
 	})
 	addAPICommand(alertsCmd, shared_api.Command{
 		Name:             `list`,
+		GroupID:          `crud`,
 		OperationID:      `listGroupAlerts`,
 		ShortOperationID: `listAlerts`,
 		Aliases:          nil,
@@ -2577,6 +2582,7 @@ NOTE: Groups and projects are synonymous terms. Your group id is the same as you
 	})
 	addAPICommand(alertsCmd, shared_api.Command{
 		Name:             `acknowledge`,
+		GroupID:          `actions`,
 		OperationID:      `acknowledgeGroupAlert`,
 		ShortOperationID: `acknowledgeAlert`,
 		Aliases:          nil,
@@ -2664,10 +2670,12 @@ NOTE: Groups and projects are synonymous terms. Your group id is the same as you
 			},
 		},
 	})
-	apiCmd.AddCommand(alertsCmd)
+	addAPIGroup(apiCmd, alertsCmd)
 	alertsConfigAlertsCmd := newAPICommandGroup(`config-alerts`, `Read alerts of an alert configuration.`)
+	alertsConfigAlertsCmd.GroupID = `components`
 	addAPICommand(alertsConfigAlertsCmd, shared_api.Command{
 		Name:             `read`,
+		GroupID:          `actions`,
 		OperationID:      `getGroupAlertConfigAlerts`,
 		ShortOperationID: `getAlertConfigAlerts`,
 		Aliases:          nil,
@@ -2779,9 +2787,10 @@ NOTE: Groups and projects are synonymous terms. Your group id is the same as you
 			},
 		},
 	})
-	alertsCmd.AddCommand(alertsConfigAlertsCmd)
+	addAPIGroup(alertsCmd, alertsConfigAlertsCmd)
 	atlasSearchCmd := newAPICommandGroup(`atlas-search`, `Manage MongoDB Search indexes and deployments.`)
 	addAPICommand(atlasSearchCmd, shared_api.Command{
+		GroupID:          `actions`,
 		OperationID:      `listGroupClusterSearchIndex`,
 		ShortOperationID: `listSearchIndex`,
 		Aliases:          nil,
@@ -2879,10 +2888,12 @@ NOTE: Groups and projects are synonymous terms. Your group id is the same as you
 			},
 		},
 	})
-	apiCmd.AddCommand(atlasSearchCmd)
+	addAPIGroup(apiCmd, atlasSearchCmd)
 	atlasSearchSearchDeploymentCmd := newAPICommandGroup(`search-deployment`, `Manage MongoDB Search deployments.`)
+	atlasSearchSearchDeploymentCmd.GroupID = `components`
 	addAPICommand(atlasSearchSearchDeploymentCmd, shared_api.Command{
 		Name:             `create`,
+		GroupID:          `crud`,
 		OperationID:      `createGroupClusterSearchDeployment`,
 		ShortOperationID: `createClusterSearchDeployment`,
 		Aliases:          nil,
@@ -3003,6 +3014,7 @@ NOTE: Groups and projects are synonymous terms. Your group id is the same as you
 	})
 	addAPICommand(atlasSearchSearchDeploymentCmd, shared_api.Command{
 		Name:             `read`,
+		GroupID:          `crud`,
 		OperationID:      `getGroupClusterSearchDeployment`,
 		ShortOperationID: `getClusterSearchDeployment`,
 		Aliases:          nil,
@@ -3114,6 +3126,7 @@ NOTE: Groups and projects are synonymous terms. Your group id is the same as you
 	})
 	addAPICommand(atlasSearchSearchDeploymentCmd, shared_api.Command{
 		Name:             `update`,
+		GroupID:          `crud`,
 		OperationID:      `updateGroupClusterSearchDeployment`,
 		ShortOperationID: `updateClusterSearchDeployment`,
 		Aliases:          nil,
@@ -3234,6 +3247,7 @@ NOTE: Groups and projects are synonymous terms. Your group id is the same as you
 	})
 	addAPICommand(atlasSearchSearchDeploymentCmd, shared_api.Command{
 		Name:             `delete`,
+		GroupID:          `crud`,
 		OperationID:      `deleteGroupClusterSearchDeployment`,
 		ShortOperationID: `deleteClusterSearchDeployment`,
 		Aliases:          nil,
@@ -3348,10 +3362,12 @@ NOTE: Groups and projects are synonymous terms. Your group id is the same as you
 			},
 		},
 	})
-	atlasSearchCmd.AddCommand(atlasSearchSearchDeploymentCmd)
+	addAPIGroup(atlasSearchCmd, atlasSearchSearchDeploymentCmd)
 	atlasSearchSearchIndexCmd := newAPICommandGroup(`search-index`, `Manage MongoDB Search indexes.`)
+	atlasSearchSearchIndexCmd.GroupID = `components`
 	addAPICommand(atlasSearchSearchIndexCmd, shared_api.Command{
 		Name:             `create`,
+		GroupID:          `crud`,
 		OperationID:      `createGroupClusterSearchIndex`,
 		ShortOperationID: `createClusterSearchIndex`,
 		Aliases:          nil,
@@ -3474,6 +3490,7 @@ NOTE: Groups and projects are synonymous terms. Your group id is the same as you
 	})
 	addAPICommand(atlasSearchSearchIndexCmd, shared_api.Command{
 		Name:             `read`,
+		GroupID:          `crud`,
 		OperationID:      `getGroupClusterSearchIndex`,
 		ShortOperationID: `getClusterSearchIndex`,
 		Aliases:          nil,
@@ -3562,6 +3579,7 @@ NOTE: Groups and projects are synonymous terms. Your group id is the same as you
 	})
 	addAPICommand(atlasSearchSearchIndexCmd, shared_api.Command{
 		Name:             `update`,
+		GroupID:          `crud`,
 		OperationID:      `updateGroupClusterSearchIndex`,
 		ShortOperationID: `updateClusterSearchIndex`,
 		Aliases:          nil,
@@ -3650,6 +3668,7 @@ NOTE: Groups and projects are synonymous terms. Your group id is the same as you
 	})
 	addAPICommand(atlasSearchSearchIndexCmd, shared_api.Command{
 		Name:             `delete`,
+		GroupID:          `crud`,
 		OperationID:      `deleteGroupClusterSearchIndex`,
 		ShortOperationID: `deleteClusterSearchIndex`,
 		Aliases:          nil,
@@ -3738,6 +3757,7 @@ NOTE: Groups and projects are synonymous terms. Your group id is the same as you
 	})
 	addAPICommand(atlasSearchSearchIndexCmd, shared_api.Command{
 		Name:             `list`,
+		GroupID:          `crud`,
 		OperationID:      `listGroupClusterSearchIndexes`,
 		ShortOperationID: `listClusterSearchIndexes`,
 		Aliases:          nil,
@@ -3815,6 +3835,7 @@ NOTE: Groups and projects are synonymous terms. Your group id is the same as you
 	})
 	addAPICommand(atlasSearchSearchIndexCmd, shared_api.Command{
 		Name:             `delete-by-name`,
+		GroupID:          `actions`,
 		OperationID:      `deleteGroupClusterSearchIndexByName`,
 		ShortOperationID: `deleteIndexByName`,
 		Aliases:          nil,
@@ -3925,6 +3946,7 @@ NOTE: Groups and projects are synonymous terms. Your group id is the same as you
 	})
 	addAPICommand(atlasSearchSearchIndexCmd, shared_api.Command{
 		Name:             `read-by-name`,
+		GroupID:          `actions`,
 		OperationID:      `getGroupClusterSearchIndexByName`,
 		ShortOperationID: `getIndexByName`,
 		Aliases:          nil,
@@ -4035,6 +4057,7 @@ NOTE: Groups and projects are synonymous terms. Your group id is the same as you
 	})
 	addAPICommand(atlasSearchSearchIndexCmd, shared_api.Command{
 		Name:             `update-by-name`,
+		GroupID:          `actions`,
 		OperationID:      `updateGroupClusterSearchIndexByName`,
 		ShortOperationID: `updateIndexByName`,
 		Aliases:          nil,
@@ -4143,10 +4166,12 @@ NOTE: Groups and projects are synonymous terms. Your group id is the same as you
 			},
 		},
 	})
-	atlasSearchCmd.AddCommand(atlasSearchSearchIndexCmd)
+	addAPIGroup(atlasSearchCmd, atlasSearchSearchIndexCmd)
 	atlasSearchSearchIndexFtsIndexCmd := newAPICommandGroup(`fts-index`, `Manage Atlas Search (FTS) indexes.`)
+	atlasSearchSearchIndexFtsIndexCmd.GroupID = `components`
 	addAPICommand(atlasSearchSearchIndexFtsIndexCmd, shared_api.Command{
 		Name:             `create`,
+		GroupID:          `crud`,
 		OperationID:      `createGroupClusterFtsIndex`,
 		ShortOperationID: `createClusterFtsIndex`,
 		Aliases:          nil,
@@ -4226,6 +4251,7 @@ NOTE: Groups and projects are synonymous terms. Your group id is the same as you
 	})
 	addAPICommand(atlasSearchSearchIndexFtsIndexCmd, shared_api.Command{
 		Name:             `read`,
+		GroupID:          `crud`,
 		OperationID:      `getGroupClusterFtsIndex`,
 		ShortOperationID: `getClusterFtsIndex`,
 		Aliases:          nil,
@@ -4316,6 +4342,7 @@ NOTE: Groups and projects are synonymous terms. Your group id is the same as you
 	})
 	addAPICommand(atlasSearchSearchIndexFtsIndexCmd, shared_api.Command{
 		Name:             `update`,
+		GroupID:          `crud`,
 		OperationID:      `updateGroupClusterFtsIndex`,
 		ShortOperationID: `updateClusterFtsIndex`,
 		Aliases:          nil,
@@ -4406,6 +4433,7 @@ NOTE: Groups and projects are synonymous terms. Your group id is the same as you
 	})
 	addAPICommand(atlasSearchSearchIndexFtsIndexCmd, shared_api.Command{
 		Name:             `delete`,
+		GroupID:          `crud`,
 		OperationID:      `deleteGroupClusterFtsIndex`,
 		ShortOperationID: `deleteClusterFtsIndex`,
 		Aliases:          nil,
@@ -4496,6 +4524,7 @@ NOTE: Groups and projects are synonymous terms. Your group id is the same as you
 	})
 	addAPICommand(atlasSearchSearchIndexFtsIndexCmd, shared_api.Command{
 		Name:             `list`,
+		GroupID:          `crud`,
 		OperationID:      `listGroupClusterFtsIndex`,
 		ShortOperationID: `listClusterFtsIndex`,
 		Aliases:          nil,
@@ -4595,7 +4624,7 @@ NOTE: Groups and projects are synonymous terms. Your group id is the same as you
 			},
 		},
 	})
-	atlasSearchSearchIndexCmd.AddCommand(atlasSearchSearchIndexFtsIndexCmd)
+	addAPIGroup(atlasSearchSearchIndexCmd, atlasSearchSearchIndexFtsIndexCmd)
 	auditingCmd := newAPICommandGroup(`auditing`, `Returns and edits database auditing settings for MongoDB Cloud projects.`)
 	addAPICommand(auditingCmd, shared_api.Command{
 		OperationID:      `getGroupAuditLog`,
@@ -4772,7 +4801,7 @@ NOTE: Groups and projects are synonymous terms. Your group id is the same as you
 			},
 		},
 	})
-	apiCmd.AddCommand(auditingCmd)
+	addAPIGroup(apiCmd, auditingCmd)
 	awsclustersDnsCmd := newAPICommandGroup(`awsClustersDns`, `Returns and edits custom DNS configurations for MongoDB Cloud database deployments on AWS. The resource requires your Project ID. If you use the VPC peering on AWS and you use your own DNS servers instead of Amazon Route 53, enable custom DNS. Before 31 March 2020, applications deployed within AWS using custom DNS services and VPC-peered with MongoDB Cloud couldn't connect over private IP addresses. Custom DNS resolved to public IP addresses. AWS internal DNS resolved to private IP addresses. Applications deployed with custom DNS services in AWS should use Private IP for Peering connection strings.`)
 	addAPICommand(awsclustersDnsCmd, shared_api.Command{
 		OperationID:      `getGroupAwsCustomDns`,
@@ -4917,12 +4946,14 @@ When "enabled": true, connect to your cluster using Private IP for Peering conne
 			},
 		},
 	})
-	apiCmd.AddCommand(awsclustersDnsCmd)
+	addAPIGroup(apiCmd, awsclustersDnsCmd)
 	cloudBackupsCmd := newAPICommandGroup(`cloud-backups`, `Manage cloud backup snapshots, schedules, restores and exports.`)
-	apiCmd.AddCommand(cloudBackupsCmd)
+	addAPIGroup(apiCmd, cloudBackupsCmd)
 	cloudBackupsBackupCompliancePolicyCmd := newAPICommandGroup(`backup-compliance-policy`, `Manage the backup compliance policy of your project.`)
+	cloudBackupsBackupCompliancePolicyCmd.GroupID = `components`
 	addAPICommand(cloudBackupsBackupCompliancePolicyCmd, shared_api.Command{
 		Name:             `read`,
+		GroupID:          `crud`,
 		OperationID:      `getGroupBackupCompliancePolicy`,
 		ShortOperationID: `getCompliancePolicy`,
 		Aliases:          nil,
@@ -4998,6 +5029,7 @@ NOTE: Groups and projects are synonymous terms. Your group id is the same as you
 	})
 	addAPICommand(cloudBackupsBackupCompliancePolicyCmd, shared_api.Command{
 		Name:             `update`,
+		GroupID:          `crud`,
 		OperationID:      `updateGroupBackupCompliancePolicy`,
 		ShortOperationID: `updateCompliancePolicy`,
 		Aliases:          nil,
@@ -5101,6 +5133,7 @@ NOTE: Groups and projects are synonymous terms. Your group id is the same as you
 	})
 	addAPICommand(cloudBackupsBackupCompliancePolicyCmd, shared_api.Command{
 		Name:             `disable`,
+		GroupID:          `actions`,
 		OperationID:      `disableGroupBackupCompliancePolicy`,
 		ShortOperationID: `disableCompliancePolicy`,
 		Aliases:          nil,
@@ -5182,10 +5215,12 @@ NOTE: Groups and projects are synonymous terms. Your group id is the same as you
 			},
 		},
 	})
-	cloudBackupsCmd.AddCommand(cloudBackupsBackupCompliancePolicyCmd)
+	addAPIGroup(cloudBackupsCmd, cloudBackupsBackupCompliancePolicyCmd)
 	cloudBackupsBackupExportCmd := newAPICommandGroup(`backup-export`, `Manage backup exports of your cluster.`)
+	cloudBackupsBackupExportCmd.GroupID = `components`
 	addAPICommand(cloudBackupsBackupExportCmd, shared_api.Command{
 		Name:             `create`,
+		GroupID:          `crud`,
 		OperationID:      `createGroupClusterBackupExport`,
 		ShortOperationID: `createBackupExport`,
 		Aliases:          nil,
@@ -5273,6 +5308,7 @@ NOTE: Groups and projects are synonymous terms. Your group id is the same as you
 	})
 	addAPICommand(cloudBackupsBackupExportCmd, shared_api.Command{
 		Name:             `read`,
+		GroupID:          `crud`,
 		OperationID:      `getGroupClusterBackupExport`,
 		ShortOperationID: `getBackupExport`,
 		Aliases:          nil,
@@ -5350,6 +5386,7 @@ NOTE: Groups and projects are synonymous terms. Your group id is the same as you
 	})
 	addAPICommand(cloudBackupsBackupExportCmd, shared_api.Command{
 		Name:             `list`,
+		GroupID:          `crud`,
 		OperationID:      `listGroupClusterBackupExports`,
 		ShortOperationID: `listBackupExports`,
 		Aliases:          nil,
@@ -5458,10 +5495,12 @@ NOTE: Groups and projects are synonymous terms. Your group id is the same as you
 			},
 		},
 	})
-	cloudBackupsCmd.AddCommand(cloudBackupsBackupExportCmd)
+	addAPIGroup(cloudBackupsCmd, cloudBackupsBackupExportCmd)
 	cloudBackupsBackupExportBucketCmd := newAPICommandGroup(`backup-export-bucket`, `Manage backup export buckets.`)
+	cloudBackupsBackupExportBucketCmd.GroupID = `components`
 	addAPICommand(cloudBackupsBackupExportBucketCmd, shared_api.Command{
 		Name:             `create`,
+		GroupID:          `crud`,
 		OperationID:      `createGroupBackupExportBucket`,
 		ShortOperationID: `createExportBucket`,
 		Aliases:          nil,
@@ -5537,6 +5576,7 @@ NOTE: Groups and projects are synonymous terms. Your group id is the same as you
 	})
 	addAPICommand(cloudBackupsBackupExportBucketCmd, shared_api.Command{
 		Name:             `read`,
+		GroupID:          `crud`,
 		OperationID:      `getGroupBackupExportBucket`,
 		ShortOperationID: `getExportBucket`,
 		Aliases:          nil,
@@ -5612,6 +5652,7 @@ NOTE: Groups and projects are synonymous terms. Your group id is the same as you
 	})
 	addAPICommand(cloudBackupsBackupExportBucketCmd, shared_api.Command{
 		Name:             `update`,
+		GroupID:          `crud`,
 		OperationID:      `updateGroupBackupExportBucket`,
 		ShortOperationID: `updateBackupExportBucket`,
 		Aliases:          nil,
@@ -5701,6 +5742,7 @@ NOTE: Groups and projects are synonymous terms. Your group id is the same as you
 	})
 	addAPICommand(cloudBackupsBackupExportBucketCmd, shared_api.Command{
 		Name:             `delete`,
+		GroupID:          `crud`,
 		OperationID:      `deleteGroupBackupExportBucket`,
 		ShortOperationID: `deleteExportBucket`,
 		Aliases:          nil,
@@ -5767,6 +5809,7 @@ NOTE: Groups and projects are synonymous terms. Your group id is the same as you
 	})
 	addAPICommand(cloudBackupsBackupExportBucketCmd, shared_api.Command{
 		Name:             `list`,
+		GroupID:          `crud`,
 		OperationID:      `listGroupBackupExportBuckets`,
 		ShortOperationID: `listExportBuckets`,
 		Aliases:          nil,
@@ -5873,10 +5916,12 @@ NOTE: Groups and projects are synonymous terms. Your group id is the same as you
 			},
 		},
 	})
-	cloudBackupsCmd.AddCommand(cloudBackupsBackupExportBucketCmd)
+	addAPIGroup(cloudBackupsCmd, cloudBackupsBackupExportBucketCmd)
 	cloudBackupsBackupPrivateEndpointCmd := newAPICommandGroup(`backup-private-endpoint`, `Manage backup private endpoints.`)
+	cloudBackupsBackupPrivateEndpointCmd.GroupID = `components`
 	addAPICommand(cloudBackupsBackupPrivateEndpointCmd, shared_api.Command{
 		Name:             `create`,
+		GroupID:          `crud`,
 		OperationID:      `createGroupBackupPrivateEndpoint`,
 		ShortOperationID: `createBackupPrivateEndpoint`,
 		Aliases:          nil,
@@ -5954,6 +5999,7 @@ NOTE: Groups and projects are synonymous terms. Your group id is the same as you
 	})
 	addAPICommand(cloudBackupsBackupPrivateEndpointCmd, shared_api.Command{
 		Name:             `read`,
+		GroupID:          `crud`,
 		OperationID:      `getGroupBackupPrivateEndpoint`,
 		ShortOperationID: `getBackupPrivateEndpoint`,
 		Aliases:          nil,
@@ -6042,6 +6088,7 @@ NOTE: Groups and projects are synonymous terms. Your group id is the same as you
 	})
 	addAPICommand(cloudBackupsBackupPrivateEndpointCmd, shared_api.Command{
 		Name:             `delete`,
+		GroupID:          `crud`,
 		OperationID:      `deleteGroupBackupPrivateEndpoint`,
 		ShortOperationID: `deleteBackupPrivateEndpoint`,
 		Aliases:          nil,
@@ -6130,6 +6177,7 @@ NOTE: Groups and projects are synonymous terms. Your group id is the same as you
 	})
 	addAPICommand(cloudBackupsBackupPrivateEndpointCmd, shared_api.Command{
 		Name:             `list`,
+		GroupID:          `crud`,
 		OperationID:      `listGroupBackupPrivateEndpoints`,
 		ShortOperationID: `listBackupPrivateEndpoints`,
 		Aliases:          nil,
@@ -6238,10 +6286,12 @@ NOTE: Groups and projects are synonymous terms. Your group id is the same as you
 			},
 		},
 	})
-	cloudBackupsCmd.AddCommand(cloudBackupsBackupPrivateEndpointCmd)
+	addAPIGroup(cloudBackupsCmd, cloudBackupsBackupPrivateEndpointCmd)
 	cloudBackupsBackupRestoreJobCmd := newAPICommandGroup(`backup-restore-job`, `Restore your cluster from a backup snapshot.`)
+	cloudBackupsBackupRestoreJobCmd.GroupID = `components`
 	addAPICommand(cloudBackupsBackupRestoreJobCmd, shared_api.Command{
 		Name:             `create`,
+		GroupID:          `crud`,
 		OperationID:      `createGroupClusterBackupRestoreJob`,
 		ShortOperationID: `createBackupRestoreJob`,
 		Aliases:          nil,
@@ -6319,6 +6369,7 @@ NOTE: Groups and projects are synonymous terms. Your group id is the same as you
 	})
 	addAPICommand(cloudBackupsBackupRestoreJobCmd, shared_api.Command{
 		Name:             `read`,
+		GroupID:          `crud`,
 		OperationID:      `getGroupClusterBackupRestoreJob`,
 		ShortOperationID: `getBackupRestoreJob`,
 		Aliases:          nil,
@@ -6407,6 +6458,7 @@ NOTE: Groups and projects are synonymous terms. Your group id is the same as you
 	})
 	addAPICommand(cloudBackupsBackupRestoreJobCmd, shared_api.Command{
 		Name:             `list`,
+		GroupID:          `crud`,
 		OperationID:      `listGroupClusterBackupRestoreJobs`,
 		ShortOperationID: `listBackupRestoreJobs`,
 		Aliases:          nil,
@@ -6517,6 +6569,7 @@ NOTE: Groups and projects are synonymous terms. Your group id is the same as you
 	})
 	addAPICommand(cloudBackupsBackupRestoreJobCmd, shared_api.Command{
 		Name:             `cancel`,
+		GroupID:          `actions`,
 		OperationID:      `cancelGroupClusterBackupRestoreJob`,
 		ShortOperationID: `cancelBackupRestoreJob`,
 		Aliases:          nil,
@@ -6603,10 +6656,12 @@ NOTE: Groups and projects are synonymous terms. Your group id is the same as you
 			},
 		},
 	})
-	cloudBackupsCmd.AddCommand(cloudBackupsBackupRestoreJobCmd)
+	addAPIGroup(cloudBackupsCmd, cloudBackupsBackupRestoreJobCmd)
 	cloudBackupsBackupScheduleCmd := newAPICommandGroup(`backup-schedule`, `Manage the backup schedule of your cluster.`)
+	cloudBackupsBackupScheduleCmd.GroupID = `components`
 	addAPICommand(cloudBackupsBackupScheduleCmd, shared_api.Command{
 		Name:             `read`,
+		GroupID:          `crud`,
 		OperationID:      `getGroupClusterBackupSchedule`,
 		ShortOperationID: `getBackupSchedule`,
 		Aliases:          nil,
@@ -6700,6 +6755,7 @@ NOTE: Groups and projects are synonymous terms. Your group id is the same as you
 	})
 	addAPICommand(cloudBackupsBackupScheduleCmd, shared_api.Command{
 		Name:             `update`,
+		GroupID:          `crud`,
 		OperationID:      `updateGroupClusterBackupSchedule`,
 		ShortOperationID: `updateBackupSchedule`,
 		Aliases:          nil,
@@ -6786,6 +6842,7 @@ NOTE: Groups and projects are synonymous terms. Your group id is the same as you
 	})
 	addAPICommand(cloudBackupsBackupScheduleCmd, shared_api.Command{
 		Name:             `delete`,
+		GroupID:          `crud`,
 		OperationID:      `deleteGroupClusterBackupSchedule`,
 		ShortOperationID: `deleteClusterBackupSchedule`,
 		Aliases:          nil,
@@ -6861,6 +6918,7 @@ NOTE: Groups and projects are synonymous terms. Your group id is the same as you
 	})
 	addAPICommand(cloudBackupsBackupScheduleCmd, shared_api.Command{
 		Name:             `list`,
+		GroupID:          `crud`,
 		OperationID:      `listGroupBackupSchedule`,
 		ShortOperationID: ``,
 		Aliases:          nil,
@@ -6929,6 +6987,7 @@ NOTE: Groups and projects are synonymous terms. Your group id is the same as you
 	})
 	addAPICommand(cloudBackupsBackupScheduleCmd, shared_api.Command{
 		Name:             `list-org`,
+		GroupID:          `actions`,
 		OperationID:      `listOrgBackupSchedule`,
 		ShortOperationID: ``,
 		Aliases:          nil,
@@ -6991,10 +7050,12 @@ For more information and examples, see: https://www.mongodb.com/docs/atlas/cli/c
 			},
 		},
 	})
-	cloudBackupsCmd.AddCommand(cloudBackupsBackupScheduleCmd)
+	addAPIGroup(cloudBackupsCmd, cloudBackupsBackupScheduleCmd)
 	cloudBackupsBackupSnapshotCmd := newAPICommandGroup(`backup-snapshot`, `Manage backup snapshots of your cluster.`)
+	cloudBackupsBackupSnapshotCmd.GroupID = `components`
 	addAPICommand(cloudBackupsBackupSnapshotCmd, shared_api.Command{
 		Name:             `read`,
+		GroupID:          `crud`,
 		OperationID:      `getGroupClusterBackupSnapshot`,
 		ShortOperationID: `getClusterBackupSnapshot`,
 		Aliases:          nil,
@@ -7083,6 +7144,7 @@ NOTE: Groups and projects are synonymous terms. Your group id is the same as you
 	})
 	addAPICommand(cloudBackupsBackupSnapshotCmd, shared_api.Command{
 		Name:             `update`,
+		GroupID:          `crud`,
 		OperationID:      `updateGroupClusterBackupSnapshot`,
 		ShortOperationID: `updateBackupSnapshot`,
 		Aliases:          nil,
@@ -7191,6 +7253,7 @@ NOTE: Groups and projects are synonymous terms. Your group id is the same as you
 	})
 	addAPICommand(cloudBackupsBackupSnapshotCmd, shared_api.Command{
 		Name:             `delete`,
+		GroupID:          `crud`,
 		OperationID:      `deleteGroupClusterBackupSnapshot`,
 		ShortOperationID: `deleteClusterBackupSnapshot`,
 		Aliases:          nil,
@@ -7294,6 +7357,7 @@ NOTE: Groups and projects are synonymous terms. Your group id is the same as you
 	})
 	addAPICommand(cloudBackupsBackupSnapshotCmd, shared_api.Command{
 		Name:             `list`,
+		GroupID:          `crud`,
 		OperationID:      `listGroupClusterBackupSnapshots`,
 		ShortOperationID: `listBackupSnapshots`,
 		Aliases:          nil,
@@ -7437,6 +7501,7 @@ NOTE: Groups and projects are synonymous terms. Your group id is the same as you
 	})
 	addAPICommand(cloudBackupsBackupSnapshotCmd, shared_api.Command{
 		Name:             `take`,
+		GroupID:          `actions`,
 		OperationID:      `takeGroupClusterBackupSnapshots`,
 		ShortOperationID: `takeSnapshots`,
 		Aliases:          nil,
@@ -7532,10 +7597,12 @@ NOTE: Groups and projects are synonymous terms. Your group id is the same as you
 			},
 		},
 	})
-	cloudBackupsCmd.AddCommand(cloudBackupsBackupSnapshotCmd)
+	addAPIGroup(cloudBackupsCmd, cloudBackupsBackupSnapshotCmd)
 	cloudBackupsBackupSnapshotDatabaseCmd := newAPICommandGroup(`backup-snapshot-database`, `Read databases of a backup snapshot.`)
+	cloudBackupsBackupSnapshotDatabaseCmd.GroupID = `components`
 	addAPICommand(cloudBackupsBackupSnapshotDatabaseCmd, shared_api.Command{
 		Name:             `read`,
+		GroupID:          `crud`,
 		OperationID:      `getGroupClusterBackupSnapshotDatabase`,
 		ShortOperationID: `getBackupSnapshotDatabase`,
 		Aliases:          nil,
@@ -7635,6 +7702,7 @@ NOTE: Groups and projects are synonymous terms. Your group id is the same as you
 	})
 	addAPICommand(cloudBackupsBackupSnapshotDatabaseCmd, shared_api.Command{
 		Name:             `list`,
+		GroupID:          `crud`,
 		OperationID:      `listGroupClusterBackupSnapshotDatabases`,
 		ShortOperationID: `listBackupSnapshotDatabases`,
 		Aliases:          nil,
@@ -7754,10 +7822,12 @@ NOTE: Groups and projects are synonymous terms. Your group id is the same as you
 			},
 		},
 	})
-	cloudBackupsCmd.AddCommand(cloudBackupsBackupSnapshotDatabaseCmd)
+	addAPIGroup(cloudBackupsCmd, cloudBackupsBackupSnapshotDatabaseCmd)
 	cloudBackupsBackupSnapshotDatabaseCollectionCmd := newAPICommandGroup(`collection`, `Read collections of a backup snapshot database.`)
+	cloudBackupsBackupSnapshotDatabaseCollectionCmd.GroupID = `components`
 	addAPICommand(cloudBackupsBackupSnapshotDatabaseCollectionCmd, shared_api.Command{
 		Name:             `list`,
+		GroupID:          `actions`,
 		OperationID:      `listGroupClusterBackupSnapshotDatabaseCollections`,
 		ShortOperationID: `listSnapshotDatabaseCollections`,
 		Aliases:          nil,
@@ -7890,6 +7960,7 @@ NOTE: Groups and projects are synonymous terms. Your group id is the same as you
 	})
 	addAPICommand(cloudBackupsBackupSnapshotDatabaseCollectionCmd, shared_api.Command{
 		Name:             `read`,
+		GroupID:          `actions`,
 		OperationID:      `getGroupClusterBackupSnapshotDatabaseCollection`,
 		ShortOperationID: `getSnapshotDatabaseCollection`,
 		Aliases:          nil,
@@ -7998,10 +8069,12 @@ NOTE: Groups and projects are synonymous terms. Your group id is the same as you
 			},
 		},
 	})
-	cloudBackupsBackupSnapshotDatabaseCmd.AddCommand(cloudBackupsBackupSnapshotDatabaseCollectionCmd)
+	addAPIGroup(cloudBackupsBackupSnapshotDatabaseCmd, cloudBackupsBackupSnapshotDatabaseCollectionCmd)
 	cloudBackupsCollectionRestoreJobCmd := newAPICommandGroup(`collection-restore-job`, `Restore collections of your cluster from a backup snapshot.`)
+	cloudBackupsCollectionRestoreJobCmd.GroupID = `components`
 	addAPICommand(cloudBackupsCollectionRestoreJobCmd, shared_api.Command{
 		Name:             `create`,
+		GroupID:          `crud`,
 		OperationID:      `createGroupClusterCollectionRestoreJob`,
 		ShortOperationID: `createCollectionRestoreJob`,
 		Aliases:          nil,
@@ -8079,6 +8152,7 @@ NOTE: Groups and projects are synonymous terms. Your group id is the same as you
 	})
 	addAPICommand(cloudBackupsCollectionRestoreJobCmd, shared_api.Command{
 		Name:             `read`,
+		GroupID:          `crud`,
 		OperationID:      `getGroupClusterCollectionRestoreJob`,
 		ShortOperationID: `getCollectionRestoreJob`,
 		Aliases:          nil,
@@ -8167,6 +8241,7 @@ NOTE: Groups and projects are synonymous terms. Your group id is the same as you
 	})
 	addAPICommand(cloudBackupsCollectionRestoreJobCmd, shared_api.Command{
 		Name:             `list`,
+		GroupID:          `crud`,
 		OperationID:      `listGroupClusterCollectionRestoreJobs`,
 		ShortOperationID: `listCollectionRestoreJobs`,
 		Aliases:          nil,
@@ -8264,10 +8339,12 @@ NOTE: Groups and projects are synonymous terms. Your group id is the same as you
 			},
 		},
 	})
-	cloudBackupsCmd.AddCommand(cloudBackupsCollectionRestoreJobCmd)
+	addAPIGroup(cloudBackupsCmd, cloudBackupsCollectionRestoreJobCmd)
 	cloudBackupsCollectionRestoreJobCollectionCmd := newAPICommandGroup(`collection`, `Read the collections of a collection restore job.`)
+	cloudBackupsCollectionRestoreJobCollectionCmd.GroupID = `components`
 	addAPICommand(cloudBackupsCollectionRestoreJobCollectionCmd, shared_api.Command{
 		Name:             `list`,
+		GroupID:          `actions`,
 		OperationID:      `listGroupClusterCollectionRestoreJobCollections`,
 		ShortOperationID: `listRestoreJobCollections`,
 		Aliases:          nil,
@@ -8411,6 +8488,7 @@ NOTE: Groups and projects are synonymous terms. Your group id is the same as you
 	})
 	addAPICommand(cloudBackupsCollectionRestoreJobCollectionCmd, shared_api.Command{
 		Name:             `read`,
+		GroupID:          `actions`,
 		OperationID:      `getGroupClusterCollectionRestoreJobCollection`,
 		ShortOperationID: `getRestoreJobCollection`,
 		Aliases:          nil,
@@ -8508,10 +8586,12 @@ NOTE: Groups and projects are synonymous terms. Your group id is the same as you
 			},
 		},
 	})
-	cloudBackupsCollectionRestoreJobCmd.AddCommand(cloudBackupsCollectionRestoreJobCollectionCmd)
+	addAPIGroup(cloudBackupsCollectionRestoreJobCmd, cloudBackupsCollectionRestoreJobCollectionCmd)
 	cloudBackupsShardedClusterBackupSnapshotCmd := newAPICommandGroup(`sharded-cluster-backup-snapshot`, `Manage backup snapshots of sharded clusters.`)
+	cloudBackupsShardedClusterBackupSnapshotCmd.GroupID = `components`
 	addAPICommand(cloudBackupsShardedClusterBackupSnapshotCmd, shared_api.Command{
 		Name:             `read`,
+		GroupID:          `crud`,
 		OperationID:      `getGroupClusterBackupSnapshotShardedCluster`,
 		ShortOperationID: `getBackupShardedCluster`,
 		Aliases:          nil,
@@ -8600,6 +8680,7 @@ NOTE: Groups and projects are synonymous terms. Your group id is the same as you
 	})
 	addAPICommand(cloudBackupsShardedClusterBackupSnapshotCmd, shared_api.Command{
 		Name:             `delete`,
+		GroupID:          `crud`,
 		OperationID:      `deleteGroupClusterBackupSnapshotShardedCluster`,
 		ShortOperationID: `deleteBackupShardedCluster`,
 		Aliases:          nil,
@@ -8688,6 +8769,7 @@ NOTE: Groups and projects are synonymous terms. Your group id is the same as you
 	})
 	addAPICommand(cloudBackupsShardedClusterBackupSnapshotCmd, shared_api.Command{
 		Name:             `list`,
+		GroupID:          `crud`,
 		OperationID:      `listGroupClusterBackupSnapshotShardedClusters`,
 		ShortOperationID: `listBackupShardedClusters`,
 		Aliases:          nil,
@@ -8763,7 +8845,7 @@ NOTE: Groups and projects are synonymous terms. Your group id is the same as you
 			},
 		},
 	})
-	cloudBackupsCmd.AddCommand(cloudBackupsShardedClusterBackupSnapshotCmd)
+	addAPIGroup(cloudBackupsCmd, cloudBackupsShardedClusterBackupSnapshotCmd)
 	cloudMigrationServiceCmd := newAPICommandGroup(`cloudMigrationService`, `Manages the Cloud Migration Service. Source organizations, projects, and MongoDB clusters reside on Cloud Manager or Ops Manager. Destination organizations, projects, and MongoDB clusters reside on MongoDB Cloud. Source databases can't use any authentication except SCRAM-SHA.`)
 	addAPICommand(cloudMigrationServiceCmd, shared_api.Command{
 		OperationID:      `createGroupLiveMigration`,
@@ -9323,7 +9405,7 @@ NOTE: Groups and projects are synonymous terms. Your group id is the same as you
 			},
 		},
 	})
-	apiCmd.AddCommand(cloudMigrationServiceCmd)
+	addAPIGroup(apiCmd, cloudMigrationServiceCmd)
 	cloudProviderAccessCmd := newAPICommandGroup(`cloudProviderAccess`, `Returns, adds, authorizes, and removes AWS IAM roles in Atlas.`)
 	addAPICommand(cloudProviderAccessCmd, shared_api.Command{
 		OperationID:      `authorizeGroupCloudProviderAccessRole`,
@@ -9694,7 +9776,7 @@ NOTE: Groups and projects are synonymous terms. Your group id is the same as you
 			},
 		},
 	})
-	apiCmd.AddCommand(cloudProviderAccessCmd)
+	addAPIGroup(apiCmd, cloudProviderAccessCmd)
 	clusterOutageSimulationCmd := newAPICommandGroup(`clusterOutageSimulation`, `Returns, starts, or ends a cluster outage simulation.`)
 	addAPICommand(clusterOutageSimulationCmd, shared_api.Command{
 		OperationID:      `endGroupClusterOutageSimulation`,
@@ -9956,10 +10038,11 @@ NOTE: Groups and projects are synonymous terms. Your group id is the same as you
 			},
 		},
 	})
-	apiCmd.AddCommand(clusterOutageSimulationCmd)
+	addAPIGroup(apiCmd, clusterOutageSimulationCmd)
 	clustersCmd := newAPICommandGroup(`clusters`, `Manage your Atlas clusters.`)
 	addAPICommand(clustersCmd, shared_api.Command{
 		Name:             `create`,
+		GroupID:          `crud`,
 		OperationID:      `createGroupCluster`,
 		ShortOperationID: `createCluster`,
 		Aliases:          nil,
@@ -10074,6 +10157,7 @@ NOTE: Groups and projects are synonymous terms. Your group id is the same as you
 	})
 	addAPICommand(clustersCmd, shared_api.Command{
 		Name:             `read`,
+		GroupID:          `crud`,
 		OperationID:      `getGroupCluster`,
 		ShortOperationID: `getCluster`,
 		Aliases:          nil,
@@ -10172,6 +10256,7 @@ NOTE: Groups and projects are synonymous terms. Your group id is the same as you
 	})
 	addAPICommand(clustersCmd, shared_api.Command{
 		Name:             `update`,
+		GroupID:          `crud`,
 		OperationID:      `updateGroupCluster`,
 		ShortOperationID: `updateCluster`,
 		Aliases:          nil,
@@ -10294,6 +10379,7 @@ NOTE: Groups and projects are synonymous terms. Your group id is the same as you
 	})
 	addAPICommand(clustersCmd, shared_api.Command{
 		Name:             `delete`,
+		GroupID:          `crud`,
 		OperationID:      `deleteGroupCluster`,
 		ShortOperationID: `deleteCluster`,
 		Aliases:          nil,
@@ -10408,6 +10494,7 @@ NOTE: Groups and projects are synonymous terms. Your group id is the same as you
 	})
 	addAPICommand(clustersCmd, shared_api.Command{
 		Name:             `list`,
+		GroupID:          `crud`,
 		OperationID:      `listGroupClusters`,
 		ShortOperationID: `listClusters`,
 		Aliases:          nil,
@@ -10539,6 +10626,7 @@ NOTE: Groups and projects are synonymous terms. Your group id is the same as you
 	})
 	addAPICommand(clustersCmd, shared_api.Command{
 		Name:             `list-details`,
+		GroupID:          `actions`,
 		OperationID:      `listClusterDetails`,
 		ShortOperationID: ``,
 		Aliases:          nil,
@@ -10622,6 +10710,7 @@ For more information and examples, see: https://www.mongodb.com/docs/atlas/cli/c
 	})
 	addAPICommand(clustersCmd, shared_api.Command{
 		Name:             `list-provider-regions`,
+		GroupID:          `actions`,
 		OperationID:      `listGroupClusterProviderRegions`,
 		ShortOperationID: `listClusterProviderRegions`,
 		Aliases:          nil,
@@ -10743,6 +10832,7 @@ NOTE: Groups and projects are synonymous terms. Your group id is the same as you
 	})
 	addAPICommand(clustersCmd, shared_api.Command{
 		Name:             `restart-primaries`,
+		GroupID:          `actions`,
 		OperationID:      `restartGroupClusterPrimaries`,
 		ShortOperationID: `restartPrimaries`,
 		Aliases:          nil,
@@ -10829,6 +10919,7 @@ NOTE: Groups and projects are synonymous terms. Your group id is the same as you
 	})
 	addAPICommand(clustersCmd, shared_api.Command{
 		Name:             `status`,
+		GroupID:          `actions`,
 		OperationID:      `getGroupClusterStatus`,
 		ShortOperationID: `getClusterStatus`,
 		Aliases:          nil,
@@ -10906,6 +10997,7 @@ NOTE: Groups and projects are synonymous terms. Your group id is the same as you
 	})
 	addAPICommand(clustersCmd, shared_api.Command{
 		Name:             `upgrade-to-flex-cluster`,
+		GroupID:          `actions`,
 		OperationID:      `upgradeGroupClusterTenantUpgrade`,
 		ShortOperationID: `upgradeTenantUpgrade`,
 		Aliases:          nil,
@@ -10975,6 +11067,7 @@ NOTE: Groups and projects are synonymous terms. Your group id is the same as you
 	})
 	addAPICommand(clustersCmd, shared_api.Command{
 		Name:             `validate-configuration`,
+		GroupID:          `actions`,
 		OperationID:      `validateGroupClusterConfigurations`,
 		ShortOperationID: ``,
 		Aliases:          nil,
@@ -11039,10 +11132,12 @@ NOTE: Groups and projects are synonymous terms. Your group id is the same as you
 			},
 		},
 	})
-	apiCmd.AddCommand(clustersCmd)
+	addAPIGroup(apiCmd, clustersCmd)
 	clustersAdaptiveSettingsCmd := newAPICommandGroup(`adaptive-settings`, `Read and update your cluster's adaptive settings.`)
+	clustersAdaptiveSettingsCmd.GroupID = `components`
 	addAPICommand(clustersAdaptiveSettingsCmd, shared_api.Command{
 		Name:             `read`,
+		GroupID:          `actions`,
 		OperationID:      `getGroupClusterAdaptiveSettings`,
 		ShortOperationID: `getClusterAdaptiveSettings`,
 		Aliases:          nil,
@@ -11120,6 +11215,7 @@ NOTE: Groups and projects are synonymous terms. Your group id is the same as you
 	})
 	addAPICommand(clustersAdaptiveSettingsCmd, shared_api.Command{
 		Name:             `update`,
+		GroupID:          `actions`,
 		OperationID:      `updateGroupClusterAdaptiveSettings`,
 		ShortOperationID: `updateClusterAdaptiveSettings`,
 		Aliases:          nil,
@@ -11195,10 +11291,12 @@ NOTE: Groups and projects are synonymous terms. Your group id is the same as you
 			},
 		},
 	})
-	clustersCmd.AddCommand(clustersAdaptiveSettingsCmd)
+	addAPIGroup(clustersCmd, clustersAdaptiveSettingsCmd)
 	clustersAdvancedConfigurationOptionsCmd := newAPICommandGroup(`advanced-configuration-options`, `Read and update your cluster's advanced configuration.`)
+	clustersAdvancedConfigurationOptionsCmd.GroupID = `components`
 	addAPICommand(clustersAdvancedConfigurationOptionsCmd, shared_api.Command{
 		Name:             `read`,
+		GroupID:          `actions`,
 		OperationID:      `getGroupClusterProcessArgs`,
 		ShortOperationID: `getProcessArgs`,
 		Aliases:          nil,
@@ -11285,6 +11383,7 @@ NOTE: Groups and projects are synonymous terms. Your group id is the same as you
 	})
 	addAPICommand(clustersAdvancedConfigurationOptionsCmd, shared_api.Command{
 		Name:             `update`,
+		GroupID:          `actions`,
 		OperationID:      `updateGroupClusterProcessArgs`,
 		ShortOperationID: `updateProcessArgs`,
 		Aliases:          nil,
@@ -11369,10 +11468,12 @@ NOTE: Groups and projects are synonymous terms. Your group id is the same as you
 			},
 		},
 	})
-	clustersCmd.AddCommand(clustersAdvancedConfigurationOptionsCmd)
+	addAPIGroup(clustersCmd, clustersAdvancedConfigurationOptionsCmd)
 	clustersAutoEmbeddingInferenceCmd := newAPICommandGroup(`auto-embedding-inference`, `Manage auto-embedding inference for your cluster.`)
+	clustersAutoEmbeddingInferenceCmd.GroupID = `components`
 	addAPICommand(clustersAutoEmbeddingInferenceCmd, shared_api.Command{
 		Name:             `list-operations`,
+		GroupID:          `actions`,
 		OperationID:      `listGroupClusterAutoEmbeddingInferenceOperations`,
 		ShortOperationID: `listAutoEmbeddingOperations`,
 		Aliases:          nil,
@@ -11486,6 +11587,7 @@ NOTE: Groups and projects are synonymous terms. Your group id is the same as you
 	})
 	addAPICommand(clustersAutoEmbeddingInferenceCmd, shared_api.Command{
 		Name:             `read`,
+		GroupID:          `actions`,
 		OperationID:      `getGroupClusterAutoEmbeddingInference`,
 		ShortOperationID: `getAutoEmbeddingInference`,
 		Aliases:          nil,
@@ -11566,6 +11668,7 @@ NOTE: Groups and projects are synonymous terms. Your group id is the same as you
 	})
 	addAPICommand(clustersAutoEmbeddingInferenceCmd, shared_api.Command{
 		Name:             `read-operation`,
+		GroupID:          `actions`,
 		OperationID:      `getGroupClusterAutoEmbeddingInferenceOperation`,
 		ShortOperationID: `getAutoEmbeddingOperation`,
 		Aliases:          nil,
@@ -11657,6 +11760,7 @@ NOTE: Groups and projects are synonymous terms. Your group id is the same as you
 	})
 	addAPICommand(clustersAutoEmbeddingInferenceCmd, shared_api.Command{
 		Name:             `reset`,
+		GroupID:          `actions`,
 		OperationID:      `resetGroupClusterAutoEmbeddingInference`,
 		ShortOperationID: `resetAutoEmbeddingInference`,
 		Aliases:          nil,
@@ -11737,6 +11841,7 @@ NOTE: Groups and projects are synonymous terms. Your group id is the same as you
 	})
 	addAPICommand(clustersAutoEmbeddingInferenceCmd, shared_api.Command{
 		Name:             `update`,
+		GroupID:          `actions`,
 		OperationID:      `updateGroupClusterAutoEmbeddingInference`,
 		ShortOperationID: `updateAutoEmbeddingInference`,
 		Aliases:          nil,
@@ -11838,10 +11943,12 @@ NOTE: Groups and projects are synonymous terms. Your group id is the same as you
 			},
 		},
 	})
-	clustersCmd.AddCommand(clustersAutoEmbeddingInferenceCmd)
+	addAPIGroup(clustersCmd, clustersAutoEmbeddingInferenceCmd)
 	clustersConnectionStringCmd := newAPICommandGroup(`connection-string`, `Manage private endpoint connection strings for your cluster.`)
+	clustersConnectionStringCmd.GroupID = `components`
 	addAPICommand(clustersConnectionStringCmd, shared_api.Command{
 		Name:             `create`,
+		GroupID:          `crud`,
 		OperationID:      `createGroupClusterPrivateEndpointConnectionString`,
 		ShortOperationID: `createEndpointConnectionString`,
 		Aliases:          nil,
@@ -11956,6 +12063,7 @@ NOTE: Groups and projects are synonymous terms. Your group id is the same as you
 	})
 	addAPICommand(clustersConnectionStringCmd, shared_api.Command{
 		Name:             `read`,
+		GroupID:          `crud`,
 		OperationID:      `getGroupClusterPrivateEndpointConnectionString`,
 		ShortOperationID: `getEndpointConnectionString`,
 		Aliases:          nil,
@@ -12047,6 +12155,7 @@ NOTE: Groups and projects are synonymous terms. Your group id is the same as you
 	})
 	addAPICommand(clustersConnectionStringCmd, shared_api.Command{
 		Name:             `update`,
+		GroupID:          `crud`,
 		OperationID:      `updateGroupClusterPrivateEndpointConnectionString`,
 		ShortOperationID: `updateEndpointConnectionString`,
 		Aliases:          nil,
@@ -12161,6 +12270,7 @@ NOTE: Groups and projects are synonymous terms. Your group id is the same as you
 	})
 	addAPICommand(clustersConnectionStringCmd, shared_api.Command{
 		Name:             `delete`,
+		GroupID:          `crud`,
 		OperationID:      `deleteGroupClusterPrivateEndpointConnectionString`,
 		ShortOperationID: `deleteEndpointConnectionString`,
 		Aliases:          nil,
@@ -12252,6 +12362,7 @@ NOTE: Groups and projects are synonymous terms. Your group id is the same as you
 	})
 	addAPICommand(clustersConnectionStringCmd, shared_api.Command{
 		Name:             `list`,
+		GroupID:          `crud`,
 		OperationID:      `listGroupClusterPrivateEndpointConnectionStrings`,
 		ShortOperationID: `listEndpointConnectionStrings`,
 		Aliases:          nil,
@@ -12385,10 +12496,12 @@ NOTE: Groups and projects are synonymous terms. Your group id is the same as you
 			},
 		},
 	})
-	clustersCmd.AddCommand(clustersConnectionStringCmd)
+	addAPIGroup(clustersCmd, clustersConnectionStringCmd)
 	clustersFeatureCompatibilityVersionCmd := newAPICommandGroup(`feature-compatibility-version`, `Pin and unpin the MongoDB feature compatibility version.`)
+	clustersFeatureCompatibilityVersionCmd.GroupID = `components`
 	addAPICommand(clustersFeatureCompatibilityVersionCmd, shared_api.Command{
 		Name:             `pin`,
+		GroupID:          `actions`,
 		OperationID:      `pinGroupClusterFeatureCompatibilityVersion`,
 		ShortOperationID: `pinFeatureCompatibilityVersion`,
 		Aliases:          nil,
@@ -12466,6 +12579,7 @@ NOTE: Groups and projects are synonymous terms. Your group id is the same as you
 	})
 	addAPICommand(clustersFeatureCompatibilityVersionCmd, shared_api.Command{
 		Name:             `unpin`,
+		GroupID:          `actions`,
 		OperationID:      `unpinGroupClusterFeatureCompatibilityVersion`,
 		ShortOperationID: `unpinFeatureCompatibilityVersion`,
 		Aliases:          nil,
@@ -12541,10 +12655,12 @@ NOTE: Groups and projects are synonymous terms. Your group id is the same as you
 			},
 		},
 	})
-	clustersCmd.AddCommand(clustersFeatureCompatibilityVersionCmd)
+	addAPIGroup(clustersCmd, clustersFeatureCompatibilityVersionCmd)
 	clustersMongoDbemployeeAccessCmd := newAPICommandGroup(`mongo-db-employee-access`, `Grant and revoke MongoDB employee access to your cluster.`)
+	clustersMongoDbemployeeAccessCmd.GroupID = `components`
 	addAPICommand(clustersMongoDbemployeeAccessCmd, shared_api.Command{
 		Name:             `grant`,
+		GroupID:          `actions`,
 		OperationID:      `grantGroupClusterMongoDbEmployeeAccess`,
 		ShortOperationID: `grantMongoEmployeeAccess`,
 		Aliases:          nil,
@@ -12622,6 +12738,7 @@ NOTE: Groups and projects are synonymous terms. Your group id is the same as you
 	})
 	addAPICommand(clustersMongoDbemployeeAccessCmd, shared_api.Command{
 		Name:             `revoke`,
+		GroupID:          `actions`,
 		OperationID:      `revokeGroupClusterMongoDbEmployeeAccess`,
 		ShortOperationID: `revokeMongoEmployeeAccess`,
 		Aliases:          nil,
@@ -12697,10 +12814,12 @@ NOTE: Groups and projects are synonymous terms. Your group id is the same as you
 			},
 		},
 	})
-	clustersCmd.AddCommand(clustersMongoDbemployeeAccessCmd)
+	addAPIGroup(clustersCmd, clustersMongoDbemployeeAccessCmd)
 	clustersSampleDatasetCmd := newAPICommandGroup(`sample-dataset`, `Load a sample dataset into your cluster.`)
+	clustersSampleDatasetCmd.GroupID = `components`
 	addAPICommand(clustersSampleDatasetCmd, shared_api.Command{
 		Name:             `load`,
+		GroupID:          `actions`,
 		OperationID:      `requestGroupSampleDatasetLoad`,
 		ShortOperationID: `requestSampleDatasetLoad`,
 		Aliases:          nil,
@@ -12786,6 +12905,7 @@ NOTE: Groups and projects are synonymous terms. Your group id is the same as you
 	})
 	addAPICommand(clustersSampleDatasetCmd, shared_api.Command{
 		Name:             `status`,
+		GroupID:          `actions`,
 		OperationID:      `getGroupSampleDatasetLoad`,
 		ShortOperationID: `getSampleDatasetLoad`,
 		Aliases:          nil,
@@ -12850,10 +12970,12 @@ NOTE: Groups and projects are synonymous terms. Your group id is the same as you
 			},
 		},
 	})
-	clustersCmd.AddCommand(clustersSampleDatasetCmd)
+	addAPIGroup(clustersCmd, clustersSampleDatasetCmd)
 	clustersScalingConfigurationCmd := newAPICommandGroup(`scaling-configuration`, `Read and update your cluster's auto-scaling configuration.`)
+	clustersScalingConfigurationCmd.GroupID = `components`
 	addAPICommand(clustersScalingConfigurationCmd, shared_api.Command{
 		Name:             `auto`,
+		GroupID:          `actions`,
 		OperationID:      `autoGroupClusterScalingConfiguration`,
 		ShortOperationID: `autoScalingConfiguration`,
 		Aliases:          nil,
@@ -12930,10 +13052,12 @@ NOTE: Groups and projects are synonymous terms. Your group id is the same as you
 			},
 		},
 	})
-	clustersCmd.AddCommand(clustersScalingConfigurationCmd)
+	addAPIGroup(clustersCmd, clustersScalingConfigurationCmd)
 	clustersSqlInterfaceCmd := newAPICommandGroup(`sql-interface`, `Manage the SQL interface for your cluster.`)
+	clustersSqlInterfaceCmd.GroupID = `components`
 	addAPICommand(clustersSqlInterfaceCmd, shared_api.Command{
 		Name:             `read`,
+		GroupID:          `actions`,
 		OperationID:      `getGroupClusterSqlInterface`,
 		ShortOperationID: `getClusterSqlInterface`,
 		Aliases:          nil,
@@ -13014,6 +13138,7 @@ NOTE: Groups and projects are synonymous terms. Your group id is the same as you
 	})
 	addAPICommand(clustersSqlInterfaceCmd, shared_api.Command{
 		Name:             `update`,
+		GroupID:          `actions`,
 		OperationID:      `updateGroupClusterSqlInterface`,
 		ShortOperationID: `updateClusterSqlInterface`,
 		Aliases:          nil,
@@ -13104,10 +13229,12 @@ NOTE: Groups and projects are synonymous terms. Your group id is the same as you
 			},
 		},
 	})
-	clustersCmd.AddCommand(clustersSqlInterfaceCmd)
+	addAPIGroup(clustersCmd, clustersSqlInterfaceCmd)
 	clustersMongosTopologyCmd := newAPICommandGroup(`mongos-topology`, `Manage mongos topologies for your cluster.`)
+	clustersMongosTopologyCmd.GroupID = `components`
 	addAPICommand(clustersMongosTopologyCmd, shared_api.Command{
 		Name:             `create`,
+		GroupID:          `crud`,
 		OperationID:      `createGroupMongosTopology`,
 		ShortOperationID: ``,
 		Aliases:          nil,
@@ -13176,6 +13303,7 @@ NOTE: Groups and projects are synonymous terms. Your group id is the same as you
 	})
 	addAPICommand(clustersMongosTopologyCmd, shared_api.Command{
 		Name:             `read`,
+		GroupID:          `crud`,
 		OperationID:      `getGroupMongosTopology`,
 		ShortOperationID: ``,
 		Aliases:          nil,
@@ -13255,6 +13383,7 @@ NOTE: Groups and projects are synonymous terms. Your group id is the same as you
 	})
 	addAPICommand(clustersMongosTopologyCmd, shared_api.Command{
 		Name:             `update`,
+		GroupID:          `crud`,
 		OperationID:      `updateGroupMongosTopology`,
 		ShortOperationID: ``,
 		Aliases:          nil,
@@ -13334,6 +13463,7 @@ NOTE: Groups and projects are synonymous terms. Your group id is the same as you
 	})
 	addAPICommand(clustersMongosTopologyCmd, shared_api.Command{
 		Name:             `delete`,
+		GroupID:          `crud`,
 		OperationID:      `deleteGroupMongosTopology`,
 		ShortOperationID: ``,
 		Aliases:          nil,
@@ -13413,6 +13543,7 @@ NOTE: Groups and projects are synonymous terms. Your group id is the same as you
 	})
 	addAPICommand(clustersMongosTopologyCmd, shared_api.Command{
 		Name:             `list`,
+		GroupID:          `crud`,
 		OperationID:      `listGroupMongosTopologies`,
 		ShortOperationID: ``,
 		Aliases:          nil,
@@ -13512,12 +13643,14 @@ NOTE: Groups and projects are synonymous terms. Your group id is the same as you
 			},
 		},
 	})
-	clustersCmd.AddCommand(clustersMongosTopologyCmd)
+	addAPIGroup(clustersCmd, clustersMongosTopologyCmd)
 	collectionLevelMetricsCmd := newAPICommandGroup(`collection-level-metrics`, `Read collection level metrics and manage pinned namespaces.`)
-	apiCmd.AddCommand(collectionLevelMetricsCmd)
+	addAPIGroup(apiCmd, collectionLevelMetricsCmd)
 	collectionLevelMetricsPinnedNamespaceCmd := newAPICommandGroup(`pinned-namespace`, `Manage pinned namespaces for collection level metrics.`)
+	collectionLevelMetricsPinnedNamespaceCmd.GroupID = `components`
 	addAPICommand(collectionLevelMetricsPinnedNamespaceCmd, shared_api.Command{
 		Name:             `update`,
+		GroupID:          `crud`,
 		OperationID:      `updateGroupClusterCollStatPinnedNamespaces`,
 		ShortOperationID: `updatePinnedNamespaces`,
 		Aliases:          nil,
@@ -13597,6 +13730,7 @@ NOTE: Groups and projects are synonymous terms. Your group id is the same as you
 	})
 	addAPICommand(collectionLevelMetricsPinnedNamespaceCmd, shared_api.Command{
 		Name:             `list`,
+		GroupID:          `crud`,
 		OperationID:      `listGroupClusterCollStatPinnedNamespaces`,
 		ShortOperationID: `listPinnedNamespaces`,
 		Aliases:          nil,
@@ -13663,6 +13797,7 @@ NOTE: Groups and projects are synonymous terms. Your group id is the same as you
 	})
 	addAPICommand(collectionLevelMetricsPinnedNamespaceCmd, shared_api.Command{
 		Name:             `pin`,
+		GroupID:          `actions`,
 		OperationID:      `pinGroupClusterCollStatPinnedNamespaces`,
 		ShortOperationID: `pinNamespaces`,
 		Aliases:          nil,
@@ -13742,6 +13877,7 @@ NOTE: Groups and projects are synonymous terms. Your group id is the same as you
 	})
 	addAPICommand(collectionLevelMetricsPinnedNamespaceCmd, shared_api.Command{
 		Name:             `unpin`,
+		GroupID:          `actions`,
 		OperationID:      `unpinGroupClusterCollStatUnpinNamespaces`,
 		ShortOperationID: `unpinNamespaces`,
 		Aliases:          nil,
@@ -13818,10 +13954,12 @@ NOTE: Groups and projects are synonymous terms. Your group id is the same as you
 			},
 		},
 	})
-	collectionLevelMetricsCmd.AddCommand(collectionLevelMetricsPinnedNamespaceCmd)
+	addAPIGroup(collectionLevelMetricsCmd, collectionLevelMetricsPinnedNamespaceCmd)
 	collectionLevelMetricsPinnedNamespaceMeasurementsCmd := newAPICommandGroup(`measurements`, `Read collection level measurements.`)
+	collectionLevelMetricsPinnedNamespaceMeasurementsCmd.GroupID = `components`
 	addAPICommand(collectionLevelMetricsPinnedNamespaceMeasurementsCmd, shared_api.Command{
 		Name:             `list`,
+		GroupID:          `actions`,
 		OperationID:      `listGroupClusterCollStatMeasurements`,
 		ShortOperationID: `listCollStatMeasurements`,
 		Aliases:          nil,
@@ -13965,6 +14103,7 @@ NOTE: Groups and projects are synonymous terms. Your group id is the same as you
 	})
 	addAPICommand(collectionLevelMetricsPinnedNamespaceMeasurementsCmd, shared_api.Command{
 		Name:             `list-process`,
+		GroupID:          `actions`,
 		OperationID:      `listGroupProcessCollStatMeasurements`,
 		ShortOperationID: `listProcessMeasurements`,
 		Aliases:          nil,
@@ -14095,10 +14234,12 @@ NOTE: Groups and projects are synonymous terms. Your group id is the same as you
 			},
 		},
 	})
-	collectionLevelMetricsPinnedNamespaceCmd.AddCommand(collectionLevelMetricsPinnedNamespaceMeasurementsCmd)
+	addAPIGroup(collectionLevelMetricsPinnedNamespaceCmd, collectionLevelMetricsPinnedNamespaceMeasurementsCmd)
 	collectionLevelMetricsPinnedNamespaceMetricsCmd := newAPICommandGroup(`metrics`, `Read collection level metrics.`)
+	collectionLevelMetricsPinnedNamespaceMetricsCmd.GroupID = `components`
 	addAPICommand(collectionLevelMetricsPinnedNamespaceMetricsCmd, shared_api.Command{
 		Name:             `list`,
+		GroupID:          `actions`,
 		OperationID:      `listGroupCollStatMetrics`,
 		ShortOperationID: `listCollStatMetrics`,
 		Aliases:          nil,
@@ -14152,10 +14293,12 @@ NOTE: Groups and projects are synonymous terms. Your group id is the same as you
 			},
 		},
 	})
-	collectionLevelMetricsPinnedNamespaceCmd.AddCommand(collectionLevelMetricsPinnedNamespaceMetricsCmd)
+	addAPIGroup(collectionLevelMetricsPinnedNamespaceCmd, collectionLevelMetricsPinnedNamespaceMetricsCmd)
 	collectionLevelMetricsPinnedNamespaceNamespacesCmd := newAPICommandGroup(`namespaces`, `Read namespaces with collection level metrics.`)
+	collectionLevelMetricsPinnedNamespaceNamespacesCmd.GroupID = `components`
 	addAPICommand(collectionLevelMetricsPinnedNamespaceNamespacesCmd, shared_api.Command{
 		Name:             `read`,
+		GroupID:          `actions`,
 		OperationID:      `getGroupClusterCollStatNamespaces`,
 		ShortOperationID: `getClusterNamespaces`,
 		Aliases:          nil,
@@ -14266,6 +14409,7 @@ NOTE: Groups and projects are synonymous terms. Your group id is the same as you
 	})
 	addAPICommand(collectionLevelMetricsPinnedNamespaceNamespacesCmd, shared_api.Command{
 		Name:             `read-process`,
+		GroupID:          `actions`,
 		OperationID:      `getGroupProcessCollStatNamespaces`,
 		ShortOperationID: `getProcessNamespaces`,
 		Aliases:          nil,
@@ -14363,7 +14507,7 @@ NOTE: Groups and projects are synonymous terms. Your group id is the same as you
 			},
 		},
 	})
-	collectionLevelMetricsPinnedNamespaceCmd.AddCommand(collectionLevelMetricsPinnedNamespaceNamespacesCmd)
+	addAPIGroup(collectionLevelMetricsPinnedNamespaceCmd, collectionLevelMetricsPinnedNamespaceNamespacesCmd)
 	customDatabaseRolesCmd := newAPICommandGroup(`customDatabaseRoles`, `Returns, adds, edits, and removes custom database user privilege roles. Use custom roles to specify custom sets of actions that the MongoDB Cloud built-in roles can't describe. You define custom roles at the project level, for all clusters in the project. This resource supports a subset of MongoDB privilege actions. You can create a subset of custom role actions. To create a wider list of custom role actions, use the MongoDB Cloud user interface. Custom roles must include actions that all project's clusters support, and that are compatible with each MongoDB version that your project's clusters use. For example, if your project has MongoDB 4.2 clusters, you can't create custom roles that use actions introduced in MongoDB 4.4.`)
 	addAPICommand(customDatabaseRolesCmd, shared_api.Command{
 		OperationID:      `createGroupCustomDbRoleRole`,
@@ -14723,7 +14867,7 @@ NOTE: Groups and projects are synonymous terms. Your group id is the same as you
 			},
 		},
 	})
-	apiCmd.AddCommand(customDatabaseRolesCmd)
+	addAPIGroup(apiCmd, customDatabaseRolesCmd)
 	dataFederationCmd := newAPICommandGroup(`dataFederation`, `Returns, adds, edits, and removes Federated Database Instances. This resource requires your project ID. Changes to federated database instance configurations can affect costs.`)
 	addAPICommand(dataFederationCmd, shared_api.Command{
 		OperationID:      `createGroupDataFederation`,
@@ -16035,10 +16179,11 @@ NOTE: Groups and projects are synonymous terms. Your group id is the same as you
 			},
 		},
 	})
-	apiCmd.AddCommand(dataFederationCmd)
+	addAPIGroup(apiCmd, dataFederationCmd)
 	databaseUsersCmd := newAPICommandGroup(`database-users`, `Manage database users in your project.`)
 	addAPICommand(databaseUsersCmd, shared_api.Command{
 		Name:             `create`,
+		GroupID:          `crud`,
 		OperationID:      `createGroupDatabaseUser`,
 		ShortOperationID: `createDatabaseUser`,
 		Aliases:          nil,
@@ -16105,6 +16250,7 @@ NOTE: Groups and projects are synonymous terms. Your group id is the same as you
 	})
 	addAPICommand(databaseUsersCmd, shared_api.Command{
 		Name:             `read`,
+		GroupID:          `crud`,
 		OperationID:      `getGroupDatabaseUser`,
 		ShortOperationID: `getDatabaseUser`,
 		Aliases:          nil,
@@ -16206,6 +16352,7 @@ NOTE: Groups and projects are synonymous terms. Your group id is the same as you
 	})
 	addAPICommand(databaseUsersCmd, shared_api.Command{
 		Name:             `update`,
+		GroupID:          `crud`,
 		OperationID:      `updateGroupDatabaseUser`,
 		ShortOperationID: `updateDatabaseUser`,
 		Aliases:          nil,
@@ -16307,6 +16454,7 @@ NOTE: Groups and projects are synonymous terms. Your group id is the same as you
 	})
 	addAPICommand(databaseUsersCmd, shared_api.Command{
 		Name:             `delete`,
+		GroupID:          `crud`,
 		OperationID:      `deleteGroupDatabaseUser`,
 		ShortOperationID: `deleteDatabaseUser`,
 		Aliases:          nil,
@@ -16408,6 +16556,7 @@ NOTE: Groups and projects are synonymous terms. Your group id is the same as you
 	})
 	addAPICommand(databaseUsersCmd, shared_api.Command{
 		Name:             `list`,
+		GroupID:          `crud`,
 		OperationID:      `listGroupDatabaseUsers`,
 		ShortOperationID: `listDatabaseUsers`,
 		Aliases:          nil,
@@ -16505,7 +16654,7 @@ NOTE: Groups and projects are synonymous terms. Your group id is the same as you
 			},
 		},
 	})
-	apiCmd.AddCommand(databaseUsersCmd)
+	addAPIGroup(apiCmd, databaseUsersCmd)
 	encryptionatRestusingCustomerKeyManagementCmd := newAPICommandGroup(`encryptionAtRestUsingCustomerKeyManagement`, `Returns and edits the Encryption at Rest using Customer Key Management configuration. MongoDB Cloud encrypts all storage whether or not you use your own key management.`)
 	addAPICommand(encryptionatRestusingCustomerKeyManagementCmd, shared_api.Command{
 		OperationID:      `createGroupEncryptionAtRestPrivateEndpoint`,
@@ -17289,7 +17438,7 @@ NOTE: Groups and projects are synonymous terms. Your group id is the same as you
 			},
 		},
 	})
-	apiCmd.AddCommand(encryptionatRestusingCustomerKeyManagementCmd)
+	addAPIGroup(apiCmd, encryptionatRestusingCustomerKeyManagementCmd)
 	ephemeralClustersCmd := newAPICommandGroup(`ephemeralClusters`, `Create and return Atlas Ephemeral clusters. An Ephemeral cluster is a temporary Atlas Free cluster that you can claim within 7 days to convert into a standard Free cluster.
 
 
@@ -17393,10 +17542,11 @@ For more information and examples, see: https://www.mongodb.com/docs/atlas/cli/c
 			},
 		},
 	})
-	apiCmd.AddCommand(ephemeralClustersCmd)
+	addAPIGroup(apiCmd, ephemeralClustersCmd)
 	eventsCmd := newAPICommandGroup(`events`, `Read events of your projects and organizations.`)
 	addAPICommand(eventsCmd, shared_api.Command{
 		Name:             `read`,
+		GroupID:          `crud`,
 		OperationID:      `getGroupEvent`,
 		ShortOperationID: ``,
 		Aliases:          nil,
@@ -17488,6 +17638,7 @@ NOTE: Groups and projects are synonymous terms. Your group id is the same as you
 	})
 	addAPICommand(eventsCmd, shared_api.Command{
 		Name:             `list`,
+		GroupID:          `crud`,
 		OperationID:      `listGroupEvents`,
 		ShortOperationID: ``,
 		Aliases:          nil,
@@ -17662,6 +17813,7 @@ NOTE: Groups and projects are synonymous terms. Your group id is the same as you
 	})
 	addAPICommand(eventsCmd, shared_api.Command{
 		Name:             `list-org`,
+		GroupID:          `actions`,
 		OperationID:      `listOrgEvents`,
 		ShortOperationID: ``,
 		Aliases:          nil,
@@ -17807,6 +17959,7 @@ IMPORTANT: The complete list of event type values changes frequently.`,
 	})
 	addAPICommand(eventsCmd, shared_api.Command{
 		Name:             `list-types`,
+		GroupID:          `actions`,
 		OperationID:      `listEventTypes`,
 		ShortOperationID: ``,
 		Aliases:          nil,
@@ -17890,6 +18043,7 @@ For more information and examples, see: https://www.mongodb.com/docs/atlas/cli/c
 	})
 	addAPICommand(eventsCmd, shared_api.Command{
 		Name:             `read-org`,
+		GroupID:          `actions`,
 		OperationID:      `getOrgEvent`,
 		ShortOperationID: ``,
 		Aliases:          nil,
@@ -17975,7 +18129,7 @@ For more information and examples, see: https://www.mongodb.com/docs/atlas/cli/c
 			},
 		},
 	})
-	apiCmd.AddCommand(eventsCmd)
+	addAPIGroup(apiCmd, eventsCmd)
 	federatedAuthenticationCmd := newAPICommandGroup(`federatedAuthentication`, `Returns, adds, edits, and removes federation-related features such as role mappings and connected organization configurations.`)
 	addAPICommand(federatedAuthenticationCmd, shared_api.Command{
 		OperationID:      `createFederationSettingConnectedOrgConfigRoleMapping`,
@@ -19133,7 +19287,7 @@ For more information and examples, see: https://www.mongodb.com/docs/atlas/cli/c
 			},
 		},
 	})
-	apiCmd.AddCommand(federatedAuthenticationCmd)
+	addAPIGroup(apiCmd, federatedAuthenticationCmd)
 	flexClustersCmd := newAPICommandGroup(`flexClusters`, `Returns, adds, edits, and removes flex clusters.`)
 	addAPICommand(flexClustersCmd, shared_api.Command{
 		OperationID:      `createGroupFlexCluster`,
@@ -19642,7 +19796,7 @@ NOTE: Groups and projects are synonymous terms. Your group id is the same as you
 			},
 		},
 	})
-	apiCmd.AddCommand(flexClustersCmd)
+	addAPIGroup(apiCmd, flexClustersCmd)
 	flexRestoreJobsCmd := newAPICommandGroup(`flexRestoreJobs`, `Returns and adds restore jobs for flex database deployments.`)
 	addAPICommand(flexRestoreJobsCmd, shared_api.Command{
 		OperationID:      `createGroupFlexClusterBackupRestoreJob`,
@@ -19936,7 +20090,7 @@ NOTE: Groups and projects are synonymous terms. Your group id is the same as you
 			},
 		},
 	})
-	apiCmd.AddCommand(flexRestoreJobsCmd)
+	addAPIGroup(apiCmd, flexRestoreJobsCmd)
 	flexSnapshotsCmd := newAPICommandGroup(`flexSnapshots`, `Returns and requests to download flex database deployment snapshots.`)
 	addAPICommand(flexSnapshotsCmd, shared_api.Command{
 		OperationID:      `downloadGroupFlexClusterBackup`,
@@ -20199,7 +20353,7 @@ NOTE: Groups and projects are synonymous terms. Your group id is the same as you
 			},
 		},
 	})
-	apiCmd.AddCommand(flexSnapshotsCmd)
+	addAPIGroup(apiCmd, flexSnapshotsCmd)
 	globalClustersCmd := newAPICommandGroup(`globalClusters`, `Returns, adds, and removes Global Cluster managed namespaces and custom zone mappings. Each collection in a Global Cluster is associated with a managed namespace. When you create a managed namespace for a Global Cluster, MongoDB Cloud creates an empty collection for that namespace. Creating a managed namespace doesn't populate a collection with data. Similarly, deleting a managed namespace doesn't delete the associated collection.
 MongoDB Cloud shards the empty collection using the required location field and a custom shard key. For example, if your custom shard key is city, the compound shard key is location, city. Each Global Cluster is also associated with one or more Global Writes Zones. When a user creates a Global Cluster, MongoDB Cloud automatically maps each location code to the closest geographical zone. Custom zone mappings allow administrators to override these automatic mappings. For example, a use case might require mapping a location code to a geographically distant zone. Administrators can manage custom zone mappings with the APIs below and the Global Cluster Configuration pane when you create or modify your Global Cluster.`)
 	addAPICommand(globalClustersCmd, shared_api.Command{
@@ -20772,7 +20926,7 @@ NOTE: Groups and projects are synonymous terms. Your group id is the same as you
 			},
 		},
 	})
-	apiCmd.AddCommand(globalClustersCmd)
+	addAPIGroup(apiCmd, globalClustersCmd)
 	invoicesCmd := newAPICommandGroup(`invoices`, `Returns invoices.`)
 	addAPICommand(invoicesCmd, shared_api.Command{
 		OperationID:      `createOrgBillingCostExplorerUsageProcess`,
@@ -22134,7 +22288,7 @@ For more information and examples, see: https://www.mongodb.com/docs/atlas/cli/c
 			},
 		},
 	})
-	apiCmd.AddCommand(invoicesCmd)
+	addAPIGroup(apiCmd, invoicesCmd)
 	ldapconfigurationCmd := newAPICommandGroup(`ldapConfiguration`, `Returns, edits, verifies, and removes LDAP configurations. An LDAP configuration defines settings for MongoDB Cloud to connect to your LDAP server over TLS for user authentication and authorization. Your LDAP server must be visible to the internet or connected to your MongoDB Cloud cluster with VPC Peering. Also, your LDAP server must use TLS. You must have the MongoDB Cloud admin user privilege to use these endpoints. Also, to configure user authentication and authorization with LDAPS, your cluster must run MongoDB 3.6 or higher. Groups for which you have configured LDAPS can't create a cluster using a version of MongoDB 3.6 or lower.`)
 	addAPICommand(ldapconfigurationCmd, shared_api.Command{
 		OperationID:      `deleteGroupUserSecurityLdapUserToDnMapping`,
@@ -22494,7 +22648,7 @@ NOTE: Groups and projects are synonymous terms. Your group id is the same as you
 			},
 		},
 	})
-	apiCmd.AddCommand(ldapconfigurationCmd)
+	addAPIGroup(apiCmd, ldapconfigurationCmd)
 	legacyBackupCmd := newAPICommandGroup(`legacyBackup`, `Manages Legacy Backup snapshots, restore jobs, schedules and checkpoints.`)
 	addAPICommand(legacyBackupCmd, shared_api.Command{
 		OperationID:      `createGroupClusterRestoreJob`,
@@ -23531,7 +23685,7 @@ NOTE: Groups and projects are synonymous terms. Your group id is the same as you
 			},
 		},
 	})
-	apiCmd.AddCommand(legacyBackupCmd)
+	addAPIGroup(apiCmd, legacyBackupCmd)
 	limitDescriptionCmd := newAPICommandGroup(`limitDescription`, `Returns User-Configurable Project Limits.`)
 	addAPICommand(limitDescriptionCmd, shared_api.Command{
 		OperationID:      `getDefaultGroupLimit`,
@@ -23671,7 +23825,7 @@ For more information and examples, see: https://www.mongodb.com/docs/atlas/cli/c
 			},
 		},
 	})
-	apiCmd.AddCommand(limitDescriptionCmd)
+	addAPIGroup(apiCmd, limitDescriptionCmd)
 	maintenanceWindowsCmd := newAPICommandGroup(`maintenanceWindows`, `Returns, edits, and removes maintenance windows. The maintenance procedure that MongoDB Cloud performs requires at least one replica set election during the maintenance window per replica set. You can defer a scheduled maintenance event for a project up to two times. Deferred maintenance events occur during your preferred maintenance window exactly one week after the previously scheduled date and time.`)
 	addAPICommand(maintenanceWindowsCmd, shared_api.Command{
 		OperationID:      `deferGroupMaintenanceWindow`,
@@ -23968,7 +24122,7 @@ NOTE: Groups and projects are synonymous terms. Your group id is the same as you
 			},
 		},
 	})
-	apiCmd.AddCommand(maintenanceWindowsCmd)
+	addAPIGroup(apiCmd, maintenanceWindowsCmd)
 	metricIntegrationsCmd := newAPICommandGroup(`metricIntegrations`, `Returns, creates, updates, and removes metric integration configurations for a project.`)
 	addAPICommand(metricIntegrationsCmd, shared_api.Command{
 		OperationID:      `createGroupMetricIntegration`,
@@ -24383,7 +24537,7 @@ NOTE: Groups and projects are synonymous terms. Your group id is the same as you
 			},
 		},
 	})
-	apiCmd.AddCommand(metricIntegrationsCmd)
+	addAPIGroup(apiCmd, metricIntegrationsCmd)
 	mongoDbcloudUsersCmd := newAPICommandGroup(`mongoDbCloudUsers`, `Returns, adds, and edits MongoDB Cloud users.`)
 	addAPICommand(mongoDbcloudUsersCmd, shared_api.Command{
 		OperationID:      `addGroupUserRole`,
@@ -26173,9 +26327,10 @@ For more information and examples, see: https://www.mongodb.com/docs/atlas/cli/c
 			},
 		},
 	})
-	apiCmd.AddCommand(mongoDbcloudUsersCmd)
+	addAPIGroup(apiCmd, mongoDbcloudUsersCmd)
 	monitoringandLogsCmd := newAPICommandGroup(`monitoring-and-logs`, `Monitor your database deployments and download logs.`)
 	addAPICommand(monitoringandLogsCmd, shared_api.Command{
+		GroupID:          `actions`,
 		OperationID:      `getGroupHostFtsMetricIndexMeasurements`,
 		ShortOperationID: `getIndexMeasurements`,
 		Aliases:          nil,
@@ -26336,6 +26491,7 @@ NOTE: Groups and projects are synonymous terms. Your group id is the same as you
 		},
 	})
 	addAPICommand(monitoringandLogsCmd, shared_api.Command{
+		GroupID:          `actions`,
 		OperationID:      `listGroupHostFtsMetricIndexMeasurements`,
 		ShortOperationID: `listIndexMeasurements`,
 		Aliases:          nil,
@@ -26485,6 +26641,7 @@ NOTE: Groups and projects are synonymous terms. Your group id is the same as you
 		},
 	})
 	addAPICommand(monitoringandLogsCmd, shared_api.Command{
+		GroupID:          `actions`,
 		OperationID:      `listGroupHostFtsMetricMeasurements`,
 		ShortOperationID: `listMeasurements`,
 		Aliases:          nil,
@@ -26605,6 +26762,7 @@ NOTE: Groups and projects are synonymous terms. Your group id is the same as you
 		},
 	})
 	addAPICommand(monitoringandLogsCmd, shared_api.Command{
+		GroupID:          `actions`,
 		OperationID:      `listGroupHostFtsMetrics`,
 		ShortOperationID: `listHostFtsMetrics`,
 		Aliases:          nil,
@@ -26669,10 +26827,12 @@ NOTE: Groups and projects are synonymous terms. Your group id is the same as you
 			},
 		},
 	})
-	apiCmd.AddCommand(monitoringandLogsCmd)
+	addAPIGroup(apiCmd, monitoringandLogsCmd)
 	monitoringandLogsLogCmd := newAPICommandGroup(`log`, `Download logs of your database deployments.`)
+	monitoringandLogsLogCmd.GroupID = `components`
 	addAPICommand(monitoringandLogsLogCmd, shared_api.Command{
 		Name:             `download`,
+		GroupID:          `actions`,
 		OperationID:      `downloadGroupClusterLog`,
 		ShortOperationID: `downloadClusterLog`,
 		Aliases:          nil,
@@ -26779,10 +26939,12 @@ NOTE: Groups and projects are synonymous terms. Your group id is the same as you
 			},
 		},
 	})
-	monitoringandLogsCmd.AddCommand(monitoringandLogsLogCmd)
+	addAPIGroup(monitoringandLogsCmd, monitoringandLogsLogCmd)
 	monitoringandLogsProcessCmd := newAPICommandGroup(`process`, `Monitor processes of your database deployments.`)
+	monitoringandLogsProcessCmd.GroupID = `components`
 	addAPICommand(monitoringandLogsProcessCmd, shared_api.Command{
 		Name:             `read`,
+		GroupID:          `crud`,
 		OperationID:      `getGroupProcess`,
 		ShortOperationID: ``,
 		Aliases:          nil,
@@ -26860,6 +27022,7 @@ NOTE: Groups and projects are synonymous terms. Your group id is the same as you
 	})
 	addAPICommand(monitoringandLogsProcessCmd, shared_api.Command{
 		Name:             `list`,
+		GroupID:          `crud`,
 		OperationID:      `listGroupProcesses`,
 		ShortOperationID: ``,
 		Aliases:          nil,
@@ -26957,10 +27120,12 @@ NOTE: Groups and projects are synonymous terms. Your group id is the same as you
 			},
 		},
 	})
-	monitoringandLogsCmd.AddCommand(monitoringandLogsProcessCmd)
+	addAPIGroup(monitoringandLogsCmd, monitoringandLogsProcessCmd)
 	monitoringandLogsProcessDatabaseCmd := newAPICommandGroup(`database`, `Monitor databases of a process.`)
+	monitoringandLogsProcessDatabaseCmd.GroupID = `components`
 	addAPICommand(monitoringandLogsProcessDatabaseCmd, shared_api.Command{
 		Name:             `read`,
+		GroupID:          `crud`,
 		OperationID:      `getGroupProcessDatabase`,
 		ShortOperationID: `getDatabase`,
 		Aliases:          nil,
@@ -27049,6 +27214,7 @@ NOTE: Groups and projects are synonymous terms. Your group id is the same as you
 	})
 	addAPICommand(monitoringandLogsProcessDatabaseCmd, shared_api.Command{
 		Name:             `list`,
+		GroupID:          `crud`,
 		OperationID:      `listGroupProcessDatabases`,
 		ShortOperationID: `listDatabases`,
 		Aliases:          nil,
@@ -27157,10 +27323,12 @@ NOTE: Groups and projects are synonymous terms. Your group id is the same as you
 			},
 		},
 	})
-	monitoringandLogsProcessCmd.AddCommand(monitoringandLogsProcessDatabaseCmd)
+	addAPIGroup(monitoringandLogsProcessCmd, monitoringandLogsProcessDatabaseCmd)
 	monitoringandLogsProcessDatabaseMeasurementsCmd := newAPICommandGroup(`measurements`, `Read measurements of a database.`)
+	monitoringandLogsProcessDatabaseMeasurementsCmd.GroupID = `components`
 	addAPICommand(monitoringandLogsProcessDatabaseMeasurementsCmd, shared_api.Command{
 		Name:             `read`,
+		GroupID:          `actions`,
 		OperationID:      `getGroupProcessDatabaseMeasurements`,
 		ShortOperationID: `getDatabaseMeasurements`,
 		Aliases:          nil,
@@ -27302,10 +27470,12 @@ NOTE: Groups and projects are synonymous terms. Your group id is the same as you
 			},
 		},
 	})
-	monitoringandLogsProcessDatabaseCmd.AddCommand(monitoringandLogsProcessDatabaseMeasurementsCmd)
+	addAPIGroup(monitoringandLogsProcessDatabaseCmd, monitoringandLogsProcessDatabaseMeasurementsCmd)
 	monitoringandLogsProcessDiskCmd := newAPICommandGroup(`disk`, `Monitor disks of a process.`)
+	monitoringandLogsProcessDiskCmd.GroupID = `components`
 	addAPICommand(monitoringandLogsProcessDiskCmd, shared_api.Command{
 		Name:             `read`,
+		GroupID:          `crud`,
 		OperationID:      `getGroupProcessDisk`,
 		ShortOperationID: `getProcessDisk`,
 		Aliases:          nil,
@@ -27383,6 +27553,7 @@ NOTE: Groups and projects are synonymous terms. Your group id is the same as you
 	})
 	addAPICommand(monitoringandLogsProcessDiskCmd, shared_api.Command{
 		Name:             `list`,
+		GroupID:          `crud`,
 		OperationID:      `listGroupProcessDisks`,
 		ShortOperationID: `listProcessDisks`,
 		Aliases:          nil,
@@ -27491,10 +27662,12 @@ NOTE: Groups and projects are synonymous terms. Your group id is the same as you
 			},
 		},
 	})
-	monitoringandLogsProcessCmd.AddCommand(monitoringandLogsProcessDiskCmd)
+	addAPIGroup(monitoringandLogsProcessCmd, monitoringandLogsProcessDiskCmd)
 	monitoringandLogsProcessDiskMeasurementsCmd := newAPICommandGroup(`measurements`, `Read measurements of a disk.`)
+	monitoringandLogsProcessDiskMeasurementsCmd.GroupID = `components`
 	addAPICommand(monitoringandLogsProcessDiskMeasurementsCmd, shared_api.Command{
 		Name:             `read`,
+		GroupID:          `actions`,
 		OperationID:      `getGroupProcessDiskMeasurements`,
 		ShortOperationID: `getProcessDiskMeasurements`,
 		Aliases:          nil,
@@ -27649,10 +27822,12 @@ NOTE: Groups and projects are synonymous terms. Your group id is the same as you
 			},
 		},
 	})
-	monitoringandLogsProcessDiskCmd.AddCommand(monitoringandLogsProcessDiskMeasurementsCmd)
+	addAPIGroup(monitoringandLogsProcessDiskCmd, monitoringandLogsProcessDiskMeasurementsCmd)
 	monitoringandLogsProcessMeasurementsCmd := newAPICommandGroup(`measurements`, `Read measurements of a process.`)
+	monitoringandLogsProcessMeasurementsCmd.GroupID = `components`
 	addAPICommand(monitoringandLogsProcessMeasurementsCmd, shared_api.Command{
 		Name:             `read`,
+		GroupID:          `actions`,
 		OperationID:      `getGroupProcessMeasurements`,
 		ShortOperationID: `getProcessMeasurements`,
 		Aliases:          nil,
@@ -27799,7 +27974,7 @@ NOTE: Groups and projects are synonymous terms. Your group id is the same as you
 			},
 		},
 	})
-	monitoringandLogsProcessCmd.AddCommand(monitoringandLogsProcessMeasurementsCmd)
+	addAPIGroup(monitoringandLogsProcessCmd, monitoringandLogsProcessMeasurementsCmd)
 	networkPeeringCmd := newAPICommandGroup(`networkPeering`, `Returns, adds, edits, and removes network peering containers and peering connections.
 When you deploy an M10+ dedicated cluster, Atlas creates a VPC for the selected provider and region or regions if no existing VPC or VPC peering connection exists for that provider and region. Atlas assigns the VPC a Classless Inter-Domain Routing (CIDR) block.`)
 	addAPICommand(networkPeeringCmd, shared_api.Command{
@@ -28848,7 +29023,7 @@ NOTE: Groups and projects are synonymous terms. Your group id is the same as you
 			},
 		},
 	})
-	apiCmd.AddCommand(networkPeeringCmd)
+	addAPIGroup(apiCmd, networkPeeringCmd)
 	onlineArchiveCmd := newAPICommandGroup(`onlineArchive`, `Returns, adds, edits, or removes an online archive.`)
 	addAPICommand(onlineArchiveCmd, shared_api.Command{
 		OperationID:      `createGroupClusterOnlineArchive`,
@@ -29455,10 +29630,11 @@ NOTE: Groups and projects are synonymous terms. Your group id is the same as you
 			},
 		},
 	})
-	apiCmd.AddCommand(onlineArchiveCmd)
+	addAPIGroup(apiCmd, onlineArchiveCmd)
 	organizationsCmd := newAPICommandGroup(`organizations`, `Manage your Atlas organizations.`)
 	addAPICommand(organizationsCmd, shared_api.Command{
 		Name:             `create`,
+		GroupID:          `crud`,
 		OperationID:      `createOrg`,
 		ShortOperationID: ``,
 		Aliases:          nil,
@@ -29631,6 +29807,7 @@ For more information and examples, see: https://www.mongodb.com/docs/atlas/cli/c
 	})
 	addAPICommand(organizationsCmd, shared_api.Command{
 		Name:             `read`,
+		GroupID:          `crud`,
 		OperationID:      `getOrg`,
 		ShortOperationID: ``,
 		Aliases:          nil,
@@ -29700,6 +29877,7 @@ For more information and examples, see: https://www.mongodb.com/docs/atlas/cli/c
 	})
 	addAPICommand(organizationsCmd, shared_api.Command{
 		Name:             `update`,
+		GroupID:          `crud`,
 		OperationID:      `updateOrg`,
 		ShortOperationID: ``,
 		Aliases:          nil,
@@ -29762,6 +29940,7 @@ For more information and examples, see: https://www.mongodb.com/docs/atlas/cli/c
 	})
 	addAPICommand(organizationsCmd, shared_api.Command{
 		Name:             `delete`,
+		GroupID:          `crud`,
 		OperationID:      `deleteOrg`,
 		ShortOperationID: ``,
 		Aliases:          nil,
@@ -29820,6 +29999,7 @@ For more information and examples, see: https://www.mongodb.com/docs/atlas/cli/c
 	})
 	addAPICommand(organizationsCmd, shared_api.Command{
 		Name:             `list`,
+		GroupID:          `crud`,
 		OperationID:      `listOrgs`,
 		ShortOperationID: ``,
 		Aliases:          nil,
@@ -29920,6 +30100,7 @@ For more information and examples, see: https://www.mongodb.com/docs/atlas/cli/c
 		},
 	})
 	addAPICommand(organizationsCmd, shared_api.Command{
+		GroupID:          `actions`,
 		OperationID:      `updateOrgUserRoles`,
 		ShortOperationID: ``,
 		Aliases:          nil,
@@ -29993,10 +30174,12 @@ For more information and examples, see: https://www.mongodb.com/docs/atlas/cli/c
 			},
 		},
 	})
-	apiCmd.AddCommand(organizationsCmd)
+	addAPIGroup(apiCmd, organizationsCmd)
 	organizationsDelegationSettingsCmd := newAPICommandGroup(`delegation-settings`, `Read and update your organization's delegation settings.`)
+	organizationsDelegationSettingsCmd.GroupID = `components`
 	addAPICommand(organizationsDelegationSettingsCmd, shared_api.Command{
 		Name:             `read`,
+		GroupID:          `actions`,
 		OperationID:      `getOrgDelegationSettings`,
 		ShortOperationID: ``,
 		Aliases:          nil,
@@ -30059,6 +30242,7 @@ For more information and examples, see: https://www.mongodb.com/docs/atlas/cli/c
 	})
 	addAPICommand(organizationsDelegationSettingsCmd, shared_api.Command{
 		Name:             `update`,
+		GroupID:          `actions`,
 		OperationID:      `updateOrgDelegationSettings`,
 		ShortOperationID: ``,
 		Aliases:          nil,
@@ -30164,10 +30348,12 @@ For more information and examples, see: https://www.mongodb.com/docs/atlas/cli/c
 			},
 		},
 	})
-	organizationsCmd.AddCommand(organizationsDelegationSettingsCmd)
+	addAPIGroup(organizationsCmd, organizationsDelegationSettingsCmd)
 	organizationsGroupsCmd := newAPICommandGroup(`groups`, `Read the groups in your organization.`)
+	organizationsGroupsCmd.GroupID = `components`
 	addAPICommand(organizationsGroupsCmd, shared_api.Command{
 		Name:             `read`,
+		GroupID:          `actions`,
 		OperationID:      `getOrgGroups`,
 		ShortOperationID: ``,
 		Aliases:          nil,
@@ -30285,10 +30471,12 @@ For more information and examples, see: https://www.mongodb.com/docs/atlas/cli/c
 			},
 		},
 	})
-	organizationsCmd.AddCommand(organizationsGroupsCmd)
+	addAPIGroup(organizationsCmd, organizationsGroupsCmd)
 	organizationsInviteCmd := newAPICommandGroup(`invite`, `Manage invitations to your organization.`)
+	organizationsInviteCmd.GroupID = `components`
 	addAPICommand(organizationsInviteCmd, shared_api.Command{
 		Name:             `create`,
+		GroupID:          `crud`,
 		OperationID:      `createOrgInvite`,
 		ShortOperationID: ``,
 		Aliases:          nil,
@@ -30356,6 +30544,7 @@ For more information and examples, see: https://www.mongodb.com/docs/atlas/cli/c
 	})
 	addAPICommand(organizationsInviteCmd, shared_api.Command{
 		Name:             `read`,
+		GroupID:          `crud`,
 		OperationID:      `getOrgInvite`,
 		ShortOperationID: ``,
 		Aliases:          nil,
@@ -30423,6 +30612,7 @@ For more information and examples, see: https://www.mongodb.com/docs/atlas/cli/c
 	})
 	addAPICommand(organizationsInviteCmd, shared_api.Command{
 		Name:             `update`,
+		GroupID:          `crud`,
 		OperationID:      `updateOrgInviteById`,
 		ShortOperationID: ``,
 		Aliases:          nil,
@@ -30498,6 +30688,7 @@ For more information and examples, see: https://www.mongodb.com/docs/atlas/cli/c
 	})
 	addAPICommand(organizationsInviteCmd, shared_api.Command{
 		Name:             `delete`,
+		GroupID:          `crud`,
 		OperationID:      `deleteOrgInvite`,
 		ShortOperationID: ``,
 		Aliases:          nil,
@@ -30576,6 +30767,7 @@ For more information and examples, see: https://www.mongodb.com/docs/atlas/cli/c
 	})
 	addAPICommand(organizationsInviteCmd, shared_api.Command{
 		Name:             `list`,
+		GroupID:          `crud`,
 		OperationID:      `listOrgInvites`,
 		ShortOperationID: ``,
 		Aliases:          nil,
@@ -30654,6 +30846,7 @@ For more information and examples, see: https://www.mongodb.com/docs/atlas/cli/c
 	})
 	addAPICommand(organizationsInviteCmd, shared_api.Command{
 		Name:             `update-all`,
+		GroupID:          `actions`,
 		OperationID:      `updateOrgInvites`,
 		ShortOperationID: ``,
 		Aliases:          nil,
@@ -30716,10 +30909,12 @@ For more information and examples, see: https://www.mongodb.com/docs/atlas/cli/c
 			},
 		},
 	})
-	organizationsCmd.AddCommand(organizationsInviteCmd)
+	addAPIGroup(organizationsCmd, organizationsInviteCmd)
 	organizationsMaintenanceSettingsCmd := newAPICommandGroup(`maintenance-settings`, `Manage your organization's maintenance settings.`)
+	organizationsMaintenanceSettingsCmd.GroupID = `components`
 	addAPICommand(organizationsMaintenanceSettingsCmd, shared_api.Command{
 		Name:             `read`,
+		GroupID:          `actions`,
 		OperationID:      `getOrgMaintenanceSettings`,
 		ShortOperationID: ``,
 		Aliases:          nil,
@@ -30782,6 +30977,7 @@ For more information and examples, see: https://www.mongodb.com/docs/atlas/cli/c
 	})
 	addAPICommand(organizationsMaintenanceSettingsCmd, shared_api.Command{
 		Name:             `reset`,
+		GroupID:          `actions`,
 		OperationID:      `resetOrgMaintenanceSettings`,
 		ShortOperationID: `resetOrgMaintenanceSettings`,
 		Aliases:          nil,
@@ -30844,6 +31040,7 @@ For more information and examples, see: https://www.mongodb.com/docs/atlas/cli/c
 	})
 	addAPICommand(organizationsMaintenanceSettingsCmd, shared_api.Command{
 		Name:             `update`,
+		GroupID:          `actions`,
 		OperationID:      `updateOrgMaintenanceSettings`,
 		ShortOperationID: ``,
 		Aliases:          nil,
@@ -30916,10 +31113,12 @@ For more information and examples, see: https://www.mongodb.com/docs/atlas/cli/c
 			},
 		},
 	})
-	organizationsCmd.AddCommand(organizationsMaintenanceSettingsCmd)
+	addAPIGroup(organizationsCmd, organizationsMaintenanceSettingsCmd)
 	organizationsSettingsCmd := newAPICommandGroup(`settings`, `Read and update your organization's settings.`)
+	organizationsSettingsCmd.GroupID = `components`
 	addAPICommand(organizationsSettingsCmd, shared_api.Command{
 		Name:             `read`,
+		GroupID:          `actions`,
 		OperationID:      `getOrgSettings`,
 		ShortOperationID: ``,
 		Aliases:          nil,
@@ -30982,6 +31181,7 @@ For more information and examples, see: https://www.mongodb.com/docs/atlas/cli/c
 	})
 	addAPICommand(organizationsSettingsCmd, shared_api.Command{
 		Name:             `update`,
+		GroupID:          `actions`,
 		OperationID:      `updateOrgSettings`,
 		ShortOperationID: ``,
 		Aliases:          nil,
@@ -31175,7 +31375,7 @@ For more information and examples, see: https://www.mongodb.com/docs/atlas/cli/c
 			},
 		},
 	})
-	organizationsCmd.AddCommand(organizationsSettingsCmd)
+	addAPIGroup(organizationsCmd, organizationsSettingsCmd)
 	overloadProtectionSimulationCmd := newAPICommandGroup(`overloadProtectionSimulation`, `Returns and starts overload protection simulations for a cluster.`)
 	addAPICommand(overloadProtectionSimulationCmd, shared_api.Command{
 		OperationID:      `createGroupClusterOverloadSimulation`,
@@ -31537,9 +31737,10 @@ NOTE: Groups and projects are synonymous terms. Your group id is the same as you
 			},
 		},
 	})
-	apiCmd.AddCommand(overloadProtectionSimulationCmd)
+	addAPIGroup(apiCmd, overloadProtectionSimulationCmd)
 	performanceAdvisorCmd := newAPICommandGroup(`performance-advisor`, `Get performance advice for your database deployments.`)
 	addAPICommand(performanceAdvisorCmd, shared_api.Command{
+		GroupID:          `actions`,
 		OperationID:      `listGroupClusterPerformanceAdvisorSuggestedIndexes`,
 		ShortOperationID: `listClusterSuggestedIndexes`,
 		Aliases:          nil,
@@ -31662,10 +31863,12 @@ NOTE: Groups and projects are synonymous terms. Your group id is the same as you
 			},
 		},
 	})
-	apiCmd.AddCommand(performanceAdvisorCmd)
+	addAPIGroup(apiCmd, performanceAdvisorCmd)
 	performanceAdvisorDropIndexSuggestionsCmd := newAPICommandGroup(`drop-index-suggestions`, `Get drop-index suggestions.`)
+	performanceAdvisorDropIndexSuggestionsCmd.GroupID = `components`
 	addAPICommand(performanceAdvisorDropIndexSuggestionsCmd, shared_api.Command{
 		Name:             `list`,
+		GroupID:          `actions`,
 		OperationID:      `listGroupClusterPerformanceAdvisorDropIndexSuggestions`,
 		ShortOperationID: `listDropIndexSuggestions`,
 		Aliases:          nil,
@@ -31730,10 +31933,12 @@ NOTE: Groups and projects are synonymous terms. Your group id is the same as you
 			},
 		},
 	})
-	performanceAdvisorCmd.AddCommand(performanceAdvisorDropIndexSuggestionsCmd)
+	addAPIGroup(performanceAdvisorCmd, performanceAdvisorDropIndexSuggestionsCmd)
 	performanceAdvisorManagedSlowMsCmd := newAPICommandGroup(`managed-slow-ms`, `Manage the managed slow query threshold.`)
+	performanceAdvisorManagedSlowMsCmd.GroupID = `components`
 	addAPICommand(performanceAdvisorManagedSlowMsCmd, shared_api.Command{
 		Name:             `disable`,
+		GroupID:          `actions`,
 		OperationID:      `disableGroupManagedSlowMs`,
 		ShortOperationID: `disableManagedSlowMs`,
 		Aliases:          nil,
@@ -31800,6 +32005,7 @@ NOTE: Groups and projects are synonymous terms. Your group id is the same as you
 	})
 	addAPICommand(performanceAdvisorManagedSlowMsCmd, shared_api.Command{
 		Name:             `enable`,
+		GroupID:          `actions`,
 		OperationID:      `enableGroupManagedSlowMs`,
 		ShortOperationID: `enableManagedSlowMs`,
 		Aliases:          nil,
@@ -31866,6 +32072,7 @@ NOTE: Groups and projects are synonymous terms. Your group id is the same as you
 	})
 	addAPICommand(performanceAdvisorManagedSlowMsCmd, shared_api.Command{
 		Name:             `read`,
+		GroupID:          `actions`,
 		OperationID:      `getGroupManagedSlowMs`,
 		ShortOperationID: `getManagedSlowMs`,
 		Aliases:          nil,
@@ -31930,10 +32137,12 @@ NOTE: Groups and projects are synonymous terms. Your group id is the same as you
 			},
 		},
 	})
-	performanceAdvisorCmd.AddCommand(performanceAdvisorManagedSlowMsCmd)
+	addAPIGroup(performanceAdvisorCmd, performanceAdvisorManagedSlowMsCmd)
 	performanceAdvisorNamespacesCmd := newAPICommandGroup(`namespaces`, `List namespaces with performance advice.`)
+	performanceAdvisorNamespacesCmd.GroupID = `components`
 	addAPICommand(performanceAdvisorNamespacesCmd, shared_api.Command{
 		Name:             `list`,
+		GroupID:          `actions`,
 		OperationID:      `listGroupProcessPerformanceAdvisorNamespaces`,
 		ShortOperationID: `listPerformanceAdvisorNamespaces`,
 		Aliases:          nil,
@@ -32045,10 +32254,12 @@ NOTE: Groups and projects are synonymous terms. Your group id is the same as you
 			},
 		},
 	})
-	performanceAdvisorCmd.AddCommand(performanceAdvisorNamespacesCmd)
+	addAPIGroup(performanceAdvisorCmd, performanceAdvisorNamespacesCmd)
 	performanceAdvisorSchemaAdviceCmd := newAPICommandGroup(`schema-advice`, `Get schema advice.`)
+	performanceAdvisorSchemaAdviceCmd.GroupID = `components`
 	addAPICommand(performanceAdvisorSchemaAdviceCmd, shared_api.Command{
 		Name:             `list`,
+		GroupID:          `actions`,
 		OperationID:      `listGroupClusterPerformanceAdvisorSchemaAdvice`,
 		ShortOperationID: `listSchemaAdvice`,
 		Aliases:          nil,
@@ -32113,10 +32324,12 @@ NOTE: Groups and projects are synonymous terms. Your group id is the same as you
 			},
 		},
 	})
-	performanceAdvisorCmd.AddCommand(performanceAdvisorSchemaAdviceCmd)
+	addAPIGroup(performanceAdvisorCmd, performanceAdvisorSchemaAdviceCmd)
 	performanceAdvisorSlowQueryLogsCmd := newAPICommandGroup(`slow-query-logs`, `Read slow query logs.`)
+	performanceAdvisorSlowQueryLogsCmd.GroupID = `components`
 	addAPICommand(performanceAdvisorSlowQueryLogsCmd, shared_api.Command{
 		Name:             `list`,
+		GroupID:          `actions`,
 		OperationID:      `listGroupProcessPerformanceAdvisorSlowQueryLogs`,
 		ShortOperationID: `listSlowQueryLogs`,
 		Aliases:          nil,
@@ -32283,10 +32496,12 @@ NOTE: Groups and projects are synonymous terms. Your group id is the same as you
 			},
 		},
 	})
-	performanceAdvisorCmd.AddCommand(performanceAdvisorSlowQueryLogsCmd)
+	addAPIGroup(performanceAdvisorCmd, performanceAdvisorSlowQueryLogsCmd)
 	performanceAdvisorSuggestedIndexesCmd := newAPICommandGroup(`suggested-indexes`, `Get index suggestions.`)
+	performanceAdvisorSuggestedIndexesCmd.GroupID = `components`
 	addAPICommand(performanceAdvisorSuggestedIndexesCmd, shared_api.Command{
 		Name:             `list`,
+		GroupID:          `actions`,
 		OperationID:      `listGroupProcessPerformanceAdvisorSuggestedIndexes`,
 		ShortOperationID: `listSuggestedIndexes`,
 		Aliases:          nil,
@@ -32464,7 +32679,7 @@ NOTE: Groups and projects are synonymous terms. Your group id is the same as you
 			},
 		},
 	})
-	performanceAdvisorCmd.AddCommand(performanceAdvisorSuggestedIndexesCmd)
+	addAPIGroup(performanceAdvisorCmd, performanceAdvisorSuggestedIndexesCmd)
 	privateEndpointServicesCmd := newAPICommandGroup(`privateEndpointServices`, `Returns, adds, edits, and removes private endpoint services.`)
 	addAPICommand(privateEndpointServicesCmd, shared_api.Command{
 		OperationID:      `createGroupPrivateEndpointEndpointService`,
@@ -33429,7 +33644,7 @@ NOTE: Groups and projects are synonymous terms. Your group id is the same as you
 			},
 		},
 	})
-	apiCmd.AddCommand(privateEndpointServicesCmd)
+	addAPIGroup(apiCmd, privateEndpointServicesCmd)
 	programmaticApikeysCmd := newAPICommandGroup(`programmaticApiKeys`, `Returns, adds, edits, and removes access tokens to use the MongoDB Cloud API. MongoDB Cloud applies these keys to organizations. These resources can return, assign, or revoke use of these keys within a specified project.`)
 	addAPICommand(programmaticApikeysCmd, shared_api.Command{
 		OperationID:      `addGroupApiKey`,
@@ -34694,12 +34909,14 @@ For more information and examples, see: https://www.mongodb.com/docs/atlas/cli/c
 			},
 		},
 	})
-	apiCmd.AddCommand(programmaticApikeysCmd)
+	addAPIGroup(apiCmd, programmaticApikeysCmd)
 	projectIpaccessListCmd := newAPICommandGroup(`project-ip-access-list`, `Manage the IP access list of your project.`)
-	apiCmd.AddCommand(projectIpaccessListCmd)
+	addAPIGroup(apiCmd, projectIpaccessListCmd)
 	projectIpaccessListAccessListEntryCmd := newAPICommandGroup(`access-list-entry`, `Manage entries of your project's IP access list.`)
+	projectIpaccessListAccessListEntryCmd.GroupID = `components`
 	addAPICommand(projectIpaccessListAccessListEntryCmd, shared_api.Command{
 		Name:             `create`,
+		GroupID:          `crud`,
 		OperationID:      `createGroupAccessListEntry`,
 		ShortOperationID: `createAccessListEntry`,
 		Aliases:          nil,
@@ -34799,6 +35016,7 @@ NOTE: Groups and projects are synonymous terms. Your group id is the same as you
 	})
 	addAPICommand(projectIpaccessListAccessListEntryCmd, shared_api.Command{
 		Name:             `read`,
+		GroupID:          `crud`,
 		OperationID:      `getGroupAccessListEntry`,
 		ShortOperationID: `getAccessListEntry`,
 		Aliases:          nil,
@@ -34876,6 +35094,7 @@ NOTE: Groups and projects are synonymous terms. Your group id is the same as you
 	})
 	addAPICommand(projectIpaccessListAccessListEntryCmd, shared_api.Command{
 		Name:             `delete`,
+		GroupID:          `crud`,
 		OperationID:      `deleteGroupAccessListEntry`,
 		ShortOperationID: `deleteAccessListEntry`,
 		Aliases:          nil,
@@ -34963,6 +35182,7 @@ which protocol (like TCP or UDP) the connection uses.`,
 	})
 	addAPICommand(projectIpaccessListAccessListEntryCmd, shared_api.Command{
 		Name:             `list`,
+		GroupID:          `crud`,
 		OperationID:      `listGroupAccessListEntries`,
 		ShortOperationID: `listAccessListEntries`,
 		Aliases:          nil,
@@ -35062,6 +35282,7 @@ NOTE: Groups and projects are synonymous terms. Your group id is the same as you
 	})
 	addAPICommand(projectIpaccessListAccessListEntryCmd, shared_api.Command{
 		Name:             `status`,
+		GroupID:          `actions`,
 		OperationID:      `getGroupAccessListStatus`,
 		ShortOperationID: `getAccessListStatus`,
 		Aliases:          nil,
@@ -35137,10 +35358,11 @@ NOTE: Groups and projects are synonymous terms. Your group id is the same as you
 			},
 		},
 	})
-	projectIpaccessListCmd.AddCommand(projectIpaccessListAccessListEntryCmd)
+	addAPIGroup(projectIpaccessListCmd, projectIpaccessListAccessListEntryCmd)
 	projectsCmd := newAPICommandGroup(`projects`, `Manage your Atlas projects.`)
 	addAPICommand(projectsCmd, shared_api.Command{
 		Name:             `create`,
+		GroupID:          `crud`,
 		OperationID:      `createGroup`,
 		ShortOperationID: ``,
 		Aliases:          nil,
@@ -35202,6 +35424,7 @@ For more information and examples, see: https://www.mongodb.com/docs/atlas/cli/c
 	})
 	addAPICommand(projectsCmd, shared_api.Command{
 		Name:             `read`,
+		GroupID:          `crud`,
 		OperationID:      `getGroup`,
 		ShortOperationID: ``,
 		Aliases:          nil,
@@ -35268,6 +35491,7 @@ NOTE: Groups and projects are synonymous terms. Your group id is the same as you
 	})
 	addAPICommand(projectsCmd, shared_api.Command{
 		Name:             `update`,
+		GroupID:          `crud`,
 		OperationID:      `updateGroup`,
 		ShortOperationID: ``,
 		Aliases:          nil,
@@ -35334,6 +35558,7 @@ NOTE: Groups and projects are synonymous terms. Your group id is the same as you
 	})
 	addAPICommand(projectsCmd, shared_api.Command{
 		Name:             `delete`,
+		GroupID:          `crud`,
 		OperationID:      `deleteGroup`,
 		ShortOperationID: ``,
 		Aliases:          nil,
@@ -35400,6 +35625,7 @@ NOTE: Groups and projects are synonymous terms. Your group id is the same as you
 	})
 	addAPICommand(projectsCmd, shared_api.Command{
 		Name:             `list`,
+		GroupID:          `crud`,
 		OperationID:      `listGroups`,
 		ShortOperationID: ``,
 		Aliases:          nil,
@@ -35483,6 +35709,7 @@ For more information and examples, see: https://www.mongodb.com/docs/atlas/cli/c
 	})
 	addAPICommand(projectsCmd, shared_api.Command{
 		Name:             `read-by-name`,
+		GroupID:          `actions`,
 		OperationID:      `getGroupByName`,
 		ShortOperationID: ``,
 		Aliases:          nil,
@@ -35545,6 +35772,7 @@ For more information and examples, see: https://www.mongodb.com/docs/atlas/cli/c
 	})
 	addAPICommand(projectsCmd, shared_api.Command{
 		Name:             `read-ip-addresses`,
+		GroupID:          `actions`,
 		OperationID:      `getGroupIpAddresses`,
 		ShortOperationID: ``,
 		Aliases:          nil,
@@ -35611,6 +35839,7 @@ NOTE: Groups and projects are synonymous terms. Your group id is the same as you
 	})
 	addAPICommand(projectsCmd, shared_api.Command{
 		Name:             `read-mongo-db-versions`,
+		GroupID:          `actions`,
 		OperationID:      `getGroupMongoDbVersions`,
 		ShortOperationID: `getMongoDbVersions`,
 		Aliases:          nil,
@@ -35731,6 +35960,7 @@ NOTE: Groups and projects are synonymous terms. Your group id is the same as you
 		},
 	})
 	addAPICommand(projectsCmd, shared_api.Command{
+		GroupID:          `actions`,
 		OperationID:      `migrateGroup`,
 		ShortOperationID: ``,
 		Aliases:          nil,
@@ -35818,10 +36048,12 @@ NOTE: Groups and projects are synonymous terms. Your group id is the same as you
 			},
 		},
 	})
-	apiCmd.AddCommand(projectsCmd)
+	addAPIGroup(apiCmd, projectsCmd)
 	projectsAccessUserCmd := newAPICommandGroup(`access-user`, `Manage users with access to your project.`)
+	projectsAccessUserCmd.GroupID = `components`
 	addAPICommand(projectsAccessUserCmd, shared_api.Command{
 		Name:             `add`,
+		GroupID:          `actions`,
 		OperationID:      `addGroupAccessUser`,
 		ShortOperationID: `addGroupUser`,
 		Aliases:          nil,
@@ -35914,6 +36146,7 @@ NOTE: Groups and projects are synonymous terms. Your group id is the same as you
 	})
 	addAPICommand(projectsAccessUserCmd, shared_api.Command{
 		Name:             `update-roles`,
+		GroupID:          `actions`,
 		OperationID:      `updateGroupUserRoles`,
 		ShortOperationID: ``,
 		Aliases:          nil,
@@ -35991,10 +36224,12 @@ NOTE: Groups and projects are synonymous terms. Your group id is the same as you
 			},
 		},
 	})
-	projectsCmd.AddCommand(projectsAccessUserCmd)
+	addAPIGroup(projectsCmd, projectsAccessUserCmd)
 	projectsInviteCmd := newAPICommandGroup(`invite`, `Manage invitations to your project.`)
+	projectsInviteCmd.GroupID = `components`
 	addAPICommand(projectsInviteCmd, shared_api.Command{
 		Name:             `create`,
+		GroupID:          `crud`,
 		OperationID:      `createGroupInvite`,
 		ShortOperationID: ``,
 		Aliases:          nil,
@@ -36086,6 +36321,7 @@ NOTE: Groups and projects are synonymous terms. Your group id is the same as you
 	})
 	addAPICommand(projectsInviteCmd, shared_api.Command{
 		Name:             `read`,
+		GroupID:          `crud`,
 		OperationID:      `getGroupInvite`,
 		ShortOperationID: ``,
 		Aliases:          nil,
@@ -36165,6 +36401,7 @@ NOTE: Groups and projects are synonymous terms. Your group id is the same as you
 	})
 	addAPICommand(projectsInviteCmd, shared_api.Command{
 		Name:             `update`,
+		GroupID:          `crud`,
 		OperationID:      `updateGroupInviteById`,
 		ShortOperationID: `updateInviteById`,
 		Aliases:          nil,
@@ -36245,6 +36482,7 @@ NOTE: Groups and projects are synonymous terms. Your group id is the same as you
 	})
 	addAPICommand(projectsInviteCmd, shared_api.Command{
 		Name:             `delete`,
+		GroupID:          `crud`,
 		OperationID:      `deleteGroupInvite`,
 		ShortOperationID: ``,
 		Aliases:          nil,
@@ -36313,6 +36551,7 @@ NOTE: Groups and projects are synonymous terms. Your group id is the same as you
 	})
 	addAPICommand(projectsInviteCmd, shared_api.Command{
 		Name:             `list`,
+		GroupID:          `crud`,
 		OperationID:      `listGroupInvites`,
 		ShortOperationID: ``,
 		Aliases:          nil,
@@ -36392,6 +36631,7 @@ NOTE: Groups and projects are synonymous terms. Your group id is the same as you
 	})
 	addAPICommand(projectsInviteCmd, shared_api.Command{
 		Name:             `update-all`,
+		GroupID:          `actions`,
 		OperationID:      `updateGroupInvites`,
 		ShortOperationID: ``,
 		Aliases:          nil,
@@ -36481,10 +36721,12 @@ NOTE: Groups and projects are synonymous terms. Your group id is the same as you
 			},
 		},
 	})
-	projectsCmd.AddCommand(projectsInviteCmd)
+	addAPIGroup(projectsCmd, projectsInviteCmd)
 	projectsLimitCmd := newAPICommandGroup(`limit`, `Manage user-configurable project limits.`)
+	projectsLimitCmd.GroupID = `components`
 	addAPICommand(projectsLimitCmd, shared_api.Command{
 		Name:             `delete`,
+		GroupID:          `actions`,
 		OperationID:      `deleteGroupLimit`,
 		ShortOperationID: ``,
 		Aliases:          nil,
@@ -36578,6 +36820,7 @@ NOTE: Groups and projects are synonymous terms. Your group id is the same as you
 	})
 	addAPICommand(projectsLimitCmd, shared_api.Command{
 		Name:             `list`,
+		GroupID:          `actions`,
 		OperationID:      `listGroupLimits`,
 		ShortOperationID: ``,
 		Aliases:          nil,
@@ -36644,6 +36887,7 @@ NOTE: Groups and projects are synonymous terms. Your group id is the same as you
 	})
 	addAPICommand(projectsLimitCmd, shared_api.Command{
 		Name:             `read`,
+		GroupID:          `actions`,
 		OperationID:      `getGroupLimit`,
 		ShortOperationID: ``,
 		Aliases:          nil,
@@ -36737,6 +36981,7 @@ NOTE: Groups and projects are synonymous terms. Your group id is the same as you
 	})
 	addAPICommand(projectsLimitCmd, shared_api.Command{
 		Name:             `set`,
+		GroupID:          `actions`,
 		OperationID:      `setGroupLimit`,
 		ShortOperationID: ``,
 		Aliases:          nil,
@@ -36831,10 +37076,12 @@ NOTE: Groups and projects are synonymous terms. Your group id is the same as you
 			},
 		},
 	})
-	projectsCmd.AddCommand(projectsLimitCmd)
+	addAPIGroup(projectsCmd, projectsLimitCmd)
 	projectsSettingsCmd := newAPICommandGroup(`settings`, `Read and update your project's settings.`)
+	projectsSettingsCmd.GroupID = `components`
 	addAPICommand(projectsSettingsCmd, shared_api.Command{
 		Name:             `read`,
+		GroupID:          `actions`,
 		OperationID:      `getGroupSettings`,
 		ShortOperationID: ``,
 		Aliases:          nil,
@@ -36908,6 +37155,7 @@ NOTE: Groups and projects are synonymous terms. Your group id is the same as you
 	})
 	addAPICommand(projectsSettingsCmd, shared_api.Command{
 		Name:             `update`,
+		GroupID:          `actions`,
 		OperationID:      `updateGroupSettings`,
 		ShortOperationID: ``,
 		Aliases:          nil,
@@ -36979,7 +37227,7 @@ NOTE: Groups and projects are synonymous terms. Your group id is the same as you
 			},
 		},
 	})
-	projectsCmd.AddCommand(projectsSettingsCmd)
+	addAPIGroup(projectsCmd, projectsSettingsCmd)
 	pushBasedLogExportCmd := newAPICommandGroup(`pushBasedLogExport`, `You can continually export mongod, mongos, and audit logs to an AWS S3 bucket. The new /logIntegrations API provides 1-minute log export on a best-effort basis. The existing /pushBasedLogExport API provides 5-minute log export and will be deprecated in the future. The log export integrations are managed at the project level.`)
 	addAPICommand(pushBasedLogExportCmd, shared_api.Command{
 		OperationID:      `createGroupLogIntegration`,
@@ -38056,7 +38304,7 @@ For more information and examples, see: https://www.mongodb.com/docs/atlas/cli/c
 			},
 		},
 	})
-	apiCmd.AddCommand(pushBasedLogExportCmd)
+	addAPIGroup(apiCmd, pushBasedLogExportCmd)
 	querySamplingCmd := newAPICommandGroup(`querySampling`, `Starts, returns, and stops query sampling on one namespace of one cluster. Sampled queries feed the shard key analysis for the namespace.`)
 	addAPICommand(querySamplingCmd, shared_api.Command{
 		OperationID:      `createGroupClusterQuerySampling`,
@@ -38320,7 +38568,7 @@ NOTE: Groups and projects are synonymous terms. Your group id is the same as you
 			},
 		},
 	})
-	apiCmd.AddCommand(querySamplingCmd)
+	addAPIGroup(apiCmd, querySamplingCmd)
 	queryShapeInsightsCmd := newAPICommandGroup(`queryShapeInsights`, ``)
 	addAPICommand(queryShapeInsightsCmd, shared_api.Command{
 		OperationID:      `getGroupClusterQueryShape`,
@@ -38940,7 +39188,7 @@ NOTE: Groups and projects are synonymous terms. Your group id is the same as you
 			},
 		},
 	})
-	apiCmd.AddCommand(queryShapeInsightsCmd)
+	addAPIGroup(apiCmd, queryShapeInsightsCmd)
 	rateLimitingCmd := newAPICommandGroup(`rateLimiting`, `Returns details about rate limit policies for the Atlas Administration API.`)
 	addAPICommand(rateLimitingCmd, shared_api.Command{
 		OperationID:      `getRateLimit`,
@@ -39184,7 +39432,7 @@ For more information and examples, see: https://www.mongodb.com/docs/atlas/cli/c
 			},
 		},
 	})
-	apiCmd.AddCommand(rateLimitingCmd)
+	addAPIGroup(apiCmd, rateLimitingCmd)
 	remoteMcpconfigurationsCmd := newAPICommandGroup(`remoteMcpConfigurations`, `Returns and manages Remote MCP configurations for organizations and projects.`)
 	addAPICommand(remoteMcpconfigurationsCmd, shared_api.Command{
 		OperationID:      `createGroupMcpConfig`,
@@ -40492,7 +40740,7 @@ For more information and examples, see: https://www.mongodb.com/docs/atlas/cli/c
 			},
 		},
 	})
-	apiCmd.AddCommand(remoteMcpconfigurationsCmd)
+	addAPIGroup(apiCmd, remoteMcpconfigurationsCmd)
 	resourcePoliciesCmd := newAPICommandGroup(`resourcePolicies`, `Configure and manage Atlas Resource Policies within your organization.`)
 	addAPICommand(resourcePoliciesCmd, shared_api.Command{
 		OperationID:      `createOrgResourcePolicy`,
@@ -40954,7 +41202,7 @@ For more information and examples, see: https://www.mongodb.com/docs/atlas/cli/c
 			},
 		},
 	})
-	apiCmd.AddCommand(resourcePoliciesCmd)
+	addAPIGroup(apiCmd, resourcePoliciesCmd)
 	rollingIndexCmd := newAPICommandGroup(`rollingIndex`, `Creates one index to a database deployment in a rolling manner. Rolling indexes build indexes on the applicable nodes sequentially and may reduce the performance impact of an index build if your deployment's average CPU utilization exceeds (N-1)/N-10% where N is the number of CPU threads available to mongod of if the WiredTiger cache fill ratio regularly exceeds 90%. If your deployment does not meet this criteria, use the default index build. You can't create a rolling index on an M0 free cluster or M2/M5 shared cluster.`)
 	addAPICommand(rollingIndexCmd, shared_api.Command{
 		OperationID:      `createGroupClusterIndexRollingIndex`,
@@ -41035,7 +41283,7 @@ NOTE: Groups and projects are synonymous terms. Your group id is the same as you
 			},
 		},
 	})
-	apiCmd.AddCommand(rollingIndexCmd)
+	addAPIGroup(apiCmd, rollingIndexCmd)
 	rootCmd := newAPICommandGroup(`root`, `Returns details that describe the MongoDB Cloud build and the access token that requests this resource. This starts the MongoDB Cloud API.`)
 	addAPICommand(rootCmd, shared_api.Command{
 		OperationID:      `getSystemStatus`,
@@ -41125,7 +41373,7 @@ For more information and examples, see: https://www.mongodb.com/docs/atlas/cli/c
 			},
 		},
 	})
-	apiCmd.AddCommand(rootCmd)
+	addAPIGroup(apiCmd, rootCmd)
 	sandboxCmd := newAPICommandGroup(`sandbox`, `Returns, adds, edits, and removes sandbox templates. Also enables/disables sandbox for an organization.`)
 	addAPICommand(sandboxCmd, shared_api.Command{
 		OperationID:      `createOrgSandboxConfig`,
@@ -41642,7 +41890,7 @@ For more information and examples, see: https://www.mongodb.com/docs/atlas/cli/c
 			},
 		},
 	})
-	apiCmd.AddCommand(sandboxCmd)
+	addAPIGroup(apiCmd, sandboxCmd)
 	serverlessInstancesCmd := newAPICommandGroup(`serverlessInstances`, `Returns, adds, edits, and removes serverless instances.`)
 	addAPICommand(serverlessInstancesCmd, shared_api.Command{
 		OperationID:      `getGroupServerlessInstance`,
@@ -41828,7 +42076,7 @@ NOTE: Groups and projects are synonymous terms. Your group id is the same as you
 			},
 		},
 	})
-	apiCmd.AddCommand(serverlessInstancesCmd)
+	addAPIGroup(apiCmd, serverlessInstancesCmd)
 	serviceAccountsCmd := newAPICommandGroup(`serviceAccounts`, `Endpoints for managing Service Accounts and secrets. Service Accounts are used for programmatic access to the Atlas Admin API through the OAuth 2.0 Client Credentials flow.`)
 	addAPICommand(serviceAccountsCmd, shared_api.Command{
 		OperationID:      `createGroupServiceAccount`,
@@ -43894,7 +44142,7 @@ For more information and examples, see: https://www.mongodb.com/docs/atlas/cli/c
 			},
 		},
 	})
-	apiCmd.AddCommand(serviceAccountsCmd)
+	addAPIGroup(apiCmd, serviceAccountsCmd)
 	shardKeyAnalyzerCmd := newAPICommandGroup(`shardKeyAnalyzer`, `Analyzes how well a candidate shard key would distribute a collection across the shards of a cluster. Analyzing a shard key samples documents on a live cluster and does not finish within one request, so it is submitted as a long-running operation: the request returns an operation to poll, and the completed analysis is a separate resource that the operation links to. To receive the most common shard key values, you must have the Project Data Access Read Only role or higher. Otherwise, MongoDB Cloud omits those values, because they come from the collection's data rather than from statistics about it.`)
 	addAPICommand(shardKeyAnalyzerCmd, shared_api.Command{
 		OperationID:      `createGroupClusterShardKeyAnalysis`,
@@ -44364,7 +44612,7 @@ NOTE: Groups and projects are synonymous terms. Your group id is the same as you
 			},
 		},
 	})
-	apiCmd.AddCommand(shardKeyAnalyzerCmd)
+	addAPIGroup(apiCmd, shardKeyAnalyzerCmd)
 	shardingInsightsCmd := newAPICommandGroup(`shardingInsights`, `Returns the cluster-level sharding state of one sharded cluster, including the balancer state, config server availability, and the configured balancing window.`)
 	addAPICommand(shardingInsightsCmd, shared_api.Command{
 		OperationID:      `getGroupClusterShardMetric`,
@@ -44933,7 +45181,7 @@ NOTE: Groups and projects are synonymous terms. Your group id is the same as you
 			},
 		},
 	})
-	apiCmd.AddCommand(shardingInsightsCmd)
+	addAPIGroup(apiCmd, shardingInsightsCmd)
 	shardingRecommendationsCmd := newAPICommandGroup(`shardingRecommendations`, `Returns Sharding Advisor recommendations for one cluster. Recommendations describe changes that may improve the cluster's data distribution, such as adding shards or sharding a collection, together with the monitored conditions that produced them.`)
 	addAPICommand(shardingRecommendationsCmd, shared_api.Command{
 		OperationID:      `getGroupClusterShardingRecommendations`,
@@ -45011,7 +45259,7 @@ NOTE: Groups and projects are synonymous terms. Your group id is the same as you
 			},
 		},
 	})
-	apiCmd.AddCommand(shardingRecommendationsCmd)
+	addAPIGroup(apiCmd, shardingRecommendationsCmd)
 	standbyLinksCmd := newAPICommandGroup(`standbyLinks`, `Returns, adds, edits, and removes standby links between clusters for disaster recovery within a specified project.`)
 	addAPICommand(standbyLinksCmd, shared_api.Command{
 		OperationID:      `createGroupStandbyLink`,
@@ -45618,7 +45866,7 @@ For more information and examples, see: https://www.mongodb.com/docs/atlas/cli/c
 			},
 		},
 	})
-	apiCmd.AddCommand(standbyLinksCmd)
+	addAPIGroup(apiCmd, standbyLinksCmd)
 	streamsCmd := newAPICommandGroup(`streams`, `Returns, adds, edits, and removes Streams Workspaces. This resource requires your project ID.`)
 	addAPICommand(streamsCmd, shared_api.Command{
 		OperationID:      `acceptGroupStreamVpcPeeringConnection`,
@@ -49046,7 +49294,7 @@ NOTE: Groups and projects are synonymous terms. Your group id is the same as you
 			},
 		},
 	})
-	apiCmd.AddCommand(streamsCmd)
+	addAPIGroup(apiCmd, streamsCmd)
 	teamsCmd := newAPICommandGroup(`teams`, `Returns, adds, edits, or removes teams.`)
 	addAPICommand(teamsCmd, shared_api.Command{
 		OperationID:      `addGroupTeams`,
@@ -50036,7 +50284,7 @@ NOTE: Groups and projects are synonymous terms. Your group id is the same as you
 			},
 		},
 	})
-	apiCmd.AddCommand(teamsCmd)
+	addAPIGroup(apiCmd, teamsCmd)
 	thirdPartyIntegrationsCmd := newAPICommandGroup(`thirdPartyIntegrations`, `Returns, adds, edits, and removes third-party service integration configurations. MongoDB Cloud sends alerts to each third-party service that you configure.
 
 
@@ -50509,7 +50757,7 @@ NOTE: Groups and projects are synonymous terms. Your group id is the same as you
 			},
 		},
 	})
-	apiCmd.AddCommand(thirdPartyIntegrationsCmd)
+	addAPIGroup(apiCmd, thirdPartyIntegrationsCmd)
 	x509AuthenticationCmd := newAPICommandGroup(`x509Authentication`, `Returns, edits, and removes user-managed X.509 configurations. Also returns and generates MongoDB Cloud-managed X.509 certificates for database users. The following resources help manage database users who authenticate using X.509 certificates. You can manage these X.509 certificates or let MongoDB Cloud do it for you. If MongoDB Cloud manages your certificates, it also manages your Certificate Authority and can generate certificates for your database users. No additional X.509 configuration is required. If you manage your certificates, you must provide a Certificate Authority and generate certificates for your database users.`)
 	addAPICommand(x509AuthenticationCmd, shared_api.Command{
 		OperationID:      `createGroupDatabaseUserCert`,
@@ -50759,6 +51007,6 @@ NOTE: Groups and projects are synonymous terms. Your group id is the same as you
 			},
 		},
 	})
-	apiCmd.AddCommand(x509AuthenticationCmd)
+	addAPIGroup(apiCmd, x509AuthenticationCmd)
 	return apiCmd
 }

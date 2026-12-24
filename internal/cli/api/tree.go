@@ -59,6 +59,35 @@ func newAPICommandGroup(name, description string) *cobra.Command {
 	}
 }
 
+// groupTitles maps the group IDs used by the generator to their help titles.
+var groupTitles = map[string]string{
+	"crud":       "CRUD",
+	"actions":    "Actions",
+	"components": "Components",
+}
+
+// ensureGroup registers a cobra group on the parent the first time it is used,
+// so empty sections never show up in the help output.
+func ensureGroup(parent *cobra.Command, id string) {
+	for _, group := range parent.Groups() {
+		if group.ID == id {
+			return
+		}
+	}
+
+	parent.AddGroup(&cobra.Group{ID: id, Title: groupTitles[id]})
+}
+
+// addAPIGroup attaches a nested group to its parent, registering its help
+// section when needed.
+func addAPIGroup(parent, child *cobra.Command) {
+	if child.GroupID != "" {
+		ensureGroup(parent, child.GroupID)
+	}
+
+	parent.AddCommand(child)
+}
+
 // addAPICommand converts a generated command definition into a cobra command
 // and adds it to its group. The definition is also recorded in
 // commandsByOperationID for runtime lookups. Conversion errors indicate a bug
@@ -73,5 +102,9 @@ func addAPICommand(parent *cobra.Command, command shared_api.Command) {
 		return
 	}
 
+	cobraCommand.GroupID = command.GroupID
+	if command.GroupID != "" {
+		ensureGroup(parent, command.GroupID)
+	}
 	parent.AddCommand(cobraCommand)
 }

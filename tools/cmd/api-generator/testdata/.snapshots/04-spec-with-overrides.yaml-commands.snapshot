@@ -116,7 +116,7 @@ For more information and examples, see: https://www.mongodb.com/docs/atlas/cli/c
 			},
 		},
 	})
-	apiCmd.AddCommand(clustersCmd)
+	addAPIGroup(apiCmd, clustersCmd)
 	return apiCmd
 }
 

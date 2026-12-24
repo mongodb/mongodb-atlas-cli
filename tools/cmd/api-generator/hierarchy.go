@@ -89,14 +89,17 @@ type TreeGroup struct {
 	ParentVar   string
 	Name        string
 	Description string
-	Commands    []api.Command
+	// GroupID groups this group in the help output of its parent
+	// ("components" for hierarchy components). Empty means the default section.
+	GroupID  string
+	Commands []api.Command
 }
 
 // buildCommandTree converts the tag-based command groups into the cobra tree.
 // Groups present in the hierarchy file become curated trees (group -> entity ->
 // crud/actions/components); all other groups keep the tag-based shape.
-// Operations of a curated group that the hierarchy does not reference stay
-// available under the group with their operationId name.
+// The hierarchy must reference every operation of a curated group: unreferenced
+// operations are an error, not a default.
 func buildCommandTree(groups api.GroupedAndSortedCommands, hierarchy *Hierarchy) ([]*TreeGroup, error) {
 	commandsByOperationID := make(map[string]api.Command)
 	groupsByTag := make(map[string]api.Group)
@@ -142,6 +145,7 @@ func buildCommandTree(groups api.GroupedAndSortedCommands, hierarchy *Hierarchy)
 						ParentVar:   root.VarName,
 						Name:        strcase.ToKebab(entityName),
 						Description: entity.Description,
+						GroupID:     "components",
 					}
 					block = append(block, target)
 				}
@@ -151,11 +155,17 @@ func buildCommandTree(groups api.GroupedAndSortedCommands, hierarchy *Hierarchy)
 				}
 			}
 
-			// Keep operations the hierarchy does not reference available.
+			// The hierarchy is the complete source of truth for curated groups:
+			// every operation must be placed explicitly, so new spec endpoints
+			// force a curation decision instead of a silent default.
+			var unreferenced []string
 			for _, command := range group.Commands {
 				if _, ok := used[command.OperationID]; !ok {
-					root.Commands = append(root.Commands, command)
+					unreferenced = append(unreferenced, command.OperationID)
 				}
+			}
+			if len(unreferenced) > 0 {
+				return nil, fmt.Errorf("hierarchy group %q does not reference operations: %s", tag, strings.Join(unreferenced, ", "))
 			}
 
 			blocks = append(blocks, block)
@@ -205,13 +215,13 @@ func addEntityCommands(tree *[]*TreeGroup, target *TreeGroup, entity HierarchyEn
 		if slot.config == nil {
 			continue
 		}
-		if err := addSlotCommand(target, slot.name, *slot.config, commandsByOperationID, used); err != nil {
+		if err := addSlotCommand(target, slot.name, "crud", *slot.config, commandsByOperationID, used); err != nil {
 			return err
 		}
 	}
 
 	for _, actionName := range sortedKeysOf(entity.Actions) {
-		if err := addSlotCommand(target, strcase.ToKebab(actionName), entity.Actions[actionName], commandsByOperationID, used); err != nil {
+		if err := addSlotCommand(target, strcase.ToKebab(actionName), "actions", entity.Actions[actionName], commandsByOperationID, used); err != nil {
 			return err
 		}
 	}
@@ -223,6 +233,7 @@ func addEntityCommands(tree *[]*TreeGroup, target *TreeGroup, entity HierarchyEn
 			ParentVar:   target.VarName,
 			Name:        strcase.ToKebab(componentName),
 			Description: component.Description,
+			GroupID:     "components",
 		}
 		*tree = append(*tree, child)
 
@@ -234,13 +245,14 @@ func addEntityCommands(tree *[]*TreeGroup, target *TreeGroup, entity HierarchyEn
 	return nil
 }
 
-func addSlotCommand(target *TreeGroup, name string, config OperationConfig, commandsByOperationID map[string]api.Command, used map[string]struct{}) error {
+func addSlotCommand(target *TreeGroup, name, groupID string, config OperationConfig, commandsByOperationID map[string]api.Command, used map[string]struct{}) error {
 	command, ok := commandsByOperationID[config.OperationID]
 	if !ok {
 		return fmt.Errorf("operationId %q does not exist in the spec", config.OperationID)
 	}
 
 	command.Name = name
+	command.GroupID = groupID
 	target.Commands = append(target.Commands, command)
 	used[config.OperationID] = struct{}{}
 

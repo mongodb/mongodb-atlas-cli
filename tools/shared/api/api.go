@@ -33,7 +33,10 @@ type Command struct {
 	// Name overrides the command name derived from the operation ID. It is set
 	// for curated commands driven by the hierarchy file (e.g. "create",
 	// "restart-primaries"); the operation ID becomes an alias.
-	Name              string
+	Name string
+	// GroupID groups the command in the help output of its parent
+	// ("crud", "actions", "components"). Empty means the default section.
+	GroupID           string
 	OperationID       string
 	ShortOperationID  string
 	Aliases           []string

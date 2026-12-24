@@ -245,7 +245,7 @@ NOTE: Groups and projects are synonymous terms. Your group id is the same as you
 			},
 		},
 	})
-	apiCmd.AddCommand(clustersCmd)
+	addAPIGroup(apiCmd, clustersCmd)
 	return apiCmd
 }
 

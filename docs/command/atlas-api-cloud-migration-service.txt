@@ -1,0 +1,78 @@
+.. _atlas-api-cloud-migration-service:
+
+=================================
+atlas api cloud-migration-service
+=================================
+
+.. default-domain:: mongodb
+
+.. contents:: On this page
+   :local:
+   :backlinks: none
+   :depth: 1
+   :class: singlecol
+
+Manages the Cloud Migration Service.
+
+The atlas api sub-command is automatically generated from the MongoDB Atlas Admin API and offers full coverage of the Admin API.
+Admin API capabilities have their own release lifecycle, which you can check via the provided API endpoint documentation link.
+
+Source organizations, projects, and MongoDB clusters reside on Cloud Manager or Ops Manager. Destination organizations, projects, and MongoDB clusters reside on MongoDB Cloud. Source databases can't use any authentication except SCRAM-SHA.
+
+Options
+-------
+
+.. list-table::
+   :header-rows: 1
+   :widths: 20 10 10 60
+
+   * - Name
+     - Type
+     - Required
+     - Description
+   * - -h, --help
+     - 
+     - false
+     - help for cloud-migration-service
+
+Inherited Options
+-----------------
+
+.. list-table::
+   :header-rows: 1
+   :widths: 20 10 10 60
+
+   * - Name
+     - Type
+     - Required
+     - Description
+   * - -P, --profile
+     - string
+     - false
+     - Name of the profile to use from your configuration file. To learn about profiles for the Atlas CLI, see https://dochub.mongodb.org/core/atlas-cli-save-connection-settings.
+
+Related Commands
+----------------
+
+* :ref:`atlas-api-cloud-migration-service-create-live-migration` - Migrate one cluster that Cloud or Ops Manager manages to MongoDB Atlas.
+* :ref:`atlas-api-cloud-migration-service-create-live-migration-link-token` - Create one link-token that contains all the information required to complete the link.
+* :ref:`atlas-api-cloud-migration-service-cutover-live-migration` - Cut over the migrated cluster to MongoDB Atlas.
+* :ref:`atlas-api-cloud-migration-service-delete-live-migration-link-tokens` - Remove one organization link and its associated public API key.
+* :ref:`atlas-api-cloud-migration-service-get-live-migration` - Return details of one cluster migration job.
+* :ref:`atlas-api-cloud-migration-service-get-live-migration-validate-status` - Return the status of one migration validation job.
+* :ref:`atlas-api-cloud-migration-service-list-live-migration-available-projects` - Return all projects that you can migrate to the specified organization.
+* :ref:`atlas-api-cloud-migration-service-validate-live-migrations` - Verifies whether the provided credentials, available disk space, MongoDB versions, and so on meet the requirements of the migration request.
+
+
+.. toctree::
+   :titlesonly:
+
+   create-live-migration </command/atlas-api-cloud-migration-service-create-live-migration>
+   create-live-migration-link-token </command/atlas-api-cloud-migration-service-create-live-migration-link-token>
+   cutover-live-migration </command/atlas-api-cloud-migration-service-cutover-live-migration>
+   delete-live-migration-link-tokens </command/atlas-api-cloud-migration-service-delete-live-migration-link-tokens>
+   get-live-migration </command/atlas-api-cloud-migration-service-get-live-migration>
+   get-live-migration-validate-status </command/atlas-api-cloud-migration-service-get-live-migration-validate-status>
+   list-live-migration-available-projects </command/atlas-api-cloud-migration-service-list-live-migration-available-projects>
+   validate-live-migrations </command/atlas-api-cloud-migration-service-validate-live-migrations>
+

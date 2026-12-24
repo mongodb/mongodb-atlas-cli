@@ -1,0 +1,82 @@
+.. _atlas-api-private-endpoint-services:
+
+===================================
+atlas api private-endpoint-services
+===================================
+
+.. default-domain:: mongodb
+
+.. contents:: On this page
+   :local:
+   :backlinks: none
+   :depth: 1
+   :class: singlecol
+
+Returns, adds, edits, and removes private endpoint services.
+
+The atlas api sub-command is automatically generated from the MongoDB Atlas Admin API and offers full coverage of the Admin API.
+Admin API capabilities have their own release lifecycle, which you can check via the provided API endpoint documentation link.
+
+
+
+Options
+-------
+
+.. list-table::
+   :header-rows: 1
+   :widths: 20 10 10 60
+
+   * - Name
+     - Type
+     - Required
+     - Description
+   * - -h, --help
+     - 
+     - false
+     - help for private-endpoint-services
+
+Inherited Options
+-----------------
+
+.. list-table::
+   :header-rows: 1
+   :widths: 20 10 10 60
+
+   * - Name
+     - Type
+     - Required
+     - Description
+   * - -P, --profile
+     - string
+     - false
+     - Name of the profile to use from your configuration file. To learn about profiles for the Atlas CLI, see https://dochub.mongodb.org/core/atlas-cli-save-connection-settings.
+
+Related Commands
+----------------
+
+* :ref:`atlas-api-private-endpoint-services-create-private-endpoint-endpoint-service` - Creates one private endpoint service for the specified cloud service provider.
+* :ref:`atlas-api-private-endpoint-services-create-private-endpoint-endpoint-service-endpoint` - Creates one private endpoint for the specified cloud service provider.
+* :ref:`atlas-api-private-endpoint-services-delete-private-endpoint-endpoint-service` - Removes one private endpoint service from the specified project.
+* :ref:`atlas-api-private-endpoint-services-delete-private-endpoint-endpoint-service-endpoint` - Removes one private endpoint from the specified project and private endpoint service, as managed by the specified cloud service provider.
+* :ref:`atlas-api-private-endpoint-services-get-private-endpoint-endpoint-service` - Returns the name, interfaces, and state of the specified private endpoint service from one project.
+* :ref:`atlas-api-private-endpoint-services-get-private-endpoint-endpoint-service-endpoint` - Returns the connection state of the specified private endpoint.
+* :ref:`atlas-api-private-endpoint-services-get-private-endpoint-regional-mode` - Checks whether each region in the specified cloud service provider can create multiple private endpoints per region.
+* :ref:`atlas-api-private-endpoint-services-list-private-endpoint-endpoint-service` - Returns the name, interfaces, and state of all private endpoint services for the specified cloud service provider.
+* :ref:`atlas-api-private-endpoint-services-toggle-private-endpoint-regional-mode` - Enables or disables the ability to create multiple private endpoints per region in all cloud service providers in one project.
+* :ref:`atlas-api-private-endpoint-services-update-private-endpoint-endpoint-service` - Updates the specified private endpoint service for the project.
+
+
+.. toctree::
+   :titlesonly:
+
+   create-private-endpoint-endpoint-service </command/atlas-api-private-endpoint-services-create-private-endpoint-endpoint-service>
+   create-private-endpoint-endpoint-service-endpoint </command/atlas-api-private-endpoint-services-create-private-endpoint-endpoint-service-endpoint>
+   delete-private-endpoint-endpoint-service </command/atlas-api-private-endpoint-services-delete-private-endpoint-endpoint-service>
+   delete-private-endpoint-endpoint-service-endpoint </command/atlas-api-private-endpoint-services-delete-private-endpoint-endpoint-service-endpoint>
+   get-private-endpoint-endpoint-service </command/atlas-api-private-endpoint-services-get-private-endpoint-endpoint-service>
+   get-private-endpoint-endpoint-service-endpoint </command/atlas-api-private-endpoint-services-get-private-endpoint-endpoint-service-endpoint>
+   get-private-endpoint-regional-mode </command/atlas-api-private-endpoint-services-get-private-endpoint-regional-mode>
+   list-private-endpoint-endpoint-service </command/atlas-api-private-endpoint-services-list-private-endpoint-endpoint-service>
+   toggle-private-endpoint-regional-mode </command/atlas-api-private-endpoint-services-toggle-private-endpoint-regional-mode>
+   update-private-endpoint-endpoint-service </command/atlas-api-private-endpoint-services-update-private-endpoint-endpoint-service>
+

@@ -1,0 +1,98 @@
+.. _atlas-api-remote-mcp-configurations:
+
+===================================
+atlas api remote-mcp-configurations
+===================================
+
+.. default-domain:: mongodb
+
+.. contents:: On this page
+   :local:
+   :backlinks: none
+   :depth: 1
+   :class: singlecol
+
+Returns and manages Remote MCP configurations for organizations and projects.
+
+The atlas api sub-command is automatically generated from the MongoDB Atlas Admin API and offers full coverage of the Admin API.
+Admin API capabilities have their own release lifecycle, which you can check via the provided API endpoint documentation link.
+
+
+
+Options
+-------
+
+.. list-table::
+   :header-rows: 1
+   :widths: 20 10 10 60
+
+   * - Name
+     - Type
+     - Required
+     - Description
+   * - -h, --help
+     - 
+     - false
+     - help for remote-mcp-configurations
+
+Inherited Options
+-----------------
+
+.. list-table::
+   :header-rows: 1
+   :widths: 20 10 10 60
+
+   * - Name
+     - Type
+     - Required
+     - Description
+   * - -P, --profile
+     - string
+     - false
+     - Name of the profile to use from your configuration file. To learn about profiles for the Atlas CLI, see https://dochub.mongodb.org/core/atlas-cli-save-connection-settings.
+
+Related Commands
+----------------
+
+* :ref:`atlas-api-remote-mcp-configurations-create-group-mcp-config` - Creates an MCP configuration for the specified project.
+* :ref:`atlas-api-remote-mcp-configurations-create-group-mcp-config-secret` - Creates a new secret on the ingress service account of the specified project-level MCP configuration.
+* :ref:`atlas-api-remote-mcp-configurations-create-org-mcp-config` - Creates an MCP configuration for the specified organization.
+* :ref:`atlas-api-remote-mcp-configurations-create-org-mcp-config-secret` - Creates a new secret on the ingress service account of the specified organization-level MCP configuration.
+* :ref:`atlas-api-remote-mcp-configurations-delete-group-mcp-config` - Deletes the MCP configuration with the specified ID for the specified project.
+* :ref:`atlas-api-remote-mcp-configurations-delete-group-mcp-config-secret` - Deletes the specified secret from the ingress service account of the specified project-level MCP configuration.
+* :ref:`atlas-api-remote-mcp-configurations-delete-org-mcp-config` - Deletes the MCP configuration with the specified ID for the specified organization.
+* :ref:`atlas-api-remote-mcp-configurations-delete-org-mcp-config-secret` - Deletes the specified secret from the ingress service account of the specified organization-level MCP configuration.
+* :ref:`atlas-api-remote-mcp-configurations-get-group-mcp-config` - Returns the MCP configuration with the specified ID for the specified project.
+* :ref:`atlas-api-remote-mcp-configurations-get-group-mcp-config-secret` - Returns metadata for the specified secret on the ingress service account of a project-level MCP configuration.
+* :ref:`atlas-api-remote-mcp-configurations-get-org-mcp-config` - Returns the MCP configuration with the specified ID for the specified organization.
+* :ref:`atlas-api-remote-mcp-configurations-get-org-mcp-config-secret` - Returns metadata for the specified secret on the ingress service account of an organization-level MCP configuration.
+* :ref:`atlas-api-remote-mcp-configurations-list-group-mcp-config-secrets` - Returns metadata for all secrets on the ingress service account of the specified project-level MCP configuration.
+* :ref:`atlas-api-remote-mcp-configurations-list-group-mcp-configs` - Returns all MCP configurations associated with the specified project.
+* :ref:`atlas-api-remote-mcp-configurations-list-org-mcp-config-secrets` - Returns metadata for all secrets on the ingress service account of the specified organization-level MCP configuration.
+* :ref:`atlas-api-remote-mcp-configurations-list-org-mcp-configs` - Returns all MCP configurations associated with the specified organization.
+* :ref:`atlas-api-remote-mcp-configurations-update-group-mcp-config` - Updates the specified MCP configuration for the project.
+* :ref:`atlas-api-remote-mcp-configurations-update-org-mcp-config` - Updates the specified MCP configuration for the organization.
+
+
+.. toctree::
+   :titlesonly:
+
+   create-group-mcp-config </command/atlas-api-remote-mcp-configurations-create-group-mcp-config>
+   create-group-mcp-config-secret </command/atlas-api-remote-mcp-configurations-create-group-mcp-config-secret>
+   create-org-mcp-config </command/atlas-api-remote-mcp-configurations-create-org-mcp-config>
+   create-org-mcp-config-secret </command/atlas-api-remote-mcp-configurations-create-org-mcp-config-secret>
+   delete-group-mcp-config </command/atlas-api-remote-mcp-configurations-delete-group-mcp-config>
+   delete-group-mcp-config-secret </command/atlas-api-remote-mcp-configurations-delete-group-mcp-config-secret>
+   delete-org-mcp-config </command/atlas-api-remote-mcp-configurations-delete-org-mcp-config>
+   delete-org-mcp-config-secret </command/atlas-api-remote-mcp-configurations-delete-org-mcp-config-secret>
+   get-group-mcp-config </command/atlas-api-remote-mcp-configurations-get-group-mcp-config>
+   get-group-mcp-config-secret </command/atlas-api-remote-mcp-configurations-get-group-mcp-config-secret>
+   get-org-mcp-config </command/atlas-api-remote-mcp-configurations-get-org-mcp-config>
+   get-org-mcp-config-secret </command/atlas-api-remote-mcp-configurations-get-org-mcp-config-secret>
+   list-group-mcp-config-secrets </command/atlas-api-remote-mcp-configurations-list-group-mcp-config-secrets>
+   list-group-mcp-configs </command/atlas-api-remote-mcp-configurations-list-group-mcp-configs>
+   list-org-mcp-config-secrets </command/atlas-api-remote-mcp-configurations-list-org-mcp-config-secrets>
+   list-org-mcp-configs </command/atlas-api-remote-mcp-configurations-list-org-mcp-configs>
+   update-group-mcp-config </command/atlas-api-remote-mcp-configurations-update-group-mcp-config>
+   update-org-mcp-config </command/atlas-api-remote-mcp-configurations-update-org-mcp-config>
+

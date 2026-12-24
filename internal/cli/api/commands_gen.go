@@ -298,8 +298,10 @@ NOTE: Groups and projects are synonymous terms. Your group id is the same as you
 		},
 	})
 	addAPIGroup(accessTrackingCmd, accessTrackingAccessLogCmd)
-	activityFeedCmd := newAPICommandGroup(`activityFeed`, `Returns pre-filtered activity feed links for projects and organizations. The returned links can be shared and opened to view the activity feed with the specified filters applied.`)
+	activityFeedCmd := newAPICommandGroup(`activity-feed`, `Returns pre-filtered activity feed links for projects and organizations. The returned links can be shared and opened to view the activity feed with the specified filters applied.`)
 	addAPICommand(activityFeedCmd, shared_api.Command{
+		Name:             `get-group-activity-feed`,
+		GroupID:          `actions`,
 		OperationID:      `getGroupActivityFeed`,
 		ShortOperationID: ``,
 		Aliases:          nil,
@@ -401,6 +403,8 @@ NOTE: Groups and projects are synonymous terms. Your group id is the same as you
 		},
 	})
 	addAPICommand(activityFeedCmd, shared_api.Command{
+		Name:             `get-org-activity-feed`,
+		GroupID:          `actions`,
 		OperationID:      `getOrgActivityFeed`,
 		ShortOperationID: ``,
 		Aliases:          nil,
@@ -487,8 +491,10 @@ IMPORTANT: The complete list of event type values changes frequently.`,
 		},
 	})
 	addAPIGroup(apiCmd, activityFeedCmd)
-	aimodelApikeysCmd := newAPICommandGroup(`aiModelApiKeys`, `Returns, adds, edits, and removes API Keys for your AI Models.`)
+	aimodelApikeysCmd := newAPICommandGroup(`ai-model-api-keys`, `Returns, adds, edits, and removes API Keys for your AI Models.`)
 	addAPICommand(aimodelApikeysCmd, shared_api.Command{
+		Name:             `create-ai-model-api-key`,
+		GroupID:          `actions`,
 		OperationID:      `createGroupAiModelApiKey`,
 		ShortOperationID: `createGroupModelKey`,
 		Aliases:          nil,
@@ -588,6 +594,8 @@ NOTE: Groups and projects are synonymous terms. Your group id is the same as you
 		},
 	})
 	addAPICommand(aimodelApikeysCmd, shared_api.Command{
+		Name:             `delete-ai-model-api-key`,
+		GroupID:          `actions`,
 		OperationID:      `deleteGroupAiModelApiKey`,
 		ShortOperationID: `deleteGroupModelKey`,
 		Aliases:          nil,
@@ -664,6 +672,8 @@ NOTE: Groups and projects are synonymous terms. Your group id is the same as you
 		},
 	})
 	addAPICommand(aimodelApikeysCmd, shared_api.Command{
+		Name:             `get-group-ai-model-api-key`,
+		GroupID:          `actions`,
 		OperationID:      `getGroupAiModelApiKey`,
 		ShortOperationID: `getGroupModelKey`,
 		Aliases:          nil,
@@ -740,6 +750,8 @@ NOTE: Groups and projects are synonymous terms. Your group id is the same as you
 		},
 	})
 	addAPICommand(aimodelApikeysCmd, shared_api.Command{
+		Name:             `get-org-ai-model-api-key`,
+		GroupID:          `actions`,
 		OperationID:      `getOrgAiModelApiKey`,
 		ShortOperationID: `getOrgModelKey`,
 		Aliases:          nil,
@@ -812,6 +824,8 @@ For more information and examples, see: https://www.mongodb.com/docs/atlas/cli/c
 		},
 	})
 	addAPICommand(aimodelApikeysCmd, shared_api.Command{
+		Name:             `list-group-ai-model-api-keys`,
+		GroupID:          `actions`,
 		OperationID:      `listGroupAiModelApiKeys`,
 		ShortOperationID: `listGroupModelKeys`,
 		Aliases:          nil,
@@ -899,6 +913,8 @@ NOTE: Groups and projects are synonymous terms. Your group id is the same as you
 		},
 	})
 	addAPICommand(aimodelApikeysCmd, shared_api.Command{
+		Name:             `list-org-ai-model-api-keys`,
+		GroupID:          `actions`,
 		OperationID:      `listOrgAiModelApiKeys`,
 		ShortOperationID: `listOrgModelKeys`,
 		Aliases:          nil,
@@ -982,6 +998,8 @@ For more information and examples, see: https://www.mongodb.com/docs/atlas/cli/c
 		},
 	})
 	addAPICommand(aimodelApikeysCmd, shared_api.Command{
+		Name:             `update-ai-model-api-key`,
+		GroupID:          `actions`,
 		OperationID:      `updateGroupAiModelApiKey`,
 		ShortOperationID: `updateGroupModelKey`,
 		Aliases:          nil,
@@ -1070,8 +1088,10 @@ NOTE: Groups and projects are synonymous terms. Your group id is the same as you
 		},
 	})
 	addAPIGroup(apiCmd, aimodelApikeysCmd)
-	aimodelRateLimitsCmd := newAPICommandGroup(`aiModelRateLimits`, `Returns, adds, edits, and removes Rate Limits for your AI Models.`)
+	aimodelRateLimitsCmd := newAPICommandGroup(`ai-model-rate-limits`, `Returns, adds, edits, and removes Rate Limits for your AI Models.`)
 	addAPICommand(aimodelRateLimitsCmd, shared_api.Command{
+		Name:             `get-group-ai-model-api-cloud-geography-model-group-name-rate-limits`,
+		GroupID:          `actions`,
 		OperationID:      `getGroupAiModelApiCloudGeographyModelGroupNameRateLimits`,
 		ShortOperationID: `getGroupRateLimits`,
 		Aliases:          nil,
@@ -1170,6 +1190,8 @@ NOTE: Groups and projects are synonymous terms. Your group id is the same as you
 		},
 	})
 	addAPICommand(aimodelRateLimitsCmd, shared_api.Command{
+		Name:             `get-group-ai-model-api-rate-limits`,
+		GroupID:          `actions`,
 		OperationID:      `getGroupAiModelApiRateLimits`,
 		ShortOperationID: `getGroupModelLimits`,
 		Aliases:          nil,
@@ -1257,6 +1279,8 @@ NOTE: Groups and projects are synonymous terms. Your group id is the same as you
 		},
 	})
 	addAPICommand(aimodelRateLimitsCmd, shared_api.Command{
+		Name:             `get-org-ai-model-api-cloud-geography-model-group-name-rate-limits`,
+		GroupID:          `actions`,
 		OperationID:      `getOrgAiModelApiCloudGeographyModelGroupNameRateLimits`,
 		ShortOperationID: `getOrgRateLimits`,
 		Aliases:          nil,
@@ -1351,6 +1375,8 @@ For more information and examples, see: https://www.mongodb.com/docs/atlas/cli/c
 		},
 	})
 	addAPICommand(aimodelRateLimitsCmd, shared_api.Command{
+		Name:             `get-org-ai-model-api-rate-limits`,
+		GroupID:          `actions`,
 		OperationID:      `getOrgAiModelApiRateLimits`,
 		ShortOperationID: `getOrgModelLimits`,
 		Aliases:          nil,
@@ -1434,6 +1460,8 @@ For more information and examples, see: https://www.mongodb.com/docs/atlas/cli/c
 		},
 	})
 	addAPICommand(aimodelRateLimitsCmd, shared_api.Command{
+		Name:             `reset-ai-model-api-cloud-geography-model-group-name-rate-limits`,
+		GroupID:          `actions`,
 		OperationID:      `resetGroupAiModelApiCloudGeographyModelGroupNameRateLimits`,
 		ShortOperationID: `resetGroupModelLimits`,
 		Aliases:          nil,
@@ -1532,6 +1560,8 @@ NOTE: Groups and projects are synonymous terms. Your group id is the same as you
 		},
 	})
 	addAPICommand(aimodelRateLimitsCmd, shared_api.Command{
+		Name:             `reset-ai-model-api-rate-limits`,
+		GroupID:          `actions`,
 		OperationID:      `resetGroupAiModelApiRateLimits`,
 		ShortOperationID: `resetGroupRateLimits`,
 		Aliases:          nil,
@@ -1597,6 +1627,8 @@ NOTE: Groups and projects are synonymous terms. Your group id is the same as you
 		},
 	})
 	addAPICommand(aimodelRateLimitsCmd, shared_api.Command{
+		Name:             `update-ai-model-api-cloud-geography-model-group-name-rate-limits`,
+		GroupID:          `actions`,
 		OperationID:      `updateGroupAiModelApiCloudGeographyModelGroupNameRateLimits`,
 		ShortOperationID: `updateGroupRateLimits`,
 		Aliases:          nil,
@@ -1718,8 +1750,10 @@ NOTE: Groups and projects are synonymous terms. Your group id is the same as you
 		},
 	})
 	addAPIGroup(apiCmd, aimodelRateLimitsCmd)
-	alertConfigurationsCmd := newAPICommandGroup(`alertConfigurations`, `Returns and edits the conditions that trigger alerts and how MongoDB Cloud notifies users. This collection remains under revision and may change.`)
+	alertConfigurationsCmd := newAPICommandGroup(`alert-configurations`, `Returns and edits the conditions that trigger alerts and how MongoDB Cloud notifies users. This collection remains under revision and may change.`)
 	addAPICommand(alertConfigurationsCmd, shared_api.Command{
+		Name:             `create-alert-config`,
+		GroupID:          `actions`,
 		OperationID:      `createGroupAlertConfig`,
 		ShortOperationID: `createAlertConfig`,
 		Aliases:          nil,
@@ -1788,6 +1822,8 @@ NOTE: Groups and projects are synonymous terms. Your group id is the same as you
 		},
 	})
 	addAPICommand(alertConfigurationsCmd, shared_api.Command{
+		Name:             `delete-alert-config`,
+		GroupID:          `actions`,
 		OperationID:      `deleteGroupAlertConfig`,
 		ShortOperationID: `deleteAlertConfig`,
 		Aliases:          nil,
@@ -1867,6 +1903,8 @@ NOTE: Groups and projects are synonymous terms. Your group id is the same as you
 		},
 	})
 	addAPICommand(alertConfigurationsCmd, shared_api.Command{
+		Name:             `get-alert-alert-configs`,
+		GroupID:          `actions`,
 		OperationID:      `getGroupAlertAlertConfigs`,
 		ShortOperationID: `getAlertConfigs`,
 		Aliases:          nil,
@@ -1979,6 +2017,8 @@ NOTE: Groups and projects are synonymous terms. Your group id is the same as you
 		},
 	})
 	addAPICommand(alertConfigurationsCmd, shared_api.Command{
+		Name:             `get-alert-config`,
+		GroupID:          `actions`,
 		OperationID:      `getGroupAlertConfig`,
 		ShortOperationID: `getAlertConfig`,
 		Aliases:          nil,
@@ -2058,6 +2098,8 @@ NOTE: Groups and projects are synonymous terms. Your group id is the same as you
 		},
 	})
 	addAPICommand(alertConfigurationsCmd, shared_api.Command{
+		Name:             `list-alert-config-matcher-field-names`,
+		GroupID:          `actions`,
 		OperationID:      `listAlertConfigMatcherFieldNames`,
 		ShortOperationID: `listMatcherFieldNames`,
 		Aliases:          nil,
@@ -2107,6 +2149,8 @@ For more information and examples, see: https://www.mongodb.com/docs/atlas/cli/c
 		},
 	})
 	addAPICommand(alertConfigurationsCmd, shared_api.Command{
+		Name:             `list-alert-configs`,
+		GroupID:          `actions`,
 		OperationID:      `listGroupAlertConfigs`,
 		ShortOperationID: `listAlertConfigs`,
 		Aliases:          nil,
@@ -2208,6 +2252,8 @@ NOTE: Groups and projects are synonymous terms. Your group id is the same as you
 		},
 	})
 	addAPICommand(alertConfigurationsCmd, shared_api.Command{
+		Name:             `toggle-alert-config`,
+		GroupID:          `actions`,
 		OperationID:      `toggleGroupAlertConfig`,
 		ShortOperationID: `toggleAlertConfig`,
 		Aliases:          nil,
@@ -2302,6 +2348,8 @@ NOTE: Groups and projects are synonymous terms. Your group id is the same as you
 		},
 	})
 	addAPICommand(alertConfigurationsCmd, shared_api.Command{
+		Name:             `update-alert-config`,
+		GroupID:          `actions`,
 		OperationID:      `updateGroupAlertConfig`,
 		ShortOperationID: `updateAlertConfig`,
 		Aliases:          nil,
@@ -4628,6 +4676,8 @@ NOTE: Groups and projects are synonymous terms. Your group id is the same as you
 	addAPIGroup(atlasSearchSearchIndexCmd, atlasSearchSearchIndexFtsIndexCmd)
 	auditingCmd := newAPICommandGroup(`auditing`, `Returns and edits database auditing settings for MongoDB Cloud projects.`)
 	addAPICommand(auditingCmd, shared_api.Command{
+		Name:             `get-audit-log`,
+		GroupID:          `actions`,
 		OperationID:      `getGroupAuditLog`,
 		ShortOperationID: ``,
 		Aliases:          nil,
@@ -4693,6 +4743,8 @@ NOTE: Groups and projects are synonymous terms. Your group id is the same as you
 		},
 	})
 	addAPICommand(auditingCmd, shared_api.Command{
+		Name:             `update-audit-log`,
+		GroupID:          `actions`,
 		OperationID:      `updateGroupAuditLog`,
 		ShortOperationID: `updateAuditLog`,
 		Aliases:          nil,
@@ -4803,8 +4855,10 @@ NOTE: Groups and projects are synonymous terms. Your group id is the same as you
 		},
 	})
 	addAPIGroup(apiCmd, auditingCmd)
-	awsclustersDnsCmd := newAPICommandGroup(`awsClustersDns`, `Returns and edits custom DNS configurations for MongoDB Cloud database deployments on AWS. The resource requires your Project ID. If you use the VPC peering on AWS and you use your own DNS servers instead of Amazon Route 53, enable custom DNS. Before 31 March 2020, applications deployed within AWS using custom DNS services and VPC-peered with MongoDB Cloud couldn't connect over private IP addresses. Custom DNS resolved to public IP addresses. AWS internal DNS resolved to private IP addresses. Applications deployed with custom DNS services in AWS should use Private IP for Peering connection strings.`)
+	awsclustersDnsCmd := newAPICommandGroup(`aws-clusters-dns`, `Returns and edits custom DNS configurations for MongoDB Cloud database deployments on AWS. The resource requires your Project ID. If you use the VPC peering on AWS and you use your own DNS servers instead of Amazon Route 53, enable custom DNS. Before 31 March 2020, applications deployed within AWS using custom DNS services and VPC-peered with MongoDB Cloud couldn't connect over private IP addresses. Custom DNS resolved to public IP addresses. AWS internal DNS resolved to private IP addresses. Applications deployed with custom DNS services in AWS should use Private IP for Peering connection strings.`)
 	addAPICommand(awsclustersDnsCmd, shared_api.Command{
+		Name:             `get-aws-custom-dns`,
+		GroupID:          `actions`,
 		OperationID:      `getGroupAwsCustomDns`,
 		ShortOperationID: `getAwsCustomDns`,
 		Aliases:          nil,
@@ -4870,6 +4924,8 @@ NOTE: Groups and projects are synonymous terms. Your group id is the same as you
 		},
 	})
 	addAPICommand(awsclustersDnsCmd, shared_api.Command{
+		Name:             `toggle-aws-custom-dns`,
+		GroupID:          `actions`,
 		OperationID:      `toggleGroupAwsCustomDns`,
 		ShortOperationID: `toggleAwsCustomDns`,
 		Aliases:          nil,
@@ -8847,8 +8903,10 @@ NOTE: Groups and projects are synonymous terms. Your group id is the same as you
 		},
 	})
 	addAPIGroup(cloudBackupsCmd, cloudBackupsShardedClusterBackupSnapshotCmd)
-	cloudMigrationServiceCmd := newAPICommandGroup(`cloudMigrationService`, `Manages the Cloud Migration Service. Source organizations, projects, and MongoDB clusters reside on Cloud Manager or Ops Manager. Destination organizations, projects, and MongoDB clusters reside on MongoDB Cloud. Source databases can't use any authentication except SCRAM-SHA.`)
+	cloudMigrationServiceCmd := newAPICommandGroup(`cloud-migration-service`, `Manages the Cloud Migration Service. Source organizations, projects, and MongoDB clusters reside on Cloud Manager or Ops Manager. Destination organizations, projects, and MongoDB clusters reside on MongoDB Cloud. Source databases can't use any authentication except SCRAM-SHA.`)
 	addAPICommand(cloudMigrationServiceCmd, shared_api.Command{
+		Name:             `create-live-migration`,
+		GroupID:          `actions`,
 		OperationID:      `createGroupLiveMigration`,
 		ShortOperationID: ``,
 		Aliases:          nil,
@@ -8932,6 +8990,8 @@ NOTE: Groups and projects are synonymous terms. Your group id is the same as you
 		},
 	})
 	addAPICommand(cloudMigrationServiceCmd, shared_api.Command{
+		Name:             `create-live-migration-link-token`,
+		GroupID:          `actions`,
 		OperationID:      `createOrgLiveMigrationLinkToken`,
 		ShortOperationID: `createLinkToken`,
 		Aliases:          nil,
@@ -9005,6 +9065,8 @@ For more information and examples, see: https://www.mongodb.com/docs/atlas/cli/c
 		},
 	})
 	addAPICommand(cloudMigrationServiceCmd, shared_api.Command{
+		Name:             `cutover-live-migration`,
+		GroupID:          `actions`,
 		OperationID:      `cutoverGroupLiveMigration`,
 		ShortOperationID: `cutoverMigration`,
 		Aliases:          nil,
@@ -9081,6 +9143,8 @@ NOTE: Groups and projects are synonymous terms. Your group id is the same as you
 		},
 	})
 	addAPICommand(cloudMigrationServiceCmd, shared_api.Command{
+		Name:             `delete-live-migration-link-tokens`,
+		GroupID:          `actions`,
 		OperationID:      `deleteOrgLiveMigrationLinkTokens`,
 		ShortOperationID: `deleteLinkTokens`,
 		Aliases:          nil,
@@ -9131,6 +9195,8 @@ For more information and examples, see: https://www.mongodb.com/docs/atlas/cli/c
 		},
 	})
 	addAPICommand(cloudMigrationServiceCmd, shared_api.Command{
+		Name:             `get-live-migration`,
+		GroupID:          `actions`,
 		OperationID:      `getGroupLiveMigration`,
 		ShortOperationID: ``,
 		Aliases:          nil,
@@ -9207,6 +9273,8 @@ NOTE: Groups and projects are synonymous terms. Your group id is the same as you
 		},
 	})
 	addAPICommand(cloudMigrationServiceCmd, shared_api.Command{
+		Name:             `get-live-migration-validate-status`,
+		GroupID:          `actions`,
 		OperationID:      `getGroupLiveMigrationValidateStatus`,
 		ShortOperationID: `getMigrationValidateStatus`,
 		Aliases:          nil,
@@ -9272,6 +9340,8 @@ NOTE: Groups and projects are synonymous terms. Your group id is the same as you
 		},
 	})
 	addAPICommand(cloudMigrationServiceCmd, shared_api.Command{
+		Name:             `list-live-migration-available-projects`,
+		GroupID:          `actions`,
 		OperationID:      `listOrgLiveMigrationAvailableProjects`,
 		ShortOperationID: `listAvailableProjects`,
 		Aliases:          nil,
@@ -9333,6 +9403,8 @@ For more information and examples, see: https://www.mongodb.com/docs/atlas/cli/c
 		},
 	})
 	addAPICommand(cloudMigrationServiceCmd, shared_api.Command{
+		Name:             `validate-live-migrations`,
+		GroupID:          `actions`,
 		OperationID:      `validateGroupLiveMigrations`,
 		ShortOperationID: `validateLiveMigrations`,
 		Aliases:          nil,
@@ -9407,8 +9479,10 @@ NOTE: Groups and projects are synonymous terms. Your group id is the same as you
 		},
 	})
 	addAPIGroup(apiCmd, cloudMigrationServiceCmd)
-	cloudProviderAccessCmd := newAPICommandGroup(`cloudProviderAccess`, `Returns, adds, authorizes, and removes AWS IAM roles in Atlas.`)
+	cloudProviderAccessCmd := newAPICommandGroup(`cloud-provider-access`, `Returns, adds, authorizes, and removes AWS IAM roles in Atlas.`)
 	addAPICommand(cloudProviderAccessCmd, shared_api.Command{
+		Name:             `authorize-cloud-provider-access-role`,
+		GroupID:          `actions`,
 		OperationID:      `authorizeGroupCloudProviderAccessRole`,
 		ShortOperationID: `authorizeProviderAccessRole`,
 		Aliases:          nil,
@@ -9485,6 +9559,8 @@ NOTE: Groups and projects are synonymous terms. Your group id is the same as you
 		},
 	})
 	addAPICommand(cloudProviderAccessCmd, shared_api.Command{
+		Name:             `create-cloud-provider-access`,
+		GroupID:          `actions`,
 		OperationID:      `createGroupCloudProviderAccess`,
 		ShortOperationID: `createCloudProviderAccess`,
 		Aliases:          nil,
@@ -9550,6 +9626,8 @@ NOTE: Groups and projects are synonymous terms. Your group id is the same as you
 		},
 	})
 	addAPICommand(cloudProviderAccessCmd, shared_api.Command{
+		Name:             `deauthorize-cloud-provider-access-role`,
+		GroupID:          `actions`,
 		OperationID:      `deauthorizeGroupCloudProviderAccessRole`,
 		ShortOperationID: `deauthorizeProviderAccessRole`,
 		Aliases:          nil,
@@ -9637,6 +9715,8 @@ NOTE: Groups and projects are synonymous terms. Your group id is the same as you
 		},
 	})
 	addAPICommand(cloudProviderAccessCmd, shared_api.Command{
+		Name:             `get-cloud-provider-access`,
+		GroupID:          `actions`,
 		OperationID:      `getGroupCloudProviderAccess`,
 		ShortOperationID: `getCloudProviderAccess`,
 		Aliases:          nil,
@@ -9713,6 +9793,8 @@ NOTE: Groups and projects are synonymous terms. Your group id is the same as you
 		},
 	})
 	addAPICommand(cloudProviderAccessCmd, shared_api.Command{
+		Name:             `list-cloud-provider-access`,
+		GroupID:          `actions`,
 		OperationID:      `listGroupCloudProviderAccess`,
 		ShortOperationID: `listCloudProviderAccess`,
 		Aliases:          nil,
@@ -9778,8 +9860,10 @@ NOTE: Groups and projects are synonymous terms. Your group id is the same as you
 		},
 	})
 	addAPIGroup(apiCmd, cloudProviderAccessCmd)
-	clusterOutageSimulationCmd := newAPICommandGroup(`clusterOutageSimulation`, `Returns, starts, or ends a cluster outage simulation.`)
+	clusterOutageSimulationCmd := newAPICommandGroup(`cluster-outage-simulation`, `Returns, starts, or ends a cluster outage simulation.`)
 	addAPICommand(clusterOutageSimulationCmd, shared_api.Command{
+		Name:             `end-cluster-outage-simulation`,
+		GroupID:          `actions`,
 		OperationID:      `endGroupClusterOutageSimulation`,
 		ShortOperationID: `endOutageSimulation`,
 		Aliases:          nil,
@@ -9870,6 +9954,8 @@ NOTE: Groups and projects are synonymous terms. Your group id is the same as you
 		},
 	})
 	addAPICommand(clusterOutageSimulationCmd, shared_api.Command{
+		Name:             `get-cluster-outage-simulation`,
+		GroupID:          `actions`,
 		OperationID:      `getGroupClusterOutageSimulation`,
 		ShortOperationID: `getOutageSimulation`,
 		Aliases:          nil,
@@ -9946,6 +10032,8 @@ NOTE: Groups and projects are synonymous terms. Your group id is the same as you
 		},
 	})
 	addAPICommand(clusterOutageSimulationCmd, shared_api.Command{
+		Name:             `start-cluster-outage-simulation`,
+		GroupID:          `actions`,
 		OperationID:      `startGroupClusterOutageSimulation`,
 		ShortOperationID: `startOutageSimulation`,
 		Aliases:          nil,
@@ -14509,8 +14597,10 @@ NOTE: Groups and projects are synonymous terms. Your group id is the same as you
 		},
 	})
 	addAPIGroup(collectionLevelMetricsPinnedNamespaceCmd, collectionLevelMetricsPinnedNamespaceNamespacesCmd)
-	customDatabaseRolesCmd := newAPICommandGroup(`customDatabaseRoles`, `Returns, adds, edits, and removes custom database user privilege roles. Use custom roles to specify custom sets of actions that the MongoDB Cloud built-in roles can't describe. You define custom roles at the project level, for all clusters in the project. This resource supports a subset of MongoDB privilege actions. You can create a subset of custom role actions. To create a wider list of custom role actions, use the MongoDB Cloud user interface. Custom roles must include actions that all project's clusters support, and that are compatible with each MongoDB version that your project's clusters use. For example, if your project has MongoDB 4.2 clusters, you can't create custom roles that use actions introduced in MongoDB 4.4.`)
+	customDatabaseRolesCmd := newAPICommandGroup(`custom-database-roles`, `Returns, adds, edits, and removes custom database user privilege roles. Use custom roles to specify custom sets of actions that the MongoDB Cloud built-in roles can't describe. You define custom roles at the project level, for all clusters in the project. This resource supports a subset of MongoDB privilege actions. You can create a subset of custom role actions. To create a wider list of custom role actions, use the MongoDB Cloud user interface. Custom roles must include actions that all project's clusters support, and that are compatible with each MongoDB version that your project's clusters use. For example, if your project has MongoDB 4.2 clusters, you can't create custom roles that use actions introduced in MongoDB 4.4.`)
 	addAPICommand(customDatabaseRolesCmd, shared_api.Command{
+		Name:             `create-custom-db-role-role`,
+		GroupID:          `actions`,
 		OperationID:      `createGroupCustomDbRoleRole`,
 		ShortOperationID: `createCustomDbRole`,
 		Aliases:          nil,
@@ -14576,6 +14666,8 @@ NOTE: Groups and projects are synonymous terms. Your group id is the same as you
 		},
 	})
 	addAPICommand(customDatabaseRolesCmd, shared_api.Command{
+		Name:             `delete-custom-db-role-role`,
+		GroupID:          `actions`,
 		OperationID:      `deleteGroupCustomDbRoleRole`,
 		ShortOperationID: `deleteCustomDbRole`,
 		Aliases:          nil,
@@ -14652,6 +14744,8 @@ NOTE: Groups and projects are synonymous terms. Your group id is the same as you
 		},
 	})
 	addAPICommand(customDatabaseRolesCmd, shared_api.Command{
+		Name:             `get-custom-db-role-role`,
+		GroupID:          `actions`,
 		OperationID:      `getGroupCustomDbRoleRole`,
 		ShortOperationID: `getCustomDbRole`,
 		Aliases:          nil,
@@ -14728,6 +14822,8 @@ NOTE: Groups and projects are synonymous terms. Your group id is the same as you
 		},
 	})
 	addAPICommand(customDatabaseRolesCmd, shared_api.Command{
+		Name:             `list-custom-db-role-roles`,
+		GroupID:          `actions`,
 		OperationID:      `listGroupCustomDbRoleRoles`,
 		ShortOperationID: `listCustomDbRoles`,
 		Aliases:          nil,
@@ -14793,6 +14889,8 @@ NOTE: Groups and projects are synonymous terms. Your group id is the same as you
 		},
 	})
 	addAPICommand(customDatabaseRolesCmd, shared_api.Command{
+		Name:             `update-custom-db-role-role`,
+		GroupID:          `actions`,
 		OperationID:      `updateGroupCustomDbRoleRole`,
 		ShortOperationID: `updateCustomDbRole`,
 		Aliases:          nil,
@@ -14869,8 +14967,10 @@ NOTE: Groups and projects are synonymous terms. Your group id is the same as you
 		},
 	})
 	addAPIGroup(apiCmd, customDatabaseRolesCmd)
-	dataFederationCmd := newAPICommandGroup(`dataFederation`, `Returns, adds, edits, and removes Federated Database Instances. This resource requires your project ID. Changes to federated database instance configurations can affect costs.`)
+	dataFederationCmd := newAPICommandGroup(`data-federation`, `Returns, adds, edits, and removes Federated Database Instances. This resource requires your project ID. Changes to federated database instance configurations can affect costs.`)
 	addAPICommand(dataFederationCmd, shared_api.Command{
+		Name:             `create-data-federation`,
+		GroupID:          `actions`,
 		OperationID:      `createGroupDataFederation`,
 		ShortOperationID: `createDataFederation`,
 		Aliases:          nil,
@@ -14947,6 +15047,8 @@ NOTE: Groups and projects are synonymous terms. Your group id is the same as you
 		},
 	})
 	addAPICommand(dataFederationCmd, shared_api.Command{
+		Name:             `create-private-network-setting-endpoint-id`,
+		GroupID:          `actions`,
 		OperationID:      `createGroupPrivateNetworkSettingEndpointId`,
 		ShortOperationID: `createPrivateEndpointId`,
 		Aliases:          nil,
@@ -15123,6 +15225,8 @@ NOTE: Groups and projects are synonymous terms. Your group id is the same as you
 		},
 	})
 	addAPICommand(dataFederationCmd, shared_api.Command{
+		Name:             `delete-data-federation`,
+		GroupID:          `actions`,
 		OperationID:      `deleteGroupDataFederation`,
 		ShortOperationID: `deleteDataFederation`,
 		Aliases:          nil,
@@ -15199,6 +15303,8 @@ NOTE: Groups and projects are synonymous terms. Your group id is the same as you
 		},
 	})
 	addAPICommand(dataFederationCmd, shared_api.Command{
+		Name:             `delete-data-federation-limit`,
+		GroupID:          `actions`,
 		OperationID:      `deleteGroupDataFederationLimit`,
 		ShortOperationID: `deleteDataFederationLimit`,
 		Aliases:          nil,
@@ -15283,6 +15389,8 @@ NOTE: Groups and projects are synonymous terms. Your group id is the same as you
 		},
 	})
 	addAPICommand(dataFederationCmd, shared_api.Command{
+		Name:             `delete-private-network-setting-endpoint-id`,
+		GroupID:          `actions`,
 		OperationID:      `deleteGroupPrivateNetworkSettingEndpointId`,
 		ShortOperationID: `deletePrivateEndpointId`,
 		Aliases:          nil,
@@ -15359,6 +15467,8 @@ NOTE: Groups and projects are synonymous terms. Your group id is the same as you
 		},
 	})
 	addAPICommand(dataFederationCmd, shared_api.Command{
+		Name:             `download-data-federation-query-logs`,
+		GroupID:          `actions`,
 		OperationID:      `downloadGroupDataFederationQueryLogs`,
 		ShortOperationID: `downloadFederationQueryLogs`,
 		Aliases:          nil,
@@ -15435,6 +15545,8 @@ NOTE: Groups and projects are synonymous terms. Your group id is the same as you
 		},
 	})
 	addAPICommand(dataFederationCmd, shared_api.Command{
+		Name:             `get-data-federation`,
+		GroupID:          `actions`,
 		OperationID:      `getGroupDataFederation`,
 		ShortOperationID: `getDataFederation`,
 		Aliases:          nil,
@@ -15500,6 +15612,8 @@ NOTE: Groups and projects are synonymous terms. Your group id is the same as you
 		},
 	})
 	addAPICommand(dataFederationCmd, shared_api.Command{
+		Name:             `get-data-federation-limit`,
+		GroupID:          `actions`,
 		OperationID:      `getGroupDataFederationLimit`,
 		ShortOperationID: `getDataFederationLimit`,
 		Aliases:          nil,
@@ -15595,6 +15709,8 @@ NOTE: Groups and projects are synonymous terms. Your group id is the same as you
 		},
 	})
 	addAPICommand(dataFederationCmd, shared_api.Command{
+		Name:             `get-private-network-setting-endpoint-id`,
+		GroupID:          `actions`,
 		OperationID:      `getGroupPrivateNetworkSettingEndpointId`,
 		ShortOperationID: `getPrivateEndpointId`,
 		Aliases:          nil,
@@ -15671,6 +15787,8 @@ NOTE: Groups and projects are synonymous terms. Your group id is the same as you
 		},
 	})
 	addAPICommand(dataFederationCmd, shared_api.Command{
+		Name:             `list-data-federation`,
+		GroupID:          `actions`,
 		OperationID:      `listGroupDataFederation`,
 		ShortOperationID: `listDataFederation`,
 		Aliases:          nil,
@@ -15747,6 +15865,8 @@ NOTE: Groups and projects are synonymous terms. Your group id is the same as you
 		},
 	})
 	addAPICommand(dataFederationCmd, shared_api.Command{
+		Name:             `list-data-federation-limits`,
+		GroupID:          `actions`,
 		OperationID:      `listGroupDataFederationLimits`,
 		ShortOperationID: `listDataFederationLimits`,
 		Aliases:          nil,
@@ -15823,6 +15943,8 @@ NOTE: Groups and projects are synonymous terms. Your group id is the same as you
 		},
 	})
 	addAPICommand(dataFederationCmd, shared_api.Command{
+		Name:             `list-private-network-setting-endpoint-ids`,
+		GroupID:          `actions`,
 		OperationID:      `listGroupPrivateNetworkSettingEndpointIds`,
 		ShortOperationID: `listPrivateEndpointIds`,
 		Aliases:          nil,
@@ -15921,6 +16043,8 @@ NOTE: Groups and projects are synonymous terms. Your group id is the same as you
 		},
 	})
 	addAPICommand(dataFederationCmd, shared_api.Command{
+		Name:             `set-data-federation-limit`,
+		GroupID:          `actions`,
 		OperationID:      `setGroupDataFederationLimit`,
 		ShortOperationID: `setDataFederationLimit`,
 		Aliases:          nil,
@@ -16094,6 +16218,8 @@ NOTE: Groups and projects are synonymous terms. Your group id is the same as you
 		},
 	})
 	addAPICommand(dataFederationCmd, shared_api.Command{
+		Name:             `update-data-federation`,
+		GroupID:          `actions`,
 		OperationID:      `updateGroupDataFederation`,
 		ShortOperationID: `updateDataFederation`,
 		Aliases:          nil,
@@ -16656,8 +16782,10 @@ NOTE: Groups and projects are synonymous terms. Your group id is the same as you
 		},
 	})
 	addAPIGroup(apiCmd, databaseUsersCmd)
-	encryptionatRestusingCustomerKeyManagementCmd := newAPICommandGroup(`encryptionAtRestUsingCustomerKeyManagement`, `Returns and edits the Encryption at Rest using Customer Key Management configuration. MongoDB Cloud encrypts all storage whether or not you use your own key management.`)
+	encryptionatRestusingCustomerKeyManagementCmd := newAPICommandGroup(`encryption-at-rest-using-customer-key-management`, `Returns and edits the Encryption at Rest using Customer Key Management configuration. MongoDB Cloud encrypts all storage whether or not you use your own key management.`)
 	addAPICommand(encryptionatRestusingCustomerKeyManagementCmd, shared_api.Command{
+		Name:             `create-encryption-at-rest-private-endpoint`,
+		GroupID:          `actions`,
 		OperationID:      `createGroupEncryptionAtRestPrivateEndpoint`,
 		ShortOperationID: `createRestPrivateEndpoint`,
 		Aliases:          nil,
@@ -16734,6 +16862,8 @@ NOTE: Groups and projects are synonymous terms. Your group id is the same as you
 		},
 	})
 	addAPICommand(encryptionatRestusingCustomerKeyManagementCmd, shared_api.Command{
+		Name:             `get-encryption-at-rest`,
+		GroupID:          `actions`,
 		OperationID:      `getGroupEncryptionAtRest`,
 		ShortOperationID: `getEncryptionAtRest`,
 		Aliases:          nil,
@@ -16802,6 +16932,8 @@ NOTE: Groups and projects are synonymous terms. Your group id is the same as you
 		},
 	})
 	addAPICommand(encryptionatRestusingCustomerKeyManagementCmd, shared_api.Command{
+		Name:             `get-encryption-at-rest-private-endpoint`,
+		GroupID:          `actions`,
 		OperationID:      `getGroupEncryptionAtRestPrivateEndpoint`,
 		ShortOperationID: `getRestPrivateEndpoint`,
 		Aliases:          nil,
@@ -16889,6 +17021,8 @@ NOTE: Groups and projects are synonymous terms. Your group id is the same as you
 		},
 	})
 	addAPICommand(encryptionatRestusingCustomerKeyManagementCmd, shared_api.Command{
+		Name:             `list-encryption-at-rest-private-endpoints`,
+		GroupID:          `actions`,
 		OperationID:      `listGroupEncryptionAtRestPrivateEndpoints`,
 		ShortOperationID: `listRestPrivateEndpoints`,
 		Aliases:          nil,
@@ -16998,6 +17132,8 @@ NOTE: Groups and projects are synonymous terms. Your group id is the same as you
 		},
 	})
 	addAPICommand(encryptionatRestusingCustomerKeyManagementCmd, shared_api.Command{
+		Name:             `request-encryption-at-rest-private-endpoint-deletion`,
+		GroupID:          `actions`,
 		OperationID:      `requestGroupEncryptionAtRestPrivateEndpointDeletion`,
 		ShortOperationID: `requestPrivateEndpointDeletion`,
 		Aliases:          nil,
@@ -17085,6 +17221,8 @@ NOTE: Groups and projects are synonymous terms. Your group id is the same as you
 		},
 	})
 	addAPICommand(encryptionatRestusingCustomerKeyManagementCmd, shared_api.Command{
+		Name:             `update-encryption-at-rest`,
+		GroupID:          `actions`,
 		OperationID:      `updateGroupEncryptionAtRest`,
 		ShortOperationID: `updateEncryptionAtRest`,
 		Aliases:          nil,
@@ -17440,14 +17578,10 @@ NOTE: Groups and projects are synonymous terms. Your group id is the same as you
 		},
 	})
 	addAPIGroup(apiCmd, encryptionatRestusingCustomerKeyManagementCmd)
-	ephemeralClustersCmd := newAPICommandGroup(`ephemeralClusters`, `Create and return Atlas Ephemeral clusters. An Ephemeral cluster is a temporary Atlas Free cluster that you can claim within 7 days to convert into a standard Free cluster.
-
-
-Use of this API, including any resources created through it, is governed by MongoDB’s Cloud Terms of Service and Privacy Policy. By using this API to create an Ephemeral cluster, you agree to these terms.
-
-
-To learn more about Ephemeral clusters, see Create an Atlas Ephemeral Cluster in the MongoDB Atlas documentation.`)
+	ephemeralClustersCmd := newAPICommandGroup(`ephemeral-clusters`, `Create and return Atlas Ephemeral clusters. An Ephemeral cluster is a temporary Atlas Free cluster that you can claim within 7 days to convert into a standard Free cluster.  Use of this API, including any resources created through it, is governed by MongoDB’s Cloud Terms of Service and Privacy Policy. By using this API to create an Ephemeral cluster, you agree to these terms.  To learn more about Ephemeral clusters, see Create an Atlas Ephemeral Cluster in the MongoDB Atlas documentation.`)
 	addAPICommand(ephemeralClustersCmd, shared_api.Command{
+		Name:             `create-ephemeral-cluster`,
+		GroupID:          `actions`,
 		OperationID:      `createEphemeralCluster`,
 		ShortOperationID: ``,
 		Aliases:          nil,
@@ -17499,6 +17633,8 @@ For more information and examples, see: https://www.mongodb.com/docs/atlas/cli/c
 		},
 	})
 	addAPICommand(ephemeralClustersCmd, shared_api.Command{
+		Name:             `get-ephemeral-cluster`,
+		GroupID:          `actions`,
 		OperationID:      `getEphemeralCluster`,
 		ShortOperationID: ``,
 		Aliases:          nil,
@@ -18131,8 +18267,10 @@ For more information and examples, see: https://www.mongodb.com/docs/atlas/cli/c
 		},
 	})
 	addAPIGroup(apiCmd, eventsCmd)
-	federatedAuthenticationCmd := newAPICommandGroup(`federatedAuthentication`, `Returns, adds, edits, and removes federation-related features such as role mappings and connected organization configurations.`)
+	federatedAuthenticationCmd := newAPICommandGroup(`federated-authentication`, `Returns, adds, edits, and removes federation-related features such as role mappings and connected organization configurations.`)
 	addAPICommand(federatedAuthenticationCmd, shared_api.Command{
+		Name:             `create-setting-connected-org-config-role-mapping`,
+		GroupID:          `actions`,
 		OperationID:      `createFederationSettingConnectedOrgConfigRoleMapping`,
 		ShortOperationID: `createRoleMapping`,
 		Aliases:          nil,
@@ -18194,6 +18332,8 @@ For more information and examples, see: https://www.mongodb.com/docs/atlas/cli/c
 		},
 	})
 	addAPICommand(federatedAuthenticationCmd, shared_api.Command{
+		Name:             `create-setting-identity-provider`,
+		GroupID:          `actions`,
 		OperationID:      `createFederationSettingIdentityProvider`,
 		ShortOperationID: `createIdentityProvider`,
 		Aliases:          nil,
@@ -18247,6 +18387,8 @@ For more information and examples, see: https://www.mongodb.com/docs/atlas/cli/c
 		},
 	})
 	addAPICommand(federatedAuthenticationCmd, shared_api.Command{
+		Name:             `delete-setting`,
+		GroupID:          `actions`,
 		OperationID:      `deleteFederationSetting`,
 		ShortOperationID: ``,
 		Aliases:          nil,
@@ -18285,6 +18427,8 @@ For more information and examples, see: https://www.mongodb.com/docs/atlas/cli/c
 		},
 	})
 	addAPICommand(federatedAuthenticationCmd, shared_api.Command{
+		Name:             `delete-setting-connected-org-config-role-mapping`,
+		GroupID:          `actions`,
 		OperationID:      `deleteFederationSettingConnectedOrgConfigRoleMapping`,
 		ShortOperationID: `deleteRoleMapping`,
 		Aliases:          nil,
@@ -18357,6 +18501,8 @@ For more information and examples, see: https://www.mongodb.com/docs/atlas/cli/c
 		},
 	})
 	addAPICommand(federatedAuthenticationCmd, shared_api.Command{
+		Name:             `delete-setting-identity-provider`,
+		GroupID:          `actions`,
 		OperationID:      `deleteFederationSettingIdentityProvider`,
 		ShortOperationID: `deleteIdentityProvider`,
 		Aliases:          nil,
@@ -18421,6 +18567,71 @@ For more information and examples, see: https://www.mongodb.com/docs/atlas/cli/c
 		},
 	})
 	addAPICommand(federatedAuthenticationCmd, shared_api.Command{
+		Name:             `get-federation-settings`,
+		GroupID:          `actions`,
+		OperationID:      `getOrgFederationSettings`,
+		ShortOperationID: `getFederationSettings`,
+		Aliases:          nil,
+		Description: `Returns information about the federation settings for the specified organization.
+
+This command is autogenerated and corresponds 1:1 with the Atlas API endpoint https://www.mongodb.com/docs/api/doc/atlas-admin-api-v2/operation/operation-getorgfederationsettings.
+
+For more information and examples, see: https://www.mongodb.com/docs/atlas/cli/current/command/atlas-api-federatedAuthentication-getOrgFederationSettings/`,
+		RequestParameters: shared_api.RequestParameters{
+			URL: `/api/atlas/v2/orgs/{orgId}/federationSettings`,
+			QueryParameters: []shared_api.Parameter{
+				{
+					Name:        `envelope`,
+					Description: `Flag that indicates whether Application wraps the response in an envelope JSON object. Some API clients cannot access the HTTP response headers or status code. To remediate this, set envelope=true in the query. Endpoints that return a list of results use the results object as an envelope. Application adds the status parameter to the response body.`,
+					Short:       ``,
+					Required:    false,
+					Type: shared_api.ParameterType{
+						IsArray: false,
+						Type:    `bool`,
+					},
+					Property: ``,
+				},
+				{
+					Name:        `pretty`,
+					Description: `Flag that indicates whether the response body should be in the prettyprint format.`,
+					Short:       ``,
+					Required:    false,
+					Type: shared_api.ParameterType{
+						IsArray: false,
+						Type:    `bool`,
+					},
+					Property: ``,
+				},
+			},
+			URLParameters: []shared_api.Parameter{
+				{
+					Name:        `orgId`,
+					Description: `Unique 24-hexadecimal digit string that identifies the organization that contains your projects. Use the /orgs endpoint to retrieve all organizations to which the authenticated user has access.`,
+					Short:       ``,
+					Required:    true,
+					Type: shared_api.ParameterType{
+						IsArray: false,
+						Type:    `string`,
+					},
+					Property: ``,
+				},
+			},
+			BodyParameters: []shared_api.Parameter{},
+			Verb:           http.MethodGet,
+		},
+		Versions: []shared_api.CommandVersion{
+			{
+				Version:            shared_api.NewStableVersion(2023, 1, 1),
+				RequestContentType: ``,
+				ResponseContentTypes: []string{
+					`json`,
+				},
+			},
+		},
+	})
+	addAPICommand(federatedAuthenticationCmd, shared_api.Command{
+		Name:             `get-setting-connected-org-config`,
+		GroupID:          `actions`,
 		OperationID:      `getFederationSettingConnectedOrgConfig`,
 		ShortOperationID: `getConnectedOrgConfig`,
 		Aliases:          nil,
@@ -18482,6 +18693,8 @@ For more information and examples, see: https://www.mongodb.com/docs/atlas/cli/c
 		},
 	})
 	addAPICommand(federatedAuthenticationCmd, shared_api.Command{
+		Name:             `get-setting-connected-org-config-role-mapping`,
+		GroupID:          `actions`,
 		OperationID:      `getFederationSettingConnectedOrgConfigRoleMapping`,
 		ShortOperationID: `getRoleMapping`,
 		Aliases:          nil,
@@ -18554,6 +18767,8 @@ For more information and examples, see: https://www.mongodb.com/docs/atlas/cli/c
 		},
 	})
 	addAPICommand(federatedAuthenticationCmd, shared_api.Command{
+		Name:             `get-setting-identity-provider`,
+		GroupID:          `actions`,
 		OperationID:      `getFederationSettingIdentityProvider`,
 		ShortOperationID: `getIdentityProvider`,
 		Aliases:          nil,
@@ -18615,6 +18830,8 @@ For more information and examples, see: https://www.mongodb.com/docs/atlas/cli/c
 		},
 	})
 	addAPICommand(federatedAuthenticationCmd, shared_api.Command{
+		Name:             `get-setting-identity-provider-metadata`,
+		GroupID:          `actions`,
 		OperationID:      `getFederationSettingIdentityProviderMetadata`,
 		ShortOperationID: `getIdentityProviderMetadata`,
 		Aliases:          nil,
@@ -18664,67 +18881,8 @@ For more information and examples, see: https://www.mongodb.com/docs/atlas/cli/c
 		},
 	})
 	addAPICommand(federatedAuthenticationCmd, shared_api.Command{
-		OperationID:      `getOrgFederationSettings`,
-		ShortOperationID: `getFederationSettings`,
-		Aliases:          nil,
-		Description: `Returns information about the federation settings for the specified organization.
-
-This command is autogenerated and corresponds 1:1 with the Atlas API endpoint https://www.mongodb.com/docs/api/doc/atlas-admin-api-v2/operation/operation-getorgfederationsettings.
-
-For more information and examples, see: https://www.mongodb.com/docs/atlas/cli/current/command/atlas-api-federatedAuthentication-getOrgFederationSettings/`,
-		RequestParameters: shared_api.RequestParameters{
-			URL: `/api/atlas/v2/orgs/{orgId}/federationSettings`,
-			QueryParameters: []shared_api.Parameter{
-				{
-					Name:        `envelope`,
-					Description: `Flag that indicates whether Application wraps the response in an envelope JSON object. Some API clients cannot access the HTTP response headers or status code. To remediate this, set envelope=true in the query. Endpoints that return a list of results use the results object as an envelope. Application adds the status parameter to the response body.`,
-					Short:       ``,
-					Required:    false,
-					Type: shared_api.ParameterType{
-						IsArray: false,
-						Type:    `bool`,
-					},
-					Property: ``,
-				},
-				{
-					Name:        `pretty`,
-					Description: `Flag that indicates whether the response body should be in the prettyprint format.`,
-					Short:       ``,
-					Required:    false,
-					Type: shared_api.ParameterType{
-						IsArray: false,
-						Type:    `bool`,
-					},
-					Property: ``,
-				},
-			},
-			URLParameters: []shared_api.Parameter{
-				{
-					Name:        `orgId`,
-					Description: `Unique 24-hexadecimal digit string that identifies the organization that contains your projects. Use the /orgs endpoint to retrieve all organizations to which the authenticated user has access.`,
-					Short:       ``,
-					Required:    true,
-					Type: shared_api.ParameterType{
-						IsArray: false,
-						Type:    `string`,
-					},
-					Property: ``,
-				},
-			},
-			BodyParameters: []shared_api.Parameter{},
-			Verb:           http.MethodGet,
-		},
-		Versions: []shared_api.CommandVersion{
-			{
-				Version:            shared_api.NewStableVersion(2023, 1, 1),
-				RequestContentType: ``,
-				ResponseContentTypes: []string{
-					`json`,
-				},
-			},
-		},
-	})
-	addAPICommand(federatedAuthenticationCmd, shared_api.Command{
+		Name:             `list-setting-connected-org-config-role-mappings`,
+		GroupID:          `actions`,
 		OperationID:      `listFederationSettingConnectedOrgConfigRoleMappings`,
 		ShortOperationID: `listRoleMappings`,
 		Aliases:          nil,
@@ -18786,6 +18944,8 @@ For more information and examples, see: https://www.mongodb.com/docs/atlas/cli/c
 		},
 	})
 	addAPICommand(federatedAuthenticationCmd, shared_api.Command{
+		Name:             `list-setting-connected-org-configs`,
+		GroupID:          `actions`,
 		OperationID:      `listFederationSettingConnectedOrgConfigs`,
 		ShortOperationID: `listConnectedOrgConfigs`,
 		Aliases:          nil,
@@ -18858,6 +19018,8 @@ For more information and examples, see: https://www.mongodb.com/docs/atlas/cli/c
 		},
 	})
 	addAPICommand(federatedAuthenticationCmd, shared_api.Command{
+		Name:             `list-setting-identity-providers`,
+		GroupID:          `actions`,
 		OperationID:      `listFederationSettingIdentityProviders`,
 		ShortOperationID: `listIdentityProviders`,
 		Aliases:          nil,
@@ -18952,6 +19114,8 @@ For more information and examples, see: https://www.mongodb.com/docs/atlas/cli/c
 		},
 	})
 	addAPICommand(federatedAuthenticationCmd, shared_api.Command{
+		Name:             `remove-setting-connected-org-config`,
+		GroupID:          `actions`,
 		OperationID:      `removeFederationSettingConnectedOrgConfig`,
 		ShortOperationID: `removeConnectedOrgConfig`,
 		Aliases:          nil,
@@ -19013,6 +19177,8 @@ For more information and examples, see: https://www.mongodb.com/docs/atlas/cli/c
 		},
 	})
 	addAPICommand(federatedAuthenticationCmd, shared_api.Command{
+		Name:             `revoke-setting-identity-provider-jwks`,
+		GroupID:          `actions`,
 		OperationID:      `revokeFederationSettingIdentityProviderJwks`,
 		ShortOperationID: `revokeIdentityProviderJwks`,
 		Aliases:          nil,
@@ -19077,6 +19243,8 @@ For more information and examples, see: https://www.mongodb.com/docs/atlas/cli/c
 		},
 	})
 	addAPICommand(federatedAuthenticationCmd, shared_api.Command{
+		Name:             `update-setting-connected-org-config`,
+		GroupID:          `actions`,
 		OperationID:      `updateFederationSettingConnectedOrgConfig`,
 		ShortOperationID: `updateConnectedOrgConfig`,
 		Aliases:          nil,
@@ -19150,6 +19318,8 @@ For more information and examples, see: https://www.mongodb.com/docs/atlas/cli/c
 		},
 	})
 	addAPICommand(federatedAuthenticationCmd, shared_api.Command{
+		Name:             `update-setting-connected-org-config-role-mapping`,
+		GroupID:          `actions`,
 		OperationID:      `updateFederationSettingConnectedOrgConfigRoleMapping`,
 		ShortOperationID: `updateRoleMapping`,
 		Aliases:          nil,
@@ -19222,6 +19392,8 @@ For more information and examples, see: https://www.mongodb.com/docs/atlas/cli/c
 		},
 	})
 	addAPICommand(federatedAuthenticationCmd, shared_api.Command{
+		Name:             `update-setting-identity-provider`,
+		GroupID:          `actions`,
 		OperationID:      `updateFederationSettingIdentityProvider`,
 		ShortOperationID: `updateIdentityProvider`,
 		Aliases:          nil,
@@ -19289,8 +19461,10 @@ For more information and examples, see: https://www.mongodb.com/docs/atlas/cli/c
 		},
 	})
 	addAPIGroup(apiCmd, federatedAuthenticationCmd)
-	flexClustersCmd := newAPICommandGroup(`flexClusters`, `Returns, adds, edits, and removes flex clusters.`)
+	flexClustersCmd := newAPICommandGroup(`flex-clusters`, `Returns, adds, edits, and removes flex clusters.`)
 	addAPICommand(flexClustersCmd, shared_api.Command{
+		Name:             `create-flex-cluster`,
+		GroupID:          `actions`,
 		OperationID:      `createGroupFlexCluster`,
 		ShortOperationID: `createFlexCluster`,
 		Aliases:          nil,
@@ -19375,6 +19549,8 @@ NOTE: Groups and projects are synonymous terms. Your group id is the same as you
 		},
 	})
 	addAPICommand(flexClustersCmd, shared_api.Command{
+		Name:             `delete-flex-cluster`,
+		GroupID:          `actions`,
 		OperationID:      `deleteGroupFlexCluster`,
 		ShortOperationID: `deleteFlexCluster`,
 		Aliases:          nil,
@@ -19465,6 +19641,8 @@ NOTE: Groups and projects are synonymous terms. Your group id is the same as you
 		},
 	})
 	addAPICommand(flexClustersCmd, shared_api.Command{
+		Name:             `get-flex-cluster`,
+		GroupID:          `actions`,
 		OperationID:      `getGroupFlexCluster`,
 		ShortOperationID: `getFlexCluster`,
 		Aliases:          nil,
@@ -19541,6 +19719,8 @@ NOTE: Groups and projects are synonymous terms. Your group id is the same as you
 		},
 	})
 	addAPICommand(flexClustersCmd, shared_api.Command{
+		Name:             `list-flex-clusters`,
+		GroupID:          `actions`,
 		OperationID:      `listGroupFlexClusters`,
 		ShortOperationID: `listFlexClusters`,
 		Aliases:          nil,
@@ -19639,6 +19819,8 @@ NOTE: Groups and projects are synonymous terms. Your group id is the same as you
 		},
 	})
 	addAPICommand(flexClustersCmd, shared_api.Command{
+		Name:             `tenant-flex-cluster-upgrade`,
+		GroupID:          `actions`,
 		OperationID:      `tenantGroupFlexClusterUpgrade`,
 		ShortOperationID: `tenantUpgrade`,
 		Aliases:          nil,
@@ -19704,6 +19886,8 @@ NOTE: Groups and projects are synonymous terms. Your group id is the same as you
 		},
 	})
 	addAPICommand(flexClustersCmd, shared_api.Command{
+		Name:             `update-flex-cluster`,
+		GroupID:          `actions`,
 		OperationID:      `updateGroupFlexCluster`,
 		ShortOperationID: `updateFlexCluster`,
 		Aliases:          nil,
@@ -19798,8 +19982,10 @@ NOTE: Groups and projects are synonymous terms. Your group id is the same as you
 		},
 	})
 	addAPIGroup(apiCmd, flexClustersCmd)
-	flexRestoreJobsCmd := newAPICommandGroup(`flexRestoreJobs`, `Returns and adds restore jobs for flex database deployments.`)
+	flexRestoreJobsCmd := newAPICommandGroup(`flex-restore-jobs`, `Returns and adds restore jobs for flex database deployments.`)
 	addAPICommand(flexRestoreJobsCmd, shared_api.Command{
+		Name:             `create-flex-cluster-backup-restore-job`,
+		GroupID:          `actions`,
 		OperationID:      `createGroupFlexClusterBackupRestoreJob`,
 		ShortOperationID: `createFlexRestoreJob`,
 		Aliases:          nil,
@@ -19896,6 +20082,8 @@ NOTE: Groups and projects are synonymous terms. Your group id is the same as you
 		},
 	})
 	addAPICommand(flexRestoreJobsCmd, shared_api.Command{
+		Name:             `get-flex-cluster-backup-restore-job`,
+		GroupID:          `actions`,
 		OperationID:      `getGroupFlexClusterBackupRestoreJob`,
 		ShortOperationID: `getFlexRestoreJob`,
 		Aliases:          nil,
@@ -19983,6 +20171,8 @@ NOTE: Groups and projects are synonymous terms. Your group id is the same as you
 		},
 	})
 	addAPICommand(flexRestoreJobsCmd, shared_api.Command{
+		Name:             `list-flex-cluster-backup-restore-jobs`,
+		GroupID:          `actions`,
 		OperationID:      `listGroupFlexClusterBackupRestoreJobs`,
 		ShortOperationID: `listFlexRestoreJobs`,
 		Aliases:          nil,
@@ -20092,8 +20282,10 @@ NOTE: Groups and projects are synonymous terms. Your group id is the same as you
 		},
 	})
 	addAPIGroup(apiCmd, flexRestoreJobsCmd)
-	flexSnapshotsCmd := newAPICommandGroup(`flexSnapshots`, `Returns and requests to download flex database deployment snapshots.`)
+	flexSnapshotsCmd := newAPICommandGroup(`flex-snapshots`, `Returns and requests to download flex database deployment snapshots.`)
 	addAPICommand(flexSnapshotsCmd, shared_api.Command{
+		Name:             `download-flex-cluster-backup`,
+		GroupID:          `actions`,
 		OperationID:      `downloadGroupFlexClusterBackup`,
 		ShortOperationID: `downloadFlexBackup`,
 		Aliases:          nil,
@@ -20170,6 +20362,8 @@ NOTE: Groups and projects are synonymous terms. Your group id is the same as you
 		},
 	})
 	addAPICommand(flexSnapshotsCmd, shared_api.Command{
+		Name:             `get-flex-cluster-backup-snapshot`,
+		GroupID:          `actions`,
 		OperationID:      `getGroupFlexClusterBackupSnapshot`,
 		ShortOperationID: `getFlexBackupSnapshot`,
 		Aliases:          nil,
@@ -20246,6 +20440,8 @@ NOTE: Groups and projects are synonymous terms. Your group id is the same as you
 		},
 	})
 	addAPICommand(flexSnapshotsCmd, shared_api.Command{
+		Name:             `list-flex-cluster-backup-snapshots`,
+		GroupID:          `actions`,
 		OperationID:      `listGroupFlexClusterBackupSnapshots`,
 		ShortOperationID: `listFlexBackupSnapshots`,
 		Aliases:          nil,
@@ -20355,9 +20551,10 @@ NOTE: Groups and projects are synonymous terms. Your group id is the same as you
 		},
 	})
 	addAPIGroup(apiCmd, flexSnapshotsCmd)
-	globalClustersCmd := newAPICommandGroup(`globalClusters`, `Returns, adds, and removes Global Cluster managed namespaces and custom zone mappings. Each collection in a Global Cluster is associated with a managed namespace. When you create a managed namespace for a Global Cluster, MongoDB Cloud creates an empty collection for that namespace. Creating a managed namespace doesn't populate a collection with data. Similarly, deleting a managed namespace doesn't delete the associated collection.
-MongoDB Cloud shards the empty collection using the required location field and a custom shard key. For example, if your custom shard key is city, the compound shard key is location, city. Each Global Cluster is also associated with one or more Global Writes Zones. When a user creates a Global Cluster, MongoDB Cloud automatically maps each location code to the closest geographical zone. Custom zone mappings allow administrators to override these automatic mappings. For example, a use case might require mapping a location code to a geographically distant zone. Administrators can manage custom zone mappings with the APIs below and the Global Cluster Configuration pane when you create or modify your Global Cluster.`)
+	globalClustersCmd := newAPICommandGroup(`global-clusters`, `Returns, adds, and removes Global Cluster managed namespaces and custom zone mappings. Each collection in a Global Cluster is associated with a managed namespace. When you create a managed namespace for a Global Cluster, MongoDB Cloud creates an empty collection for that namespace. Creating a managed namespace doesn't populate a collection with data. Similarly, deleting a managed namespace doesn't delete the associated collection. MongoDB Cloud shards the empty collection using the required location field and a custom shard key. For example, if your custom shard key is city, the compound shard key is location, city. Each Global Cluster is also associated with one or more Global Writes Zones. When a user creates a Global Cluster, MongoDB Cloud automatically maps each location code to the closest geographical zone. Custom zone mappings allow administrators to override these automatic mappings. For example, a use case might require mapping a location code to a geographically distant zone. Administrators can manage custom zone mappings with the APIs below and the Global Cluster Configuration pane when you create or modify your Global Cluster.`)
 	addAPICommand(globalClustersCmd, shared_api.Command{
+		Name:             `create-cluster-global-write-custom-zone-mapping`,
+		GroupID:          `actions`,
 		OperationID:      `createGroupClusterGlobalWriteCustomZoneMapping`,
 		ShortOperationID: `createCustomZoneMapping`,
 		Aliases:          nil,
@@ -20452,6 +20649,8 @@ NOTE: Groups and projects are synonymous terms. Your group id is the same as you
 		},
 	})
 	addAPICommand(globalClustersCmd, shared_api.Command{
+		Name:             `create-cluster-global-write-managed-namespace`,
+		GroupID:          `actions`,
 		OperationID:      `createGroupClusterGlobalWriteManagedNamespace`,
 		ShortOperationID: `createManagedNamespace`,
 		Aliases:          nil,
@@ -20624,6 +20823,8 @@ NOTE: Groups and projects are synonymous terms. Your group id is the same as you
 		},
 	})
 	addAPICommand(globalClustersCmd, shared_api.Command{
+		Name:             `delete-cluster-global-write-custom-zone-mapping`,
+		GroupID:          `actions`,
 		OperationID:      `deleteGroupClusterGlobalWriteCustomZoneMapping`,
 		ShortOperationID: `deleteCustomZoneMapping`,
 		Aliases:          nil,
@@ -20718,6 +20919,8 @@ NOTE: Groups and projects are synonymous terms. Your group id is the same as you
 		},
 	})
 	addAPICommand(globalClustersCmd, shared_api.Command{
+		Name:             `delete-cluster-global-write-managed-namespaces`,
+		GroupID:          `actions`,
 		OperationID:      `deleteGroupClusterGlobalWriteManagedNamespaces`,
 		ShortOperationID: `deleteManagedNamespaces`,
 		Aliases:          nil,
@@ -20834,6 +21037,8 @@ NOTE: Groups and projects are synonymous terms. Your group id is the same as you
 		},
 	})
 	addAPICommand(globalClustersCmd, shared_api.Command{
+		Name:             `get-cluster-global-writes`,
+		GroupID:          `actions`,
 		OperationID:      `getGroupClusterGlobalWrites`,
 		ShortOperationID: `getClusterGlobalWrites`,
 		Aliases:          nil,
@@ -20930,413 +21135,8 @@ NOTE: Groups and projects are synonymous terms. Your group id is the same as you
 	addAPIGroup(apiCmd, globalClustersCmd)
 	invoicesCmd := newAPICommandGroup(`invoices`, `Returns invoices.`)
 	addAPICommand(invoicesCmd, shared_api.Command{
-		OperationID:      `createOrgBillingCostExplorerUsageProcess`,
-		ShortOperationID: `createCostExplorerProcess`,
-		Aliases:          nil,
-		Description: `Creates a query process within the Cost Explorer for the given parameters. A token is returned that can be used to poll the status of the query and eventually retrieve the results.
-
-This command is autogenerated and corresponds 1:1 with the Atlas API endpoint https://www.mongodb.com/docs/api/doc/atlas-admin-api-v2/operation/operation-createorgbillingcostexplorerusageprocess.
-
-For more information and examples, see: https://www.mongodb.com/docs/atlas/cli/current/command/atlas-api-invoices-createOrgBillingCostExplorerUsageProcess/`,
-		RequestParameters: shared_api.RequestParameters{
-			URL: `/api/atlas/v2/orgs/{orgId}/billing/costExplorer/usage`,
-			QueryParameters: []shared_api.Parameter{
-				{
-					Name:        `envelope`,
-					Description: `Flag that indicates whether Application wraps the response in an envelope JSON object. Some API clients cannot access the HTTP response headers or status code. To remediate this, set envelope=true in the query. Endpoints that return a list of results use the results object as an envelope. Application adds the status parameter to the response body.`,
-					Short:       ``,
-					Required:    false,
-					Type: shared_api.ParameterType{
-						IsArray: false,
-						Type:    `bool`,
-					},
-					Property: ``,
-				},
-			},
-			URLParameters: []shared_api.Parameter{
-				{
-					Name:        `orgId`,
-					Description: `Unique 24-hexadecimal digit string that identifies the organization that contains your projects. Use the /orgs endpoint to retrieve all organizations to which the authenticated user has access.`,
-					Short:       ``,
-					Required:    true,
-					Type: shared_api.ParameterType{
-						IsArray: false,
-						Type:    `string`,
-					},
-					Property: ``,
-				},
-			},
-			BodyParameters: []shared_api.Parameter{
-				{
-					Name:        `clusters`,
-					Description: `The list of clusters to be included in the Cost Explorer Query.`,
-					Short:       ``,
-					Required:    false,
-					Type: shared_api.ParameterType{
-						IsArray: true,
-						Type:    `string`,
-					},
-					Property: `clusters`,
-				},
-				{
-					Name:        `end-date`,
-					Description: `The exclusive ending date for the Cost Explorer query. The date must be the start of a month.`,
-					Short:       ``,
-					Required:    true,
-					Type: shared_api.ParameterType{
-						IsArray: false,
-						Type:    `string`,
-					},
-					Property: `endDate`,
-				},
-				{
-					Name:        `group-by`,
-					Description: `The dimension to group the returned usage results by. At least one filter value needs to be provided for a dimension to be used.`,
-					Short:       ``,
-					Required:    false,
-					Type: shared_api.ParameterType{
-						IsArray: false,
-						Type:    `string`,
-					},
-					Property: `groupBy`,
-				},
-				{
-					Name:        `include-partial-matches`,
-					Description: `Flag to control whether usage that matches the filter criteria, but does not have values for all filter criteria is included in response. Default is false, which excludes the partially matching data.`,
-					Short:       ``,
-					Required:    false,
-					Type: shared_api.ParameterType{
-						IsArray: false,
-						Type:    `bool`,
-					},
-					Property: `includePartialMatches`,
-				},
-				{
-					Name:        `organizations`,
-					Description: `The list of organizations to be included in the Cost Explorer Query.`,
-					Short:       ``,
-					Required:    false,
-					Type: shared_api.ParameterType{
-						IsArray: true,
-						Type:    `string`,
-					},
-					Property: `organizations`,
-				},
-				{
-					Name:        `projects`,
-					Description: `The list of projects to be included in the Cost Explorer Query.`,
-					Short:       ``,
-					Required:    false,
-					Type: shared_api.ParameterType{
-						IsArray: true,
-						Type:    `string`,
-					},
-					Property: `projects`,
-				},
-				{
-					Name:        `services`,
-					Description: `The list of SKU services to be included in the Cost Explorer Query.`,
-					Short:       ``,
-					Required:    false,
-					Type: shared_api.ParameterType{
-						IsArray: true,
-						Type:    `string`,
-					},
-					Property: `services`,
-				},
-				{
-					Name:        `start-date`,
-					Description: `The inclusive starting date for the Cost Explorer query. The date must be the start of a month.`,
-					Short:       ``,
-					Required:    true,
-					Type: shared_api.ParameterType{
-						IsArray: false,
-						Type:    `string`,
-					},
-					Property: `startDate`,
-				},
-			},
-			Verb: http.MethodPost,
-		},
-		Versions: []shared_api.CommandVersion{
-			{
-				Version:            shared_api.NewStableVersion(2023, 1, 1),
-				RequestContentType: `json`,
-				ResponseContentTypes: []string{
-					`json`,
-				},
-			},
-		},
-	})
-	addAPICommand(invoicesCmd, shared_api.Command{
-		OperationID:      `createOrgInvoiceReport`,
-		ShortOperationID: ``,
-		Aliases:          nil,
-		Description: `Requests asynchronous generation of a report for the specified invoice. Returns a report identifier that can be used to poll the report status.
-
-This command is autogenerated and corresponds 1:1 with the Atlas API endpoint https://www.mongodb.com/docs/api/doc/atlas-admin-api-v2/operation/operation-createorginvoicereport.
-
-For more information and examples, see: https://www.mongodb.com/docs/atlas/cli/current/command/atlas-api-invoices-createOrgInvoiceReport/`,
-		RequestParameters: shared_api.RequestParameters{
-			URL:             `/api/atlas/v2/orgs/{orgId}/invoices/{invoiceId}/reports`,
-			QueryParameters: []shared_api.Parameter{},
-			URLParameters: []shared_api.Parameter{
-				{
-					Name:        `orgId`,
-					Description: `Unique 24-hexadecimal digit string that identifies the organization that contains your projects. Use the /orgs endpoint to retrieve all organizations to which the authenticated user has access.`,
-					Short:       ``,
-					Required:    true,
-					Type: shared_api.ParameterType{
-						IsArray: false,
-						Type:    `string`,
-					},
-					Property: ``,
-				},
-				{
-					Name:        `invoiceId`,
-					Description: `Unique string that identifies the invoice for which to generate the report.`,
-					Short:       ``,
-					Required:    true,
-					Type: shared_api.ParameterType{
-						IsArray: false,
-						Type:    `string`,
-					},
-					Property: ``,
-				},
-			},
-			BodyParameters: []shared_api.Parameter{
-				{
-					Name:        `format-spec-version`,
-					Description: `Version of the report format specification.`,
-					Short:       ``,
-					Required:    false,
-					Type: shared_api.ParameterType{
-						IsArray: false,
-						Type:    `string`,
-					},
-					Property: `formatSpecVersion`,
-				},
-				{
-					Name:        `report-format`,
-					Description: `Format of the report.`,
-					Short:       ``,
-					Required:    true,
-					Type: shared_api.ParameterType{
-						IsArray: false,
-						Type:    `string`,
-					},
-					Property: `reportFormat`,
-				},
-				{
-					Name:        `report-type`,
-					Description: `Type of report to generate.`,
-					Short:       ``,
-					Required:    true,
-					Type: shared_api.ParameterType{
-						IsArray: false,
-						Type:    `string`,
-					},
-					Property: `reportType`,
-				},
-			},
-			Verb: http.MethodPost,
-		},
-		Versions: []shared_api.CommandVersion{
-			{
-				Version:            shared_api.NewStableVersion(2025, 3, 12),
-				RequestContentType: `json`,
-				ResponseContentTypes: []string{
-					`json`,
-				},
-			},
-		},
-	})
-	addAPICommand(invoicesCmd, shared_api.Command{
-		OperationID:      `generateOrgInvoiceAndDownloadReport`,
-		ShortOperationID: `generateInvoiceReport`,
-		Aliases:          nil,
-		Description: `Generates and downloads a report for the specified invoice.
-
-This command is autogenerated and corresponds 1:1 with the Atlas API endpoint https://www.mongodb.com/docs/api/doc/atlas-admin-api-v2/preview/operation/operation-generateorginvoiceanddownloadreport.
-
-This endpoint is in preview. Breaking changes might be introduced before it is released. Don't use preview APIs in production.
-
-For more information and examples, see: https://www.mongodb.com/docs/atlas/cli/current/command/atlas-api-invoices-generateOrgInvoiceAndDownloadReport/`,
-		RequestParameters: shared_api.RequestParameters{
-			URL:             `/api/atlas/v2/orgs/{orgId}/invoices/{invoiceId}:generateAndDownloadReport`,
-			QueryParameters: []shared_api.Parameter{},
-			URLParameters: []shared_api.Parameter{
-				{
-					Name:        `orgId`,
-					Description: `Unique 24-hexadecimal digit string that identifies the organization that contains your projects. Use the /orgs endpoint to retrieve all organizations to which the authenticated user has access.`,
-					Short:       ``,
-					Required:    true,
-					Type: shared_api.ParameterType{
-						IsArray: false,
-						Type:    `string`,
-					},
-					Property: ``,
-				},
-				{
-					Name:        `invoiceId`,
-					Description: `Unique string that identifies the invoice for which to generate the report.`,
-					Short:       ``,
-					Required:    true,
-					Type: shared_api.ParameterType{
-						IsArray: false,
-						Type:    `string`,
-					},
-					Property: ``,
-				},
-			},
-			BodyParameters: []shared_api.Parameter{},
-			Verb:           http.MethodPost,
-		},
-		Versions: []shared_api.CommandVersion{
-			{
-				Version:            shared_api.NewPreviewVersion(),
-				RequestContentType: `json`,
-				ResponseContentTypes: []string{
-					`gzip`,
-				},
-			},
-		},
-	})
-	addAPICommand(invoicesCmd, shared_api.Command{
-		OperationID:      `getOrgAssociatedInvoices`,
-		ShortOperationID: ``,
-		Aliases:          nil,
-		Description: `Returns a list of invoice IDs for the specified organization and month/year. Optionally includes invoices from linked organizations.
-
-This command is autogenerated and corresponds 1:1 with the Atlas API endpoint https://www.mongodb.com/docs/api/doc/atlas-admin-api-v2/operation/operation-getorgassociatedinvoices.
-
-For more information and examples, see: https://www.mongodb.com/docs/atlas/cli/current/command/atlas-api-invoices-getOrgAssociatedInvoices/`,
-		RequestParameters: shared_api.RequestParameters{
-			URL: `/api/atlas/v2/orgs/{orgId}/associatedInvoices`,
-			QueryParameters: []shared_api.Parameter{
-				{
-					Name:        `month`,
-					Description: `The month for which to retrieve invoices (1-12). Defaults to current month.`,
-					Short:       ``,
-					Required:    false,
-					Type: shared_api.ParameterType{
-						IsArray: false,
-						Type:    `int`,
-					},
-					Property: ``,
-				},
-				{
-					Name:        `year`,
-					Description: `The year for which to retrieve invoices. Defaults to current year.`,
-					Short:       ``,
-					Required:    false,
-					Type: shared_api.ParameterType{
-						IsArray: false,
-						Type:    `int`,
-					},
-					Property: ``,
-				},
-				{
-					Name:        `includeLinkedOrgs`,
-					Description: `Whether to include invoices from linked organizations. Defaults to false.`,
-					Short:       ``,
-					Required:    false,
-					Type: shared_api.ParameterType{
-						IsArray: false,
-						Type:    `bool`,
-					},
-					Property: ``,
-				},
-			},
-			URLParameters: []shared_api.Parameter{
-				{
-					Name:        `orgId`,
-					Description: `Unique 24-hexadecimal digit string that identifies the organization that contains your projects. Use the /orgs endpoint to retrieve all organizations to which the authenticated user has access.`,
-					Short:       ``,
-					Required:    true,
-					Type: shared_api.ParameterType{
-						IsArray: false,
-						Type:    `string`,
-					},
-					Property: ``,
-				},
-			},
-			BodyParameters: []shared_api.Parameter{},
-			Verb:           http.MethodGet,
-		},
-		Versions: []shared_api.CommandVersion{
-			{
-				Version:            shared_api.NewStableVersion(2025, 3, 12),
-				RequestContentType: ``,
-				ResponseContentTypes: []string{
-					`json`,
-				},
-			},
-		},
-	})
-	addAPICommand(invoicesCmd, shared_api.Command{
-		OperationID:      `getOrgBillingCostExplorerUsage`,
-		ShortOperationID: `getCostExplorerUsage`,
-		Aliases:          nil,
-		Description: `Returns the usage details for a Cost Explorer query, if the query is finished and the data is ready to be viewed. If the data is not ready, a 'processing' response will indicate that another request should be sent later to view the data.
-
-This command is autogenerated and corresponds 1:1 with the Atlas API endpoint https://www.mongodb.com/docs/api/doc/atlas-admin-api-v2/operation/operation-getorgbillingcostexplorerusage.
-
-For more information and examples, see: https://www.mongodb.com/docs/atlas/cli/current/command/atlas-api-invoices-getOrgBillingCostExplorerUsage/`,
-		RequestParameters: shared_api.RequestParameters{
-			URL: `/api/atlas/v2/orgs/{orgId}/billing/costExplorer/usage/{token}`,
-			QueryParameters: []shared_api.Parameter{
-				{
-					Name:        `envelope`,
-					Description: `Flag that indicates whether Application wraps the response in an envelope JSON object. Some API clients cannot access the HTTP response headers or status code. To remediate this, set envelope=true in the query. Endpoints that return a list of results use the results object as an envelope. Application adds the status parameter to the response body.`,
-					Short:       ``,
-					Required:    false,
-					Type: shared_api.ParameterType{
-						IsArray: false,
-						Type:    `bool`,
-					},
-					Property: ``,
-				},
-			},
-			URLParameters: []shared_api.Parameter{
-				{
-					Name:        `orgId`,
-					Description: `Unique 24-hexadecimal digit string that identifies the organization that contains your projects. Use the /orgs endpoint to retrieve all organizations to which the authenticated user has access.`,
-					Short:       ``,
-					Required:    true,
-					Type: shared_api.ParameterType{
-						IsArray: false,
-						Type:    `string`,
-					},
-					Property: ``,
-				},
-				{
-					Name:        `token`,
-					Description: `Unique 64 digit string that identifies the Cost Explorer query.`,
-					Short:       ``,
-					Required:    true,
-					Type: shared_api.ParameterType{
-						IsArray: false,
-						Type:    `string`,
-					},
-					Property: ``,
-				},
-			},
-			BodyParameters: []shared_api.Parameter{},
-			Verb:           http.MethodGet,
-		},
-		Versions: []shared_api.CommandVersion{
-			{
-				Version:            shared_api.NewStableVersion(2023, 1, 1),
-				RequestContentType: ``,
-				ResponseContentTypes: []string{
-					`csv`,
-					`json`,
-				},
-			},
-		},
-	})
-	addAPICommand(invoicesCmd, shared_api.Command{
+		Name:             `read`,
+		GroupID:          `crud`,
 		OperationID:      `getOrgInvoice`,
 		ShortOperationID: `getInvoice`,
 		Aliases:          nil,
@@ -21411,366 +21211,8 @@ For more information and examples, see: https://www.mongodb.com/docs/atlas/cli/c
 		},
 	})
 	addAPICommand(invoicesCmd, shared_api.Command{
-		OperationID:      `getOrgInvoiceCsv`,
-		ShortOperationID: `getInvoiceCsv`,
-		Aliases:          nil,
-		Description: `Returns one invoice that MongoDB issued to the specified organization in CSV format. A unique 24-hexadecimal digit string identifies the invoice. If you have a cross-organization setup, you can query for a linked invoice if you have the Organization Billing Admin or Organization Owner Role.
-To compute the total owed amount of the invoice - sum up total owed amount of each payment included into the invoice. To compute payment's owed amount - use formula totalBilledCents * unitPrice + salesTax - startingBalanceCents.
-
-This command is autogenerated and corresponds 1:1 with the Atlas API endpoint https://www.mongodb.com/docs/api/doc/atlas-admin-api-v2/operation/operation-getorginvoicecsv.
-
-For more information and examples, see: https://www.mongodb.com/docs/atlas/cli/current/command/atlas-api-invoices-getOrgInvoiceCsv/`,
-		RequestParameters: shared_api.RequestParameters{
-			URL: `/api/atlas/v2/orgs/{orgId}/invoices/{invoiceId}/csv`,
-			QueryParameters: []shared_api.Parameter{
-				{
-					Name:        `envelope`,
-					Description: `Flag that indicates whether Application wraps the response in an envelope JSON object. Some API clients cannot access the HTTP response headers or status code. To remediate this, set envelope=true in the query. Endpoints that return a list of results use the results object as an envelope. Application adds the status parameter to the response body.`,
-					Short:       ``,
-					Required:    false,
-					Type: shared_api.ParameterType{
-						IsArray: false,
-						Type:    `bool`,
-					},
-					Property: ``,
-				},
-				{
-					Name:        `pretty`,
-					Description: `Flag that indicates whether the response body should be in the prettyprint format.`,
-					Short:       ``,
-					Required:    false,
-					Type: shared_api.ParameterType{
-						IsArray: false,
-						Type:    `bool`,
-					},
-					Property: ``,
-				},
-			},
-			URLParameters: []shared_api.Parameter{
-				{
-					Name:        `orgId`,
-					Description: `Unique 24-hexadecimal digit string that identifies the organization that contains your projects. Use the /orgs endpoint to retrieve all organizations to which the authenticated user has access.`,
-					Short:       ``,
-					Required:    true,
-					Type: shared_api.ParameterType{
-						IsArray: false,
-						Type:    `string`,
-					},
-					Property: ``,
-				},
-				{
-					Name:        `invoiceId`,
-					Description: `Unique 24-hexadecimal digit string that identifies the invoice submitted to the specified organization. Charges typically post the next day.`,
-					Short:       ``,
-					Required:    true,
-					Type: shared_api.ParameterType{
-						IsArray: false,
-						Type:    `string`,
-					},
-					Property: ``,
-				},
-			},
-			BodyParameters: []shared_api.Parameter{},
-			Verb:           http.MethodGet,
-		},
-		Versions: []shared_api.CommandVersion{
-			{
-				Version:            shared_api.NewStableVersion(2023, 1, 1),
-				RequestContentType: ``,
-				ResponseContentTypes: []string{
-					`csv`,
-				},
-			},
-		},
-	})
-	addAPICommand(invoicesCmd, shared_api.Command{
-		OperationID:      `getOrgInvoiceReport`,
-		ShortOperationID: `getOrgInvoiceReport`,
-		Aliases:          nil,
-		Description: `Returns the status and details of a previously requested invoice report.
-
-This command is autogenerated and corresponds 1:1 with the Atlas API endpoint https://www.mongodb.com/docs/api/doc/atlas-admin-api-v2/operation/operation-getorginvoicereport.
-
-For more information and examples, see: https://www.mongodb.com/docs/atlas/cli/current/command/atlas-api-invoices-getOrgInvoiceReport/`,
-		RequestParameters: shared_api.RequestParameters{
-			URL:             `/api/atlas/v2/orgs/{orgId}/invoices/{invoiceId}/reports/{reportId}`,
-			QueryParameters: []shared_api.Parameter{},
-			URLParameters: []shared_api.Parameter{
-				{
-					Name:        `orgId`,
-					Description: `Unique 24-hexadecimal digit string that identifies the organization that contains your projects. Use the /orgs endpoint to retrieve all organizations to which the authenticated user has access.`,
-					Short:       ``,
-					Required:    true,
-					Type: shared_api.ParameterType{
-						IsArray: false,
-						Type:    `string`,
-					},
-					Property: ``,
-				},
-				{
-					Name:        `invoiceId`,
-					Description: `Unique string that identifies the invoice the report was generated for.`,
-					Short:       ``,
-					Required:    true,
-					Type: shared_api.ParameterType{
-						IsArray: false,
-						Type:    `string`,
-					},
-					Property: ``,
-				},
-				{
-					Name:        `reportId`,
-					Description: `Unique string that identifies the report to retrieve.`,
-					Short:       ``,
-					Required:    true,
-					Type: shared_api.ParameterType{
-						IsArray: false,
-						Type:    `string`,
-					},
-					Property: ``,
-				},
-			},
-			BodyParameters: []shared_api.Parameter{},
-			Verb:           http.MethodGet,
-		},
-		Versions: []shared_api.CommandVersion{
-			{
-				Version:            shared_api.NewStableVersion(2025, 3, 12),
-				RequestContentType: ``,
-				ResponseContentTypes: []string{
-					`json`,
-				},
-			},
-		},
-	})
-	addAPICommand(invoicesCmd, shared_api.Command{
-		OperationID:      `getSku`,
-		ShortOperationID: ``,
-		Aliases:          nil,
-		Description: `Returns details about a single SKU (Stock Keeping Unit) by its identifier. SKUs represent different products and services offered by MongoDB.
-
-This command is autogenerated and corresponds 1:1 with the Atlas API endpoint https://www.mongodb.com/docs/api/doc/atlas-admin-api-v2/operation/operation-getsku.
-
-For more information and examples, see: https://www.mongodb.com/docs/atlas/cli/current/command/atlas-api-invoices-getSku/`,
-		RequestParameters: shared_api.RequestParameters{
-			URL: `/api/atlas/v2/skus/{skuId}`,
-			QueryParameters: []shared_api.Parameter{
-				{
-					Name:        `envelope`,
-					Description: `Flag that indicates whether Application wraps the response in an envelope JSON object. Some API clients cannot access the HTTP response headers or status code. To remediate this, set envelope=true in the query. Endpoints that return a list of results use the results object as an envelope. Application adds the status parameter to the response body.`,
-					Short:       ``,
-					Required:    false,
-					Type: shared_api.ParameterType{
-						IsArray: false,
-						Type:    `bool`,
-					},
-					Property: ``,
-				},
-				{
-					Name:        `pretty`,
-					Description: `Flag that indicates whether the response body should be in the prettyprint format.`,
-					Short:       ``,
-					Required:    false,
-					Type: shared_api.ParameterType{
-						IsArray: false,
-						Type:    `bool`,
-					},
-					Property: ``,
-				},
-			},
-			URLParameters: []shared_api.Parameter{
-				{
-					Name:        `skuId`,
-					Description: `Unique identifier of the SKU to retrieve.`,
-					Short:       ``,
-					Required:    true,
-					Type: shared_api.ParameterType{
-						IsArray: false,
-						Type:    `string`,
-					},
-					Property: ``,
-				},
-			},
-			BodyParameters: []shared_api.Parameter{},
-			Verb:           http.MethodGet,
-		},
-		Versions: []shared_api.CommandVersion{
-			{
-				Version:            shared_api.NewStableVersion(2025, 3, 12),
-				RequestContentType: ``,
-				ResponseContentTypes: []string{
-					`json`,
-				},
-			},
-		},
-	})
-	addAPICommand(invoicesCmd, shared_api.Command{
-		OperationID:      `listOrgInvoicePending`,
-		ShortOperationID: `listInvoicePending`,
-		Aliases:          nil,
-		Description: `Returns all invoices accruing charges for the current billing cycle for the specified organization. If you have a cross-organization setup, you can view linked invoices if you have the Organization Billing Admin or Organization Owner Role.
-
-This command is autogenerated and corresponds 1:1 with the Atlas API endpoint https://www.mongodb.com/docs/api/doc/atlas-admin-api-v2/operation/operation-listorginvoicepending.
-
-For more information and examples, see: https://www.mongodb.com/docs/atlas/cli/current/command/atlas-api-invoices-listOrgInvoicePending/`,
-		RequestParameters: shared_api.RequestParameters{
-			URL: `/api/atlas/v2/orgs/{orgId}/invoices/pending`,
-			QueryParameters: []shared_api.Parameter{
-				{
-					Name:        `envelope`,
-					Description: `Flag that indicates whether Application wraps the response in an envelope JSON object. Some API clients cannot access the HTTP response headers or status code. To remediate this, set envelope=true in the query. Endpoints that return a list of results use the results object as an envelope. Application adds the status parameter to the response body.`,
-					Short:       ``,
-					Required:    false,
-					Type: shared_api.ParameterType{
-						IsArray: false,
-						Type:    `bool`,
-					},
-					Property: ``,
-				},
-				{
-					Name:        `pretty`,
-					Description: `Flag that indicates whether the response body should be in the prettyprint format.`,
-					Short:       ``,
-					Required:    false,
-					Type: shared_api.ParameterType{
-						IsArray: false,
-						Type:    `bool`,
-					},
-					Property: ``,
-				},
-			},
-			URLParameters: []shared_api.Parameter{
-				{
-					Name:        `orgId`,
-					Description: `Unique 24-hexadecimal digit string that identifies the organization that contains your projects. Use the /orgs endpoint to retrieve all organizations to which the authenticated user has access.`,
-					Short:       ``,
-					Required:    true,
-					Type: shared_api.ParameterType{
-						IsArray: false,
-						Type:    `string`,
-					},
-					Property: ``,
-				},
-			},
-			BodyParameters: []shared_api.Parameter{},
-			Verb:           http.MethodGet,
-		},
-		Versions: []shared_api.CommandVersion{
-			{
-				Version:            shared_api.NewStableVersion(2023, 1, 1),
-				RequestContentType: ``,
-				ResponseContentTypes: []string{
-					`json`,
-				},
-			},
-		},
-	})
-	addAPICommand(invoicesCmd, shared_api.Command{
-		OperationID:      `listOrgInvoiceReports`,
-		ShortOperationID: ``,
-		Aliases:          nil,
-		Description: `Returns all unexpired reports for the specified invoice, newest first. Listed reports never include a download URL; retrieve a single report to obtain one.
-
-This command is autogenerated and corresponds 1:1 with the Atlas API endpoint https://www.mongodb.com/docs/api/doc/atlas-admin-api-v2/operation/operation-listorginvoicereports.
-
-For more information and examples, see: https://www.mongodb.com/docs/atlas/cli/current/command/atlas-api-invoices-listOrgInvoiceReports/`,
-		RequestParameters: shared_api.RequestParameters{
-			URL: `/api/atlas/v2/orgs/{orgId}/invoices/{invoiceId}/reports`,
-			QueryParameters: []shared_api.Parameter{
-				{
-					Name:        `envelope`,
-					Description: `Flag that indicates whether Application wraps the response in an envelope JSON object. Some API clients cannot access the HTTP response headers or status code. To remediate this, set envelope=true in the query. Endpoints that return a list of results use the results object as an envelope. Application adds the status parameter to the response body.`,
-					Short:       ``,
-					Required:    false,
-					Type: shared_api.ParameterType{
-						IsArray: false,
-						Type:    `bool`,
-					},
-					Property: ``,
-				},
-				{
-					Name:        `includeCount`,
-					Description: `Flag that indicates whether MongoDB Cloud calculates the total number of items for the response. When set to false, MongoDB Cloud may skip an additional count operation. The response may still include totalCount when the count is available without additional calculation.`,
-					Short:       ``,
-					Required:    false,
-					Type: shared_api.ParameterType{
-						IsArray: false,
-						Type:    `bool`,
-					},
-					Property: ``,
-				},
-				{
-					Name:        `itemsPerPage`,
-					Description: `Number of items that the response returns per page.`,
-					Short:       ``,
-					Required:    false,
-					Type: shared_api.ParameterType{
-						IsArray: false,
-						Type:    `int`,
-					},
-					Property: ``,
-				},
-				{
-					Name:        `pageNum`,
-					Description: `Number of the page that displays the current set of the total objects that the response returns.`,
-					Short:       ``,
-					Required:    false,
-					Type: shared_api.ParameterType{
-						IsArray: false,
-						Type:    `int`,
-					},
-					Property: ``,
-				},
-				{
-					Name:        `pretty`,
-					Description: `Flag that indicates whether the response body should be in the prettyprint format.`,
-					Short:       ``,
-					Required:    false,
-					Type: shared_api.ParameterType{
-						IsArray: false,
-						Type:    `bool`,
-					},
-					Property: ``,
-				},
-			},
-			URLParameters: []shared_api.Parameter{
-				{
-					Name:        `orgId`,
-					Description: `Unique 24-hexadecimal digit string that identifies the organization that contains your projects. Use the /orgs endpoint to retrieve all organizations to which the authenticated user has access.`,
-					Short:       ``,
-					Required:    true,
-					Type: shared_api.ParameterType{
-						IsArray: false,
-						Type:    `string`,
-					},
-					Property: ``,
-				},
-				{
-					Name:        `invoiceId`,
-					Description: `Unique string that identifies the invoice to list reports for.`,
-					Short:       ``,
-					Required:    true,
-					Type: shared_api.ParameterType{
-						IsArray: false,
-						Type:    `string`,
-					},
-					Property: ``,
-				},
-			},
-			BodyParameters: []shared_api.Parameter{},
-			Verb:           http.MethodGet,
-		},
-		Versions: []shared_api.CommandVersion{
-			{
-				Version:            shared_api.NewStableVersion(2025, 3, 12),
-				RequestContentType: ``,
-				ResponseContentTypes: []string{
-					`json`,
-				},
-			},
-		},
-	})
-	addAPICommand(invoicesCmd, shared_api.Command{
+		Name:             `list`,
+		GroupID:          `crud`,
 		OperationID:      `listOrgInvoices`,
 		ShortOperationID: `listInvoices`,
 		Aliases:          nil,
@@ -21932,6 +21374,795 @@ For more information and examples, see: https://www.mongodb.com/docs/atlas/cli/c
 		},
 	})
 	addAPICommand(invoicesCmd, shared_api.Command{
+		Name:             `create-billing-cost-explorer-usage-process`,
+		GroupID:          `actions`,
+		OperationID:      `createOrgBillingCostExplorerUsageProcess`,
+		ShortOperationID: `createCostExplorerProcess`,
+		Aliases:          nil,
+		Description: `Creates a query process within the Cost Explorer for the given parameters. A token is returned that can be used to poll the status of the query and eventually retrieve the results.
+
+This command is autogenerated and corresponds 1:1 with the Atlas API endpoint https://www.mongodb.com/docs/api/doc/atlas-admin-api-v2/operation/operation-createorgbillingcostexplorerusageprocess.
+
+For more information and examples, see: https://www.mongodb.com/docs/atlas/cli/current/command/atlas-api-invoices-createOrgBillingCostExplorerUsageProcess/`,
+		RequestParameters: shared_api.RequestParameters{
+			URL: `/api/atlas/v2/orgs/{orgId}/billing/costExplorer/usage`,
+			QueryParameters: []shared_api.Parameter{
+				{
+					Name:        `envelope`,
+					Description: `Flag that indicates whether Application wraps the response in an envelope JSON object. Some API clients cannot access the HTTP response headers or status code. To remediate this, set envelope=true in the query. Endpoints that return a list of results use the results object as an envelope. Application adds the status parameter to the response body.`,
+					Short:       ``,
+					Required:    false,
+					Type: shared_api.ParameterType{
+						IsArray: false,
+						Type:    `bool`,
+					},
+					Property: ``,
+				},
+			},
+			URLParameters: []shared_api.Parameter{
+				{
+					Name:        `orgId`,
+					Description: `Unique 24-hexadecimal digit string that identifies the organization that contains your projects. Use the /orgs endpoint to retrieve all organizations to which the authenticated user has access.`,
+					Short:       ``,
+					Required:    true,
+					Type: shared_api.ParameterType{
+						IsArray: false,
+						Type:    `string`,
+					},
+					Property: ``,
+				},
+			},
+			BodyParameters: []shared_api.Parameter{
+				{
+					Name:        `clusters`,
+					Description: `The list of clusters to be included in the Cost Explorer Query.`,
+					Short:       ``,
+					Required:    false,
+					Type: shared_api.ParameterType{
+						IsArray: true,
+						Type:    `string`,
+					},
+					Property: `clusters`,
+				},
+				{
+					Name:        `end-date`,
+					Description: `The exclusive ending date for the Cost Explorer query. The date must be the start of a month.`,
+					Short:       ``,
+					Required:    true,
+					Type: shared_api.ParameterType{
+						IsArray: false,
+						Type:    `string`,
+					},
+					Property: `endDate`,
+				},
+				{
+					Name:        `group-by`,
+					Description: `The dimension to group the returned usage results by. At least one filter value needs to be provided for a dimension to be used.`,
+					Short:       ``,
+					Required:    false,
+					Type: shared_api.ParameterType{
+						IsArray: false,
+						Type:    `string`,
+					},
+					Property: `groupBy`,
+				},
+				{
+					Name:        `include-partial-matches`,
+					Description: `Flag to control whether usage that matches the filter criteria, but does not have values for all filter criteria is included in response. Default is false, which excludes the partially matching data.`,
+					Short:       ``,
+					Required:    false,
+					Type: shared_api.ParameterType{
+						IsArray: false,
+						Type:    `bool`,
+					},
+					Property: `includePartialMatches`,
+				},
+				{
+					Name:        `organizations`,
+					Description: `The list of organizations to be included in the Cost Explorer Query.`,
+					Short:       ``,
+					Required:    false,
+					Type: shared_api.ParameterType{
+						IsArray: true,
+						Type:    `string`,
+					},
+					Property: `organizations`,
+				},
+				{
+					Name:        `projects`,
+					Description: `The list of projects to be included in the Cost Explorer Query.`,
+					Short:       ``,
+					Required:    false,
+					Type: shared_api.ParameterType{
+						IsArray: true,
+						Type:    `string`,
+					},
+					Property: `projects`,
+				},
+				{
+					Name:        `services`,
+					Description: `The list of SKU services to be included in the Cost Explorer Query.`,
+					Short:       ``,
+					Required:    false,
+					Type: shared_api.ParameterType{
+						IsArray: true,
+						Type:    `string`,
+					},
+					Property: `services`,
+				},
+				{
+					Name:        `start-date`,
+					Description: `The inclusive starting date for the Cost Explorer query. The date must be the start of a month.`,
+					Short:       ``,
+					Required:    true,
+					Type: shared_api.ParameterType{
+						IsArray: false,
+						Type:    `string`,
+					},
+					Property: `startDate`,
+				},
+			},
+			Verb: http.MethodPost,
+		},
+		Versions: []shared_api.CommandVersion{
+			{
+				Version:            shared_api.NewStableVersion(2023, 1, 1),
+				RequestContentType: `json`,
+				ResponseContentTypes: []string{
+					`json`,
+				},
+			},
+		},
+	})
+	addAPICommand(invoicesCmd, shared_api.Command{
+		Name:             `create-report`,
+		GroupID:          `actions`,
+		OperationID:      `createOrgInvoiceReport`,
+		ShortOperationID: ``,
+		Aliases:          nil,
+		Description: `Requests asynchronous generation of a report for the specified invoice. Returns a report identifier that can be used to poll the report status.
+
+This command is autogenerated and corresponds 1:1 with the Atlas API endpoint https://www.mongodb.com/docs/api/doc/atlas-admin-api-v2/operation/operation-createorginvoicereport.
+
+For more information and examples, see: https://www.mongodb.com/docs/atlas/cli/current/command/atlas-api-invoices-createOrgInvoiceReport/`,
+		RequestParameters: shared_api.RequestParameters{
+			URL:             `/api/atlas/v2/orgs/{orgId}/invoices/{invoiceId}/reports`,
+			QueryParameters: []shared_api.Parameter{},
+			URLParameters: []shared_api.Parameter{
+				{
+					Name:        `orgId`,
+					Description: `Unique 24-hexadecimal digit string that identifies the organization that contains your projects. Use the /orgs endpoint to retrieve all organizations to which the authenticated user has access.`,
+					Short:       ``,
+					Required:    true,
+					Type: shared_api.ParameterType{
+						IsArray: false,
+						Type:    `string`,
+					},
+					Property: ``,
+				},
+				{
+					Name:        `invoiceId`,
+					Description: `Unique string that identifies the invoice for which to generate the report.`,
+					Short:       ``,
+					Required:    true,
+					Type: shared_api.ParameterType{
+						IsArray: false,
+						Type:    `string`,
+					},
+					Property: ``,
+				},
+			},
+			BodyParameters: []shared_api.Parameter{
+				{
+					Name:        `format-spec-version`,
+					Description: `Version of the report format specification.`,
+					Short:       ``,
+					Required:    false,
+					Type: shared_api.ParameterType{
+						IsArray: false,
+						Type:    `string`,
+					},
+					Property: `formatSpecVersion`,
+				},
+				{
+					Name:        `report-format`,
+					Description: `Format of the report.`,
+					Short:       ``,
+					Required:    true,
+					Type: shared_api.ParameterType{
+						IsArray: false,
+						Type:    `string`,
+					},
+					Property: `reportFormat`,
+				},
+				{
+					Name:        `report-type`,
+					Description: `Type of report to generate.`,
+					Short:       ``,
+					Required:    true,
+					Type: shared_api.ParameterType{
+						IsArray: false,
+						Type:    `string`,
+					},
+					Property: `reportType`,
+				},
+			},
+			Verb: http.MethodPost,
+		},
+		Versions: []shared_api.CommandVersion{
+			{
+				Version:            shared_api.NewStableVersion(2025, 3, 12),
+				RequestContentType: `json`,
+				ResponseContentTypes: []string{
+					`json`,
+				},
+			},
+		},
+	})
+	addAPICommand(invoicesCmd, shared_api.Command{
+		Name:             `generate-and-download-report`,
+		GroupID:          `actions`,
+		OperationID:      `generateOrgInvoiceAndDownloadReport`,
+		ShortOperationID: `generateInvoiceReport`,
+		Aliases:          nil,
+		Description: `Generates and downloads a report for the specified invoice.
+
+This command is autogenerated and corresponds 1:1 with the Atlas API endpoint https://www.mongodb.com/docs/api/doc/atlas-admin-api-v2/preview/operation/operation-generateorginvoiceanddownloadreport.
+
+This endpoint is in preview. Breaking changes might be introduced before it is released. Don't use preview APIs in production.
+
+For more information and examples, see: https://www.mongodb.com/docs/atlas/cli/current/command/atlas-api-invoices-generateOrgInvoiceAndDownloadReport/`,
+		RequestParameters: shared_api.RequestParameters{
+			URL:             `/api/atlas/v2/orgs/{orgId}/invoices/{invoiceId}:generateAndDownloadReport`,
+			QueryParameters: []shared_api.Parameter{},
+			URLParameters: []shared_api.Parameter{
+				{
+					Name:        `orgId`,
+					Description: `Unique 24-hexadecimal digit string that identifies the organization that contains your projects. Use the /orgs endpoint to retrieve all organizations to which the authenticated user has access.`,
+					Short:       ``,
+					Required:    true,
+					Type: shared_api.ParameterType{
+						IsArray: false,
+						Type:    `string`,
+					},
+					Property: ``,
+				},
+				{
+					Name:        `invoiceId`,
+					Description: `Unique string that identifies the invoice for which to generate the report.`,
+					Short:       ``,
+					Required:    true,
+					Type: shared_api.ParameterType{
+						IsArray: false,
+						Type:    `string`,
+					},
+					Property: ``,
+				},
+			},
+			BodyParameters: []shared_api.Parameter{},
+			Verb:           http.MethodPost,
+		},
+		Versions: []shared_api.CommandVersion{
+			{
+				Version:            shared_api.NewPreviewVersion(),
+				RequestContentType: `json`,
+				ResponseContentTypes: []string{
+					`gzip`,
+				},
+			},
+		},
+	})
+	addAPICommand(invoicesCmd, shared_api.Command{
+		Name:             `get-associated-invoices`,
+		GroupID:          `actions`,
+		OperationID:      `getOrgAssociatedInvoices`,
+		ShortOperationID: ``,
+		Aliases:          nil,
+		Description: `Returns a list of invoice IDs for the specified organization and month/year. Optionally includes invoices from linked organizations.
+
+This command is autogenerated and corresponds 1:1 with the Atlas API endpoint https://www.mongodb.com/docs/api/doc/atlas-admin-api-v2/operation/operation-getorgassociatedinvoices.
+
+For more information and examples, see: https://www.mongodb.com/docs/atlas/cli/current/command/atlas-api-invoices-getOrgAssociatedInvoices/`,
+		RequestParameters: shared_api.RequestParameters{
+			URL: `/api/atlas/v2/orgs/{orgId}/associatedInvoices`,
+			QueryParameters: []shared_api.Parameter{
+				{
+					Name:        `month`,
+					Description: `The month for which to retrieve invoices (1-12). Defaults to current month.`,
+					Short:       ``,
+					Required:    false,
+					Type: shared_api.ParameterType{
+						IsArray: false,
+						Type:    `int`,
+					},
+					Property: ``,
+				},
+				{
+					Name:        `year`,
+					Description: `The year for which to retrieve invoices. Defaults to current year.`,
+					Short:       ``,
+					Required:    false,
+					Type: shared_api.ParameterType{
+						IsArray: false,
+						Type:    `int`,
+					},
+					Property: ``,
+				},
+				{
+					Name:        `includeLinkedOrgs`,
+					Description: `Whether to include invoices from linked organizations. Defaults to false.`,
+					Short:       ``,
+					Required:    false,
+					Type: shared_api.ParameterType{
+						IsArray: false,
+						Type:    `bool`,
+					},
+					Property: ``,
+				},
+			},
+			URLParameters: []shared_api.Parameter{
+				{
+					Name:        `orgId`,
+					Description: `Unique 24-hexadecimal digit string that identifies the organization that contains your projects. Use the /orgs endpoint to retrieve all organizations to which the authenticated user has access.`,
+					Short:       ``,
+					Required:    true,
+					Type: shared_api.ParameterType{
+						IsArray: false,
+						Type:    `string`,
+					},
+					Property: ``,
+				},
+			},
+			BodyParameters: []shared_api.Parameter{},
+			Verb:           http.MethodGet,
+		},
+		Versions: []shared_api.CommandVersion{
+			{
+				Version:            shared_api.NewStableVersion(2025, 3, 12),
+				RequestContentType: ``,
+				ResponseContentTypes: []string{
+					`json`,
+				},
+			},
+		},
+	})
+	addAPICommand(invoicesCmd, shared_api.Command{
+		Name:             `get-billing-cost-explorer-usage`,
+		GroupID:          `actions`,
+		OperationID:      `getOrgBillingCostExplorerUsage`,
+		ShortOperationID: `getCostExplorerUsage`,
+		Aliases:          nil,
+		Description: `Returns the usage details for a Cost Explorer query, if the query is finished and the data is ready to be viewed. If the data is not ready, a 'processing' response will indicate that another request should be sent later to view the data.
+
+This command is autogenerated and corresponds 1:1 with the Atlas API endpoint https://www.mongodb.com/docs/api/doc/atlas-admin-api-v2/operation/operation-getorgbillingcostexplorerusage.
+
+For more information and examples, see: https://www.mongodb.com/docs/atlas/cli/current/command/atlas-api-invoices-getOrgBillingCostExplorerUsage/`,
+		RequestParameters: shared_api.RequestParameters{
+			URL: `/api/atlas/v2/orgs/{orgId}/billing/costExplorer/usage/{token}`,
+			QueryParameters: []shared_api.Parameter{
+				{
+					Name:        `envelope`,
+					Description: `Flag that indicates whether Application wraps the response in an envelope JSON object. Some API clients cannot access the HTTP response headers or status code. To remediate this, set envelope=true in the query. Endpoints that return a list of results use the results object as an envelope. Application adds the status parameter to the response body.`,
+					Short:       ``,
+					Required:    false,
+					Type: shared_api.ParameterType{
+						IsArray: false,
+						Type:    `bool`,
+					},
+					Property: ``,
+				},
+			},
+			URLParameters: []shared_api.Parameter{
+				{
+					Name:        `orgId`,
+					Description: `Unique 24-hexadecimal digit string that identifies the organization that contains your projects. Use the /orgs endpoint to retrieve all organizations to which the authenticated user has access.`,
+					Short:       ``,
+					Required:    true,
+					Type: shared_api.ParameterType{
+						IsArray: false,
+						Type:    `string`,
+					},
+					Property: ``,
+				},
+				{
+					Name:        `token`,
+					Description: `Unique 64 digit string that identifies the Cost Explorer query.`,
+					Short:       ``,
+					Required:    true,
+					Type: shared_api.ParameterType{
+						IsArray: false,
+						Type:    `string`,
+					},
+					Property: ``,
+				},
+			},
+			BodyParameters: []shared_api.Parameter{},
+			Verb:           http.MethodGet,
+		},
+		Versions: []shared_api.CommandVersion{
+			{
+				Version:            shared_api.NewStableVersion(2023, 1, 1),
+				RequestContentType: ``,
+				ResponseContentTypes: []string{
+					`csv`,
+					`json`,
+				},
+			},
+		},
+	})
+	addAPICommand(invoicesCmd, shared_api.Command{
+		Name:             `get-csv`,
+		GroupID:          `actions`,
+		OperationID:      `getOrgInvoiceCsv`,
+		ShortOperationID: `getInvoiceCsv`,
+		Aliases:          nil,
+		Description: `Returns one invoice that MongoDB issued to the specified organization in CSV format. A unique 24-hexadecimal digit string identifies the invoice. If you have a cross-organization setup, you can query for a linked invoice if you have the Organization Billing Admin or Organization Owner Role.
+To compute the total owed amount of the invoice - sum up total owed amount of each payment included into the invoice. To compute payment's owed amount - use formula totalBilledCents * unitPrice + salesTax - startingBalanceCents.
+
+This command is autogenerated and corresponds 1:1 with the Atlas API endpoint https://www.mongodb.com/docs/api/doc/atlas-admin-api-v2/operation/operation-getorginvoicecsv.
+
+For more information and examples, see: https://www.mongodb.com/docs/atlas/cli/current/command/atlas-api-invoices-getOrgInvoiceCsv/`,
+		RequestParameters: shared_api.RequestParameters{
+			URL: `/api/atlas/v2/orgs/{orgId}/invoices/{invoiceId}/csv`,
+			QueryParameters: []shared_api.Parameter{
+				{
+					Name:        `envelope`,
+					Description: `Flag that indicates whether Application wraps the response in an envelope JSON object. Some API clients cannot access the HTTP response headers or status code. To remediate this, set envelope=true in the query. Endpoints that return a list of results use the results object as an envelope. Application adds the status parameter to the response body.`,
+					Short:       ``,
+					Required:    false,
+					Type: shared_api.ParameterType{
+						IsArray: false,
+						Type:    `bool`,
+					},
+					Property: ``,
+				},
+				{
+					Name:        `pretty`,
+					Description: `Flag that indicates whether the response body should be in the prettyprint format.`,
+					Short:       ``,
+					Required:    false,
+					Type: shared_api.ParameterType{
+						IsArray: false,
+						Type:    `bool`,
+					},
+					Property: ``,
+				},
+			},
+			URLParameters: []shared_api.Parameter{
+				{
+					Name:        `orgId`,
+					Description: `Unique 24-hexadecimal digit string that identifies the organization that contains your projects. Use the /orgs endpoint to retrieve all organizations to which the authenticated user has access.`,
+					Short:       ``,
+					Required:    true,
+					Type: shared_api.ParameterType{
+						IsArray: false,
+						Type:    `string`,
+					},
+					Property: ``,
+				},
+				{
+					Name:        `invoiceId`,
+					Description: `Unique 24-hexadecimal digit string that identifies the invoice submitted to the specified organization. Charges typically post the next day.`,
+					Short:       ``,
+					Required:    true,
+					Type: shared_api.ParameterType{
+						IsArray: false,
+						Type:    `string`,
+					},
+					Property: ``,
+				},
+			},
+			BodyParameters: []shared_api.Parameter{},
+			Verb:           http.MethodGet,
+		},
+		Versions: []shared_api.CommandVersion{
+			{
+				Version:            shared_api.NewStableVersion(2023, 1, 1),
+				RequestContentType: ``,
+				ResponseContentTypes: []string{
+					`csv`,
+				},
+			},
+		},
+	})
+	addAPICommand(invoicesCmd, shared_api.Command{
+		Name:             `get-report`,
+		GroupID:          `actions`,
+		OperationID:      `getOrgInvoiceReport`,
+		ShortOperationID: `getOrgInvoiceReport`,
+		Aliases:          nil,
+		Description: `Returns the status and details of a previously requested invoice report.
+
+This command is autogenerated and corresponds 1:1 with the Atlas API endpoint https://www.mongodb.com/docs/api/doc/atlas-admin-api-v2/operation/operation-getorginvoicereport.
+
+For more information and examples, see: https://www.mongodb.com/docs/atlas/cli/current/command/atlas-api-invoices-getOrgInvoiceReport/`,
+		RequestParameters: shared_api.RequestParameters{
+			URL:             `/api/atlas/v2/orgs/{orgId}/invoices/{invoiceId}/reports/{reportId}`,
+			QueryParameters: []shared_api.Parameter{},
+			URLParameters: []shared_api.Parameter{
+				{
+					Name:        `orgId`,
+					Description: `Unique 24-hexadecimal digit string that identifies the organization that contains your projects. Use the /orgs endpoint to retrieve all organizations to which the authenticated user has access.`,
+					Short:       ``,
+					Required:    true,
+					Type: shared_api.ParameterType{
+						IsArray: false,
+						Type:    `string`,
+					},
+					Property: ``,
+				},
+				{
+					Name:        `invoiceId`,
+					Description: `Unique string that identifies the invoice the report was generated for.`,
+					Short:       ``,
+					Required:    true,
+					Type: shared_api.ParameterType{
+						IsArray: false,
+						Type:    `string`,
+					},
+					Property: ``,
+				},
+				{
+					Name:        `reportId`,
+					Description: `Unique string that identifies the report to retrieve.`,
+					Short:       ``,
+					Required:    true,
+					Type: shared_api.ParameterType{
+						IsArray: false,
+						Type:    `string`,
+					},
+					Property: ``,
+				},
+			},
+			BodyParameters: []shared_api.Parameter{},
+			Verb:           http.MethodGet,
+		},
+		Versions: []shared_api.CommandVersion{
+			{
+				Version:            shared_api.NewStableVersion(2025, 3, 12),
+				RequestContentType: ``,
+				ResponseContentTypes: []string{
+					`json`,
+				},
+			},
+		},
+	})
+	addAPICommand(invoicesCmd, shared_api.Command{
+		Name:             `get-sku`,
+		GroupID:          `actions`,
+		OperationID:      `getSku`,
+		ShortOperationID: ``,
+		Aliases:          nil,
+		Description: `Returns details about a single SKU (Stock Keeping Unit) by its identifier. SKUs represent different products and services offered by MongoDB.
+
+This command is autogenerated and corresponds 1:1 with the Atlas API endpoint https://www.mongodb.com/docs/api/doc/atlas-admin-api-v2/operation/operation-getsku.
+
+For more information and examples, see: https://www.mongodb.com/docs/atlas/cli/current/command/atlas-api-invoices-getSku/`,
+		RequestParameters: shared_api.RequestParameters{
+			URL: `/api/atlas/v2/skus/{skuId}`,
+			QueryParameters: []shared_api.Parameter{
+				{
+					Name:        `envelope`,
+					Description: `Flag that indicates whether Application wraps the response in an envelope JSON object. Some API clients cannot access the HTTP response headers or status code. To remediate this, set envelope=true in the query. Endpoints that return a list of results use the results object as an envelope. Application adds the status parameter to the response body.`,
+					Short:       ``,
+					Required:    false,
+					Type: shared_api.ParameterType{
+						IsArray: false,
+						Type:    `bool`,
+					},
+					Property: ``,
+				},
+				{
+					Name:        `pretty`,
+					Description: `Flag that indicates whether the response body should be in the prettyprint format.`,
+					Short:       ``,
+					Required:    false,
+					Type: shared_api.ParameterType{
+						IsArray: false,
+						Type:    `bool`,
+					},
+					Property: ``,
+				},
+			},
+			URLParameters: []shared_api.Parameter{
+				{
+					Name:        `skuId`,
+					Description: `Unique identifier of the SKU to retrieve.`,
+					Short:       ``,
+					Required:    true,
+					Type: shared_api.ParameterType{
+						IsArray: false,
+						Type:    `string`,
+					},
+					Property: ``,
+				},
+			},
+			BodyParameters: []shared_api.Parameter{},
+			Verb:           http.MethodGet,
+		},
+		Versions: []shared_api.CommandVersion{
+			{
+				Version:            shared_api.NewStableVersion(2025, 3, 12),
+				RequestContentType: ``,
+				ResponseContentTypes: []string{
+					`json`,
+				},
+			},
+		},
+	})
+	addAPICommand(invoicesCmd, shared_api.Command{
+		Name:             `list-pending`,
+		GroupID:          `actions`,
+		OperationID:      `listOrgInvoicePending`,
+		ShortOperationID: `listInvoicePending`,
+		Aliases:          nil,
+		Description: `Returns all invoices accruing charges for the current billing cycle for the specified organization. If you have a cross-organization setup, you can view linked invoices if you have the Organization Billing Admin or Organization Owner Role.
+
+This command is autogenerated and corresponds 1:1 with the Atlas API endpoint https://www.mongodb.com/docs/api/doc/atlas-admin-api-v2/operation/operation-listorginvoicepending.
+
+For more information and examples, see: https://www.mongodb.com/docs/atlas/cli/current/command/atlas-api-invoices-listOrgInvoicePending/`,
+		RequestParameters: shared_api.RequestParameters{
+			URL: `/api/atlas/v2/orgs/{orgId}/invoices/pending`,
+			QueryParameters: []shared_api.Parameter{
+				{
+					Name:        `envelope`,
+					Description: `Flag that indicates whether Application wraps the response in an envelope JSON object. Some API clients cannot access the HTTP response headers or status code. To remediate this, set envelope=true in the query. Endpoints that return a list of results use the results object as an envelope. Application adds the status parameter to the response body.`,
+					Short:       ``,
+					Required:    false,
+					Type: shared_api.ParameterType{
+						IsArray: false,
+						Type:    `bool`,
+					},
+					Property: ``,
+				},
+				{
+					Name:        `pretty`,
+					Description: `Flag that indicates whether the response body should be in the prettyprint format.`,
+					Short:       ``,
+					Required:    false,
+					Type: shared_api.ParameterType{
+						IsArray: false,
+						Type:    `bool`,
+					},
+					Property: ``,
+				},
+			},
+			URLParameters: []shared_api.Parameter{
+				{
+					Name:        `orgId`,
+					Description: `Unique 24-hexadecimal digit string that identifies the organization that contains your projects. Use the /orgs endpoint to retrieve all organizations to which the authenticated user has access.`,
+					Short:       ``,
+					Required:    true,
+					Type: shared_api.ParameterType{
+						IsArray: false,
+						Type:    `string`,
+					},
+					Property: ``,
+				},
+			},
+			BodyParameters: []shared_api.Parameter{},
+			Verb:           http.MethodGet,
+		},
+		Versions: []shared_api.CommandVersion{
+			{
+				Version:            shared_api.NewStableVersion(2023, 1, 1),
+				RequestContentType: ``,
+				ResponseContentTypes: []string{
+					`json`,
+				},
+			},
+		},
+	})
+	addAPICommand(invoicesCmd, shared_api.Command{
+		Name:             `list-reports`,
+		GroupID:          `actions`,
+		OperationID:      `listOrgInvoiceReports`,
+		ShortOperationID: ``,
+		Aliases:          nil,
+		Description: `Returns all unexpired reports for the specified invoice, newest first. Listed reports never include a download URL; retrieve a single report to obtain one.
+
+This command is autogenerated and corresponds 1:1 with the Atlas API endpoint https://www.mongodb.com/docs/api/doc/atlas-admin-api-v2/operation/operation-listorginvoicereports.
+
+For more information and examples, see: https://www.mongodb.com/docs/atlas/cli/current/command/atlas-api-invoices-listOrgInvoiceReports/`,
+		RequestParameters: shared_api.RequestParameters{
+			URL: `/api/atlas/v2/orgs/{orgId}/invoices/{invoiceId}/reports`,
+			QueryParameters: []shared_api.Parameter{
+				{
+					Name:        `envelope`,
+					Description: `Flag that indicates whether Application wraps the response in an envelope JSON object. Some API clients cannot access the HTTP response headers or status code. To remediate this, set envelope=true in the query. Endpoints that return a list of results use the results object as an envelope. Application adds the status parameter to the response body.`,
+					Short:       ``,
+					Required:    false,
+					Type: shared_api.ParameterType{
+						IsArray: false,
+						Type:    `bool`,
+					},
+					Property: ``,
+				},
+				{
+					Name:        `includeCount`,
+					Description: `Flag that indicates whether MongoDB Cloud calculates the total number of items for the response. When set to false, MongoDB Cloud may skip an additional count operation. The response may still include totalCount when the count is available without additional calculation.`,
+					Short:       ``,
+					Required:    false,
+					Type: shared_api.ParameterType{
+						IsArray: false,
+						Type:    `bool`,
+					},
+					Property: ``,
+				},
+				{
+					Name:        `itemsPerPage`,
+					Description: `Number of items that the response returns per page.`,
+					Short:       ``,
+					Required:    false,
+					Type: shared_api.ParameterType{
+						IsArray: false,
+						Type:    `int`,
+					},
+					Property: ``,
+				},
+				{
+					Name:        `pageNum`,
+					Description: `Number of the page that displays the current set of the total objects that the response returns.`,
+					Short:       ``,
+					Required:    false,
+					Type: shared_api.ParameterType{
+						IsArray: false,
+						Type:    `int`,
+					},
+					Property: ``,
+				},
+				{
+					Name:        `pretty`,
+					Description: `Flag that indicates whether the response body should be in the prettyprint format.`,
+					Short:       ``,
+					Required:    false,
+					Type: shared_api.ParameterType{
+						IsArray: false,
+						Type:    `bool`,
+					},
+					Property: ``,
+				},
+			},
+			URLParameters: []shared_api.Parameter{
+				{
+					Name:        `orgId`,
+					Description: `Unique 24-hexadecimal digit string that identifies the organization that contains your projects. Use the /orgs endpoint to retrieve all organizations to which the authenticated user has access.`,
+					Short:       ``,
+					Required:    true,
+					Type: shared_api.ParameterType{
+						IsArray: false,
+						Type:    `string`,
+					},
+					Property: ``,
+				},
+				{
+					Name:        `invoiceId`,
+					Description: `Unique string that identifies the invoice to list reports for.`,
+					Short:       ``,
+					Required:    true,
+					Type: shared_api.ParameterType{
+						IsArray: false,
+						Type:    `string`,
+					},
+					Property: ``,
+				},
+			},
+			BodyParameters: []shared_api.Parameter{},
+			Verb:           http.MethodGet,
+		},
+		Versions: []shared_api.CommandVersion{
+			{
+				Version:            shared_api.NewStableVersion(2025, 3, 12),
+				RequestContentType: ``,
+				ResponseContentTypes: []string{
+					`json`,
+				},
+			},
+		},
+	})
+	addAPICommand(invoicesCmd, shared_api.Command{
+		Name:             `list-sku-services`,
+		GroupID:          `actions`,
 		OperationID:      `listSkuServices`,
 		ShortOperationID: ``,
 		Aliases:          nil,
@@ -22014,6 +22245,8 @@ For more information and examples, see: https://www.mongodb.com/docs/atlas/cli/c
 		},
 	})
 	addAPICommand(invoicesCmd, shared_api.Command{
+		Name:             `list-skus`,
+		GroupID:          `actions`,
 		OperationID:      `listSkus`,
 		ShortOperationID: ``,
 		Aliases:          nil,
@@ -22096,6 +22329,8 @@ For more information and examples, see: https://www.mongodb.com/docs/atlas/cli/c
 		},
 	})
 	addAPICommand(invoicesCmd, shared_api.Command{
+		Name:             `search-line-items`,
+		GroupID:          `actions`,
 		OperationID:      `searchOrgInvoiceLineItems`,
 		ShortOperationID: `searchInvoiceLineItems`,
 		Aliases:          nil,
@@ -22290,8 +22525,10 @@ For more information and examples, see: https://www.mongodb.com/docs/atlas/cli/c
 		},
 	})
 	addAPIGroup(apiCmd, invoicesCmd)
-	ldapconfigurationCmd := newAPICommandGroup(`ldapConfiguration`, `Returns, edits, verifies, and removes LDAP configurations. An LDAP configuration defines settings for MongoDB Cloud to connect to your LDAP server over TLS for user authentication and authorization. Your LDAP server must be visible to the internet or connected to your MongoDB Cloud cluster with VPC Peering. Also, your LDAP server must use TLS. You must have the MongoDB Cloud admin user privilege to use these endpoints. Also, to configure user authentication and authorization with LDAPS, your cluster must run MongoDB 3.6 or higher. Groups for which you have configured LDAPS can't create a cluster using a version of MongoDB 3.6 or lower.`)
+	ldapconfigurationCmd := newAPICommandGroup(`ldap-configuration`, `Returns, edits, verifies, and removes LDAP configurations. An LDAP configuration defines settings for MongoDB Cloud to connect to your LDAP server over TLS for user authentication and authorization. Your LDAP server must be visible to the internet or connected to your MongoDB Cloud cluster with VPC Peering. Also, your LDAP server must use TLS. You must have the MongoDB Cloud admin user privilege to use these endpoints. Also, to configure user authentication and authorization with LDAPS, your cluster must run MongoDB 3.6 or higher. Groups for which you have configured LDAPS can't create a cluster using a version of MongoDB 3.6 or lower.`)
 	addAPICommand(ldapconfigurationCmd, shared_api.Command{
+		Name:             `delete-user-security-ldap-user-to-dn-mapping`,
+		GroupID:          `actions`,
 		OperationID:      `deleteGroupUserSecurityLdapUserToDnMapping`,
 		ShortOperationID: `deleteLdapUserMapping`,
 		Aliases:          nil,
@@ -22357,6 +22594,8 @@ NOTE: Groups and projects are synonymous terms. Your group id is the same as you
 		},
 	})
 	addAPICommand(ldapconfigurationCmd, shared_api.Command{
+		Name:             `get-user-security`,
+		GroupID:          `actions`,
 		OperationID:      `getGroupUserSecurity`,
 		ShortOperationID: `getUserSecurity`,
 		Aliases:          nil,
@@ -22422,6 +22661,8 @@ NOTE: Groups and projects are synonymous terms. Your group id is the same as you
 		},
 	})
 	addAPICommand(ldapconfigurationCmd, shared_api.Command{
+		Name:             `get-user-security-ldap-verify`,
+		GroupID:          `actions`,
 		OperationID:      `getGroupUserSecurityLdapVerify`,
 		ShortOperationID: `getUserSecurityVerify`,
 		Aliases:          nil,
@@ -22498,6 +22739,8 @@ NOTE: Groups and projects are synonymous terms. Your group id is the same as you
 		},
 	})
 	addAPICommand(ldapconfigurationCmd, shared_api.Command{
+		Name:             `update-user-security`,
+		GroupID:          `actions`,
 		OperationID:      `updateGroupUserSecurity`,
 		ShortOperationID: `updateUserSecurity`,
 		Aliases:          nil,
@@ -22566,6 +22809,8 @@ NOTE: Groups and projects are synonymous terms. Your group id is the same as you
 		},
 	})
 	addAPICommand(ldapconfigurationCmd, shared_api.Command{
+		Name:             `verify-user-security-ldap`,
+		GroupID:          `actions`,
 		OperationID:      `verifyGroupUserSecurityLdap`,
 		ShortOperationID: `verifyUserSecurityLdap`,
 		Aliases:          nil,
@@ -22650,8 +22895,10 @@ NOTE: Groups and projects are synonymous terms. Your group id is the same as you
 		},
 	})
 	addAPIGroup(apiCmd, ldapconfigurationCmd)
-	legacyBackupCmd := newAPICommandGroup(`legacyBackup`, `Manages Legacy Backup snapshots, restore jobs, schedules and checkpoints.`)
+	legacyBackupCmd := newAPICommandGroup(`legacy-backup`, `Manages Legacy Backup snapshots, restore jobs, schedules and checkpoints.`)
 	addAPICommand(legacyBackupCmd, shared_api.Command{
+		Name:             `create-cluster-restore-job`,
+		GroupID:          `actions`,
 		OperationID:      `createGroupClusterRestoreJob`,
 		ShortOperationID: `createClusterRestoreJob`,
 		Aliases:          nil,
@@ -22729,6 +22976,8 @@ NOTE: Groups and projects are synonymous terms. Your group id is the same as you
 		},
 	})
 	addAPICommand(legacyBackupCmd, shared_api.Command{
+		Name:             `delete-cluster-snapshot`,
+		GroupID:          `actions`,
 		OperationID:      `deleteGroupClusterSnapshot`,
 		ShortOperationID: `deleteClusterSnapshot`,
 		Aliases:          nil,
@@ -22817,6 +23066,8 @@ NOTE: Groups and projects are synonymous terms. Your group id is the same as you
 		},
 	})
 	addAPICommand(legacyBackupCmd, shared_api.Command{
+		Name:             `get-cluster-backup-checkpoint`,
+		GroupID:          `actions`,
 		OperationID:      `getGroupClusterBackupCheckpoint`,
 		ShortOperationID: `getClusterBackupCheckpoint`,
 		Aliases:          nil,
@@ -22905,6 +23156,8 @@ NOTE: Groups and projects are synonymous terms. Your group id is the same as you
 		},
 	})
 	addAPICommand(legacyBackupCmd, shared_api.Command{
+		Name:             `get-cluster-restore-job`,
+		GroupID:          `actions`,
 		OperationID:      `getGroupClusterRestoreJob`,
 		ShortOperationID: `getClusterRestoreJob`,
 		Aliases:          nil,
@@ -22996,6 +23249,8 @@ NOTE: Groups and projects are synonymous terms. Your group id is the same as you
 		},
 	})
 	addAPICommand(legacyBackupCmd, shared_api.Command{
+		Name:             `get-cluster-snapshot`,
+		GroupID:          `actions`,
 		OperationID:      `getGroupClusterSnapshot`,
 		ShortOperationID: `getClusterSnapshot`,
 		Aliases:          nil,
@@ -23084,6 +23339,8 @@ NOTE: Groups and projects are synonymous terms. Your group id is the same as you
 		},
 	})
 	addAPICommand(legacyBackupCmd, shared_api.Command{
+		Name:             `get-cluster-snapshot-schedule`,
+		GroupID:          `actions`,
 		OperationID:      `getGroupClusterSnapshotSchedule`,
 		ShortOperationID: `getClusterSnapshotSchedule`,
 		Aliases:          nil,
@@ -23164,6 +23421,8 @@ NOTE: Groups and projects are synonymous terms. Your group id is the same as you
 		},
 	})
 	addAPICommand(legacyBackupCmd, shared_api.Command{
+		Name:             `list-cluster-backup-checkpoints`,
+		GroupID:          `actions`,
 		OperationID:      `listGroupClusterBackupCheckpoints`,
 		ShortOperationID: `listClusterBackupCheckpoints`,
 		Aliases:          nil,
@@ -23274,6 +23533,8 @@ NOTE: Groups and projects are synonymous terms. Your group id is the same as you
 		},
 	})
 	addAPICommand(legacyBackupCmd, shared_api.Command{
+		Name:             `list-cluster-restore-jobs`,
+		GroupID:          `actions`,
 		OperationID:      `listGroupClusterRestoreJobs`,
 		ShortOperationID: `listClusterRestoreJobs`,
 		Aliases:          nil,
@@ -23398,6 +23659,8 @@ NOTE: Groups and projects are synonymous terms. Your group id is the same as you
 		},
 	})
 	addAPICommand(legacyBackupCmd, shared_api.Command{
+		Name:             `list-cluster-snapshots`,
+		GroupID:          `actions`,
 		OperationID:      `listGroupClusterSnapshots`,
 		ShortOperationID: `listClusterSnapshots`,
 		Aliases:          nil,
@@ -23519,6 +23782,8 @@ NOTE: Groups and projects are synonymous terms. Your group id is the same as you
 		},
 	})
 	addAPICommand(legacyBackupCmd, shared_api.Command{
+		Name:             `update-cluster-snapshot`,
+		GroupID:          `actions`,
 		OperationID:      `updateGroupClusterSnapshot`,
 		ShortOperationID: `updateClusterSnapshot`,
 		Aliases:          nil,
@@ -23607,6 +23872,8 @@ NOTE: Groups and projects are synonymous terms. Your group id is the same as you
 		},
 	})
 	addAPICommand(legacyBackupCmd, shared_api.Command{
+		Name:             `update-cluster-snapshot-schedule`,
+		GroupID:          `actions`,
 		OperationID:      `updateGroupClusterSnapshotSchedule`,
 		ShortOperationID: `updateClusterSnapshotSchedule`,
 		Aliases:          nil,
@@ -23687,8 +23954,10 @@ NOTE: Groups and projects are synonymous terms. Your group id is the same as you
 		},
 	})
 	addAPIGroup(apiCmd, legacyBackupCmd)
-	limitDescriptionCmd := newAPICommandGroup(`limitDescription`, `Returns User-Configurable Project Limits.`)
+	limitDescriptionCmd := newAPICommandGroup(`limit-description`, `Returns User-Configurable Project Limits.`)
 	addAPICommand(limitDescriptionCmd, shared_api.Command{
+		Name:             `get-default-group-limit`,
+		GroupID:          `actions`,
 		OperationID:      `getDefaultGroupLimit`,
 		ShortOperationID: ``,
 		Aliases:          nil,
@@ -23753,6 +24022,8 @@ For more information and examples, see: https://www.mongodb.com/docs/atlas/cli/c
 		},
 	})
 	addAPICommand(limitDescriptionCmd, shared_api.Command{
+		Name:             `list-default-group-limits`,
+		GroupID:          `actions`,
 		OperationID:      `listDefaultGroupLimits`,
 		ShortOperationID: ``,
 		Aliases:          nil,
@@ -23827,8 +24098,10 @@ For more information and examples, see: https://www.mongodb.com/docs/atlas/cli/c
 		},
 	})
 	addAPIGroup(apiCmd, limitDescriptionCmd)
-	maintenanceWindowsCmd := newAPICommandGroup(`maintenanceWindows`, `Returns, edits, and removes maintenance windows. The maintenance procedure that MongoDB Cloud performs requires at least one replica set election during the maintenance window per replica set. You can defer a scheduled maintenance event for a project up to two times. Deferred maintenance events occur during your preferred maintenance window exactly one week after the previously scheduled date and time.`)
+	maintenanceWindowsCmd := newAPICommandGroup(`maintenance-windows`, `Returns, edits, and removes maintenance windows. The maintenance procedure that MongoDB Cloud performs requires at least one replica set election during the maintenance window per replica set. You can defer a scheduled maintenance event for a project up to two times. Deferred maintenance events occur during your preferred maintenance window exactly one week after the previously scheduled date and time.`)
 	addAPICommand(maintenanceWindowsCmd, shared_api.Command{
+		Name:             `defer-maintenance-window`,
+		GroupID:          `actions`,
 		OperationID:      `deferGroupMaintenanceWindow`,
 		ShortOperationID: `deferMaintenanceWindow`,
 		Aliases:          nil,
@@ -23883,6 +24156,8 @@ NOTE: Groups and projects are synonymous terms. Your group id is the same as you
 		},
 	})
 	addAPICommand(maintenanceWindowsCmd, shared_api.Command{
+		Name:             `get-maintenance-window`,
+		GroupID:          `actions`,
 		OperationID:      `getGroupMaintenanceWindow`,
 		ShortOperationID: `getMaintenanceWindow`,
 		Aliases:          nil,
@@ -23955,6 +24230,8 @@ NOTE: Groups and projects are synonymous terms. Your group id is the same as you
 		},
 	})
 	addAPICommand(maintenanceWindowsCmd, shared_api.Command{
+		Name:             `reset-maintenance-window`,
+		GroupID:          `actions`,
 		OperationID:      `resetGroupMaintenanceWindow`,
 		ShortOperationID: `resetMaintenanceWindow`,
 		Aliases:          nil,
@@ -24009,6 +24286,8 @@ NOTE: Groups and projects are synonymous terms. Your group id is the same as you
 		},
 	})
 	addAPICommand(maintenanceWindowsCmd, shared_api.Command{
+		Name:             `toggle-maintenance-window-auto-defer`,
+		GroupID:          `actions`,
 		OperationID:      `toggleGroupMaintenanceWindowAutoDefer`,
 		ShortOperationID: `toggleMaintenanceAutoDefer`,
 		Aliases:          nil,
@@ -24063,6 +24342,8 @@ NOTE: Groups and projects are synonymous terms. Your group id is the same as you
 		},
 	})
 	addAPICommand(maintenanceWindowsCmd, shared_api.Command{
+		Name:             `update-maintenance-window`,
+		GroupID:          `actions`,
 		OperationID:      `updateGroupMaintenanceWindow`,
 		ShortOperationID: `updateMaintenanceWindow`,
 		Aliases:          nil,
@@ -24124,8 +24405,10 @@ NOTE: Groups and projects are synonymous terms. Your group id is the same as you
 		},
 	})
 	addAPIGroup(apiCmd, maintenanceWindowsCmd)
-	metricIntegrationsCmd := newAPICommandGroup(`metricIntegrations`, `Returns, creates, updates, and removes metric integration configurations for a project.`)
+	metricIntegrationsCmd := newAPICommandGroup(`metric-integrations`, `Returns, creates, updates, and removes metric integration configurations for a project.`)
 	addAPICommand(metricIntegrationsCmd, shared_api.Command{
+		Name:             `create-metric-integration`,
+		GroupID:          `actions`,
 		OperationID:      `createGroupMetricIntegration`,
 		ShortOperationID: ``,
 		Aliases:          nil,
@@ -24191,6 +24474,8 @@ NOTE: Groups and projects are synonymous terms. Your group id is the same as you
 		},
 	})
 	addAPICommand(metricIntegrationsCmd, shared_api.Command{
+		Name:             `delete-metric-integration`,
+		GroupID:          `actions`,
 		OperationID:      `deleteGroupMetricIntegration`,
 		ShortOperationID: ``,
 		Aliases:          nil,
@@ -24267,6 +24552,8 @@ NOTE: Groups and projects are synonymous terms. Your group id is the same as you
 		},
 	})
 	addAPICommand(metricIntegrationsCmd, shared_api.Command{
+		Name:             `get-metric-integration`,
+		GroupID:          `actions`,
 		OperationID:      `getGroupMetricIntegration`,
 		ShortOperationID: ``,
 		Aliases:          nil,
@@ -24343,6 +24630,8 @@ NOTE: Groups and projects are synonymous terms. Your group id is the same as you
 		},
 	})
 	addAPICommand(metricIntegrationsCmd, shared_api.Command{
+		Name:             `list-metric-integrations`,
+		GroupID:          `actions`,
 		OperationID:      `listGroupMetricIntegrations`,
 		ShortOperationID: ``,
 		Aliases:          nil,
@@ -24463,6 +24752,8 @@ NOTE: Groups and projects are synonymous terms. Your group id is the same as you
 		},
 	})
 	addAPICommand(metricIntegrationsCmd, shared_api.Command{
+		Name:             `update-metric-integration`,
+		GroupID:          `actions`,
 		OperationID:      `updateGroupMetricIntegration`,
 		ShortOperationID: ``,
 		Aliases:          nil,
@@ -24539,8 +24830,10 @@ NOTE: Groups and projects are synonymous terms. Your group id is the same as you
 		},
 	})
 	addAPIGroup(apiCmd, metricIntegrationsCmd)
-	mongoDbcloudUsersCmd := newAPICommandGroup(`mongoDbCloudUsers`, `Returns, adds, and edits MongoDB Cloud users.`)
+	mongoDbcloudUsersCmd := newAPICommandGroup(`mongo-db-cloud-users`, `Returns, adds, and edits MongoDB Cloud users.`)
 	addAPICommand(mongoDbcloudUsersCmd, shared_api.Command{
+		Name:             `add-group-user-role`,
+		GroupID:          `actions`,
 		OperationID:      `addGroupUserRole`,
 		ShortOperationID: ``,
 		Aliases:          nil,
@@ -24632,6 +24925,192 @@ NOTE: Groups and projects are synonymous terms. Your group id is the same as you
 		},
 	})
 	addAPICommand(mongoDbcloudUsersCmd, shared_api.Command{
+		Name:             `add-org-user-role`,
+		GroupID:          `actions`,
+		OperationID:      `addOrgUserRole`,
+		ShortOperationID: `addOrgRole`,
+		Aliases:          nil,
+		Description: `Adds one organization-level role to the MongoDB Cloud user. You can add a role to an active user or a user that has not yet accepted the invitation to join the organization.
+
+
+Note: This operation is atomic.
+
+
+Note: This resource cannot be used to add a role to users invited using the deprecated Invite One MongoDB Cloud User to Join One Project endpoint.
+
+This command is autogenerated and corresponds 1:1 with the Atlas API endpoint https://www.mongodb.com/docs/api/doc/atlas-admin-api-v2/operation/operation-addorguserrole.
+
+For more information and examples, see: https://www.mongodb.com/docs/atlas/cli/current/command/atlas-api-mongoDbCloudUsers-addOrgUserRole/`,
+		RequestParameters: shared_api.RequestParameters{
+			URL: `/api/atlas/v2/orgs/{orgId}/users/{userId}:addRole`,
+			QueryParameters: []shared_api.Parameter{
+				{
+					Name:        `envelope`,
+					Description: `Flag that indicates whether Application wraps the response in an envelope JSON object. Some API clients cannot access the HTTP response headers or status code. To remediate this, set envelope=true in the query. Endpoints that return a list of results use the results object as an envelope. Application adds the status parameter to the response body.`,
+					Short:       ``,
+					Required:    false,
+					Type: shared_api.ParameterType{
+						IsArray: false,
+						Type:    `bool`,
+					},
+					Property: ``,
+				},
+				{
+					Name:        `pretty`,
+					Description: `Flag that indicates whether the response body should be in the prettyprint format.`,
+					Short:       ``,
+					Required:    false,
+					Type: shared_api.ParameterType{
+						IsArray: false,
+						Type:    `bool`,
+					},
+					Property: ``,
+				},
+			},
+			URLParameters: []shared_api.Parameter{
+				{
+					Name:        `orgId`,
+					Description: `Unique 24-hexadecimal digit string that identifies the organization that contains your projects. Use the /orgs endpoint to retrieve all organizations to which the authenticated user has access.`,
+					Short:       ``,
+					Required:    true,
+					Type: shared_api.ParameterType{
+						IsArray: false,
+						Type:    `string`,
+					},
+					Property: ``,
+				},
+				{
+					Name:        `userId`,
+					Description: `Unique 24-hexadecimal digit string that identifies the pending or active user in the organization. If you need to lookup a user's userId or verify a user's status in the organization, use the Return All MongoDB Cloud Users in One Organization resource and filter by username.`,
+					Short:       ``,
+					Required:    true,
+					Type: shared_api.ParameterType{
+						IsArray: false,
+						Type:    `string`,
+					},
+					Property: ``,
+				},
+			},
+			BodyParameters: []shared_api.Parameter{
+				{
+					Name:        `org-role`,
+					Description: `Organization-level role.`,
+					Short:       ``,
+					Required:    true,
+					Type: shared_api.ParameterType{
+						IsArray: false,
+						Type:    `string`,
+					},
+					Property: `orgRole`,
+				},
+			},
+			Verb: http.MethodPost,
+		},
+		Versions: []shared_api.CommandVersion{
+			{
+				Version:            shared_api.NewStableVersion(2025, 2, 19),
+				RequestContentType: `json`,
+				ResponseContentTypes: []string{
+					`json`,
+				},
+			},
+		},
+	})
+	addAPICommand(mongoDbcloudUsersCmd, shared_api.Command{
+		Name:             `add-team-user`,
+		GroupID:          `actions`,
+		OperationID:      `addOrgTeamUser`,
+		ShortOperationID: ``,
+		Aliases:          nil,
+		Description: `Adds one MongoDB Cloud user to one team. You can add an active user or a user that has not yet accepted the invitation to join the organization.
+
+
+Note: This resource cannot be used to add a user invited via the deprecated Invite One MongoDB Cloud User to Join One Project endpoint.
+
+
+A user whose only organization invitation has EXPIRED or been REJECTED is treated as not belonging to the organization (USER_NOT_IN_ORG); re-invite them to the organization first (which creates a new pending invitation), then add them to the team.
+
+This command is autogenerated and corresponds 1:1 with the Atlas API endpoint https://www.mongodb.com/docs/api/doc/atlas-admin-api-v2/operation/operation-addorgteamuser.
+
+For more information and examples, see: https://www.mongodb.com/docs/atlas/cli/current/command/atlas-api-mongoDbCloudUsers-addOrgTeamUser/`,
+		RequestParameters: shared_api.RequestParameters{
+			URL: `/api/atlas/v2/orgs/{orgId}/teams/{teamId}:addUser`,
+			QueryParameters: []shared_api.Parameter{
+				{
+					Name:        `envelope`,
+					Description: `Flag that indicates whether Application wraps the response in an envelope JSON object. Some API clients cannot access the HTTP response headers or status code. To remediate this, set envelope=true in the query. Endpoints that return a list of results use the results object as an envelope. Application adds the status parameter to the response body.`,
+					Short:       ``,
+					Required:    false,
+					Type: shared_api.ParameterType{
+						IsArray: false,
+						Type:    `bool`,
+					},
+					Property: ``,
+				},
+				{
+					Name:        `pretty`,
+					Description: `Flag that indicates whether the response body should be in the prettyprint format.`,
+					Short:       ``,
+					Required:    false,
+					Type: shared_api.ParameterType{
+						IsArray: false,
+						Type:    `bool`,
+					},
+					Property: ``,
+				},
+			},
+			URLParameters: []shared_api.Parameter{
+				{
+					Name:        `orgId`,
+					Description: `Unique 24-hexadecimal digit string that identifies the organization that contains your projects. Use the /orgs endpoint to retrieve all organizations to which the authenticated user has access.`,
+					Short:       ``,
+					Required:    true,
+					Type: shared_api.ParameterType{
+						IsArray: false,
+						Type:    `string`,
+					},
+					Property: ``,
+				},
+				{
+					Name:        `teamId`,
+					Description: `Unique 24-hexadecimal digit string that identifies the team to add the MongoDB Cloud user to.`,
+					Short:       ``,
+					Required:    true,
+					Type: shared_api.ParameterType{
+						IsArray: false,
+						Type:    `string`,
+					},
+					Property: ``,
+				},
+			},
+			BodyParameters: []shared_api.Parameter{
+				{
+					Name:        `id`,
+					Description: `Unique 24-hexadecimal digit string that identifies the MongoDB Cloud user.`,
+					Short:       ``,
+					Required:    true,
+					Type: shared_api.ParameterType{
+						IsArray: false,
+						Type:    `string`,
+					},
+					Property: `id`,
+				},
+			},
+			Verb: http.MethodPost,
+		},
+		Versions: []shared_api.CommandVersion{
+			{
+				Version:            shared_api.NewStableVersion(2025, 2, 19),
+				RequestContentType: `json`,
+				ResponseContentTypes: []string{
+					`json`,
+				},
+			},
+		},
+	})
+	addAPICommand(mongoDbcloudUsersCmd, shared_api.Command{
+		Name:             `add-users`,
+		GroupID:          `actions`,
 		OperationID:      `addGroupUsers`,
 		ShortOperationID: ``,
 		Aliases:          nil,
@@ -24733,186 +25212,8 @@ NOTE: Groups and projects are synonymous terms. Your group id is the same as you
 		},
 	})
 	addAPICommand(mongoDbcloudUsersCmd, shared_api.Command{
-		OperationID:      `addOrgTeamUser`,
-		ShortOperationID: ``,
-		Aliases:          nil,
-		Description: `Adds one MongoDB Cloud user to one team. You can add an active user or a user that has not yet accepted the invitation to join the organization.
-
-
-Note: This resource cannot be used to add a user invited via the deprecated Invite One MongoDB Cloud User to Join One Project endpoint.
-
-
-A user whose only organization invitation has EXPIRED or been REJECTED is treated as not belonging to the organization (USER_NOT_IN_ORG); re-invite them to the organization first (which creates a new pending invitation), then add them to the team.
-
-This command is autogenerated and corresponds 1:1 with the Atlas API endpoint https://www.mongodb.com/docs/api/doc/atlas-admin-api-v2/operation/operation-addorgteamuser.
-
-For more information and examples, see: https://www.mongodb.com/docs/atlas/cli/current/command/atlas-api-mongoDbCloudUsers-addOrgTeamUser/`,
-		RequestParameters: shared_api.RequestParameters{
-			URL: `/api/atlas/v2/orgs/{orgId}/teams/{teamId}:addUser`,
-			QueryParameters: []shared_api.Parameter{
-				{
-					Name:        `envelope`,
-					Description: `Flag that indicates whether Application wraps the response in an envelope JSON object. Some API clients cannot access the HTTP response headers or status code. To remediate this, set envelope=true in the query. Endpoints that return a list of results use the results object as an envelope. Application adds the status parameter to the response body.`,
-					Short:       ``,
-					Required:    false,
-					Type: shared_api.ParameterType{
-						IsArray: false,
-						Type:    `bool`,
-					},
-					Property: ``,
-				},
-				{
-					Name:        `pretty`,
-					Description: `Flag that indicates whether the response body should be in the prettyprint format.`,
-					Short:       ``,
-					Required:    false,
-					Type: shared_api.ParameterType{
-						IsArray: false,
-						Type:    `bool`,
-					},
-					Property: ``,
-				},
-			},
-			URLParameters: []shared_api.Parameter{
-				{
-					Name:        `orgId`,
-					Description: `Unique 24-hexadecimal digit string that identifies the organization that contains your projects. Use the /orgs endpoint to retrieve all organizations to which the authenticated user has access.`,
-					Short:       ``,
-					Required:    true,
-					Type: shared_api.ParameterType{
-						IsArray: false,
-						Type:    `string`,
-					},
-					Property: ``,
-				},
-				{
-					Name:        `teamId`,
-					Description: `Unique 24-hexadecimal digit string that identifies the team to add the MongoDB Cloud user to.`,
-					Short:       ``,
-					Required:    true,
-					Type: shared_api.ParameterType{
-						IsArray: false,
-						Type:    `string`,
-					},
-					Property: ``,
-				},
-			},
-			BodyParameters: []shared_api.Parameter{
-				{
-					Name:        `id`,
-					Description: `Unique 24-hexadecimal digit string that identifies the MongoDB Cloud user.`,
-					Short:       ``,
-					Required:    true,
-					Type: shared_api.ParameterType{
-						IsArray: false,
-						Type:    `string`,
-					},
-					Property: `id`,
-				},
-			},
-			Verb: http.MethodPost,
-		},
-		Versions: []shared_api.CommandVersion{
-			{
-				Version:            shared_api.NewStableVersion(2025, 2, 19),
-				RequestContentType: `json`,
-				ResponseContentTypes: []string{
-					`json`,
-				},
-			},
-		},
-	})
-	addAPICommand(mongoDbcloudUsersCmd, shared_api.Command{
-		OperationID:      `addOrgUserRole`,
-		ShortOperationID: `addOrgRole`,
-		Aliases:          nil,
-		Description: `Adds one organization-level role to the MongoDB Cloud user. You can add a role to an active user or a user that has not yet accepted the invitation to join the organization.
-
-
-Note: This operation is atomic.
-
-
-Note: This resource cannot be used to add a role to users invited using the deprecated Invite One MongoDB Cloud User to Join One Project endpoint.
-
-This command is autogenerated and corresponds 1:1 with the Atlas API endpoint https://www.mongodb.com/docs/api/doc/atlas-admin-api-v2/operation/operation-addorguserrole.
-
-For more information and examples, see: https://www.mongodb.com/docs/atlas/cli/current/command/atlas-api-mongoDbCloudUsers-addOrgUserRole/`,
-		RequestParameters: shared_api.RequestParameters{
-			URL: `/api/atlas/v2/orgs/{orgId}/users/{userId}:addRole`,
-			QueryParameters: []shared_api.Parameter{
-				{
-					Name:        `envelope`,
-					Description: `Flag that indicates whether Application wraps the response in an envelope JSON object. Some API clients cannot access the HTTP response headers or status code. To remediate this, set envelope=true in the query. Endpoints that return a list of results use the results object as an envelope. Application adds the status parameter to the response body.`,
-					Short:       ``,
-					Required:    false,
-					Type: shared_api.ParameterType{
-						IsArray: false,
-						Type:    `bool`,
-					},
-					Property: ``,
-				},
-				{
-					Name:        `pretty`,
-					Description: `Flag that indicates whether the response body should be in the prettyprint format.`,
-					Short:       ``,
-					Required:    false,
-					Type: shared_api.ParameterType{
-						IsArray: false,
-						Type:    `bool`,
-					},
-					Property: ``,
-				},
-			},
-			URLParameters: []shared_api.Parameter{
-				{
-					Name:        `orgId`,
-					Description: `Unique 24-hexadecimal digit string that identifies the organization that contains your projects. Use the /orgs endpoint to retrieve all organizations to which the authenticated user has access.`,
-					Short:       ``,
-					Required:    true,
-					Type: shared_api.ParameterType{
-						IsArray: false,
-						Type:    `string`,
-					},
-					Property: ``,
-				},
-				{
-					Name:        `userId`,
-					Description: `Unique 24-hexadecimal digit string that identifies the pending or active user in the organization. If you need to lookup a user's userId or verify a user's status in the organization, use the Return All MongoDB Cloud Users in One Organization resource and filter by username.`,
-					Short:       ``,
-					Required:    true,
-					Type: shared_api.ParameterType{
-						IsArray: false,
-						Type:    `string`,
-					},
-					Property: ``,
-				},
-			},
-			BodyParameters: []shared_api.Parameter{
-				{
-					Name:        `org-role`,
-					Description: `Organization-level role.`,
-					Short:       ``,
-					Required:    true,
-					Type: shared_api.ParameterType{
-						IsArray: false,
-						Type:    `string`,
-					},
-					Property: `orgRole`,
-				},
-			},
-			Verb: http.MethodPost,
-		},
-		Versions: []shared_api.CommandVersion{
-			{
-				Version:            shared_api.NewStableVersion(2025, 2, 19),
-				RequestContentType: `json`,
-				ResponseContentTypes: []string{
-					`json`,
-				},
-			},
-		},
-	})
-	addAPICommand(mongoDbcloudUsersCmd, shared_api.Command{
+		Name:             `create-org-user`,
+		GroupID:          `actions`,
 		OperationID:      `createOrgUser`,
 		ShortOperationID: ``,
 		Aliases:          nil,
@@ -24980,6 +25281,8 @@ For more information and examples, see: https://www.mongodb.com/docs/atlas/cli/c
 		},
 	})
 	addAPICommand(mongoDbcloudUsersCmd, shared_api.Command{
+		Name:             `create-user`,
+		GroupID:          `actions`,
 		OperationID:      `createUser`,
 		ShortOperationID: ``,
 		Aliases:          nil,
@@ -25034,6 +25337,8 @@ For more information and examples, see: https://www.mongodb.com/docs/atlas/cli/c
 		},
 	})
 	addAPICommand(mongoDbcloudUsersCmd, shared_api.Command{
+		Name:             `get-group-user`,
+		GroupID:          `actions`,
 		OperationID:      `getGroupUser`,
 		ShortOperationID: ``,
 		Aliases:          nil,
@@ -25127,6 +25432,8 @@ NOTE: Groups and projects are synonymous terms. Your group id is the same as you
 		},
 	})
 	addAPICommand(mongoDbcloudUsersCmd, shared_api.Command{
+		Name:             `get-org-user`,
+		GroupID:          `actions`,
 		OperationID:      `getOrgUser`,
 		ShortOperationID: ``,
 		Aliases:          nil,
@@ -25216,6 +25523,8 @@ For more information and examples, see: https://www.mongodb.com/docs/atlas/cli/c
 		},
 	})
 	addAPICommand(mongoDbcloudUsersCmd, shared_api.Command{
+		Name:             `get-user`,
+		GroupID:          `actions`,
 		OperationID:      `getUser`,
 		ShortOperationID: ``,
 		Aliases:          nil,
@@ -25279,6 +25588,8 @@ For more information and examples, see: https://www.mongodb.com/docs/atlas/cli/c
 		},
 	})
 	addAPICommand(mongoDbcloudUsersCmd, shared_api.Command{
+		Name:             `get-user-by-name`,
+		GroupID:          `actions`,
 		OperationID:      `getUserByName`,
 		ShortOperationID: ``,
 		Aliases:          nil,
@@ -25342,6 +25653,8 @@ For more information and examples, see: https://www.mongodb.com/docs/atlas/cli/c
 		},
 	})
 	addAPICommand(mongoDbcloudUsersCmd, shared_api.Command{
+		Name:             `list-group-users`,
+		GroupID:          `actions`,
 		OperationID:      `listGroupUsers`,
 		ShortOperationID: ``,
 		Aliases:          nil,
@@ -25510,6 +25823,152 @@ NOTE: Groups and projects are synonymous terms. Your group id is the same as you
 		},
 	})
 	addAPICommand(mongoDbcloudUsersCmd, shared_api.Command{
+		Name:             `list-org-users`,
+		GroupID:          `actions`,
+		OperationID:      `listOrgUsers`,
+		ShortOperationID: ``,
+		Aliases:          nil,
+		Description: `Returns details about the pending and active MongoDB Cloud users associated with the specified organization.
+
+
+Note: This resource cannot be used to view details about users invited via the deprecated Invite One MongoDB Cloud User to Join One Project endpoint.
+
+
+Note: To return both pending and active users, use v2-{2025-02-19} or later. If using a deprecated version, only active users will be returned.
+
+This command is autogenerated and corresponds 1:1 with the Atlas API endpoint https://www.mongodb.com/docs/api/doc/atlas-admin-api-v2/operation/operation-listorgusers.
+
+For more information and examples, see: https://www.mongodb.com/docs/atlas/cli/current/command/atlas-api-mongoDbCloudUsers-listOrgUsers/`,
+		RequestParameters: shared_api.RequestParameters{
+			URL: `/api/atlas/v2/orgs/{orgId}/users`,
+			QueryParameters: []shared_api.Parameter{
+				{
+					Name:        `envelope`,
+					Description: `Flag that indicates whether Application wraps the response in an envelope JSON object. Some API clients cannot access the HTTP response headers or status code. To remediate this, set envelope=true in the query. Endpoints that return a list of results use the results object as an envelope. Application adds the status parameter to the response body.`,
+					Short:       ``,
+					Required:    false,
+					Type: shared_api.ParameterType{
+						IsArray: false,
+						Type:    `bool`,
+					},
+					Property: ``,
+				},
+				{
+					Name:        `pretty`,
+					Description: `Flag that indicates whether the response body should be in the prettyprint format.`,
+					Short:       ``,
+					Required:    false,
+					Type: shared_api.ParameterType{
+						IsArray: false,
+						Type:    `bool`,
+					},
+					Property: ``,
+				},
+				{
+					Name:        `includeCount`,
+					Description: `Flag that indicates whether MongoDB Cloud calculates the total number of items for the response. When set to false, MongoDB Cloud may skip an additional count operation. The response may still include totalCount when the count is available without additional calculation.`,
+					Short:       ``,
+					Required:    false,
+					Type: shared_api.ParameterType{
+						IsArray: false,
+						Type:    `bool`,
+					},
+					Property: ``,
+				},
+				{
+					Name:        `itemsPerPage`,
+					Description: `Number of items that the response returns per page.`,
+					Short:       ``,
+					Required:    false,
+					Type: shared_api.ParameterType{
+						IsArray: false,
+						Type:    `int`,
+					},
+					Property: ``,
+				},
+				{
+					Name:        `pageNum`,
+					Description: `Number of the page that displays the current set of the total objects that the response returns.`,
+					Short:       ``,
+					Required:    false,
+					Type: shared_api.ParameterType{
+						IsArray: false,
+						Type:    `int`,
+					},
+					Property: ``,
+				},
+				{
+					Name:        `username`,
+					Description: `Email address to filter users by. Not supported in deprecated versions.`,
+					Short:       ``,
+					Required:    false,
+					Type: shared_api.ParameterType{
+						IsArray: false,
+						Type:    `string`,
+					},
+					Property: ``,
+				},
+				{
+					Name:        `orgMembershipStatus`,
+					Description: `Deprecated: Use orgMembershipStatuses instead. Organization membership status to filter users by. Allowed values: ACTIVE, PENDING, INVITATION_EXPIRED, INVITATION_REJECTED. If you exclude this parameter, this resource returns ACTIVE and PENDING users. Not supported in deprecated versions.`,
+					Short:       ``,
+					Required:    false,
+					Type: shared_api.ParameterType{
+						IsArray: false,
+						Type:    `string`,
+					},
+					Property: ``,
+				},
+				{
+					Name:        `orgMembershipStatuses`,
+					Description: `Organization membership status to filter users by. You can supply this parameter multiple times. Allowed values: ACTIVE, PENDING, INVITATION_EXPIRED, INVITATION_REJECTED. Replaces the deprecated orgMembershipStatus parameter. If you exclude this parameter, this resource returns ACTIVE and PENDING users. Cannot be combined with orgMembershipStatus. Not supported in deprecated versions.`,
+					Short:       ``,
+					Required:    false,
+					Type: shared_api.ParameterType{
+						IsArray: true,
+						Type:    `string`,
+					},
+					Property: ``,
+				},
+			},
+			URLParameters: []shared_api.Parameter{
+				{
+					Name:        `orgId`,
+					Description: `Unique 24-hexadecimal digit string that identifies the organization that contains your projects. Use the /orgs endpoint to retrieve all organizations to which the authenticated user has access.`,
+					Short:       ``,
+					Required:    true,
+					Type: shared_api.ParameterType{
+						IsArray: false,
+						Type:    `string`,
+					},
+					Property: ``,
+				},
+			},
+			BodyParameters: []shared_api.Parameter{},
+			Verb:           http.MethodGet,
+		},
+		Versions: []shared_api.CommandVersion{
+			{
+				Version:            shared_api.NewStableVersion(2023, 1, 1),
+				Sunset:             shared_api.NewSunset(2027, 7, 1),
+				Deprecated:         true,
+				RequestContentType: ``,
+				ResponseContentTypes: []string{
+					`json`,
+				},
+			},
+			{
+				Version:            shared_api.NewStableVersion(2025, 2, 19),
+				RequestContentType: ``,
+				ResponseContentTypes: []string{
+					`json`,
+				},
+			},
+		},
+	})
+	addAPICommand(mongoDbcloudUsersCmd, shared_api.Command{
+		Name:             `list-team-users`,
+		GroupID:          `actions`,
 		OperationID:      `listOrgTeamUsers`,
 		ShortOperationID: `listTeamUsers`,
 		Aliases:          nil,
@@ -25663,148 +26122,8 @@ For more information and examples, see: https://www.mongodb.com/docs/atlas/cli/c
 		},
 	})
 	addAPICommand(mongoDbcloudUsersCmd, shared_api.Command{
-		OperationID:      `listOrgUsers`,
-		ShortOperationID: ``,
-		Aliases:          nil,
-		Description: `Returns details about the pending and active MongoDB Cloud users associated with the specified organization.
-
-
-Note: This resource cannot be used to view details about users invited via the deprecated Invite One MongoDB Cloud User to Join One Project endpoint.
-
-
-Note: To return both pending and active users, use v2-{2025-02-19} or later. If using a deprecated version, only active users will be returned.
-
-This command is autogenerated and corresponds 1:1 with the Atlas API endpoint https://www.mongodb.com/docs/api/doc/atlas-admin-api-v2/operation/operation-listorgusers.
-
-For more information and examples, see: https://www.mongodb.com/docs/atlas/cli/current/command/atlas-api-mongoDbCloudUsers-listOrgUsers/`,
-		RequestParameters: shared_api.RequestParameters{
-			URL: `/api/atlas/v2/orgs/{orgId}/users`,
-			QueryParameters: []shared_api.Parameter{
-				{
-					Name:        `envelope`,
-					Description: `Flag that indicates whether Application wraps the response in an envelope JSON object. Some API clients cannot access the HTTP response headers or status code. To remediate this, set envelope=true in the query. Endpoints that return a list of results use the results object as an envelope. Application adds the status parameter to the response body.`,
-					Short:       ``,
-					Required:    false,
-					Type: shared_api.ParameterType{
-						IsArray: false,
-						Type:    `bool`,
-					},
-					Property: ``,
-				},
-				{
-					Name:        `pretty`,
-					Description: `Flag that indicates whether the response body should be in the prettyprint format.`,
-					Short:       ``,
-					Required:    false,
-					Type: shared_api.ParameterType{
-						IsArray: false,
-						Type:    `bool`,
-					},
-					Property: ``,
-				},
-				{
-					Name:        `includeCount`,
-					Description: `Flag that indicates whether MongoDB Cloud calculates the total number of items for the response. When set to false, MongoDB Cloud may skip an additional count operation. The response may still include totalCount when the count is available without additional calculation.`,
-					Short:       ``,
-					Required:    false,
-					Type: shared_api.ParameterType{
-						IsArray: false,
-						Type:    `bool`,
-					},
-					Property: ``,
-				},
-				{
-					Name:        `itemsPerPage`,
-					Description: `Number of items that the response returns per page.`,
-					Short:       ``,
-					Required:    false,
-					Type: shared_api.ParameterType{
-						IsArray: false,
-						Type:    `int`,
-					},
-					Property: ``,
-				},
-				{
-					Name:        `pageNum`,
-					Description: `Number of the page that displays the current set of the total objects that the response returns.`,
-					Short:       ``,
-					Required:    false,
-					Type: shared_api.ParameterType{
-						IsArray: false,
-						Type:    `int`,
-					},
-					Property: ``,
-				},
-				{
-					Name:        `username`,
-					Description: `Email address to filter users by. Not supported in deprecated versions.`,
-					Short:       ``,
-					Required:    false,
-					Type: shared_api.ParameterType{
-						IsArray: false,
-						Type:    `string`,
-					},
-					Property: ``,
-				},
-				{
-					Name:        `orgMembershipStatus`,
-					Description: `Deprecated: Use orgMembershipStatuses instead. Organization membership status to filter users by. Allowed values: ACTIVE, PENDING, INVITATION_EXPIRED, INVITATION_REJECTED. If you exclude this parameter, this resource returns ACTIVE and PENDING users. Not supported in deprecated versions.`,
-					Short:       ``,
-					Required:    false,
-					Type: shared_api.ParameterType{
-						IsArray: false,
-						Type:    `string`,
-					},
-					Property: ``,
-				},
-				{
-					Name:        `orgMembershipStatuses`,
-					Description: `Organization membership status to filter users by. You can supply this parameter multiple times. Allowed values: ACTIVE, PENDING, INVITATION_EXPIRED, INVITATION_REJECTED. Replaces the deprecated orgMembershipStatus parameter. If you exclude this parameter, this resource returns ACTIVE and PENDING users. Cannot be combined with orgMembershipStatus. Not supported in deprecated versions.`,
-					Short:       ``,
-					Required:    false,
-					Type: shared_api.ParameterType{
-						IsArray: true,
-						Type:    `string`,
-					},
-					Property: ``,
-				},
-			},
-			URLParameters: []shared_api.Parameter{
-				{
-					Name:        `orgId`,
-					Description: `Unique 24-hexadecimal digit string that identifies the organization that contains your projects. Use the /orgs endpoint to retrieve all organizations to which the authenticated user has access.`,
-					Short:       ``,
-					Required:    true,
-					Type: shared_api.ParameterType{
-						IsArray: false,
-						Type:    `string`,
-					},
-					Property: ``,
-				},
-			},
-			BodyParameters: []shared_api.Parameter{},
-			Verb:           http.MethodGet,
-		},
-		Versions: []shared_api.CommandVersion{
-			{
-				Version:            shared_api.NewStableVersion(2023, 1, 1),
-				Sunset:             shared_api.NewSunset(2027, 7, 1),
-				Deprecated:         true,
-				RequestContentType: ``,
-				ResponseContentTypes: []string{
-					`json`,
-				},
-			},
-			{
-				Version:            shared_api.NewStableVersion(2025, 2, 19),
-				RequestContentType: ``,
-				ResponseContentTypes: []string{
-					`json`,
-				},
-			},
-		},
-	})
-	addAPICommand(mongoDbcloudUsersCmd, shared_api.Command{
+		Name:             `remove-group-user`,
+		GroupID:          `actions`,
 		OperationID:      `removeGroupUser`,
 		ShortOperationID: ``,
 		Aliases:          nil,
@@ -25896,6 +26215,8 @@ NOTE: Groups and projects are synonymous terms. Your group id is the same as you
 		},
 	})
 	addAPICommand(mongoDbcloudUsersCmd, shared_api.Command{
+		Name:             `remove-group-user-role`,
+		GroupID:          `actions`,
 		OperationID:      `removeGroupUserRole`,
 		ShortOperationID: ``,
 		Aliases:          nil,
@@ -25987,93 +26308,8 @@ NOTE: Groups and projects are synonymous terms. Your group id is the same as you
 		},
 	})
 	addAPICommand(mongoDbcloudUsersCmd, shared_api.Command{
-		OperationID:      `removeOrgTeamUser`,
-		ShortOperationID: ``,
-		Aliases:          nil,
-		Description: `Removes one MongoDB Cloud user from one team. You can remove an active user or a user that has not yet accepted the invitation to join the organization.
-
-
-Note: This resource cannot be used to remove a user invited via the deprecated Invite One MongoDB Cloud User to Join One Project endpoint.
-
-This command is autogenerated and corresponds 1:1 with the Atlas API endpoint https://www.mongodb.com/docs/api/doc/atlas-admin-api-v2/operation/operation-removeorgteamuser.
-
-For more information and examples, see: https://www.mongodb.com/docs/atlas/cli/current/command/atlas-api-mongoDbCloudUsers-removeOrgTeamUser/`,
-		RequestParameters: shared_api.RequestParameters{
-			URL: `/api/atlas/v2/orgs/{orgId}/teams/{teamId}:removeUser`,
-			QueryParameters: []shared_api.Parameter{
-				{
-					Name:        `envelope`,
-					Description: `Flag that indicates whether Application wraps the response in an envelope JSON object. Some API clients cannot access the HTTP response headers or status code. To remediate this, set envelope=true in the query. Endpoints that return a list of results use the results object as an envelope. Application adds the status parameter to the response body.`,
-					Short:       ``,
-					Required:    false,
-					Type: shared_api.ParameterType{
-						IsArray: false,
-						Type:    `bool`,
-					},
-					Property: ``,
-				},
-				{
-					Name:        `pretty`,
-					Description: `Flag that indicates whether the response body should be in the prettyprint format.`,
-					Short:       ``,
-					Required:    false,
-					Type: shared_api.ParameterType{
-						IsArray: false,
-						Type:    `bool`,
-					},
-					Property: ``,
-				},
-			},
-			URLParameters: []shared_api.Parameter{
-				{
-					Name:        `orgId`,
-					Description: `Unique 24-hexadecimal digit string that identifies the organization that contains your projects. Use the /orgs endpoint to retrieve all organizations to which the authenticated user has access.`,
-					Short:       ``,
-					Required:    true,
-					Type: shared_api.ParameterType{
-						IsArray: false,
-						Type:    `string`,
-					},
-					Property: ``,
-				},
-				{
-					Name:        `teamId`,
-					Description: `Unique 24-hexadecimal digit string that identifies the team to remove the MongoDB user from.`,
-					Short:       ``,
-					Required:    true,
-					Type: shared_api.ParameterType{
-						IsArray: false,
-						Type:    `string`,
-					},
-					Property: ``,
-				},
-			},
-			BodyParameters: []shared_api.Parameter{
-				{
-					Name:        `id`,
-					Description: `Unique 24-hexadecimal digit string that identifies the MongoDB Cloud user.`,
-					Short:       ``,
-					Required:    true,
-					Type: shared_api.ParameterType{
-						IsArray: false,
-						Type:    `string`,
-					},
-					Property: `id`,
-				},
-			},
-			Verb: http.MethodPost,
-		},
-		Versions: []shared_api.CommandVersion{
-			{
-				Version:            shared_api.NewStableVersion(2025, 2, 19),
-				RequestContentType: `json`,
-				ResponseContentTypes: []string{
-					`json`,
-				},
-			},
-		},
-	})
-	addAPICommand(mongoDbcloudUsersCmd, shared_api.Command{
+		Name:             `remove-org-user`,
+		GroupID:          `actions`,
 		OperationID:      `removeOrgUser`,
 		ShortOperationID: ``,
 		Aliases:          nil,
@@ -26161,6 +26397,8 @@ For more information and examples, see: https://www.mongodb.com/docs/atlas/cli/c
 		},
 	})
 	addAPICommand(mongoDbcloudUsersCmd, shared_api.Command{
+		Name:             `remove-org-user-role`,
+		GroupID:          `actions`,
 		OperationID:      `removeOrgUserRole`,
 		ShortOperationID: `removeOrgRole`,
 		Aliases:          nil,
@@ -26251,6 +26489,97 @@ For more information and examples, see: https://www.mongodb.com/docs/atlas/cli/c
 		},
 	})
 	addAPICommand(mongoDbcloudUsersCmd, shared_api.Command{
+		Name:             `remove-team-user`,
+		GroupID:          `actions`,
+		OperationID:      `removeOrgTeamUser`,
+		ShortOperationID: ``,
+		Aliases:          nil,
+		Description: `Removes one MongoDB Cloud user from one team. You can remove an active user or a user that has not yet accepted the invitation to join the organization.
+
+
+Note: This resource cannot be used to remove a user invited via the deprecated Invite One MongoDB Cloud User to Join One Project endpoint.
+
+This command is autogenerated and corresponds 1:1 with the Atlas API endpoint https://www.mongodb.com/docs/api/doc/atlas-admin-api-v2/operation/operation-removeorgteamuser.
+
+For more information and examples, see: https://www.mongodb.com/docs/atlas/cli/current/command/atlas-api-mongoDbCloudUsers-removeOrgTeamUser/`,
+		RequestParameters: shared_api.RequestParameters{
+			URL: `/api/atlas/v2/orgs/{orgId}/teams/{teamId}:removeUser`,
+			QueryParameters: []shared_api.Parameter{
+				{
+					Name:        `envelope`,
+					Description: `Flag that indicates whether Application wraps the response in an envelope JSON object. Some API clients cannot access the HTTP response headers or status code. To remediate this, set envelope=true in the query. Endpoints that return a list of results use the results object as an envelope. Application adds the status parameter to the response body.`,
+					Short:       ``,
+					Required:    false,
+					Type: shared_api.ParameterType{
+						IsArray: false,
+						Type:    `bool`,
+					},
+					Property: ``,
+				},
+				{
+					Name:        `pretty`,
+					Description: `Flag that indicates whether the response body should be in the prettyprint format.`,
+					Short:       ``,
+					Required:    false,
+					Type: shared_api.ParameterType{
+						IsArray: false,
+						Type:    `bool`,
+					},
+					Property: ``,
+				},
+			},
+			URLParameters: []shared_api.Parameter{
+				{
+					Name:        `orgId`,
+					Description: `Unique 24-hexadecimal digit string that identifies the organization that contains your projects. Use the /orgs endpoint to retrieve all organizations to which the authenticated user has access.`,
+					Short:       ``,
+					Required:    true,
+					Type: shared_api.ParameterType{
+						IsArray: false,
+						Type:    `string`,
+					},
+					Property: ``,
+				},
+				{
+					Name:        `teamId`,
+					Description: `Unique 24-hexadecimal digit string that identifies the team to remove the MongoDB user from.`,
+					Short:       ``,
+					Required:    true,
+					Type: shared_api.ParameterType{
+						IsArray: false,
+						Type:    `string`,
+					},
+					Property: ``,
+				},
+			},
+			BodyParameters: []shared_api.Parameter{
+				{
+					Name:        `id`,
+					Description: `Unique 24-hexadecimal digit string that identifies the MongoDB Cloud user.`,
+					Short:       ``,
+					Required:    true,
+					Type: shared_api.ParameterType{
+						IsArray: false,
+						Type:    `string`,
+					},
+					Property: `id`,
+				},
+			},
+			Verb: http.MethodPost,
+		},
+		Versions: []shared_api.CommandVersion{
+			{
+				Version:            shared_api.NewStableVersion(2025, 2, 19),
+				RequestContentType: `json`,
+				ResponseContentTypes: []string{
+					`json`,
+				},
+			},
+		},
+	})
+	addAPICommand(mongoDbcloudUsersCmd, shared_api.Command{
+		Name:             `update-user`,
+		GroupID:          `actions`,
 		OperationID:      `updateOrgUser`,
 		ShortOperationID: ``,
 		Aliases:          nil,
@@ -27983,9 +28312,10 @@ NOTE: Groups and projects are synonymous terms. Your group id is the same as you
 		},
 	})
 	addAPIGroup(monitoringandLogsProcessCmd, monitoringandLogsProcessMeasurementsCmd)
-	networkPeeringCmd := newAPICommandGroup(`networkPeering`, `Returns, adds, edits, and removes network peering containers and peering connections.
-When you deploy an M10+ dedicated cluster, Atlas creates a VPC for the selected provider and region or regions if no existing VPC or VPC peering connection exists for that provider and region. Atlas assigns the VPC a Classless Inter-Domain Routing (CIDR) block.`)
+	networkPeeringCmd := newAPICommandGroup(`network-peering`, `Returns, adds, edits, and removes network peering containers and peering connections. When you deploy an M10+ dedicated cluster, Atlas creates a VPC for the selected provider and region or regions if no existing VPC or VPC peering connection exists for that provider and region. Atlas assigns the VPC a Classless Inter-Domain Routing (CIDR) block.`)
 	addAPICommand(networkPeeringCmd, shared_api.Command{
+		Name:             `create-container`,
+		GroupID:          `actions`,
 		OperationID:      `createGroupContainer`,
 		ShortOperationID: ``,
 		Aliases:          nil,
@@ -28051,6 +28381,8 @@ NOTE: Groups and projects are synonymous terms. Your group id is the same as you
 		},
 	})
 	addAPICommand(networkPeeringCmd, shared_api.Command{
+		Name:             `create-peer`,
+		GroupID:          `actions`,
 		OperationID:      `createGroupPeer`,
 		ShortOperationID: ``,
 		Aliases:          nil,
@@ -28116,6 +28448,8 @@ NOTE: Groups and projects are synonymous terms. Your group id is the same as you
 		},
 	})
 	addAPICommand(networkPeeringCmd, shared_api.Command{
+		Name:             `delete-container`,
+		GroupID:          `actions`,
 		OperationID:      `deleteGroupContainer`,
 		ShortOperationID: ``,
 		Aliases:          nil,
@@ -28192,6 +28526,8 @@ NOTE: Groups and projects are synonymous terms. Your group id is the same as you
 		},
 	})
 	addAPICommand(networkPeeringCmd, shared_api.Command{
+		Name:             `delete-peer`,
+		GroupID:          `actions`,
 		OperationID:      `deleteGroupPeer`,
 		ShortOperationID: ``,
 		Aliases:          nil,
@@ -28268,6 +28604,8 @@ NOTE: Groups and projects are synonymous terms. Your group id is the same as you
 		},
 	})
 	addAPICommand(networkPeeringCmd, shared_api.Command{
+		Name:             `disable-private-ip-mode-peering`,
+		GroupID:          `actions`,
 		OperationID:      `disableGroupPrivateIpModePeering`,
 		ShortOperationID: `disablePeering`,
 		Aliases:          nil,
@@ -28346,6 +28684,8 @@ NOTE: Groups and projects are synonymous terms. Your group id is the same as you
 		},
 	})
 	addAPICommand(networkPeeringCmd, shared_api.Command{
+		Name:             `get-container`,
+		GroupID:          `actions`,
 		OperationID:      `getGroupContainer`,
 		ShortOperationID: ``,
 		Aliases:          nil,
@@ -28422,6 +28762,8 @@ NOTE: Groups and projects are synonymous terms. Your group id is the same as you
 		},
 	})
 	addAPICommand(networkPeeringCmd, shared_api.Command{
+		Name:             `get-peer`,
+		GroupID:          `actions`,
 		OperationID:      `getGroupPeer`,
 		ShortOperationID: ``,
 		Aliases:          nil,
@@ -28498,6 +28840,8 @@ NOTE: Groups and projects are synonymous terms. Your group id is the same as you
 		},
 	})
 	addAPICommand(networkPeeringCmd, shared_api.Command{
+		Name:             `list-container-all`,
+		GroupID:          `actions`,
 		OperationID:      `listGroupContainerAll`,
 		ShortOperationID: ``,
 		Aliases:          nil,
@@ -28596,6 +28940,8 @@ NOTE: Groups and projects are synonymous terms. Your group id is the same as you
 		},
 	})
 	addAPICommand(networkPeeringCmd, shared_api.Command{
+		Name:             `list-containers`,
+		GroupID:          `actions`,
 		OperationID:      `listGroupContainers`,
 		ShortOperationID: ``,
 		Aliases:          nil,
@@ -28705,6 +29051,8 @@ NOTE: Groups and projects are synonymous terms. Your group id is the same as you
 		},
 	})
 	addAPICommand(networkPeeringCmd, shared_api.Command{
+		Name:             `list-peers`,
+		GroupID:          `actions`,
 		OperationID:      `listGroupPeers`,
 		ShortOperationID: ``,
 		Aliases:          nil,
@@ -28814,6 +29162,8 @@ NOTE: Groups and projects are synonymous terms. Your group id is the same as you
 		},
 	})
 	addAPICommand(networkPeeringCmd, shared_api.Command{
+		Name:             `update-container`,
+		GroupID:          `actions`,
 		OperationID:      `updateGroupContainer`,
 		ShortOperationID: ``,
 		Aliases:          nil,
@@ -28890,6 +29240,8 @@ NOTE: Groups and projects are synonymous terms. Your group id is the same as you
 		},
 	})
 	addAPICommand(networkPeeringCmd, shared_api.Command{
+		Name:             `update-peer`,
+		GroupID:          `actions`,
 		OperationID:      `updateGroupPeer`,
 		ShortOperationID: ``,
 		Aliases:          nil,
@@ -28966,6 +29318,8 @@ NOTE: Groups and projects are synonymous terms. Your group id is the same as you
 		},
 	})
 	addAPICommand(networkPeeringCmd, shared_api.Command{
+		Name:             `verify-private-ip-mode`,
+		GroupID:          `actions`,
 		OperationID:      `verifyGroupPrivateIpMode`,
 		ShortOperationID: `verifyPrivateIpMode`,
 		Aliases:          nil,
@@ -29032,8 +29386,10 @@ NOTE: Groups and projects are synonymous terms. Your group id is the same as you
 		},
 	})
 	addAPIGroup(apiCmd, networkPeeringCmd)
-	onlineArchiveCmd := newAPICommandGroup(`onlineArchive`, `Returns, adds, edits, or removes an online archive.`)
+	onlineArchiveCmd := newAPICommandGroup(`online-archive`, `Returns, adds, edits, or removes an online archive.`)
 	addAPICommand(onlineArchiveCmd, shared_api.Command{
+		Name:             `create-cluster-online-archive`,
+		GroupID:          `actions`,
 		OperationID:      `createGroupClusterOnlineArchive`,
 		ShortOperationID: `createOnlineArchive`,
 		Aliases:          nil,
@@ -29133,6 +29489,8 @@ NOTE: Groups and projects are synonymous terms. Your group id is the same as you
 		},
 	})
 	addAPICommand(onlineArchiveCmd, shared_api.Command{
+		Name:             `delete-cluster-online-archive`,
+		GroupID:          `actions`,
 		OperationID:      `deleteGroupClusterOnlineArchive`,
 		ShortOperationID: `deleteOnlineArchive`,
 		Aliases:          nil,
@@ -29235,6 +29593,8 @@ NOTE: Groups and projects are synonymous terms. Your group id is the same as you
 		},
 	})
 	addAPICommand(onlineArchiveCmd, shared_api.Command{
+		Name:             `download-cluster-online-archive-query-logs`,
+		GroupID:          `actions`,
 		OperationID:      `downloadGroupClusterOnlineArchiveQueryLogs`,
 		ShortOperationID: `downloadQueryLogs`,
 		Aliases:          nil,
@@ -29333,6 +29693,8 @@ NOTE: Groups and projects are synonymous terms. Your group id is the same as you
 		},
 	})
 	addAPICommand(onlineArchiveCmd, shared_api.Command{
+		Name:             `get-cluster-online-archive`,
+		GroupID:          `actions`,
 		OperationID:      `getGroupClusterOnlineArchive`,
 		ShortOperationID: `getOnlineArchive`,
 		Aliases:          nil,
@@ -29420,6 +29782,8 @@ NOTE: Groups and projects are synonymous terms. Your group id is the same as you
 		},
 	})
 	addAPICommand(onlineArchiveCmd, shared_api.Command{
+		Name:             `list-cluster-online-archives`,
+		GroupID:          `actions`,
 		OperationID:      `listGroupClusterOnlineArchives`,
 		ShortOperationID: `listOnlineArchives`,
 		Aliases:          nil,
@@ -29529,6 +29893,8 @@ NOTE: Groups and projects are synonymous terms. Your group id is the same as you
 		},
 	})
 	addAPICommand(onlineArchiveCmd, shared_api.Command{
+		Name:             `update-cluster-online-archive`,
+		GroupID:          `actions`,
 		OperationID:      `updateGroupClusterOnlineArchive`,
 		ShortOperationID: `updateOnlineArchive`,
 		Aliases:          nil,
@@ -31388,8 +31754,10 @@ For more information and examples, see: https://www.mongodb.com/docs/atlas/cli/c
 		},
 	})
 	addAPIGroup(organizationsCmd, organizationsSettingsCmd)
-	overloadProtectionSimulationCmd := newAPICommandGroup(`overloadProtectionSimulation`, `Returns and starts overload protection simulations for a cluster.`)
+	overloadProtectionSimulationCmd := newAPICommandGroup(`overload-protection-simulation`, `Returns and starts overload protection simulations for a cluster.`)
 	addAPICommand(overloadProtectionSimulationCmd, shared_api.Command{
+		Name:             `create-cluster-overload-simulation`,
+		GroupID:          `actions`,
 		OperationID:      `createGroupClusterOverloadSimulation`,
 		ShortOperationID: `createClusterOverloadSimulation`,
 		Aliases:          nil,
@@ -31478,6 +31846,8 @@ NOTE: Groups and projects are synonymous terms. Your group id is the same as you
 		},
 	})
 	addAPICommand(overloadProtectionSimulationCmd, shared_api.Command{
+		Name:             `delete-cluster-overload-simulation`,
+		GroupID:          `actions`,
 		OperationID:      `deleteGroupClusterOverloadSimulation`,
 		ShortOperationID: `deleteClusterOverloadSimulation`,
 		Aliases:          nil,
@@ -31565,6 +31935,8 @@ NOTE: Groups and projects are synonymous terms. Your group id is the same as you
 		},
 	})
 	addAPICommand(overloadProtectionSimulationCmd, shared_api.Command{
+		Name:             `get-cluster-overload-simulation`,
+		GroupID:          `actions`,
 		OperationID:      `getGroupClusterOverloadSimulation`,
 		ShortOperationID: `getClusterOverloadSimulation`,
 		Aliases:          nil,
@@ -31652,6 +32024,8 @@ NOTE: Groups and projects are synonymous terms. Your group id is the same as you
 		},
 	})
 	addAPICommand(overloadProtectionSimulationCmd, shared_api.Command{
+		Name:             `list-cluster-overload-simulations`,
+		GroupID:          `actions`,
 		OperationID:      `listGroupClusterOverloadSimulations`,
 		ShortOperationID: `listClusterOverloadSimulations`,
 		Aliases:          nil,
@@ -32693,8 +33067,10 @@ NOTE: Groups and projects are synonymous terms. Your group id is the same as you
 		},
 	})
 	addAPIGroup(performanceAdvisorCmd, performanceAdvisorSuggestedIndexesCmd)
-	privateEndpointServicesCmd := newAPICommandGroup(`privateEndpointServices`, `Returns, adds, edits, and removes private endpoint services.`)
+	privateEndpointServicesCmd := newAPICommandGroup(`private-endpoint-services`, `Returns, adds, edits, and removes private endpoint services.`)
 	addAPICommand(privateEndpointServicesCmd, shared_api.Command{
+		Name:             `create-private-endpoint-endpoint-service`,
+		GroupID:          `actions`,
 		OperationID:      `createGroupPrivateEndpointEndpointService`,
 		ShortOperationID: `createPrivateEndpointService`,
 		Aliases:          nil,
@@ -32825,6 +33201,8 @@ NOTE: Groups and projects are synonymous terms. Your group id is the same as you
 		},
 	})
 	addAPICommand(privateEndpointServicesCmd, shared_api.Command{
+		Name:             `create-private-endpoint-endpoint-service-endpoint`,
+		GroupID:          `actions`,
 		OperationID:      `createGroupPrivateEndpointEndpointServiceEndpoint`,
 		ShortOperationID: `createPrivateEndpoint`,
 		Aliases:          nil,
@@ -32912,6 +33290,8 @@ NOTE: Groups and projects are synonymous terms. Your group id is the same as you
 		},
 	})
 	addAPICommand(privateEndpointServicesCmd, shared_api.Command{
+		Name:             `delete-private-endpoint-endpoint-service`,
+		GroupID:          `actions`,
 		OperationID:      `deleteGroupPrivateEndpointEndpointService`,
 		ShortOperationID: `deletePrivateEndpointService`,
 		Aliases:          nil,
@@ -33014,6 +33394,8 @@ NOTE: Groups and projects are synonymous terms. Your group id is the same as you
 		},
 	})
 	addAPICommand(privateEndpointServicesCmd, shared_api.Command{
+		Name:             `delete-private-endpoint-endpoint-service-endpoint`,
+		GroupID:          `actions`,
 		OperationID:      `deleteGroupPrivateEndpointEndpointServiceEndpoint`,
 		ShortOperationID: `deletePrivateEndpoint`,
 		Aliases:          nil,
@@ -33112,6 +33494,8 @@ NOTE: Groups and projects are synonymous terms. Your group id is the same as you
 		},
 	})
 	addAPICommand(privateEndpointServicesCmd, shared_api.Command{
+		Name:             `get-private-endpoint-endpoint-service`,
+		GroupID:          `actions`,
 		OperationID:      `getGroupPrivateEndpointEndpointService`,
 		ShortOperationID: `getPrivateEndpointService`,
 		Aliases:          nil,
@@ -33199,6 +33583,8 @@ NOTE: Groups and projects are synonymous terms. Your group id is the same as you
 		},
 	})
 	addAPICommand(privateEndpointServicesCmd, shared_api.Command{
+		Name:             `get-private-endpoint-endpoint-service-endpoint`,
+		GroupID:          `actions`,
 		OperationID:      `getGroupPrivateEndpointEndpointServiceEndpoint`,
 		ShortOperationID: `getPrivateEndpoint`,
 		Aliases:          nil,
@@ -33297,6 +33683,8 @@ NOTE: Groups and projects are synonymous terms. Your group id is the same as you
 		},
 	})
 	addAPICommand(privateEndpointServicesCmd, shared_api.Command{
+		Name:             `get-private-endpoint-regional-mode`,
+		GroupID:          `actions`,
 		OperationID:      `getGroupPrivateEndpointRegionalMode`,
 		ShortOperationID: `getRegionalEndpointMode`,
 		Aliases:          nil,
@@ -33362,6 +33750,8 @@ NOTE: Groups and projects are synonymous terms. Your group id is the same as you
 		},
 	})
 	addAPICommand(privateEndpointServicesCmd, shared_api.Command{
+		Name:             `list-private-endpoint-endpoint-service`,
+		GroupID:          `actions`,
 		OperationID:      `listGroupPrivateEndpointEndpointService`,
 		ShortOperationID: `listPrivateEndpointService`,
 		Aliases:          nil,
@@ -33438,6 +33828,8 @@ NOTE: Groups and projects are synonymous terms. Your group id is the same as you
 		},
 	})
 	addAPICommand(privateEndpointServicesCmd, shared_api.Command{
+		Name:             `toggle-private-endpoint-regional-mode`,
+		GroupID:          `actions`,
 		OperationID:      `toggleGroupPrivateEndpointRegionalMode`,
 		ShortOperationID: `toggleRegionalEndpointMode`,
 		Aliases:          nil,
@@ -33559,6 +33951,8 @@ Set this value to false to disable regionalized private endpoints.`,
 		},
 	})
 	addAPICommand(privateEndpointServicesCmd, shared_api.Command{
+		Name:             `update-private-endpoint-endpoint-service`,
+		GroupID:          `actions`,
 		OperationID:      `updateGroupPrivateEndpointEndpointService`,
 		ShortOperationID: `updatePrivateEndpointService`,
 		Aliases:          nil,
@@ -33658,8 +34052,10 @@ NOTE: Groups and projects are synonymous terms. Your group id is the same as you
 		},
 	})
 	addAPIGroup(apiCmd, privateEndpointServicesCmd)
-	programmaticApikeysCmd := newAPICommandGroup(`programmaticApiKeys`, `Returns, adds, edits, and removes access tokens to use the MongoDB Cloud API. MongoDB Cloud applies these keys to organizations. These resources can return, assign, or revoke use of these keys within a specified project.`)
+	programmaticApikeysCmd := newAPICommandGroup(`programmatic-api-keys`, `Returns, adds, edits, and removes access tokens to use the MongoDB Cloud API. MongoDB Cloud applies these keys to organizations. These resources can return, assign, or revoke use of these keys within a specified project.`)
 	addAPICommand(programmaticApikeysCmd, shared_api.Command{
+		Name:             `add-api-key`,
+		GroupID:          `actions`,
 		OperationID:      `addGroupApiKey`,
 		ShortOperationID: ``,
 		Aliases:          nil,
@@ -33736,178 +34132,8 @@ NOTE: Groups and projects are synonymous terms. Your group id is the same as you
 		},
 	})
 	addAPICommand(programmaticApikeysCmd, shared_api.Command{
-		OperationID:      `createGroupApiKey`,
-		ShortOperationID: ``,
-		Aliases:          nil,
-		Description: `Creates and assigns the specified organization API key to the specified project. Users with the Project Owner role in the project associated with the API key can use the organization API key to access the resources.
-
-This command is autogenerated and corresponds 1:1 with the Atlas API endpoint https://www.mongodb.com/docs/api/doc/atlas-admin-api-v2/operation/operation-creategroupapikey.
-
-For more information and examples, see: https://www.mongodb.com/docs/atlas/cli/current/command/atlas-api-programmaticApiKeys-createGroupApiKey/`,
-		RequestParameters: shared_api.RequestParameters{
-			URL: `/api/atlas/v2/groups/{groupId}/apiKeys`,
-			QueryParameters: []shared_api.Parameter{
-				{
-					Name:        `envelope`,
-					Description: `Flag that indicates whether Application wraps the response in an envelope JSON object. Some API clients cannot access the HTTP response headers or status code. To remediate this, set envelope=true in the query. Endpoints that return a list of results use the results object as an envelope. Application adds the status parameter to the response body.`,
-					Short:       ``,
-					Required:    false,
-					Type: shared_api.ParameterType{
-						IsArray: false,
-						Type:    `bool`,
-					},
-					Property: ``,
-				},
-				{
-					Name:        `pretty`,
-					Description: `Flag that indicates whether the response body should be in the prettyprint format.`,
-					Short:       ``,
-					Required:    false,
-					Type: shared_api.ParameterType{
-						IsArray: false,
-						Type:    `bool`,
-					},
-					Property: ``,
-				},
-			},
-			URLParameters: []shared_api.Parameter{
-				{
-					Name: `groupId`,
-					Description: `Unique 24-hexadecimal digit string that identifies your project. Use the /groups endpoint to retrieve all projects to which the authenticated user has access.
-
-
-NOTE: Groups and projects are synonymous terms. Your group id is the same as your project id. For existing groups, your group/project id remains the same. The resource and corresponding endpoints use the term groups.`,
-					Short:    ``,
-					Required: true,
-					Type: shared_api.ParameterType{
-						IsArray: false,
-						Type:    `string`,
-					},
-					Property: ``,
-					Aliases:  []string{`projectId`},
-				},
-			},
-			BodyParameters: []shared_api.Parameter{
-				{
-					Name:        `desc`,
-					Description: `Purpose or explanation provided when someone created this project API key.`,
-					Short:       ``,
-					Required:    true,
-					Type: shared_api.ParameterType{
-						IsArray: false,
-						Type:    `string`,
-					},
-					Property: `desc`,
-				},
-				{
-					Name:        `roles`,
-					Description: `List of roles to grant this API key. If you provide this list, provide a minimum of one role and ensure each role applies to this project.`,
-					Short:       ``,
-					Required:    true,
-					Type: shared_api.ParameterType{
-						IsArray: true,
-						Type:    `string`,
-					},
-					Property: `roles`,
-				},
-			},
-			Verb: http.MethodPost,
-		},
-		Versions: []shared_api.CommandVersion{
-			{
-				Version:            shared_api.NewStableVersion(2023, 1, 1),
-				RequestContentType: `json`,
-				ResponseContentTypes: []string{
-					`json`,
-				},
-			},
-		},
-	})
-	addAPICommand(programmaticApikeysCmd, shared_api.Command{
-		OperationID:      `createOrgApiKey`,
-		ShortOperationID: ``,
-		Aliases:          nil,
-		Description: `Creates one API key for the specified organization. An organization API key grants programmatic access to an organization. You can't use the API key to log into the console.
-
-This command is autogenerated and corresponds 1:1 with the Atlas API endpoint https://www.mongodb.com/docs/api/doc/atlas-admin-api-v2/operation/operation-createorgapikey.
-
-For more information and examples, see: https://www.mongodb.com/docs/atlas/cli/current/command/atlas-api-programmaticApiKeys-createOrgApiKey/`,
-		RequestParameters: shared_api.RequestParameters{
-			URL: `/api/atlas/v2/orgs/{orgId}/apiKeys`,
-			QueryParameters: []shared_api.Parameter{
-				{
-					Name:        `envelope`,
-					Description: `Flag that indicates whether Application wraps the response in an envelope JSON object. Some API clients cannot access the HTTP response headers or status code. To remediate this, set envelope=true in the query. Endpoints that return a list of results use the results object as an envelope. Application adds the status parameter to the response body.`,
-					Short:       ``,
-					Required:    false,
-					Type: shared_api.ParameterType{
-						IsArray: false,
-						Type:    `bool`,
-					},
-					Property: ``,
-				},
-				{
-					Name:        `pretty`,
-					Description: `Flag that indicates whether the response body should be in the prettyprint format.`,
-					Short:       ``,
-					Required:    false,
-					Type: shared_api.ParameterType{
-						IsArray: false,
-						Type:    `bool`,
-					},
-					Property: ``,
-				},
-			},
-			URLParameters: []shared_api.Parameter{
-				{
-					Name:        `orgId`,
-					Description: `Unique 24-hexadecimal digit string that identifies the organization that contains your projects. Use the /orgs endpoint to retrieve all organizations to which the authenticated user has access.`,
-					Short:       ``,
-					Required:    true,
-					Type: shared_api.ParameterType{
-						IsArray: false,
-						Type:    `string`,
-					},
-					Property: ``,
-				},
-			},
-			BodyParameters: []shared_api.Parameter{
-				{
-					Name:        `desc`,
-					Description: `Purpose or explanation provided when someone created this organization API key.`,
-					Short:       ``,
-					Required:    true,
-					Type: shared_api.ParameterType{
-						IsArray: false,
-						Type:    `string`,
-					},
-					Property: `desc`,
-				},
-				{
-					Name:        `roles`,
-					Description: `List of roles to grant this API key. If you provide this list, provide a minimum of one role and ensure each role applies to this organization.`,
-					Short:       ``,
-					Required:    true,
-					Type: shared_api.ParameterType{
-						IsArray: true,
-						Type:    `string`,
-					},
-					Property: `roles`,
-				},
-			},
-			Verb: http.MethodPost,
-		},
-		Versions: []shared_api.CommandVersion{
-			{
-				Version:            shared_api.NewStableVersion(2023, 1, 1),
-				RequestContentType: `json`,
-				ResponseContentTypes: []string{
-					`json`,
-				},
-			},
-		},
-	})
-	addAPICommand(programmaticApikeysCmd, shared_api.Command{
+		Name:             `create-api-key-access-list-entry`,
+		GroupID:          `actions`,
 		OperationID:      `createOrgApiKeyAccessListEntry`,
 		ShortOperationID: `createOrgAccessEntry`,
 		Aliases:          nil,
@@ -34013,6 +34239,184 @@ For more information and examples, see: https://www.mongodb.com/docs/atlas/cli/c
 		},
 	})
 	addAPICommand(programmaticApikeysCmd, shared_api.Command{
+		Name:             `create-group-api-key`,
+		GroupID:          `actions`,
+		OperationID:      `createGroupApiKey`,
+		ShortOperationID: ``,
+		Aliases:          nil,
+		Description: `Creates and assigns the specified organization API key to the specified project. Users with the Project Owner role in the project associated with the API key can use the organization API key to access the resources.
+
+This command is autogenerated and corresponds 1:1 with the Atlas API endpoint https://www.mongodb.com/docs/api/doc/atlas-admin-api-v2/operation/operation-creategroupapikey.
+
+For more information and examples, see: https://www.mongodb.com/docs/atlas/cli/current/command/atlas-api-programmaticApiKeys-createGroupApiKey/`,
+		RequestParameters: shared_api.RequestParameters{
+			URL: `/api/atlas/v2/groups/{groupId}/apiKeys`,
+			QueryParameters: []shared_api.Parameter{
+				{
+					Name:        `envelope`,
+					Description: `Flag that indicates whether Application wraps the response in an envelope JSON object. Some API clients cannot access the HTTP response headers or status code. To remediate this, set envelope=true in the query. Endpoints that return a list of results use the results object as an envelope. Application adds the status parameter to the response body.`,
+					Short:       ``,
+					Required:    false,
+					Type: shared_api.ParameterType{
+						IsArray: false,
+						Type:    `bool`,
+					},
+					Property: ``,
+				},
+				{
+					Name:        `pretty`,
+					Description: `Flag that indicates whether the response body should be in the prettyprint format.`,
+					Short:       ``,
+					Required:    false,
+					Type: shared_api.ParameterType{
+						IsArray: false,
+						Type:    `bool`,
+					},
+					Property: ``,
+				},
+			},
+			URLParameters: []shared_api.Parameter{
+				{
+					Name: `groupId`,
+					Description: `Unique 24-hexadecimal digit string that identifies your project. Use the /groups endpoint to retrieve all projects to which the authenticated user has access.
+
+
+NOTE: Groups and projects are synonymous terms. Your group id is the same as your project id. For existing groups, your group/project id remains the same. The resource and corresponding endpoints use the term groups.`,
+					Short:    ``,
+					Required: true,
+					Type: shared_api.ParameterType{
+						IsArray: false,
+						Type:    `string`,
+					},
+					Property: ``,
+					Aliases:  []string{`projectId`},
+				},
+			},
+			BodyParameters: []shared_api.Parameter{
+				{
+					Name:        `desc`,
+					Description: `Purpose or explanation provided when someone created this project API key.`,
+					Short:       ``,
+					Required:    true,
+					Type: shared_api.ParameterType{
+						IsArray: false,
+						Type:    `string`,
+					},
+					Property: `desc`,
+				},
+				{
+					Name:        `roles`,
+					Description: `List of roles to grant this API key. If you provide this list, provide a minimum of one role and ensure each role applies to this project.`,
+					Short:       ``,
+					Required:    true,
+					Type: shared_api.ParameterType{
+						IsArray: true,
+						Type:    `string`,
+					},
+					Property: `roles`,
+				},
+			},
+			Verb: http.MethodPost,
+		},
+		Versions: []shared_api.CommandVersion{
+			{
+				Version:            shared_api.NewStableVersion(2023, 1, 1),
+				RequestContentType: `json`,
+				ResponseContentTypes: []string{
+					`json`,
+				},
+			},
+		},
+	})
+	addAPICommand(programmaticApikeysCmd, shared_api.Command{
+		Name:             `create-org-api-key`,
+		GroupID:          `actions`,
+		OperationID:      `createOrgApiKey`,
+		ShortOperationID: ``,
+		Aliases:          nil,
+		Description: `Creates one API key for the specified organization. An organization API key grants programmatic access to an organization. You can't use the API key to log into the console.
+
+This command is autogenerated and corresponds 1:1 with the Atlas API endpoint https://www.mongodb.com/docs/api/doc/atlas-admin-api-v2/operation/operation-createorgapikey.
+
+For more information and examples, see: https://www.mongodb.com/docs/atlas/cli/current/command/atlas-api-programmaticApiKeys-createOrgApiKey/`,
+		RequestParameters: shared_api.RequestParameters{
+			URL: `/api/atlas/v2/orgs/{orgId}/apiKeys`,
+			QueryParameters: []shared_api.Parameter{
+				{
+					Name:        `envelope`,
+					Description: `Flag that indicates whether Application wraps the response in an envelope JSON object. Some API clients cannot access the HTTP response headers or status code. To remediate this, set envelope=true in the query. Endpoints that return a list of results use the results object as an envelope. Application adds the status parameter to the response body.`,
+					Short:       ``,
+					Required:    false,
+					Type: shared_api.ParameterType{
+						IsArray: false,
+						Type:    `bool`,
+					},
+					Property: ``,
+				},
+				{
+					Name:        `pretty`,
+					Description: `Flag that indicates whether the response body should be in the prettyprint format.`,
+					Short:       ``,
+					Required:    false,
+					Type: shared_api.ParameterType{
+						IsArray: false,
+						Type:    `bool`,
+					},
+					Property: ``,
+				},
+			},
+			URLParameters: []shared_api.Parameter{
+				{
+					Name:        `orgId`,
+					Description: `Unique 24-hexadecimal digit string that identifies the organization that contains your projects. Use the /orgs endpoint to retrieve all organizations to which the authenticated user has access.`,
+					Short:       ``,
+					Required:    true,
+					Type: shared_api.ParameterType{
+						IsArray: false,
+						Type:    `string`,
+					},
+					Property: ``,
+				},
+			},
+			BodyParameters: []shared_api.Parameter{
+				{
+					Name:        `desc`,
+					Description: `Purpose or explanation provided when someone created this organization API key.`,
+					Short:       ``,
+					Required:    true,
+					Type: shared_api.ParameterType{
+						IsArray: false,
+						Type:    `string`,
+					},
+					Property: `desc`,
+				},
+				{
+					Name:        `roles`,
+					Description: `List of roles to grant this API key. If you provide this list, provide a minimum of one role and ensure each role applies to this organization.`,
+					Short:       ``,
+					Required:    true,
+					Type: shared_api.ParameterType{
+						IsArray: true,
+						Type:    `string`,
+					},
+					Property: `roles`,
+				},
+			},
+			Verb: http.MethodPost,
+		},
+		Versions: []shared_api.CommandVersion{
+			{
+				Version:            shared_api.NewStableVersion(2023, 1, 1),
+				RequestContentType: `json`,
+				ResponseContentTypes: []string{
+					`json`,
+				},
+			},
+		},
+	})
+	addAPICommand(programmaticApikeysCmd, shared_api.Command{
+		Name:             `delete-api-key`,
+		GroupID:          `actions`,
 		OperationID:      `deleteOrgApiKey`,
 		ShortOperationID: ``,
 		Aliases:          nil,
@@ -34085,6 +34489,8 @@ For more information and examples, see: https://www.mongodb.com/docs/atlas/cli/c
 		},
 	})
 	addAPICommand(programmaticApikeysCmd, shared_api.Command{
+		Name:             `delete-api-key-access-list-entry`,
+		GroupID:          `actions`,
 		OperationID:      `deleteOrgApiKeyAccessListEntry`,
 		ShortOperationID: `deleteAccessEntry`,
 		Aliases:          nil,
@@ -34168,6 +34574,8 @@ For more information and examples, see: https://www.mongodb.com/docs/atlas/cli/c
 		},
 	})
 	addAPICommand(programmaticApikeysCmd, shared_api.Command{
+		Name:             `get-api-key`,
+		GroupID:          `actions`,
 		OperationID:      `getOrgApiKey`,
 		ShortOperationID: ``,
 		Aliases:          nil,
@@ -34240,6 +34648,8 @@ For more information and examples, see: https://www.mongodb.com/docs/atlas/cli/c
 		},
 	})
 	addAPICommand(programmaticApikeysCmd, shared_api.Command{
+		Name:             `get-api-key-access-list-entry`,
+		GroupID:          `actions`,
 		OperationID:      `getOrgApiKeyAccessListEntry`,
 		ShortOperationID: `getOrgAccessEntry`,
 		Aliases:          nil,
@@ -34323,104 +34733,8 @@ For more information and examples, see: https://www.mongodb.com/docs/atlas/cli/c
 		},
 	})
 	addAPICommand(programmaticApikeysCmd, shared_api.Command{
-		OperationID:      `listGroupApiKeys`,
-		ShortOperationID: ``,
-		Aliases:          nil,
-		Description: `Returns all organization API keys that you assigned to the specified project. Users with the Project Owner role in the project associated with the API key can use the organization API key to access the resources.
-
-This command is autogenerated and corresponds 1:1 with the Atlas API endpoint https://www.mongodb.com/docs/api/doc/atlas-admin-api-v2/operation/operation-listgroupapikeys.
-
-For more information and examples, see: https://www.mongodb.com/docs/atlas/cli/current/command/atlas-api-programmaticApiKeys-listGroupApiKeys/`,
-		RequestParameters: shared_api.RequestParameters{
-			URL: `/api/atlas/v2/groups/{groupId}/apiKeys`,
-			QueryParameters: []shared_api.Parameter{
-				{
-					Name:        `envelope`,
-					Description: `Flag that indicates whether Application wraps the response in an envelope JSON object. Some API clients cannot access the HTTP response headers or status code. To remediate this, set envelope=true in the query. Endpoints that return a list of results use the results object as an envelope. Application adds the status parameter to the response body.`,
-					Short:       ``,
-					Required:    false,
-					Type: shared_api.ParameterType{
-						IsArray: false,
-						Type:    `bool`,
-					},
-					Property: ``,
-				},
-				{
-					Name:        `includeCount`,
-					Description: `Flag that indicates whether MongoDB Cloud calculates the total number of items for the response. When set to false, MongoDB Cloud may skip an additional count operation. The response may still include totalCount when the count is available without additional calculation.`,
-					Short:       ``,
-					Required:    false,
-					Type: shared_api.ParameterType{
-						IsArray: false,
-						Type:    `bool`,
-					},
-					Property: ``,
-				},
-				{
-					Name:        `itemsPerPage`,
-					Description: `Number of items that the response returns per page.`,
-					Short:       ``,
-					Required:    false,
-					Type: shared_api.ParameterType{
-						IsArray: false,
-						Type:    `int`,
-					},
-					Property: ``,
-				},
-				{
-					Name:        `pageNum`,
-					Description: `Number of the page that displays the current set of the total objects that the response returns.`,
-					Short:       ``,
-					Required:    false,
-					Type: shared_api.ParameterType{
-						IsArray: false,
-						Type:    `int`,
-					},
-					Property: ``,
-				},
-				{
-					Name:        `pretty`,
-					Description: `Flag that indicates whether the response body should be in the prettyprint format.`,
-					Short:       ``,
-					Required:    false,
-					Type: shared_api.ParameterType{
-						IsArray: false,
-						Type:    `bool`,
-					},
-					Property: ``,
-				},
-			},
-			URLParameters: []shared_api.Parameter{
-				{
-					Name: `groupId`,
-					Description: `Unique 24-hexadecimal digit string that identifies your project. Use the /groups endpoint to retrieve all projects to which the authenticated user has access.
-
-
-NOTE: Groups and projects are synonymous terms. Your group id is the same as your project id. For existing groups, your group/project id remains the same. The resource and corresponding endpoints use the term groups.`,
-					Short:    ``,
-					Required: true,
-					Type: shared_api.ParameterType{
-						IsArray: false,
-						Type:    `string`,
-					},
-					Property: ``,
-					Aliases:  []string{`projectId`},
-				},
-			},
-			BodyParameters: []shared_api.Parameter{},
-			Verb:           http.MethodGet,
-		},
-		Versions: []shared_api.CommandVersion{
-			{
-				Version:            shared_api.NewStableVersion(2023, 1, 1),
-				RequestContentType: ``,
-				ResponseContentTypes: []string{
-					`json`,
-				},
-			},
-		},
-	})
-	addAPICommand(programmaticApikeysCmd, shared_api.Command{
+		Name:             `list-api-key-access-list-entries`,
+		GroupID:          `actions`,
 		OperationID:      `listOrgApiKeyAccessListEntries`,
 		ShortOperationID: `listOrgAccessEntries`,
 		Aliases:          nil,
@@ -34526,6 +34840,108 @@ For more information and examples, see: https://www.mongodb.com/docs/atlas/cli/c
 		},
 	})
 	addAPICommand(programmaticApikeysCmd, shared_api.Command{
+		Name:             `list-group-api-keys`,
+		GroupID:          `actions`,
+		OperationID:      `listGroupApiKeys`,
+		ShortOperationID: ``,
+		Aliases:          nil,
+		Description: `Returns all organization API keys that you assigned to the specified project. Users with the Project Owner role in the project associated with the API key can use the organization API key to access the resources.
+
+This command is autogenerated and corresponds 1:1 with the Atlas API endpoint https://www.mongodb.com/docs/api/doc/atlas-admin-api-v2/operation/operation-listgroupapikeys.
+
+For more information and examples, see: https://www.mongodb.com/docs/atlas/cli/current/command/atlas-api-programmaticApiKeys-listGroupApiKeys/`,
+		RequestParameters: shared_api.RequestParameters{
+			URL: `/api/atlas/v2/groups/{groupId}/apiKeys`,
+			QueryParameters: []shared_api.Parameter{
+				{
+					Name:        `envelope`,
+					Description: `Flag that indicates whether Application wraps the response in an envelope JSON object. Some API clients cannot access the HTTP response headers or status code. To remediate this, set envelope=true in the query. Endpoints that return a list of results use the results object as an envelope. Application adds the status parameter to the response body.`,
+					Short:       ``,
+					Required:    false,
+					Type: shared_api.ParameterType{
+						IsArray: false,
+						Type:    `bool`,
+					},
+					Property: ``,
+				},
+				{
+					Name:        `includeCount`,
+					Description: `Flag that indicates whether MongoDB Cloud calculates the total number of items for the response. When set to false, MongoDB Cloud may skip an additional count operation. The response may still include totalCount when the count is available without additional calculation.`,
+					Short:       ``,
+					Required:    false,
+					Type: shared_api.ParameterType{
+						IsArray: false,
+						Type:    `bool`,
+					},
+					Property: ``,
+				},
+				{
+					Name:        `itemsPerPage`,
+					Description: `Number of items that the response returns per page.`,
+					Short:       ``,
+					Required:    false,
+					Type: shared_api.ParameterType{
+						IsArray: false,
+						Type:    `int`,
+					},
+					Property: ``,
+				},
+				{
+					Name:        `pageNum`,
+					Description: `Number of the page that displays the current set of the total objects that the response returns.`,
+					Short:       ``,
+					Required:    false,
+					Type: shared_api.ParameterType{
+						IsArray: false,
+						Type:    `int`,
+					},
+					Property: ``,
+				},
+				{
+					Name:        `pretty`,
+					Description: `Flag that indicates whether the response body should be in the prettyprint format.`,
+					Short:       ``,
+					Required:    false,
+					Type: shared_api.ParameterType{
+						IsArray: false,
+						Type:    `bool`,
+					},
+					Property: ``,
+				},
+			},
+			URLParameters: []shared_api.Parameter{
+				{
+					Name: `groupId`,
+					Description: `Unique 24-hexadecimal digit string that identifies your project. Use the /groups endpoint to retrieve all projects to which the authenticated user has access.
+
+
+NOTE: Groups and projects are synonymous terms. Your group id is the same as your project id. For existing groups, your group/project id remains the same. The resource and corresponding endpoints use the term groups.`,
+					Short:    ``,
+					Required: true,
+					Type: shared_api.ParameterType{
+						IsArray: false,
+						Type:    `string`,
+					},
+					Property: ``,
+					Aliases:  []string{`projectId`},
+				},
+			},
+			BodyParameters: []shared_api.Parameter{},
+			Verb:           http.MethodGet,
+		},
+		Versions: []shared_api.CommandVersion{
+			{
+				Version:            shared_api.NewStableVersion(2023, 1, 1),
+				RequestContentType: ``,
+				ResponseContentTypes: []string{
+					`json`,
+				},
+			},
+		},
+	})
+	addAPICommand(programmaticApikeysCmd, shared_api.Command{
+		Name:             `list-org-api-keys`,
+		GroupID:          `actions`,
 		OperationID:      `listOrgApiKeys`,
 		ShortOperationID: ``,
 		Aliases:          nil,
@@ -34620,6 +35036,8 @@ For more information and examples, see: https://www.mongodb.com/docs/atlas/cli/c
 		},
 	})
 	addAPICommand(programmaticApikeysCmd, shared_api.Command{
+		Name:             `remove-api-key`,
+		GroupID:          `actions`,
 		OperationID:      `removeGroupApiKey`,
 		ShortOperationID: ``,
 		Aliases:          nil,
@@ -34696,6 +35114,105 @@ NOTE: Groups and projects are synonymous terms. Your group id is the same as you
 		},
 	})
 	addAPICommand(programmaticApikeysCmd, shared_api.Command{
+		Name:             `update-api-key`,
+		GroupID:          `actions`,
+		OperationID:      `updateOrgApiKey`,
+		ShortOperationID: ``,
+		Aliases:          nil,
+		Description: `Updates one organization API key in the specified organization. The organization API keys  grant programmatic access to an organization.
+
+This command is autogenerated and corresponds 1:1 with the Atlas API endpoint https://www.mongodb.com/docs/api/doc/atlas-admin-api-v2/operation/operation-updateorgapikey.
+
+For more information and examples, see: https://www.mongodb.com/docs/atlas/cli/current/command/atlas-api-programmaticApiKeys-updateOrgApiKey/`,
+		RequestParameters: shared_api.RequestParameters{
+			URL: `/api/atlas/v2/orgs/{orgId}/apiKeys/{apiUserId}`,
+			QueryParameters: []shared_api.Parameter{
+				{
+					Name:        `envelope`,
+					Description: `Flag that indicates whether Application wraps the response in an envelope JSON object. Some API clients cannot access the HTTP response headers or status code. To remediate this, set envelope=true in the query. Endpoints that return a list of results use the results object as an envelope. Application adds the status parameter to the response body.`,
+					Short:       ``,
+					Required:    false,
+					Type: shared_api.ParameterType{
+						IsArray: false,
+						Type:    `bool`,
+					},
+					Property: ``,
+				},
+				{
+					Name:        `pretty`,
+					Description: `Flag that indicates whether the response body should be in the prettyprint format.`,
+					Short:       ``,
+					Required:    false,
+					Type: shared_api.ParameterType{
+						IsArray: false,
+						Type:    `bool`,
+					},
+					Property: ``,
+				},
+			},
+			URLParameters: []shared_api.Parameter{
+				{
+					Name:        `orgId`,
+					Description: `Unique 24-hexadecimal digit string that identifies the organization that contains your projects. Use the /orgs endpoint to retrieve all organizations to which the authenticated user has access.`,
+					Short:       ``,
+					Required:    true,
+					Type: shared_api.ParameterType{
+						IsArray: false,
+						Type:    `string`,
+					},
+					Property: ``,
+				},
+				{
+					Name:        `apiUserId`,
+					Description: `Unique 24-hexadecimal digit string that identifies this organization API key you  want to update.`,
+					Short:       ``,
+					Required:    true,
+					Type: shared_api.ParameterType{
+						IsArray: false,
+						Type:    `string`,
+					},
+					Property: ``,
+				},
+			},
+			BodyParameters: []shared_api.Parameter{
+				{
+					Name:        `desc`,
+					Description: `Purpose or explanation provided when someone creates this organization API key.`,
+					Short:       ``,
+					Required:    false,
+					Type: shared_api.ParameterType{
+						IsArray: false,
+						Type:    `string`,
+					},
+					Property: `desc`,
+				},
+				{
+					Name:        `roles`,
+					Description: `List of roles to grant this API key. If you provide this list, provide a minimum of one role and ensure each role applies to this organization.`,
+					Short:       ``,
+					Required:    false,
+					Type: shared_api.ParameterType{
+						IsArray: true,
+						Type:    `string`,
+					},
+					Property: `roles`,
+				},
+			},
+			Verb: http.MethodPatch,
+		},
+		Versions: []shared_api.CommandVersion{
+			{
+				Version:            shared_api.NewStableVersion(2023, 1, 1),
+				RequestContentType: `json`,
+				ResponseContentTypes: []string{
+					`json`,
+				},
+			},
+		},
+	})
+	addAPICommand(programmaticApikeysCmd, shared_api.Command{
+		Name:             `update-api-key-roles`,
+		GroupID:          `actions`,
 		OperationID:      `updateGroupApiKeyRoles`,
 		ShortOperationID: `updateApiKeyRoles`,
 		Aliases:          nil,
@@ -34806,101 +35323,6 @@ NOTE: Groups and projects are synonymous terms. Your group id is the same as you
 				{
 					Name:        `roles`,
 					Description: `List of roles to grant this API key. If you provide this list, provide a minimum of one role and ensure each role applies to this project.`,
-					Short:       ``,
-					Required:    false,
-					Type: shared_api.ParameterType{
-						IsArray: true,
-						Type:    `string`,
-					},
-					Property: `roles`,
-				},
-			},
-			Verb: http.MethodPatch,
-		},
-		Versions: []shared_api.CommandVersion{
-			{
-				Version:            shared_api.NewStableVersion(2023, 1, 1),
-				RequestContentType: `json`,
-				ResponseContentTypes: []string{
-					`json`,
-				},
-			},
-		},
-	})
-	addAPICommand(programmaticApikeysCmd, shared_api.Command{
-		OperationID:      `updateOrgApiKey`,
-		ShortOperationID: ``,
-		Aliases:          nil,
-		Description: `Updates one organization API key in the specified organization. The organization API keys  grant programmatic access to an organization.
-
-This command is autogenerated and corresponds 1:1 with the Atlas API endpoint https://www.mongodb.com/docs/api/doc/atlas-admin-api-v2/operation/operation-updateorgapikey.
-
-For more information and examples, see: https://www.mongodb.com/docs/atlas/cli/current/command/atlas-api-programmaticApiKeys-updateOrgApiKey/`,
-		RequestParameters: shared_api.RequestParameters{
-			URL: `/api/atlas/v2/orgs/{orgId}/apiKeys/{apiUserId}`,
-			QueryParameters: []shared_api.Parameter{
-				{
-					Name:        `envelope`,
-					Description: `Flag that indicates whether Application wraps the response in an envelope JSON object. Some API clients cannot access the HTTP response headers or status code. To remediate this, set envelope=true in the query. Endpoints that return a list of results use the results object as an envelope. Application adds the status parameter to the response body.`,
-					Short:       ``,
-					Required:    false,
-					Type: shared_api.ParameterType{
-						IsArray: false,
-						Type:    `bool`,
-					},
-					Property: ``,
-				},
-				{
-					Name:        `pretty`,
-					Description: `Flag that indicates whether the response body should be in the prettyprint format.`,
-					Short:       ``,
-					Required:    false,
-					Type: shared_api.ParameterType{
-						IsArray: false,
-						Type:    `bool`,
-					},
-					Property: ``,
-				},
-			},
-			URLParameters: []shared_api.Parameter{
-				{
-					Name:        `orgId`,
-					Description: `Unique 24-hexadecimal digit string that identifies the organization that contains your projects. Use the /orgs endpoint to retrieve all organizations to which the authenticated user has access.`,
-					Short:       ``,
-					Required:    true,
-					Type: shared_api.ParameterType{
-						IsArray: false,
-						Type:    `string`,
-					},
-					Property: ``,
-				},
-				{
-					Name:        `apiUserId`,
-					Description: `Unique 24-hexadecimal digit string that identifies this organization API key you  want to update.`,
-					Short:       ``,
-					Required:    true,
-					Type: shared_api.ParameterType{
-						IsArray: false,
-						Type:    `string`,
-					},
-					Property: ``,
-				},
-			},
-			BodyParameters: []shared_api.Parameter{
-				{
-					Name:        `desc`,
-					Description: `Purpose or explanation provided when someone creates this organization API key.`,
-					Short:       ``,
-					Required:    false,
-					Type: shared_api.ParameterType{
-						IsArray: false,
-						Type:    `string`,
-					},
-					Property: `desc`,
-				},
-				{
-					Name:        `roles`,
-					Description: `List of roles to grant this API key. If you provide this list, provide a minimum of one role and ensure each role applies to this organization.`,
 					Short:       ``,
 					Required:    false,
 					Type: shared_api.ParameterType{
@@ -37242,8 +37664,10 @@ NOTE: Groups and projects are synonymous terms. Your group id is the same as you
 		},
 	})
 	addAPIGroup(projectsCmd, projectsSettingsCmd)
-	pushBasedLogExportCmd := newAPICommandGroup(`pushBasedLogExport`, `You can continually export mongod, mongos, and audit logs to an AWS S3 bucket. The new /logIntegrations API provides 1-minute log export on a best-effort basis. The existing /pushBasedLogExport API provides 5-minute log export and will be deprecated in the future. The log export integrations are managed at the project level.`)
+	pushBasedLogExportCmd := newAPICommandGroup(`push-based-log-export`, `You can continually export mongod, mongos, and audit logs to an AWS S3 bucket. The new /logIntegrations API provides 1-minute log export on a best-effort basis. The existing /pushBasedLogExport API provides 5-minute log export and will be deprecated in the future. The log export integrations are managed at the project level.`)
 	addAPICommand(pushBasedLogExportCmd, shared_api.Command{
+		Name:             `create-group-log-integration`,
+		GroupID:          `actions`,
 		OperationID:      `createGroupLogIntegration`,
 		ShortOperationID: ``,
 		Aliases:          nil,
@@ -37309,6 +37733,71 @@ NOTE: Groups and projects are synonymous terms. Your group id is the same as you
 		},
 	})
 	addAPICommand(pushBasedLogExportCmd, shared_api.Command{
+		Name:             `create-org-log-integration`,
+		GroupID:          `actions`,
+		OperationID:      `createOrgLogIntegration`,
+		ShortOperationID: ``,
+		Aliases:          nil,
+		Description: `Creates a new organization-level log integration configuration identified by a unique ID.
+
+This command is autogenerated and corresponds 1:1 with the Atlas API endpoint https://www.mongodb.com/docs/api/doc/atlas-admin-api-v2/operation/operation-createorglogintegration.
+
+For more information and examples, see: https://www.mongodb.com/docs/atlas/cli/current/command/atlas-api-pushBasedLogExport-createOrgLogIntegration/`,
+		RequestParameters: shared_api.RequestParameters{
+			URL: `/api/atlas/v2/orgs/{orgId}/logIntegrations`,
+			QueryParameters: []shared_api.Parameter{
+				{
+					Name:        `envelope`,
+					Description: `Flag that indicates whether Application wraps the response in an envelope JSON object. Some API clients cannot access the HTTP response headers or status code. To remediate this, set envelope=true in the query. Endpoints that return a list of results use the results object as an envelope. Application adds the status parameter to the response body.`,
+					Short:       ``,
+					Required:    false,
+					Type: shared_api.ParameterType{
+						IsArray: false,
+						Type:    `bool`,
+					},
+					Property: ``,
+				},
+				{
+					Name:        `pretty`,
+					Description: `Flag that indicates whether the response body should be in the prettyprint format.`,
+					Short:       ``,
+					Required:    false,
+					Type: shared_api.ParameterType{
+						IsArray: false,
+						Type:    `bool`,
+					},
+					Property: ``,
+				},
+			},
+			URLParameters: []shared_api.Parameter{
+				{
+					Name:        `orgId`,
+					Description: `Unique 24-hexadecimal digit string that identifies the organization that contains your projects. Use the /orgs endpoint to retrieve all organizations to which the authenticated user has access.`,
+					Short:       ``,
+					Required:    true,
+					Type: shared_api.ParameterType{
+						IsArray: false,
+						Type:    `string`,
+					},
+					Property: ``,
+				},
+			},
+			BodyParameters: []shared_api.Parameter{},
+			Verb:           http.MethodPost,
+		},
+		Versions: []shared_api.CommandVersion{
+			{
+				Version:            shared_api.NewStableVersion(2025, 3, 12),
+				RequestContentType: `json`,
+				ResponseContentTypes: []string{
+					`json`,
+				},
+			},
+		},
+	})
+	addAPICommand(pushBasedLogExportCmd, shared_api.Command{
+		Name:             `create-push-based-log-export`,
+		GroupID:          `actions`,
 		OperationID:      `createGroupPushBasedLogExport`,
 		ShortOperationID: `createLogExport`,
 		Aliases:          nil,
@@ -37410,67 +37899,8 @@ NOTE: Groups and projects are synonymous terms. Your group id is the same as you
 		},
 	})
 	addAPICommand(pushBasedLogExportCmd, shared_api.Command{
-		OperationID:      `createOrgLogIntegration`,
-		ShortOperationID: ``,
-		Aliases:          nil,
-		Description: `Creates a new organization-level log integration configuration identified by a unique ID.
-
-This command is autogenerated and corresponds 1:1 with the Atlas API endpoint https://www.mongodb.com/docs/api/doc/atlas-admin-api-v2/operation/operation-createorglogintegration.
-
-For more information and examples, see: https://www.mongodb.com/docs/atlas/cli/current/command/atlas-api-pushBasedLogExport-createOrgLogIntegration/`,
-		RequestParameters: shared_api.RequestParameters{
-			URL: `/api/atlas/v2/orgs/{orgId}/logIntegrations`,
-			QueryParameters: []shared_api.Parameter{
-				{
-					Name:        `envelope`,
-					Description: `Flag that indicates whether Application wraps the response in an envelope JSON object. Some API clients cannot access the HTTP response headers or status code. To remediate this, set envelope=true in the query. Endpoints that return a list of results use the results object as an envelope. Application adds the status parameter to the response body.`,
-					Short:       ``,
-					Required:    false,
-					Type: shared_api.ParameterType{
-						IsArray: false,
-						Type:    `bool`,
-					},
-					Property: ``,
-				},
-				{
-					Name:        `pretty`,
-					Description: `Flag that indicates whether the response body should be in the prettyprint format.`,
-					Short:       ``,
-					Required:    false,
-					Type: shared_api.ParameterType{
-						IsArray: false,
-						Type:    `bool`,
-					},
-					Property: ``,
-				},
-			},
-			URLParameters: []shared_api.Parameter{
-				{
-					Name:        `orgId`,
-					Description: `Unique 24-hexadecimal digit string that identifies the organization that contains your projects. Use the /orgs endpoint to retrieve all organizations to which the authenticated user has access.`,
-					Short:       ``,
-					Required:    true,
-					Type: shared_api.ParameterType{
-						IsArray: false,
-						Type:    `string`,
-					},
-					Property: ``,
-				},
-			},
-			BodyParameters: []shared_api.Parameter{},
-			Verb:           http.MethodPost,
-		},
-		Versions: []shared_api.CommandVersion{
-			{
-				Version:            shared_api.NewStableVersion(2025, 3, 12),
-				RequestContentType: `json`,
-				ResponseContentTypes: []string{
-					`json`,
-				},
-			},
-		},
-	})
-	addAPICommand(pushBasedLogExportCmd, shared_api.Command{
+		Name:             `delete-group-log-integration`,
+		GroupID:          `actions`,
 		OperationID:      `deleteGroupLogIntegration`,
 		ShortOperationID: ``,
 		Aliases:          nil,
@@ -37547,73 +37977,8 @@ NOTE: Groups and projects are synonymous terms. Your group id is the same as you
 		},
 	})
 	addAPICommand(pushBasedLogExportCmd, shared_api.Command{
-		OperationID:      `deleteGroupPushBasedLogExport`,
-		ShortOperationID: `deleteLogExport`,
-		Aliases:          nil,
-		Description: `Disables the push-based log export feature by resetting the project level settings to its default configuration.
-
-This command is autogenerated and corresponds 1:1 with the Atlas API endpoint https://www.mongodb.com/docs/api/doc/atlas-admin-api-v2/operation/operation-deletegrouppushbasedlogexport.
-
-For more information and examples, see: https://www.mongodb.com/docs/atlas/cli/current/command/atlas-api-pushBasedLogExport-deleteGroupPushBasedLogExport/`,
-		RequestParameters: shared_api.RequestParameters{
-			URL: `/api/atlas/v2/groups/{groupId}/pushBasedLogExport`,
-			QueryParameters: []shared_api.Parameter{
-				{
-					Name:        `envelope`,
-					Description: `Flag that indicates whether Application wraps the response in an envelope JSON object. Some API clients cannot access the HTTP response headers or status code. To remediate this, set envelope=true in the query. Endpoints that return a list of results use the results object as an envelope. Application adds the status parameter to the response body.`,
-					Short:       ``,
-					Required:    false,
-					Type: shared_api.ParameterType{
-						IsArray: false,
-						Type:    `bool`,
-					},
-					Property: ``,
-				},
-				{
-					Name:        `pretty`,
-					Description: `Flag that indicates whether the response body should be in the prettyprint format.`,
-					Short:       ``,
-					Required:    false,
-					Type: shared_api.ParameterType{
-						IsArray: false,
-						Type:    `bool`,
-					},
-					Property: ``,
-				},
-			},
-			URLParameters: []shared_api.Parameter{
-				{
-					Name: `groupId`,
-					Description: `Unique 24-hexadecimal digit string that identifies your project. Use the /groups endpoint to retrieve all projects to which the authenticated user has access.
-
-
-NOTE: Groups and projects are synonymous terms. Your group id is the same as your project id. For existing groups, your group/project id remains the same. The resource and corresponding endpoints use the term groups.`,
-					Short:    ``,
-					Required: true,
-					Type: shared_api.ParameterType{
-						IsArray: false,
-						Type:    `string`,
-					},
-					Property: ``,
-					Aliases:  []string{`projectId`},
-				},
-			},
-			BodyParameters: []shared_api.Parameter{},
-			Verb:           http.MethodDelete,
-		},
-		Versions: []shared_api.CommandVersion{
-			{
-				Version:            shared_api.NewStableVersion(2023, 1, 1),
-				Sunset:             shared_api.NewSunset(2027, 2, 4),
-				Deprecated:         true,
-				RequestContentType: ``,
-				ResponseContentTypes: []string{
-					`json`,
-				},
-			},
-		},
-	})
-	addAPICommand(pushBasedLogExportCmd, shared_api.Command{
+		Name:             `delete-org-log-integration`,
+		GroupID:          `actions`,
 		OperationID:      `deleteOrgLogIntegration`,
 		ShortOperationID: ``,
 		Aliases:          nil,
@@ -37686,6 +38051,77 @@ For more information and examples, see: https://www.mongodb.com/docs/atlas/cli/c
 		},
 	})
 	addAPICommand(pushBasedLogExportCmd, shared_api.Command{
+		Name:             `delete-push-based-log-export`,
+		GroupID:          `actions`,
+		OperationID:      `deleteGroupPushBasedLogExport`,
+		ShortOperationID: `deleteLogExport`,
+		Aliases:          nil,
+		Description: `Disables the push-based log export feature by resetting the project level settings to its default configuration.
+
+This command is autogenerated and corresponds 1:1 with the Atlas API endpoint https://www.mongodb.com/docs/api/doc/atlas-admin-api-v2/operation/operation-deletegrouppushbasedlogexport.
+
+For more information and examples, see: https://www.mongodb.com/docs/atlas/cli/current/command/atlas-api-pushBasedLogExport-deleteGroupPushBasedLogExport/`,
+		RequestParameters: shared_api.RequestParameters{
+			URL: `/api/atlas/v2/groups/{groupId}/pushBasedLogExport`,
+			QueryParameters: []shared_api.Parameter{
+				{
+					Name:        `envelope`,
+					Description: `Flag that indicates whether Application wraps the response in an envelope JSON object. Some API clients cannot access the HTTP response headers or status code. To remediate this, set envelope=true in the query. Endpoints that return a list of results use the results object as an envelope. Application adds the status parameter to the response body.`,
+					Short:       ``,
+					Required:    false,
+					Type: shared_api.ParameterType{
+						IsArray: false,
+						Type:    `bool`,
+					},
+					Property: ``,
+				},
+				{
+					Name:        `pretty`,
+					Description: `Flag that indicates whether the response body should be in the prettyprint format.`,
+					Short:       ``,
+					Required:    false,
+					Type: shared_api.ParameterType{
+						IsArray: false,
+						Type:    `bool`,
+					},
+					Property: ``,
+				},
+			},
+			URLParameters: []shared_api.Parameter{
+				{
+					Name: `groupId`,
+					Description: `Unique 24-hexadecimal digit string that identifies your project. Use the /groups endpoint to retrieve all projects to which the authenticated user has access.
+
+
+NOTE: Groups and projects are synonymous terms. Your group id is the same as your project id. For existing groups, your group/project id remains the same. The resource and corresponding endpoints use the term groups.`,
+					Short:    ``,
+					Required: true,
+					Type: shared_api.ParameterType{
+						IsArray: false,
+						Type:    `string`,
+					},
+					Property: ``,
+					Aliases:  []string{`projectId`},
+				},
+			},
+			BodyParameters: []shared_api.Parameter{},
+			Verb:           http.MethodDelete,
+		},
+		Versions: []shared_api.CommandVersion{
+			{
+				Version:            shared_api.NewStableVersion(2023, 1, 1),
+				Sunset:             shared_api.NewSunset(2027, 2, 4),
+				Deprecated:         true,
+				RequestContentType: ``,
+				ResponseContentTypes: []string{
+					`json`,
+				},
+			},
+		},
+	})
+	addAPICommand(pushBasedLogExportCmd, shared_api.Command{
+		Name:             `get-group-log-integration`,
+		GroupID:          `actions`,
 		OperationID:      `getGroupLogIntegration`,
 		ShortOperationID: ``,
 		Aliases:          nil,
@@ -37762,73 +38198,8 @@ NOTE: Groups and projects are synonymous terms. Your group id is the same as you
 		},
 	})
 	addAPICommand(pushBasedLogExportCmd, shared_api.Command{
-		OperationID:      `getGroupPushBasedLogExport`,
-		ShortOperationID: `getLogExport`,
-		Aliases:          nil,
-		Description: `Fetches the current project level settings for the push-based log export feature.
-
-This command is autogenerated and corresponds 1:1 with the Atlas API endpoint https://www.mongodb.com/docs/api/doc/atlas-admin-api-v2/operation/operation-getgrouppushbasedlogexport.
-
-For more information and examples, see: https://www.mongodb.com/docs/atlas/cli/current/command/atlas-api-pushBasedLogExport-getGroupPushBasedLogExport/`,
-		RequestParameters: shared_api.RequestParameters{
-			URL: `/api/atlas/v2/groups/{groupId}/pushBasedLogExport`,
-			QueryParameters: []shared_api.Parameter{
-				{
-					Name:        `envelope`,
-					Description: `Flag that indicates whether Application wraps the response in an envelope JSON object. Some API clients cannot access the HTTP response headers or status code. To remediate this, set envelope=true in the query. Endpoints that return a list of results use the results object as an envelope. Application adds the status parameter to the response body.`,
-					Short:       ``,
-					Required:    false,
-					Type: shared_api.ParameterType{
-						IsArray: false,
-						Type:    `bool`,
-					},
-					Property: ``,
-				},
-				{
-					Name:        `pretty`,
-					Description: `Flag that indicates whether the response body should be in the prettyprint format.`,
-					Short:       ``,
-					Required:    false,
-					Type: shared_api.ParameterType{
-						IsArray: false,
-						Type:    `bool`,
-					},
-					Property: ``,
-				},
-			},
-			URLParameters: []shared_api.Parameter{
-				{
-					Name: `groupId`,
-					Description: `Unique 24-hexadecimal digit string that identifies your project. Use the /groups endpoint to retrieve all projects to which the authenticated user has access.
-
-
-NOTE: Groups and projects are synonymous terms. Your group id is the same as your project id. For existing groups, your group/project id remains the same. The resource and corresponding endpoints use the term groups.`,
-					Short:    ``,
-					Required: true,
-					Type: shared_api.ParameterType{
-						IsArray: false,
-						Type:    `string`,
-					},
-					Property: ``,
-					Aliases:  []string{`projectId`},
-				},
-			},
-			BodyParameters: []shared_api.Parameter{},
-			Verb:           http.MethodGet,
-		},
-		Versions: []shared_api.CommandVersion{
-			{
-				Version:            shared_api.NewStableVersion(2023, 1, 1),
-				Sunset:             shared_api.NewSunset(2027, 2, 4),
-				Deprecated:         true,
-				RequestContentType: ``,
-				ResponseContentTypes: []string{
-					`json`,
-				},
-			},
-		},
-	})
-	addAPICommand(pushBasedLogExportCmd, shared_api.Command{
+		Name:             `get-org-log-integration`,
+		GroupID:          `actions`,
 		OperationID:      `getOrgLogIntegration`,
 		ShortOperationID: ``,
 		Aliases:          nil,
@@ -37901,6 +38272,77 @@ For more information and examples, see: https://www.mongodb.com/docs/atlas/cli/c
 		},
 	})
 	addAPICommand(pushBasedLogExportCmd, shared_api.Command{
+		Name:             `get-push-based-log-export`,
+		GroupID:          `actions`,
+		OperationID:      `getGroupPushBasedLogExport`,
+		ShortOperationID: `getLogExport`,
+		Aliases:          nil,
+		Description: `Fetches the current project level settings for the push-based log export feature.
+
+This command is autogenerated and corresponds 1:1 with the Atlas API endpoint https://www.mongodb.com/docs/api/doc/atlas-admin-api-v2/operation/operation-getgrouppushbasedlogexport.
+
+For more information and examples, see: https://www.mongodb.com/docs/atlas/cli/current/command/atlas-api-pushBasedLogExport-getGroupPushBasedLogExport/`,
+		RequestParameters: shared_api.RequestParameters{
+			URL: `/api/atlas/v2/groups/{groupId}/pushBasedLogExport`,
+			QueryParameters: []shared_api.Parameter{
+				{
+					Name:        `envelope`,
+					Description: `Flag that indicates whether Application wraps the response in an envelope JSON object. Some API clients cannot access the HTTP response headers or status code. To remediate this, set envelope=true in the query. Endpoints that return a list of results use the results object as an envelope. Application adds the status parameter to the response body.`,
+					Short:       ``,
+					Required:    false,
+					Type: shared_api.ParameterType{
+						IsArray: false,
+						Type:    `bool`,
+					},
+					Property: ``,
+				},
+				{
+					Name:        `pretty`,
+					Description: `Flag that indicates whether the response body should be in the prettyprint format.`,
+					Short:       ``,
+					Required:    false,
+					Type: shared_api.ParameterType{
+						IsArray: false,
+						Type:    `bool`,
+					},
+					Property: ``,
+				},
+			},
+			URLParameters: []shared_api.Parameter{
+				{
+					Name: `groupId`,
+					Description: `Unique 24-hexadecimal digit string that identifies your project. Use the /groups endpoint to retrieve all projects to which the authenticated user has access.
+
+
+NOTE: Groups and projects are synonymous terms. Your group id is the same as your project id. For existing groups, your group/project id remains the same. The resource and corresponding endpoints use the term groups.`,
+					Short:    ``,
+					Required: true,
+					Type: shared_api.ParameterType{
+						IsArray: false,
+						Type:    `string`,
+					},
+					Property: ``,
+					Aliases:  []string{`projectId`},
+				},
+			},
+			BodyParameters: []shared_api.Parameter{},
+			Verb:           http.MethodGet,
+		},
+		Versions: []shared_api.CommandVersion{
+			{
+				Version:            shared_api.NewStableVersion(2023, 1, 1),
+				Sunset:             shared_api.NewSunset(2027, 2, 4),
+				Deprecated:         true,
+				RequestContentType: ``,
+				ResponseContentTypes: []string{
+					`json`,
+				},
+			},
+		},
+	})
+	addAPICommand(pushBasedLogExportCmd, shared_api.Command{
+		Name:             `list-group-log-integrations`,
+		GroupID:          `actions`,
 		OperationID:      `listGroupLogIntegrations`,
 		ShortOperationID: ``,
 		Aliases:          nil,
@@ -38010,6 +38452,8 @@ NOTE: Groups and projects are synonymous terms. Your group id is the same as you
 		},
 	})
 	addAPICommand(pushBasedLogExportCmd, shared_api.Command{
+		Name:             `list-org-log-integrations`,
+		GroupID:          `actions`,
 		OperationID:      `listOrgLogIntegrations`,
 		ShortOperationID: ``,
 		Aliases:          nil,
@@ -38104,6 +38548,8 @@ For more information and examples, see: https://www.mongodb.com/docs/atlas/cli/c
 		},
 	})
 	addAPICommand(pushBasedLogExportCmd, shared_api.Command{
+		Name:             `update-group-log-integration`,
+		GroupID:          `actions`,
 		OperationID:      `updateGroupLogIntegration`,
 		ShortOperationID: ``,
 		Aliases:          nil,
@@ -38180,73 +38626,8 @@ NOTE: Groups and projects are synonymous terms. Your group id is the same as you
 		},
 	})
 	addAPICommand(pushBasedLogExportCmd, shared_api.Command{
-		OperationID:      `updateGroupPushBasedLogExport`,
-		ShortOperationID: `updateLogExport`,
-		Aliases:          nil,
-		Description: `Updates the project level settings for the push-based log export feature.
-
-This command is autogenerated and corresponds 1:1 with the Atlas API endpoint https://www.mongodb.com/docs/api/doc/atlas-admin-api-v2/operation/operation-updategrouppushbasedlogexport.
-
-For more information and examples, see: https://www.mongodb.com/docs/atlas/cli/current/command/atlas-api-pushBasedLogExport-updateGroupPushBasedLogExport/`,
-		RequestParameters: shared_api.RequestParameters{
-			URL: `/api/atlas/v2/groups/{groupId}/pushBasedLogExport`,
-			QueryParameters: []shared_api.Parameter{
-				{
-					Name:        `envelope`,
-					Description: `Flag that indicates whether Application wraps the response in an envelope JSON object. Some API clients cannot access the HTTP response headers or status code. To remediate this, set envelope=true in the query. Endpoints that return a list of results use the results object as an envelope. Application adds the status parameter to the response body.`,
-					Short:       ``,
-					Required:    false,
-					Type: shared_api.ParameterType{
-						IsArray: false,
-						Type:    `bool`,
-					},
-					Property: ``,
-				},
-				{
-					Name:        `pretty`,
-					Description: `Flag that indicates whether the response body should be in the prettyprint format.`,
-					Short:       ``,
-					Required:    false,
-					Type: shared_api.ParameterType{
-						IsArray: false,
-						Type:    `bool`,
-					},
-					Property: ``,
-				},
-			},
-			URLParameters: []shared_api.Parameter{
-				{
-					Name: `groupId`,
-					Description: `Unique 24-hexadecimal digit string that identifies your project. Use the /groups endpoint to retrieve all projects to which the authenticated user has access.
-
-
-NOTE: Groups and projects are synonymous terms. Your group id is the same as your project id. For existing groups, your group/project id remains the same. The resource and corresponding endpoints use the term groups.`,
-					Short:    ``,
-					Required: true,
-					Type: shared_api.ParameterType{
-						IsArray: false,
-						Type:    `string`,
-					},
-					Property: ``,
-					Aliases:  []string{`projectId`},
-				},
-			},
-			BodyParameters: []shared_api.Parameter{},
-			Verb:           http.MethodPatch,
-		},
-		Versions: []shared_api.CommandVersion{
-			{
-				Version:            shared_api.NewStableVersion(2023, 1, 1),
-				Sunset:             shared_api.NewSunset(2027, 2, 4),
-				Deprecated:         true,
-				RequestContentType: `json`,
-				ResponseContentTypes: []string{
-					`json`,
-				},
-			},
-		},
-	})
-	addAPICommand(pushBasedLogExportCmd, shared_api.Command{
+		Name:             `update-org-log-integration`,
+		GroupID:          `actions`,
 		OperationID:      `updateOrgLogIntegration`,
 		ShortOperationID: ``,
 		Aliases:          nil,
@@ -38318,9 +38699,80 @@ For more information and examples, see: https://www.mongodb.com/docs/atlas/cli/c
 			},
 		},
 	})
+	addAPICommand(pushBasedLogExportCmd, shared_api.Command{
+		Name:             `update-push-based-log-export`,
+		GroupID:          `actions`,
+		OperationID:      `updateGroupPushBasedLogExport`,
+		ShortOperationID: `updateLogExport`,
+		Aliases:          nil,
+		Description: `Updates the project level settings for the push-based log export feature.
+
+This command is autogenerated and corresponds 1:1 with the Atlas API endpoint https://www.mongodb.com/docs/api/doc/atlas-admin-api-v2/operation/operation-updategrouppushbasedlogexport.
+
+For more information and examples, see: https://www.mongodb.com/docs/atlas/cli/current/command/atlas-api-pushBasedLogExport-updateGroupPushBasedLogExport/`,
+		RequestParameters: shared_api.RequestParameters{
+			URL: `/api/atlas/v2/groups/{groupId}/pushBasedLogExport`,
+			QueryParameters: []shared_api.Parameter{
+				{
+					Name:        `envelope`,
+					Description: `Flag that indicates whether Application wraps the response in an envelope JSON object. Some API clients cannot access the HTTP response headers or status code. To remediate this, set envelope=true in the query. Endpoints that return a list of results use the results object as an envelope. Application adds the status parameter to the response body.`,
+					Short:       ``,
+					Required:    false,
+					Type: shared_api.ParameterType{
+						IsArray: false,
+						Type:    `bool`,
+					},
+					Property: ``,
+				},
+				{
+					Name:        `pretty`,
+					Description: `Flag that indicates whether the response body should be in the prettyprint format.`,
+					Short:       ``,
+					Required:    false,
+					Type: shared_api.ParameterType{
+						IsArray: false,
+						Type:    `bool`,
+					},
+					Property: ``,
+				},
+			},
+			URLParameters: []shared_api.Parameter{
+				{
+					Name: `groupId`,
+					Description: `Unique 24-hexadecimal digit string that identifies your project. Use the /groups endpoint to retrieve all projects to which the authenticated user has access.
+
+
+NOTE: Groups and projects are synonymous terms. Your group id is the same as your project id. For existing groups, your group/project id remains the same. The resource and corresponding endpoints use the term groups.`,
+					Short:    ``,
+					Required: true,
+					Type: shared_api.ParameterType{
+						IsArray: false,
+						Type:    `string`,
+					},
+					Property: ``,
+					Aliases:  []string{`projectId`},
+				},
+			},
+			BodyParameters: []shared_api.Parameter{},
+			Verb:           http.MethodPatch,
+		},
+		Versions: []shared_api.CommandVersion{
+			{
+				Version:            shared_api.NewStableVersion(2023, 1, 1),
+				Sunset:             shared_api.NewSunset(2027, 2, 4),
+				Deprecated:         true,
+				RequestContentType: `json`,
+				ResponseContentTypes: []string{
+					`json`,
+				},
+			},
+		},
+	})
 	addAPIGroup(apiCmd, pushBasedLogExportCmd)
-	querySamplingCmd := newAPICommandGroup(`querySampling`, `Starts, returns, and stops query sampling on one namespace of one cluster. Sampled queries feed the shard key analysis for the namespace.`)
+	querySamplingCmd := newAPICommandGroup(`query-sampling`, `Starts, returns, and stops query sampling on one namespace of one cluster. Sampled queries feed the shard key analysis for the namespace.`)
 	addAPICommand(querySamplingCmd, shared_api.Command{
+		Name:             `create-cluster-query-sampling`,
+		GroupID:          `actions`,
 		OperationID:      `createGroupClusterQuerySampling`,
 		ShortOperationID: `createClusterQuerySampling`,
 		Aliases:          nil,
@@ -38409,6 +38861,8 @@ NOTE: Groups and projects are synonymous terms. Your group id is the same as you
 		},
 	})
 	addAPICommand(querySamplingCmd, shared_api.Command{
+		Name:             `delete-cluster-query-sampling`,
+		GroupID:          `actions`,
 		OperationID:      `deleteGroupClusterQuerySampling`,
 		ShortOperationID: `deleteClusterQuerySampling`,
 		Aliases:          nil,
@@ -38496,6 +38950,8 @@ NOTE: Groups and projects are synonymous terms. Your group id is the same as you
 		},
 	})
 	addAPICommand(querySamplingCmd, shared_api.Command{
+		Name:             `get-cluster-query-sampling`,
+		GroupID:          `actions`,
 		OperationID:      `getGroupClusterQuerySampling`,
 		ShortOperationID: `getClusterQuerySampling`,
 		Aliases:          nil,
@@ -38583,8 +39039,10 @@ NOTE: Groups and projects are synonymous terms. Your group id is the same as you
 		},
 	})
 	addAPIGroup(apiCmd, querySamplingCmd)
-	queryShapeInsightsCmd := newAPICommandGroup(`queryShapeInsights`, ``)
+	queryShapeInsightsCmd := newAPICommandGroup(`query-shape-insights`, `Manage Query Shape Insights.`)
 	addAPICommand(queryShapeInsightsCmd, shared_api.Command{
+		Name:             `get-cluster-query-shape`,
+		GroupID:          `actions`,
 		OperationID:      `getGroupClusterQueryShape`,
 		ShortOperationID: `getClusterQueryShape`,
 		Aliases:          nil,
@@ -38672,6 +39130,8 @@ NOTE: Groups and projects are synonymous terms. Your group id is the same as you
 		},
 	})
 	addAPICommand(queryShapeInsightsCmd, shared_api.Command{
+		Name:             `get-cluster-query-shape-insight-details`,
+		GroupID:          `actions`,
 		OperationID:      `getGroupClusterQueryShapeInsightDetails`,
 		ShortOperationID: `getQueryShapeDetails`,
 		Aliases:          nil,
@@ -38806,6 +39266,8 @@ NOTE: Groups and projects are synonymous terms. Your group id is the same as you
 		},
 	})
 	addAPICommand(queryShapeInsightsCmd, shared_api.Command{
+		Name:             `list-cluster-query-shape-insight-summaries`,
+		GroupID:          `actions`,
 		OperationID:      `listGroupClusterQueryShapeInsightSummaries`,
 		ShortOperationID: `listQueryShapeSummaries`,
 		Aliases:          nil,
@@ -38984,6 +39446,8 @@ NOTE: Groups and projects are synonymous terms. Your group id is the same as you
 		},
 	})
 	addAPICommand(queryShapeInsightsCmd, shared_api.Command{
+		Name:             `list-cluster-query-shapes`,
+		GroupID:          `actions`,
 		OperationID:      `listGroupClusterQueryShapes`,
 		ShortOperationID: `listClusterQueryShapes`,
 		Aliases:          nil,
@@ -39104,6 +39568,8 @@ NOTE: Groups and projects are synonymous terms. Your group id is the same as you
 		},
 	})
 	addAPICommand(queryShapeInsightsCmd, shared_api.Command{
+		Name:             `update-cluster-query-shape`,
+		GroupID:          `actions`,
 		OperationID:      `updateGroupClusterQueryShape`,
 		ShortOperationID: `updateClusterQueryShape`,
 		Aliases:          nil,
@@ -39203,8 +39669,10 @@ NOTE: Groups and projects are synonymous terms. Your group id is the same as you
 		},
 	})
 	addAPIGroup(apiCmd, queryShapeInsightsCmd)
-	rateLimitingCmd := newAPICommandGroup(`rateLimiting`, `Returns details about rate limit policies for the Atlas Administration API.`)
+	rateLimitingCmd := newAPICommandGroup(`rate-limiting`, `Returns details about rate limit policies for the Atlas Administration API.`)
 	addAPICommand(rateLimitingCmd, shared_api.Command{
+		Name:             `get-rate-limit`,
+		GroupID:          `actions`,
 		OperationID:      `getRateLimit`,
 		ShortOperationID: ``,
 		Aliases:          nil,
@@ -39310,6 +39778,8 @@ For more information and examples, see: https://www.mongodb.com/docs/atlas/cli/c
 		},
 	})
 	addAPICommand(rateLimitingCmd, shared_api.Command{
+		Name:             `list-rate-limits`,
+		GroupID:          `actions`,
 		OperationID:      `listRateLimits`,
 		ShortOperationID: ``,
 		Aliases:          nil,
@@ -39447,8 +39917,10 @@ For more information and examples, see: https://www.mongodb.com/docs/atlas/cli/c
 		},
 	})
 	addAPIGroup(apiCmd, rateLimitingCmd)
-	remoteMcpconfigurationsCmd := newAPICommandGroup(`remoteMcpConfigurations`, `Returns and manages Remote MCP configurations for organizations and projects.`)
+	remoteMcpconfigurationsCmd := newAPICommandGroup(`remote-mcp-configurations`, `Returns and manages Remote MCP configurations for organizations and projects.`)
 	addAPICommand(remoteMcpconfigurationsCmd, shared_api.Command{
+		Name:             `create-group-mcp-config`,
+		GroupID:          `actions`,
 		OperationID:      `createGroupMcpConfig`,
 		ShortOperationID: ``,
 		Aliases:          nil,
@@ -39491,6 +39963,8 @@ NOTE: Groups and projects are synonymous terms. Your group id is the same as you
 		},
 	})
 	addAPICommand(remoteMcpconfigurationsCmd, shared_api.Command{
+		Name:             `create-group-mcp-config-secret`,
+		GroupID:          `actions`,
 		OperationID:      `createGroupMcpConfigSecret`,
 		ShortOperationID: `createGroupMcpSecret`,
 		Aliases:          nil,
@@ -39556,6 +40030,8 @@ NOTE: Groups and projects are synonymous terms. Your group id is the same as you
 		},
 	})
 	addAPICommand(remoteMcpconfigurationsCmd, shared_api.Command{
+		Name:             `create-org-mcp-config`,
+		GroupID:          `actions`,
 		OperationID:      `createOrgMcpConfig`,
 		ShortOperationID: ``,
 		Aliases:          nil,
@@ -39594,6 +40070,8 @@ For more information and examples, see: https://www.mongodb.com/docs/atlas/cli/c
 		},
 	})
 	addAPICommand(remoteMcpconfigurationsCmd, shared_api.Command{
+		Name:             `create-org-mcp-config-secret`,
+		GroupID:          `actions`,
 		OperationID:      `createOrgMcpConfigSecret`,
 		ShortOperationID: `createOrgMcpSecret`,
 		Aliases:          nil,
@@ -39655,6 +40133,8 @@ For more information and examples, see: https://www.mongodb.com/docs/atlas/cli/c
 		},
 	})
 	addAPICommand(remoteMcpconfigurationsCmd, shared_api.Command{
+		Name:             `delete-group-mcp-config`,
+		GroupID:          `actions`,
 		OperationID:      `deleteGroupMcpConfig`,
 		ShortOperationID: ``,
 		Aliases:          nil,
@@ -39720,6 +40200,8 @@ NOTE: Groups and projects are synonymous terms. Your group id is the same as you
 		},
 	})
 	addAPICommand(remoteMcpconfigurationsCmd, shared_api.Command{
+		Name:             `delete-group-mcp-config-secret`,
+		GroupID:          `actions`,
 		OperationID:      `deleteGroupMcpConfigSecret`,
 		ShortOperationID: `deleteGroupMcpSecret`,
 		Aliases:          nil,
@@ -39784,6 +40266,8 @@ NOTE: Groups and projects are synonymous terms. Your group id is the same as you
 		},
 	})
 	addAPICommand(remoteMcpconfigurationsCmd, shared_api.Command{
+		Name:             `delete-org-mcp-config`,
+		GroupID:          `actions`,
 		OperationID:      `deleteOrgMcpConfig`,
 		ShortOperationID: ``,
 		Aliases:          nil,
@@ -39845,6 +40329,8 @@ For more information and examples, see: https://www.mongodb.com/docs/atlas/cli/c
 		},
 	})
 	addAPICommand(remoteMcpconfigurationsCmd, shared_api.Command{
+		Name:             `delete-org-mcp-config-secret`,
+		GroupID:          `actions`,
 		OperationID:      `deleteOrgMcpConfigSecret`,
 		ShortOperationID: `deleteOrgMcpSecret`,
 		Aliases:          nil,
@@ -39905,6 +40391,8 @@ For more information and examples, see: https://www.mongodb.com/docs/atlas/cli/c
 		},
 	})
 	addAPICommand(remoteMcpconfigurationsCmd, shared_api.Command{
+		Name:             `get-group-mcp-config`,
+		GroupID:          `actions`,
 		OperationID:      `getGroupMcpConfig`,
 		ShortOperationID: ``,
 		Aliases:          nil,
@@ -39981,6 +40469,8 @@ NOTE: Groups and projects are synonymous terms. Your group id is the same as you
 		},
 	})
 	addAPICommand(remoteMcpconfigurationsCmd, shared_api.Command{
+		Name:             `get-group-mcp-config-secret`,
+		GroupID:          `actions`,
 		OperationID:      `getGroupMcpConfigSecret`,
 		ShortOperationID: `getGroupMcpSecret`,
 		Aliases:          nil,
@@ -40068,6 +40558,8 @@ NOTE: Groups and projects are synonymous terms. Your group id is the same as you
 		},
 	})
 	addAPICommand(remoteMcpconfigurationsCmd, shared_api.Command{
+		Name:             `get-org-mcp-config`,
+		GroupID:          `actions`,
 		OperationID:      `getOrgMcpConfig`,
 		ShortOperationID: ``,
 		Aliases:          nil,
@@ -40140,6 +40632,8 @@ For more information and examples, see: https://www.mongodb.com/docs/atlas/cli/c
 		},
 	})
 	addAPICommand(remoteMcpconfigurationsCmd, shared_api.Command{
+		Name:             `get-org-mcp-config-secret`,
+		GroupID:          `actions`,
 		OperationID:      `getOrgMcpConfigSecret`,
 		ShortOperationID: `getOrgMcpSecret`,
 		Aliases:          nil,
@@ -40223,6 +40717,8 @@ For more information and examples, see: https://www.mongodb.com/docs/atlas/cli/c
 		},
 	})
 	addAPICommand(remoteMcpconfigurationsCmd, shared_api.Command{
+		Name:             `list-group-mcp-config-secrets`,
+		GroupID:          `actions`,
 		OperationID:      `listGroupMcpConfigSecrets`,
 		ShortOperationID: `listGroupMcpSecrets`,
 		Aliases:          nil,
@@ -40332,6 +40828,8 @@ NOTE: Groups and projects are synonymous terms. Your group id is the same as you
 		},
 	})
 	addAPICommand(remoteMcpconfigurationsCmd, shared_api.Command{
+		Name:             `list-group-mcp-configs`,
+		GroupID:          `actions`,
 		OperationID:      `listGroupMcpConfigs`,
 		ShortOperationID: ``,
 		Aliases:          nil,
@@ -40430,6 +40928,8 @@ NOTE: Groups and projects are synonymous terms. Your group id is the same as you
 		},
 	})
 	addAPICommand(remoteMcpconfigurationsCmd, shared_api.Command{
+		Name:             `list-org-mcp-config-secrets`,
+		GroupID:          `actions`,
 		OperationID:      `listOrgMcpConfigSecrets`,
 		ShortOperationID: `listOrgMcpSecrets`,
 		Aliases:          nil,
@@ -40535,6 +41035,8 @@ For more information and examples, see: https://www.mongodb.com/docs/atlas/cli/c
 		},
 	})
 	addAPICommand(remoteMcpconfigurationsCmd, shared_api.Command{
+		Name:             `list-org-mcp-configs`,
+		GroupID:          `actions`,
 		OperationID:      `listOrgMcpConfigs`,
 		ShortOperationID: ``,
 		Aliases:          nil,
@@ -40629,6 +41131,8 @@ For more information and examples, see: https://www.mongodb.com/docs/atlas/cli/c
 		},
 	})
 	addAPICommand(remoteMcpconfigurationsCmd, shared_api.Command{
+		Name:             `update-group-mcp-config`,
+		GroupID:          `actions`,
 		OperationID:      `updateGroupMcpConfig`,
 		ShortOperationID: ``,
 		Aliases:          nil,
@@ -40694,6 +41198,8 @@ NOTE: Groups and projects are synonymous terms. Your group id is the same as you
 		},
 	})
 	addAPICommand(remoteMcpconfigurationsCmd, shared_api.Command{
+		Name:             `update-org-mcp-config`,
+		GroupID:          `actions`,
 		OperationID:      `updateOrgMcpConfig`,
 		ShortOperationID: ``,
 		Aliases:          nil,
@@ -40755,8 +41261,13 @@ For more information and examples, see: https://www.mongodb.com/docs/atlas/cli/c
 		},
 	})
 	addAPIGroup(apiCmd, remoteMcpconfigurationsCmd)
-	resourcePoliciesCmd := newAPICommandGroup(`resourcePolicies`, `Configure and manage Atlas Resource Policies within your organization.`)
-	addAPICommand(resourcePoliciesCmd, shared_api.Command{
+	resourcePoliciesCmd := newAPICommandGroup(`resource-policies`, `Configure and manage Atlas Resource Policies within your organization.`)
+	addAPIGroup(apiCmd, resourcePoliciesCmd)
+	resourcePoliciesResourcePolicyCmd := newAPICommandGroup(`resource-policy`, ``)
+	resourcePoliciesResourcePolicyCmd.GroupID = `components`
+	addAPICommand(resourcePoliciesResourcePolicyCmd, shared_api.Command{
+		Name:             `create-resource-policy`,
+		GroupID:          `actions`,
 		OperationID:      `createOrgResourcePolicy`,
 		ShortOperationID: ``,
 		Aliases:          nil,
@@ -40817,7 +41328,9 @@ For more information and examples, see: https://www.mongodb.com/docs/atlas/cli/c
 			},
 		},
 	})
-	addAPICommand(resourcePoliciesCmd, shared_api.Command{
+	addAPICommand(resourcePoliciesResourcePolicyCmd, shared_api.Command{
+		Name:             `delete-resource-policy`,
+		GroupID:          `actions`,
 		OperationID:      `deleteOrgResourcePolicy`,
 		ShortOperationID: ``,
 		Aliases:          nil,
@@ -40889,7 +41402,9 @@ For more information and examples, see: https://www.mongodb.com/docs/atlas/cli/c
 			},
 		},
 	})
-	addAPICommand(resourcePoliciesCmd, shared_api.Command{
+	addAPICommand(resourcePoliciesResourcePolicyCmd, shared_api.Command{
+		Name:             `get-non-compliant-resources`,
+		GroupID:          `actions`,
 		OperationID:      `getOrgNonCompliantResources`,
 		ShortOperationID: `getNonCompliantResources`,
 		Aliases:          nil,
@@ -40950,7 +41465,9 @@ For more information and examples, see: https://www.mongodb.com/docs/atlas/cli/c
 			},
 		},
 	})
-	addAPICommand(resourcePoliciesCmd, shared_api.Command{
+	addAPICommand(resourcePoliciesResourcePolicyCmd, shared_api.Command{
+		Name:             `get-resource-policy`,
+		GroupID:          `actions`,
 		OperationID:      `getOrgResourcePolicy`,
 		ShortOperationID: ``,
 		Aliases:          nil,
@@ -41022,7 +41539,9 @@ For more information and examples, see: https://www.mongodb.com/docs/atlas/cli/c
 			},
 		},
 	})
-	addAPICommand(resourcePoliciesCmd, shared_api.Command{
+	addAPICommand(resourcePoliciesResourcePolicyCmd, shared_api.Command{
+		Name:             `list-resource-policies`,
+		GroupID:          `actions`,
 		OperationID:      `listOrgResourcePolicies`,
 		ShortOperationID: ``,
 		Aliases:          nil,
@@ -41083,7 +41602,9 @@ For more information and examples, see: https://www.mongodb.com/docs/atlas/cli/c
 			},
 		},
 	})
-	addAPICommand(resourcePoliciesCmd, shared_api.Command{
+	addAPICommand(resourcePoliciesResourcePolicyCmd, shared_api.Command{
+		Name:             `update-resource-policy`,
+		GroupID:          `actions`,
 		OperationID:      `updateOrgResourcePolicy`,
 		ShortOperationID: ``,
 		Aliases:          nil,
@@ -41155,7 +41676,9 @@ For more information and examples, see: https://www.mongodb.com/docs/atlas/cli/c
 			},
 		},
 	})
-	addAPICommand(resourcePoliciesCmd, shared_api.Command{
+	addAPICommand(resourcePoliciesResourcePolicyCmd, shared_api.Command{
+		Name:             `validate-resource-policies`,
+		GroupID:          `actions`,
 		OperationID:      `validateOrgResourcePolicies`,
 		ShortOperationID: `validateResourcePolicies`,
 		Aliases:          nil,
@@ -41216,9 +41739,11 @@ For more information and examples, see: https://www.mongodb.com/docs/atlas/cli/c
 			},
 		},
 	})
-	addAPIGroup(apiCmd, resourcePoliciesCmd)
-	rollingIndexCmd := newAPICommandGroup(`rollingIndex`, `Creates one index to a database deployment in a rolling manner. Rolling indexes build indexes on the applicable nodes sequentially and may reduce the performance impact of an index build if your deployment's average CPU utilization exceeds (N-1)/N-10% where N is the number of CPU threads available to mongod of if the WiredTiger cache fill ratio regularly exceeds 90%. If your deployment does not meet this criteria, use the default index build. You can't create a rolling index on an M0 free cluster or M2/M5 shared cluster.`)
+	addAPIGroup(resourcePoliciesCmd, resourcePoliciesResourcePolicyCmd)
+	rollingIndexCmd := newAPICommandGroup(`rolling-index`, `Creates one index to a database deployment in a rolling manner. Rolling indexes build indexes on the applicable nodes sequentially and may reduce the performance impact of an index build if your deployment's average CPU utilization exceeds (N-1)/N-10% where N is the number of CPU threads available to mongod of if the WiredTiger cache fill ratio regularly exceeds 90%. If your deployment does not meet this criteria, use the default index build. You can't create a rolling index on an M0 free cluster or M2/M5 shared cluster.`)
 	addAPICommand(rollingIndexCmd, shared_api.Command{
+		Name:             `create-cluster-index-rolling-index`,
+		GroupID:          `actions`,
 		OperationID:      `createGroupClusterIndexRollingIndex`,
 		ShortOperationID: `createRollingIndex`,
 		Aliases:          nil,
@@ -41300,6 +41825,8 @@ NOTE: Groups and projects are synonymous terms. Your group id is the same as you
 	addAPIGroup(apiCmd, rollingIndexCmd)
 	rootCmd := newAPICommandGroup(`root`, `Returns details that describe the MongoDB Cloud build and the access token that requests this resource. This starts the MongoDB Cloud API.`)
 	addAPICommand(rootCmd, shared_api.Command{
+		Name:             `get-system-status`,
+		GroupID:          `actions`,
 		OperationID:      `getSystemStatus`,
 		ShortOperationID: ``,
 		Aliases:          nil,
@@ -41349,6 +41876,8 @@ For more information and examples, see: https://www.mongodb.com/docs/atlas/cli/c
 		},
 	})
 	addAPICommand(rootCmd, shared_api.Command{
+		Name:             `list-control-plane-ip-addresses`,
+		GroupID:          `actions`,
 		OperationID:      `listControlPlaneIpAddresses`,
 		ShortOperationID: `listControlPlaneAddresses`,
 		Aliases:          nil,
@@ -41390,6 +41919,8 @@ For more information and examples, see: https://www.mongodb.com/docs/atlas/cli/c
 	addAPIGroup(apiCmd, rootCmd)
 	sandboxCmd := newAPICommandGroup(`sandbox`, `Returns, adds, edits, and removes sandbox templates. Also enables/disables sandbox for an organization.`)
 	addAPICommand(sandboxCmd, shared_api.Command{
+		Name:             `create-config`,
+		GroupID:          `actions`,
 		OperationID:      `createOrgSandboxConfig`,
 		ShortOperationID: ``,
 		Aliases:          nil,
@@ -41498,6 +42029,8 @@ For more information and examples, see: https://www.mongodb.com/docs/atlas/cli/c
 		},
 	})
 	addAPICommand(sandboxCmd, shared_api.Command{
+		Name:             `delete-config`,
+		GroupID:          `actions`,
 		OperationID:      `deleteOrgSandboxConfig`,
 		ShortOperationID: ``,
 		Aliases:          nil,
@@ -41549,6 +42082,8 @@ For more information and examples, see: https://www.mongodb.com/docs/atlas/cli/c
 		},
 	})
 	addAPICommand(sandboxCmd, shared_api.Command{
+		Name:             `generate-cluster-description`,
+		GroupID:          `actions`,
 		OperationID:      `generateGroupSandboxClusterDescription`,
 		ShortOperationID: `generateSandboxClusterDescription`,
 		Aliases:          nil,
@@ -41627,6 +42162,8 @@ NOTE: Groups and projects are synonymous terms. Your group id is the same as you
 		},
 	})
 	addAPICommand(sandboxCmd, shared_api.Command{
+		Name:             `get-config`,
+		GroupID:          `actions`,
 		OperationID:      `getOrgSandboxConfig`,
 		ShortOperationID: ``,
 		Aliases:          nil,
@@ -41701,6 +42238,8 @@ For more information and examples, see: https://www.mongodb.com/docs/atlas/cli/c
 		},
 	})
 	addAPICommand(sandboxCmd, shared_api.Command{
+		Name:             `list-config`,
+		GroupID:          `actions`,
 		OperationID:      `listOrgSandboxConfig`,
 		ShortOperationID: ``,
 		Aliases:          nil,
@@ -41786,6 +42325,8 @@ For more information and examples, see: https://www.mongodb.com/docs/atlas/cli/c
 		},
 	})
 	addAPICommand(sandboxCmd, shared_api.Command{
+		Name:             `update-config`,
+		GroupID:          `actions`,
 		OperationID:      `updateOrgSandboxConfig`,
 		ShortOperationID: ``,
 		Aliases:          nil,
@@ -41905,8 +42446,10 @@ For more information and examples, see: https://www.mongodb.com/docs/atlas/cli/c
 		},
 	})
 	addAPIGroup(apiCmd, sandboxCmd)
-	serverlessInstancesCmd := newAPICommandGroup(`serverlessInstances`, `Returns, adds, edits, and removes serverless instances.`)
+	serverlessInstancesCmd := newAPICommandGroup(`serverless-instances`, `Returns, adds, edits, and removes serverless instances.`)
 	addAPICommand(serverlessInstancesCmd, shared_api.Command{
+		Name:             `get-serverless-instance`,
+		GroupID:          `actions`,
 		OperationID:      `getGroupServerlessInstance`,
 		ShortOperationID: `getServerlessInstance`,
 		Aliases:          nil,
@@ -41988,6 +42531,8 @@ NOTE: Groups and projects are synonymous terms. Your group id is the same as you
 		},
 	})
 	addAPICommand(serverlessInstancesCmd, shared_api.Command{
+		Name:             `list-serverless-instances`,
+		GroupID:          `actions`,
 		OperationID:      `listGroupServerlessInstances`,
 		ShortOperationID: `listServerlessInstances`,
 		Aliases:          nil,
@@ -42091,8 +42636,10 @@ NOTE: Groups and projects are synonymous terms. Your group id is the same as you
 		},
 	})
 	addAPIGroup(apiCmd, serverlessInstancesCmd)
-	serviceAccountsCmd := newAPICommandGroup(`serviceAccounts`, `Endpoints for managing Service Accounts and secrets. Service Accounts are used for programmatic access to the Atlas Admin API through the OAuth 2.0 Client Credentials flow.`)
+	serviceAccountsCmd := newAPICommandGroup(`service-accounts`, `Endpoints for managing Service Accounts and secrets. Service Accounts are used for programmatic access to the Atlas Admin API through the OAuth 2.0 Client Credentials flow.`)
 	addAPICommand(serviceAccountsCmd, shared_api.Command{
+		Name:             `create-group-service-account`,
+		GroupID:          `actions`,
 		OperationID:      `createGroupServiceAccount`,
 		ShortOperationID: ``,
 		Aliases:          nil,
@@ -42214,6 +42761,8 @@ NOTE: Groups and projects are synonymous terms. Your group id is the same as you
 		},
 	})
 	addAPICommand(serviceAccountsCmd, shared_api.Command{
+		Name:             `create-group-service-account-access-list`,
+		GroupID:          `actions`,
 		OperationID:      `createGroupServiceAccountAccessList`,
 		ShortOperationID: `createAccessList`,
 		Aliases:          nil,
@@ -42323,6 +42872,8 @@ NOTE: Groups and projects are synonymous terms. Your group id is the same as you
 		},
 	})
 	addAPICommand(serviceAccountsCmd, shared_api.Command{
+		Name:             `create-group-service-account-secret`,
+		GroupID:          `actions`,
 		OperationID:      `createGroupServiceAccountSecret`,
 		ShortOperationID: `createGroupSecret`,
 		Aliases:          nil,
@@ -42411,6 +42962,8 @@ NOTE: Groups and projects are synonymous terms. Your group id is the same as you
 		},
 	})
 	addAPICommand(serviceAccountsCmd, shared_api.Command{
+		Name:             `create-org-service-account`,
+		GroupID:          `actions`,
 		OperationID:      `createOrgServiceAccount`,
 		ShortOperationID: ``,
 		Aliases:          nil,
@@ -42528,6 +43081,8 @@ For more information and examples, see: https://www.mongodb.com/docs/atlas/cli/c
 		},
 	})
 	addAPICommand(serviceAccountsCmd, shared_api.Command{
+		Name:             `create-org-service-account-access-list`,
+		GroupID:          `actions`,
 		OperationID:      `createOrgServiceAccountAccessList`,
 		ShortOperationID: `createOrgAccessList`,
 		Aliases:          nil,
@@ -42633,6 +43188,8 @@ For more information and examples, see: https://www.mongodb.com/docs/atlas/cli/c
 		},
 	})
 	addAPICommand(serviceAccountsCmd, shared_api.Command{
+		Name:             `create-org-service-account-secret`,
+		GroupID:          `actions`,
 		OperationID:      `createOrgServiceAccountSecret`,
 		ShortOperationID: `createOrgSecret`,
 		Aliases:          nil,
@@ -42717,6 +43274,8 @@ For more information and examples, see: https://www.mongodb.com/docs/atlas/cli/c
 		},
 	})
 	addAPICommand(serviceAccountsCmd, shared_api.Command{
+		Name:             `delete-group-service-account`,
+		GroupID:          `actions`,
 		OperationID:      `deleteGroupServiceAccount`,
 		ShortOperationID: ``,
 		Aliases:          nil,
@@ -42793,6 +43352,8 @@ NOTE: Groups and projects are synonymous terms. Your group id is the same as you
 		},
 	})
 	addAPICommand(serviceAccountsCmd, shared_api.Command{
+		Name:             `delete-group-service-account-access-list-entry`,
+		GroupID:          `actions`,
 		OperationID:      `deleteGroupServiceAccountAccessListEntry`,
 		ShortOperationID: `deleteGroupAccessEntry`,
 		Aliases:          nil,
@@ -42880,6 +43441,8 @@ NOTE: Groups and projects are synonymous terms. Your group id is the same as you
 		},
 	})
 	addAPICommand(serviceAccountsCmd, shared_api.Command{
+		Name:             `delete-group-service-account-secret`,
+		GroupID:          `actions`,
 		OperationID:      `deleteGroupServiceAccountSecret`,
 		ShortOperationID: `deleteGroupSecret`,
 		Aliases:          nil,
@@ -42967,6 +43530,8 @@ NOTE: Groups and projects are synonymous terms. Your group id is the same as you
 		},
 	})
 	addAPICommand(serviceAccountsCmd, shared_api.Command{
+		Name:             `delete-org-service-account`,
+		GroupID:          `actions`,
 		OperationID:      `deleteOrgServiceAccount`,
 		ShortOperationID: ``,
 		Aliases:          nil,
@@ -43039,6 +43604,8 @@ For more information and examples, see: https://www.mongodb.com/docs/atlas/cli/c
 		},
 	})
 	addAPICommand(serviceAccountsCmd, shared_api.Command{
+		Name:             `delete-org-service-account-access-list-entry`,
+		GroupID:          `actions`,
 		OperationID:      `deleteOrgServiceAccountAccessListEntry`,
 		ShortOperationID: `deleteOrgAccessEntry`,
 		Aliases:          nil,
@@ -43122,6 +43689,8 @@ For more information and examples, see: https://www.mongodb.com/docs/atlas/cli/c
 		},
 	})
 	addAPICommand(serviceAccountsCmd, shared_api.Command{
+		Name:             `delete-org-service-account-secret`,
+		GroupID:          `actions`,
 		OperationID:      `deleteOrgServiceAccountSecret`,
 		ShortOperationID: `deleteOrgSecret`,
 		Aliases:          nil,
@@ -43205,6 +43774,8 @@ For more information and examples, see: https://www.mongodb.com/docs/atlas/cli/c
 		},
 	})
 	addAPICommand(serviceAccountsCmd, shared_api.Command{
+		Name:             `get-group-service-account`,
+		GroupID:          `actions`,
 		OperationID:      `getGroupServiceAccount`,
 		ShortOperationID: ``,
 		Aliases:          nil,
@@ -43281,6 +43852,8 @@ NOTE: Groups and projects are synonymous terms. Your group id is the same as you
 		},
 	})
 	addAPICommand(serviceAccountsCmd, shared_api.Command{
+		Name:             `get-org-service-account`,
+		GroupID:          `actions`,
 		OperationID:      `getOrgServiceAccount`,
 		ShortOperationID: ``,
 		Aliases:          nil,
@@ -43353,6 +43926,8 @@ For more information and examples, see: https://www.mongodb.com/docs/atlas/cli/c
 		},
 	})
 	addAPICommand(serviceAccountsCmd, shared_api.Command{
+		Name:             `get-service-account-groups`,
+		GroupID:          `actions`,
 		OperationID:      `getOrgServiceAccountGroups`,
 		ShortOperationID: `getServiceAccountGroups`,
 		Aliases:          nil,
@@ -43447,6 +44022,8 @@ For more information and examples, see: https://www.mongodb.com/docs/atlas/cli/c
 		},
 	})
 	addAPICommand(serviceAccountsCmd, shared_api.Command{
+		Name:             `invite-service-account`,
+		GroupID:          `actions`,
 		OperationID:      `inviteGroupServiceAccount`,
 		ShortOperationID: ``,
 		Aliases:          nil,
@@ -43535,6 +44112,8 @@ NOTE: Groups and projects are synonymous terms. Your group id is the same as you
 		},
 	})
 	addAPICommand(serviceAccountsCmd, shared_api.Command{
+		Name:             `list-group-service-account-access-list`,
+		GroupID:          `actions`,
 		OperationID:      `listGroupServiceAccountAccessList`,
 		ShortOperationID: `listAccessList`,
 		Aliases:          nil,
@@ -43644,6 +44223,8 @@ NOTE: Groups and projects are synonymous terms. Your group id is the same as you
 		},
 	})
 	addAPICommand(serviceAccountsCmd, shared_api.Command{
+		Name:             `list-group-service-accounts`,
+		GroupID:          `actions`,
 		OperationID:      `listGroupServiceAccounts`,
 		ShortOperationID: ``,
 		Aliases:          nil,
@@ -43742,6 +44323,8 @@ NOTE: Groups and projects are synonymous terms. Your group id is the same as you
 		},
 	})
 	addAPICommand(serviceAccountsCmd, shared_api.Command{
+		Name:             `list-org-service-account-access-list`,
+		GroupID:          `actions`,
 		OperationID:      `listOrgServiceAccountAccessList`,
 		ShortOperationID: `listOrgAccessList`,
 		Aliases:          nil,
@@ -43847,6 +44430,8 @@ For more information and examples, see: https://www.mongodb.com/docs/atlas/cli/c
 		},
 	})
 	addAPICommand(serviceAccountsCmd, shared_api.Command{
+		Name:             `list-org-service-accounts`,
+		GroupID:          `actions`,
 		OperationID:      `listOrgServiceAccounts`,
 		ShortOperationID: ``,
 		Aliases:          nil,
@@ -43941,6 +44526,8 @@ For more information and examples, see: https://www.mongodb.com/docs/atlas/cli/c
 		},
 	})
 	addAPICommand(serviceAccountsCmd, shared_api.Command{
+		Name:             `update-group-service-account`,
+		GroupID:          `actions`,
 		OperationID:      `updateGroupServiceAccount`,
 		ShortOperationID: ``,
 		Aliases:          nil,
@@ -44051,6 +44638,8 @@ NOTE: Groups and projects are synonymous terms. Your group id is the same as you
 		},
 	})
 	addAPICommand(serviceAccountsCmd, shared_api.Command{
+		Name:             `update-org-service-account`,
+		GroupID:          `actions`,
 		OperationID:      `updateOrgServiceAccount`,
 		ShortOperationID: ``,
 		Aliases:          nil,
@@ -44157,8 +44746,10 @@ For more information and examples, see: https://www.mongodb.com/docs/atlas/cli/c
 		},
 	})
 	addAPIGroup(apiCmd, serviceAccountsCmd)
-	shardKeyAnalyzerCmd := newAPICommandGroup(`shardKeyAnalyzer`, `Analyzes how well a candidate shard key would distribute a collection across the shards of a cluster. Analyzing a shard key samples documents on a live cluster and does not finish within one request, so it is submitted as a long-running operation: the request returns an operation to poll, and the completed analysis is a separate resource that the operation links to. To receive the most common shard key values, you must have the Project Data Access Read Only role or higher. Otherwise, MongoDB Cloud omits those values, because they come from the collection's data rather than from statistics about it.`)
+	shardKeyAnalyzerCmd := newAPICommandGroup(`shard-key-analyzer`, `Analyzes how well a candidate shard key would distribute a collection across the shards of a cluster. Analyzing a shard key samples documents on a live cluster and does not finish within one request, so it is submitted as a long-running operation: the request returns an operation to poll, and the completed analysis is a separate resource that the operation links to. To receive the most common shard key values, you must have the Project Data Access Read Only role or higher. Otherwise, MongoDB Cloud omits those values, because they come from the collection's data rather than from statistics about it.`)
 	addAPICommand(shardKeyAnalyzerCmd, shared_api.Command{
+		Name:             `create-cluster-shard-key-analysis`,
+		GroupID:          `actions`,
 		OperationID:      `createGroupClusterShardKeyAnalysis`,
 		ShortOperationID: `createShardKeyAnalysis`,
 		Aliases:          nil,
@@ -44235,6 +44826,8 @@ NOTE: Groups and projects are synonymous terms. Your group id is the same as you
 		},
 	})
 	addAPICommand(shardKeyAnalyzerCmd, shared_api.Command{
+		Name:             `get-cluster-shard-key-analysis`,
+		GroupID:          `actions`,
 		OperationID:      `getGroupClusterShardKeyAnalysis`,
 		ShortOperationID: `getShardKeyAnalysis`,
 		Aliases:          nil,
@@ -44322,6 +44915,8 @@ NOTE: Groups and projects are synonymous terms. Your group id is the same as you
 		},
 	})
 	addAPICommand(shardKeyAnalyzerCmd, shared_api.Command{
+		Name:             `get-cluster-shard-key-analysis-operation`,
+		GroupID:          `actions`,
 		OperationID:      `getGroupClusterShardKeyAnalysisOperation`,
 		ShortOperationID: `getAnalysisOperation`,
 		Aliases:          nil,
@@ -44409,6 +45004,8 @@ NOTE: Groups and projects are synonymous terms. Your group id is the same as you
 		},
 	})
 	addAPICommand(shardKeyAnalyzerCmd, shared_api.Command{
+		Name:             `list-cluster-shard-key-analyses`,
+		GroupID:          `actions`,
 		OperationID:      `listGroupClusterShardKeyAnalyses`,
 		ShortOperationID: `listShardKeyAnalyses`,
 		Aliases:          nil,
@@ -44518,6 +45115,8 @@ NOTE: Groups and projects are synonymous terms. Your group id is the same as you
 		},
 	})
 	addAPICommand(shardKeyAnalyzerCmd, shared_api.Command{
+		Name:             `list-cluster-shard-key-analysis-operations`,
+		GroupID:          `actions`,
 		OperationID:      `listGroupClusterShardKeyAnalysisOperations`,
 		ShortOperationID: `listAnalysisOperations`,
 		Aliases:          nil,
@@ -44627,8 +45226,10 @@ NOTE: Groups and projects are synonymous terms. Your group id is the same as you
 		},
 	})
 	addAPIGroup(apiCmd, shardKeyAnalyzerCmd)
-	shardingInsightsCmd := newAPICommandGroup(`shardingInsights`, `Returns the cluster-level sharding state of one sharded cluster, including the balancer state, config server availability, and the configured balancing window.`)
+	shardingInsightsCmd := newAPICommandGroup(`sharding-insights`, `Returns the cluster-level sharding state of one sharded cluster, including the balancer state, config server availability, and the configured balancing window.`)
 	addAPICommand(shardingInsightsCmd, shared_api.Command{
+		Name:             `get-cluster-shard-metric`,
+		GroupID:          `actions`,
 		OperationID:      `getGroupClusterShardMetric`,
 		ShortOperationID: `getClusterShardMetric`,
 		Aliases:          nil,
@@ -44716,6 +45317,8 @@ NOTE: Groups and projects are synonymous terms. Your group id is the same as you
 		},
 	})
 	addAPICommand(shardingInsightsCmd, shared_api.Command{
+		Name:             `get-cluster-shard-metric-measurements`,
+		GroupID:          `actions`,
 		OperationID:      `getGroupClusterShardMetricMeasurements`,
 		ShortOperationID: `getShardMetricMeasurements`,
 		Aliases:          nil,
@@ -44869,6 +45472,8 @@ NOTE: Groups and projects are synonymous terms. Your group id is the same as you
 		},
 	})
 	addAPICommand(shardingInsightsCmd, shared_api.Command{
+		Name:             `get-cluster-sharding-insights`,
+		GroupID:          `actions`,
 		OperationID:      `getGroupClusterShardingInsights`,
 		ShortOperationID: `getClusterShardingInsights`,
 		Aliases:          nil,
@@ -44945,6 +45550,8 @@ NOTE: Groups and projects are synonymous terms. Your group id is the same as you
 		},
 	})
 	addAPICommand(shardingInsightsCmd, shared_api.Command{
+		Name:             `list-cluster-shard-metric-measurements`,
+		GroupID:          `actions`,
 		OperationID:      `listGroupClusterShardMetricMeasurements`,
 		ShortOperationID: `listShardMetricMeasurements`,
 		Aliases:          nil,
@@ -45087,6 +45694,8 @@ NOTE: Groups and projects are synonymous terms. Your group id is the same as you
 		},
 	})
 	addAPICommand(shardingInsightsCmd, shared_api.Command{
+		Name:             `list-cluster-shard-metrics`,
+		GroupID:          `actions`,
 		OperationID:      `listGroupClusterShardMetrics`,
 		ShortOperationID: `listClusterShardMetrics`,
 		Aliases:          nil,
@@ -45196,8 +45805,10 @@ NOTE: Groups and projects are synonymous terms. Your group id is the same as you
 		},
 	})
 	addAPIGroup(apiCmd, shardingInsightsCmd)
-	shardingRecommendationsCmd := newAPICommandGroup(`shardingRecommendations`, `Returns Sharding Advisor recommendations for one cluster. Recommendations describe changes that may improve the cluster's data distribution, such as adding shards or sharding a collection, together with the monitored conditions that produced them.`)
+	shardingRecommendationsCmd := newAPICommandGroup(`sharding-recommendations`, `Returns Sharding Advisor recommendations for one cluster. Recommendations describe changes that may improve the cluster's data distribution, such as adding shards or sharding a collection, together with the monitored conditions that produced them.`)
 	addAPICommand(shardingRecommendationsCmd, shared_api.Command{
+		Name:             `get-cluster-sharding-recommendations`,
+		GroupID:          `actions`,
 		OperationID:      `getGroupClusterShardingRecommendations`,
 		ShortOperationID: `getClusterShardingRecommendations`,
 		Aliases:          nil,
@@ -45274,8 +45885,10 @@ NOTE: Groups and projects are synonymous terms. Your group id is the same as you
 		},
 	})
 	addAPIGroup(apiCmd, shardingRecommendationsCmd)
-	standbyLinksCmd := newAPICommandGroup(`standbyLinks`, `Returns, adds, edits, and removes standby links between clusters for disaster recovery within a specified project.`)
+	standbyLinksCmd := newAPICommandGroup(`standby-links`, `Returns, adds, edits, and removes standby links between clusters for disaster recovery within a specified project.`)
 	addAPICommand(standbyLinksCmd, shared_api.Command{
+		Name:             `create-standby-link`,
+		GroupID:          `actions`,
 		OperationID:      `createGroupStandbyLink`,
 		ShortOperationID: ``,
 		Aliases:          nil,
@@ -45351,6 +45964,8 @@ For more information and examples, see: https://www.mongodb.com/docs/atlas/cli/c
 		},
 	})
 	addAPICommand(standbyLinksCmd, shared_api.Command{
+		Name:             `create-standby-link-failover`,
+		GroupID:          `actions`,
 		OperationID:      `createGroupStandbyLinkFailover`,
 		ShortOperationID: `createStandbyLinkFailover`,
 		Aliases:          nil,
@@ -45426,6 +46041,8 @@ For more information and examples, see: https://www.mongodb.com/docs/atlas/cli/c
 		},
 	})
 	addAPICommand(standbyLinksCmd, shared_api.Command{
+		Name:             `delete-standby-link`,
+		GroupID:          `actions`,
 		OperationID:      `deleteGroupStandbyLink`,
 		ShortOperationID: ``,
 		Aliases:          nil,
@@ -45489,6 +46106,8 @@ For more information and examples, see: https://www.mongodb.com/docs/atlas/cli/c
 		},
 	})
 	addAPICommand(standbyLinksCmd, shared_api.Command{
+		Name:             `get-standby-link`,
+		GroupID:          `actions`,
 		OperationID:      `getGroupStandbyLink`,
 		ShortOperationID: ``,
 		Aliases:          nil,
@@ -45552,6 +46171,8 @@ For more information and examples, see: https://www.mongodb.com/docs/atlas/cli/c
 		},
 	})
 	addAPICommand(standbyLinksCmd, shared_api.Command{
+		Name:             `get-standby-link-failover`,
+		GroupID:          `actions`,
 		OperationID:      `getGroupStandbyLinkFailover`,
 		ShortOperationID: `getStandbyLinkFailover`,
 		Aliases:          nil,
@@ -45626,6 +46247,8 @@ For more information and examples, see: https://www.mongodb.com/docs/atlas/cli/c
 		},
 	})
 	addAPICommand(standbyLinksCmd, shared_api.Command{
+		Name:             `inspect-standby-link-failover-readiness`,
+		GroupID:          `actions`,
 		OperationID:      `inspectGroupStandbyLinkFailoverReadiness`,
 		ShortOperationID: `inspectFailoverReadiness`,
 		Aliases:          nil,
@@ -45700,6 +46323,8 @@ For more information and examples, see: https://www.mongodb.com/docs/atlas/cli/c
 		},
 	})
 	addAPICommand(standbyLinksCmd, shared_api.Command{
+		Name:             `list-standby-link-failovers`,
+		GroupID:          `actions`,
 		OperationID:      `listGroupStandbyLinkFailovers`,
 		ShortOperationID: `listStandbyLinkFailovers`,
 		Aliases:          nil,
@@ -45796,6 +46421,8 @@ For more information and examples, see: https://www.mongodb.com/docs/atlas/cli/c
 		},
 	})
 	addAPICommand(standbyLinksCmd, shared_api.Command{
+		Name:             `list-standby-links`,
+		GroupID:          `actions`,
 		OperationID:      `listGroupStandbyLinks`,
 		ShortOperationID: ``,
 		Aliases:          nil,
@@ -45883,6 +46510,8 @@ For more information and examples, see: https://www.mongodb.com/docs/atlas/cli/c
 	addAPIGroup(apiCmd, standbyLinksCmd)
 	streamsCmd := newAPICommandGroup(`streams`, `Returns, adds, edits, and removes Streams Workspaces. This resource requires your project ID.`)
 	addAPICommand(streamsCmd, shared_api.Command{
+		Name:             `accept-vpc-peering-connection`,
+		GroupID:          `actions`,
 		OperationID:      `acceptGroupStreamVpcPeeringConnection`,
 		ShortOperationID: `acceptVpcPeeringConnection`,
 		Aliases:          nil,
@@ -45948,6 +46577,8 @@ NOTE: Groups and projects are synonymous terms. Your group id is the same as you
 		},
 	})
 	addAPICommand(streamsCmd, shared_api.Command{
+		Name:             `create-connection`,
+		GroupID:          `actions`,
 		OperationID:      `createGroupStreamConnection`,
 		ShortOperationID: `createStreamConnection`,
 		Aliases:          nil,
@@ -46024,6 +46655,8 @@ NOTE: Groups and projects are synonymous terms. Your group id is the same as you
 		},
 	})
 	addAPICommand(streamsCmd, shared_api.Command{
+		Name:             `create-connection-failover-connection`,
+		GroupID:          `actions`,
 		OperationID:      `createGroupStreamConnectionFailoverConnection`,
 		ShortOperationID: `createFailoverConnection`,
 		Aliases:          nil,
@@ -46111,6 +46744,8 @@ NOTE: Groups and projects are synonymous terms. Your group id is the same as you
 		},
 	})
 	addAPICommand(streamsCmd, shared_api.Command{
+		Name:             `create-private-link-connection`,
+		GroupID:          `actions`,
 		OperationID:      `createGroupStreamPrivateLinkConnection`,
 		ShortOperationID: `createPrivateLinkConnection`,
 		Aliases:          nil,
@@ -46176,6 +46811,8 @@ NOTE: Groups and projects are synonymous terms. Your group id is the same as you
 		},
 	})
 	addAPICommand(streamsCmd, shared_api.Command{
+		Name:             `create-processor`,
+		GroupID:          `actions`,
 		OperationID:      `createGroupStreamProcessor`,
 		ShortOperationID: `createStreamProcessor`,
 		Aliases:          nil,
@@ -46252,6 +46889,8 @@ NOTE: Groups and projects are synonymous terms. Your group id is the same as you
 		},
 	})
 	addAPICommand(streamsCmd, shared_api.Command{
+		Name:             `create-workspace`,
+		GroupID:          `actions`,
 		OperationID:      `createGroupStreamWorkspace`,
 		ShortOperationID: `createStreamWorkspace`,
 		Aliases:          nil,
@@ -46317,6 +46956,8 @@ NOTE: Groups and projects are synonymous terms. Your group id is the same as you
 		},
 	})
 	addAPICommand(streamsCmd, shared_api.Command{
+		Name:             `create-workspace-private-endpoint`,
+		GroupID:          `actions`,
 		OperationID:      `createGroupStreamsWorkspacePrivateEndpoint`,
 		ShortOperationID: `createWorkspacePrivateEndpoint`,
 		Aliases:          nil,
@@ -46416,6 +47057,8 @@ NOTE: Groups and projects are synonymous terms. Your group id is the same as you
 		},
 	})
 	addAPICommand(streamsCmd, shared_api.Command{
+		Name:             `delete-connection`,
+		GroupID:          `actions`,
 		OperationID:      `deleteGroupStreamConnection`,
 		ShortOperationID: `deleteStreamConnection`,
 		Aliases:          nil,
@@ -46503,6 +47146,8 @@ NOTE: Groups and projects are synonymous terms. Your group id is the same as you
 		},
 	})
 	addAPICommand(streamsCmd, shared_api.Command{
+		Name:             `delete-connection-failover-connection`,
+		GroupID:          `actions`,
 		OperationID:      `deleteGroupStreamConnectionFailoverConnection`,
 		ShortOperationID: `deleteStreamFailoverConnection`,
 		Aliases:          nil,
@@ -46601,6 +47246,8 @@ NOTE: Groups and projects are synonymous terms. Your group id is the same as you
 		},
 	})
 	addAPICommand(streamsCmd, shared_api.Command{
+		Name:             `delete-private-link-connection`,
+		GroupID:          `actions`,
 		OperationID:      `deleteGroupStreamPrivateLinkConnection`,
 		ShortOperationID: `deletePrivateLinkConnection`,
 		Aliases:          nil,
@@ -46677,6 +47324,8 @@ NOTE: Groups and projects are synonymous terms. Your group id is the same as you
 		},
 	})
 	addAPICommand(streamsCmd, shared_api.Command{
+		Name:             `delete-processor`,
+		GroupID:          `actions`,
 		OperationID:      `deleteGroupStreamProcessor`,
 		ShortOperationID: `deleteStreamProcessor`,
 		Aliases:          nil,
@@ -46764,6 +47413,8 @@ NOTE: Groups and projects are synonymous terms. Your group id is the same as you
 		},
 	})
 	addAPICommand(streamsCmd, shared_api.Command{
+		Name:             `delete-vpc-peering-connection`,
+		GroupID:          `actions`,
 		OperationID:      `deleteGroupStreamVpcPeeringConnection`,
 		ShortOperationID: `deleteVpcPeeringConnection`,
 		Aliases:          nil,
@@ -46829,6 +47480,8 @@ NOTE: Groups and projects are synonymous terms. Your group id is the same as you
 		},
 	})
 	addAPICommand(streamsCmd, shared_api.Command{
+		Name:             `delete-workspace`,
+		GroupID:          `actions`,
 		OperationID:      `deleteGroupStreamWorkspace`,
 		ShortOperationID: `deleteStreamWorkspace`,
 		Aliases:          nil,
@@ -46905,6 +47558,8 @@ NOTE: Groups and projects are synonymous terms. Your group id is the same as you
 		},
 	})
 	addAPICommand(streamsCmd, shared_api.Command{
+		Name:             `delete-workspace-private-endpoint`,
+		GroupID:          `actions`,
 		OperationID:      `deleteGroupStreamsWorkspacePrivateEndpoint`,
 		ShortOperationID: `deleteWorkspacePrivateEndpoint`,
 		Aliases:          nil,
@@ -46970,6 +47625,8 @@ NOTE: Groups and projects are synonymous terms. Your group id is the same as you
 		},
 	})
 	addAPICommand(streamsCmd, shared_api.Command{
+		Name:             `download-audit-logs`,
+		GroupID:          `actions`,
 		OperationID:      `downloadGroupStreamAuditLogs`,
 		ShortOperationID: `downloadAuditLogs`,
 		Aliases:          nil,
@@ -47068,6 +47725,8 @@ NOTE: Groups and projects are synonymous terms. Your group id is the same as you
 		},
 	})
 	addAPICommand(streamsCmd, shared_api.Command{
+		Name:             `download-operational-logs`,
+		GroupID:          `actions`,
 		OperationID:      `downloadGroupStreamOperationalLogs`,
 		ShortOperationID: `downloadOperationalLogs`,
 		Aliases:          nil,
@@ -47166,6 +47825,8 @@ NOTE: Groups and projects are synonymous terms. Your group id is the same as you
 		},
 	})
 	addAPICommand(streamsCmd, shared_api.Command{
+		Name:             `get-account-details`,
+		GroupID:          `actions`,
 		OperationID:      `getGroupStreamAccountDetails`,
 		ShortOperationID: `getAccountDetails`,
 		Aliases:          nil,
@@ -47242,6 +47903,8 @@ NOTE: Groups and projects are synonymous terms. Your group id is the same as you
 		},
 	})
 	addAPICommand(streamsCmd, shared_api.Command{
+		Name:             `get-connection`,
+		GroupID:          `actions`,
 		OperationID:      `getGroupStreamConnection`,
 		ShortOperationID: `getStreamConnection`,
 		Aliases:          nil,
@@ -47318,6 +47981,8 @@ NOTE: Groups and projects are synonymous terms. Your group id is the same as you
 		},
 	})
 	addAPICommand(streamsCmd, shared_api.Command{
+		Name:             `get-connection-failover-connection`,
+		GroupID:          `actions`,
 		OperationID:      `getGroupStreamConnectionFailoverConnection`,
 		ShortOperationID: `getStreamFailoverConnection`,
 		Aliases:          nil,
@@ -47416,6 +48081,8 @@ NOTE: Groups and projects are synonymous terms. Your group id is the same as you
 		},
 	})
 	addAPICommand(streamsCmd, shared_api.Command{
+		Name:             `get-private-link-connection`,
+		GroupID:          `actions`,
 		OperationID:      `getGroupStreamPrivateLinkConnection`,
 		ShortOperationID: `getPrivateLinkConnection`,
 		Aliases:          nil,
@@ -47481,6 +48148,8 @@ NOTE: Groups and projects are synonymous terms. Your group id is the same as you
 		},
 	})
 	addAPICommand(streamsCmd, shared_api.Command{
+		Name:             `get-processor`,
+		GroupID:          `actions`,
 		OperationID:      `getGroupStreamProcessor`,
 		ShortOperationID: `getStreamProcessor`,
 		Aliases:          nil,
@@ -47568,6 +48237,8 @@ NOTE: Groups and projects are synonymous terms. Your group id is the same as you
 		},
 	})
 	addAPICommand(streamsCmd, shared_api.Command{
+		Name:             `get-processors`,
+		GroupID:          `actions`,
 		OperationID:      `getGroupStreamProcessors`,
 		ShortOperationID: `getStreamProcessors`,
 		Aliases:          nil,
@@ -47677,6 +48348,8 @@ NOTE: Groups and projects are synonymous terms. Your group id is the same as you
 		},
 	})
 	addAPICommand(streamsCmd, shared_api.Command{
+		Name:             `get-workspace`,
+		GroupID:          `actions`,
 		OperationID:      `getGroupStreamWorkspace`,
 		ShortOperationID: `getStreamWorkspace`,
 		Aliases:          nil,
@@ -47753,6 +48426,8 @@ NOTE: Groups and projects are synonymous terms. Your group id is the same as you
 		},
 	})
 	addAPICommand(streamsCmd, shared_api.Command{
+		Name:             `get-workspace-private-endpoint`,
+		GroupID:          `actions`,
 		OperationID:      `getGroupStreamsWorkspacePrivateEndpoint`,
 		ShortOperationID: `getWorkspacePrivateEndpoint`,
 		Aliases:          nil,
@@ -47818,6 +48493,8 @@ NOTE: Groups and projects are synonymous terms. Your group id is the same as you
 		},
 	})
 	addAPICommand(streamsCmd, shared_api.Command{
+		Name:             `list-active-vpc-peering-connections`,
+		GroupID:          `actions`,
 		OperationID:      `listGroupStreamActiveVpcPeeringConnections`,
 		ShortOperationID: `listActivePeeringConnections`,
 		Aliases:          nil,
@@ -47905,6 +48582,8 @@ NOTE: Groups and projects are synonymous terms. Your group id is the same as you
 		},
 	})
 	addAPICommand(streamsCmd, shared_api.Command{
+		Name:             `list-connection-failover-connections`,
+		GroupID:          `actions`,
 		OperationID:      `listGroupStreamConnectionFailoverConnections`,
 		ShortOperationID: `listFailoverConnections`,
 		Aliases:          nil,
@@ -48014,6 +48693,8 @@ NOTE: Groups and projects are synonymous terms. Your group id is the same as you
 		},
 	})
 	addAPICommand(streamsCmd, shared_api.Command{
+		Name:             `list-connections`,
+		GroupID:          `actions`,
 		OperationID:      `listGroupStreamConnections`,
 		ShortOperationID: `listStreamConnections`,
 		Aliases:          nil,
@@ -48112,6 +48793,8 @@ NOTE: Groups and projects are synonymous terms. Your group id is the same as you
 		},
 	})
 	addAPICommand(streamsCmd, shared_api.Command{
+		Name:             `list-private-link-connections`,
+		GroupID:          `actions`,
 		OperationID:      `listGroupStreamPrivateLinkConnections`,
 		ShortOperationID: `listPrivateLinkConnections`,
 		Aliases:          nil,
@@ -48199,6 +48882,8 @@ NOTE: Groups and projects are synonymous terms. Your group id is the same as you
 		},
 	})
 	addAPICommand(streamsCmd, shared_api.Command{
+		Name:             `list-vpc-peering-connections`,
+		GroupID:          `actions`,
 		OperationID:      `listGroupStreamVpcPeeringConnections`,
 		ShortOperationID: `listVpcPeeringConnections`,
 		Aliases:          nil,
@@ -48297,93 +48982,8 @@ NOTE: Groups and projects are synonymous terms. Your group id is the same as you
 		},
 	})
 	addAPICommand(streamsCmd, shared_api.Command{
-		OperationID:      `listGroupStreamWorkspaces`,
-		ShortOperationID: `listStreamWorkspaces`,
-		Aliases:          nil,
-		Description: `Returns all stream workspaces for the specified project.
-
-This command is autogenerated and corresponds 1:1 with the Atlas API endpoint https://www.mongodb.com/docs/api/doc/atlas-admin-api-v2/operation/operation-listgroupstreamworkspaces.
-
-For more information and examples, see: https://www.mongodb.com/docs/atlas/cli/current/command/atlas-api-streams-listGroupStreamWorkspaces/`,
-		RequestParameters: shared_api.RequestParameters{
-			URL: `/api/atlas/v2/groups/{groupId}/streams`,
-			QueryParameters: []shared_api.Parameter{
-				{
-					Name:        `envelope`,
-					Description: `Flag that indicates whether Application wraps the response in an envelope JSON object. Some API clients cannot access the HTTP response headers or status code. To remediate this, set envelope=true in the query. Endpoints that return a list of results use the results object as an envelope. Application adds the status parameter to the response body.`,
-					Short:       ``,
-					Required:    false,
-					Type: shared_api.ParameterType{
-						IsArray: false,
-						Type:    `bool`,
-					},
-					Property: ``,
-				},
-				{
-					Name:        `itemsPerPage`,
-					Description: `Number of items that the response returns per page.`,
-					Short:       ``,
-					Required:    false,
-					Type: shared_api.ParameterType{
-						IsArray: false,
-						Type:    `int`,
-					},
-					Property: ``,
-				},
-				{
-					Name:        `pageNum`,
-					Description: `Number of the page that displays the current set of the total objects that the response returns.`,
-					Short:       ``,
-					Required:    false,
-					Type: shared_api.ParameterType{
-						IsArray: false,
-						Type:    `int`,
-					},
-					Property: ``,
-				},
-				{
-					Name:        `pretty`,
-					Description: `Flag that indicates whether the response body should be in the prettyprint format.`,
-					Short:       ``,
-					Required:    false,
-					Type: shared_api.ParameterType{
-						IsArray: false,
-						Type:    `bool`,
-					},
-					Property: ``,
-				},
-			},
-			URLParameters: []shared_api.Parameter{
-				{
-					Name: `groupId`,
-					Description: `Unique 24-hexadecimal digit string that identifies your project. Use the /groups endpoint to retrieve all projects to which the authenticated user has access.
-
-
-NOTE: Groups and projects are synonymous terms. Your group id is the same as your project id. For existing groups, your group/project id remains the same. The resource and corresponding endpoints use the term groups.`,
-					Short:    ``,
-					Required: true,
-					Type: shared_api.ParameterType{
-						IsArray: false,
-						Type:    `string`,
-					},
-					Property: ``,
-					Aliases:  []string{`projectId`},
-				},
-			},
-			BodyParameters: []shared_api.Parameter{},
-			Verb:           http.MethodGet,
-		},
-		Versions: []shared_api.CommandVersion{
-			{
-				Version:            shared_api.NewStableVersion(2023, 2, 1),
-				RequestContentType: ``,
-				ResponseContentTypes: []string{
-					`json`,
-				},
-			},
-		},
-	})
-	addAPICommand(streamsCmd, shared_api.Command{
+		Name:             `list-workspace-private-endpoints`,
+		GroupID:          `actions`,
 		OperationID:      `listGroupStreamsWorkspacePrivateEndpoints`,
 		ShortOperationID: `listWorkspacePrivateEndpoints`,
 		Aliases:          nil,
@@ -48482,6 +49082,97 @@ NOTE: Groups and projects are synonymous terms. Your group id is the same as you
 		},
 	})
 	addAPICommand(streamsCmd, shared_api.Command{
+		Name:             `list-workspaces`,
+		GroupID:          `actions`,
+		OperationID:      `listGroupStreamWorkspaces`,
+		ShortOperationID: `listStreamWorkspaces`,
+		Aliases:          nil,
+		Description: `Returns all stream workspaces for the specified project.
+
+This command is autogenerated and corresponds 1:1 with the Atlas API endpoint https://www.mongodb.com/docs/api/doc/atlas-admin-api-v2/operation/operation-listgroupstreamworkspaces.
+
+For more information and examples, see: https://www.mongodb.com/docs/atlas/cli/current/command/atlas-api-streams-listGroupStreamWorkspaces/`,
+		RequestParameters: shared_api.RequestParameters{
+			URL: `/api/atlas/v2/groups/{groupId}/streams`,
+			QueryParameters: []shared_api.Parameter{
+				{
+					Name:        `envelope`,
+					Description: `Flag that indicates whether Application wraps the response in an envelope JSON object. Some API clients cannot access the HTTP response headers or status code. To remediate this, set envelope=true in the query. Endpoints that return a list of results use the results object as an envelope. Application adds the status parameter to the response body.`,
+					Short:       ``,
+					Required:    false,
+					Type: shared_api.ParameterType{
+						IsArray: false,
+						Type:    `bool`,
+					},
+					Property: ``,
+				},
+				{
+					Name:        `itemsPerPage`,
+					Description: `Number of items that the response returns per page.`,
+					Short:       ``,
+					Required:    false,
+					Type: shared_api.ParameterType{
+						IsArray: false,
+						Type:    `int`,
+					},
+					Property: ``,
+				},
+				{
+					Name:        `pageNum`,
+					Description: `Number of the page that displays the current set of the total objects that the response returns.`,
+					Short:       ``,
+					Required:    false,
+					Type: shared_api.ParameterType{
+						IsArray: false,
+						Type:    `int`,
+					},
+					Property: ``,
+				},
+				{
+					Name:        `pretty`,
+					Description: `Flag that indicates whether the response body should be in the prettyprint format.`,
+					Short:       ``,
+					Required:    false,
+					Type: shared_api.ParameterType{
+						IsArray: false,
+						Type:    `bool`,
+					},
+					Property: ``,
+				},
+			},
+			URLParameters: []shared_api.Parameter{
+				{
+					Name: `groupId`,
+					Description: `Unique 24-hexadecimal digit string that identifies your project. Use the /groups endpoint to retrieve all projects to which the authenticated user has access.
+
+
+NOTE: Groups and projects are synonymous terms. Your group id is the same as your project id. For existing groups, your group/project id remains the same. The resource and corresponding endpoints use the term groups.`,
+					Short:    ``,
+					Required: true,
+					Type: shared_api.ParameterType{
+						IsArray: false,
+						Type:    `string`,
+					},
+					Property: ``,
+					Aliases:  []string{`projectId`},
+				},
+			},
+			BodyParameters: []shared_api.Parameter{},
+			Verb:           http.MethodGet,
+		},
+		Versions: []shared_api.CommandVersion{
+			{
+				Version:            shared_api.NewStableVersion(2023, 2, 1),
+				RequestContentType: ``,
+				ResponseContentTypes: []string{
+					`json`,
+				},
+			},
+		},
+	})
+	addAPICommand(streamsCmd, shared_api.Command{
+		Name:             `reject-vpc-peering-connection`,
+		GroupID:          `actions`,
 		OperationID:      `rejectGroupStreamVpcPeeringConnection`,
 		ShortOperationID: `rejectVpcPeeringConnection`,
 		Aliases:          nil,
@@ -48547,6 +49238,8 @@ NOTE: Groups and projects are synonymous terms. Your group id is the same as you
 		},
 	})
 	addAPICommand(streamsCmd, shared_api.Command{
+		Name:             `start-processor`,
+		GroupID:          `actions`,
 		OperationID:      `startGroupStreamProcessor`,
 		ShortOperationID: `startStreamProcessor`,
 		Aliases:          nil,
@@ -48634,6 +49327,8 @@ NOTE: Groups and projects are synonymous terms. Your group id is the same as you
 		},
 	})
 	addAPICommand(streamsCmd, shared_api.Command{
+		Name:             `start-processor-with`,
+		GroupID:          `actions`,
 		OperationID:      `startGroupStreamProcessorWith`,
 		ShortOperationID: `startStreamProcessorWith`,
 		Aliases:          nil,
@@ -48721,6 +49416,8 @@ NOTE: Groups and projects are synonymous terms. Your group id is the same as you
 		},
 	})
 	addAPICommand(streamsCmd, shared_api.Command{
+		Name:             `stop-processor`,
+		GroupID:          `actions`,
 		OperationID:      `stopGroupStreamProcessor`,
 		ShortOperationID: `stopStreamProcessor`,
 		Aliases:          nil,
@@ -48808,6 +49505,8 @@ NOTE: Groups and projects are synonymous terms. Your group id is the same as you
 		},
 	})
 	addAPICommand(streamsCmd, shared_api.Command{
+		Name:             `update-connection`,
+		GroupID:          `actions`,
 		OperationID:      `updateGroupStreamConnection`,
 		ShortOperationID: `updateStreamConnection`,
 		Aliases:          nil,
@@ -48895,6 +49594,8 @@ NOTE: Groups and projects are synonymous terms. Your group id is the same as you
 		},
 	})
 	addAPICommand(streamsCmd, shared_api.Command{
+		Name:             `update-connection-failover-connection`,
+		GroupID:          `actions`,
 		OperationID:      `updateGroupStreamConnectionFailoverConnection`,
 		ShortOperationID: `updateStreamFailoverConnection`,
 		Aliases:          nil,
@@ -48993,6 +49694,8 @@ NOTE: Groups and projects are synonymous terms. Your group id is the same as you
 		},
 	})
 	addAPICommand(streamsCmd, shared_api.Command{
+		Name:             `update-private-link-connection`,
+		GroupID:          `actions`,
 		OperationID:      `updateGroupStreamPrivateLinkConnection`,
 		ShortOperationID: `updatePrivateLinkConnection`,
 		Aliases:          nil,
@@ -49081,6 +49784,8 @@ NOTE: Groups and projects are synonymous terms. Your group id is the same as you
 		},
 	})
 	addAPICommand(streamsCmd, shared_api.Command{
+		Name:             `update-processor`,
+		GroupID:          `actions`,
 		OperationID:      `updateGroupStreamProcessor`,
 		ShortOperationID: `updateStreamProcessor`,
 		Aliases:          nil,
@@ -49168,6 +49873,8 @@ NOTE: Groups and projects are synonymous terms. Your group id is the same as you
 		},
 	})
 	addAPICommand(streamsCmd, shared_api.Command{
+		Name:             `update-workspace`,
+		GroupID:          `actions`,
 		OperationID:      `updateGroupStreamWorkspace`,
 		ShortOperationID: `updateStreamWorkspace`,
 		Aliases:          nil,
@@ -49244,6 +49951,8 @@ NOTE: Groups and projects are synonymous terms. Your group id is the same as you
 		},
 	})
 	addAPICommand(streamsCmd, shared_api.Command{
+		Name:             `with-sample-connections`,
+		GroupID:          `actions`,
 		OperationID:      `withGroupStreamSampleConnections`,
 		ShortOperationID: `withStreamSampleConnections`,
 		Aliases:          nil,
@@ -49311,148 +50020,8 @@ NOTE: Groups and projects are synonymous terms. Your group id is the same as you
 	addAPIGroup(apiCmd, streamsCmd)
 	teamsCmd := newAPICommandGroup(`teams`, `Returns, adds, edits, or removes teams.`)
 	addAPICommand(teamsCmd, shared_api.Command{
-		OperationID:      `addGroupTeams`,
-		ShortOperationID: ``,
-		Aliases:          nil,
-		Description: `Adds one or more teams to the specified project. All members of the team share the same project access. MongoDB Cloud limits the number of users to a maximum of 100 teams per project and a maximum of 250 teams per organization. To use this resource, the requesting API Key must have the Project Owner role.
-
-This command is autogenerated and corresponds 1:1 with the Atlas API endpoint https://www.mongodb.com/docs/api/doc/atlas-admin-api-v2/operation/operation-addgroupteams.
-
-For more information and examples, see: https://www.mongodb.com/docs/atlas/cli/current/command/atlas-api-teams-addGroupTeams/`,
-		RequestParameters: shared_api.RequestParameters{
-			URL: `/api/atlas/v2/groups/{groupId}/teams`,
-			QueryParameters: []shared_api.Parameter{
-				{
-					Name:        `envelope`,
-					Description: `Flag that indicates whether Application wraps the response in an envelope JSON object. Some API clients cannot access the HTTP response headers or status code. To remediate this, set envelope=true in the query. Endpoints that return a list of results use the results object as an envelope. Application adds the status parameter to the response body.`,
-					Short:       ``,
-					Required:    false,
-					Type: shared_api.ParameterType{
-						IsArray: false,
-						Type:    `bool`,
-					},
-					Property: ``,
-				},
-				{
-					Name:        `pretty`,
-					Description: `Flag that indicates whether the response body should be in the prettyprint format.`,
-					Short:       ``,
-					Required:    false,
-					Type: shared_api.ParameterType{
-						IsArray: false,
-						Type:    `bool`,
-					},
-					Property: ``,
-				},
-			},
-			URLParameters: []shared_api.Parameter{
-				{
-					Name: `groupId`,
-					Description: `Unique 24-hexadecimal digit string that identifies your project. Use the /groups endpoint to retrieve all projects to which the authenticated user has access.
-
-
-NOTE: Groups and projects are synonymous terms. Your group id is the same as your project id. For existing groups, your group/project id remains the same. The resource and corresponding endpoints use the term groups.`,
-					Short:    ``,
-					Required: true,
-					Type: shared_api.ParameterType{
-						IsArray: false,
-						Type:    `string`,
-					},
-					Property: ``,
-					Aliases:  []string{`projectId`},
-				},
-			},
-			BodyParameters: []shared_api.Parameter{},
-			Verb:           http.MethodPost,
-		},
-		Versions: []shared_api.CommandVersion{
-			{
-				Version:            shared_api.NewStableVersion(2023, 1, 1),
-				RequestContentType: `json`,
-				ResponseContentTypes: []string{
-					`json`,
-				},
-			},
-		},
-	})
-	addAPICommand(teamsCmd, shared_api.Command{
-		OperationID:      `addOrgTeamUsers`,
-		ShortOperationID: `addTeamUsers`,
-		Aliases:          nil,
-		Description: `Adds one or more MongoDB Cloud users from the specified organization to the specified team. Teams enable you to grant project access roles to MongoDB Cloud users. You can assign up to 250 MongoDB Cloud users from one organization to one team.
-
-
-Note: This endpoint is deprecated. Use Add One MongoDB Cloud User to One Team to add an active or pending user to a team.
-
-This command is autogenerated and corresponds 1:1 with the Atlas API endpoint https://www.mongodb.com/docs/api/doc/atlas-admin-api-v2/operation/operation-addorgteamusers.
-
-For more information and examples, see: https://www.mongodb.com/docs/atlas/cli/current/command/atlas-api-teams-addOrgTeamUsers/`,
-		RequestParameters: shared_api.RequestParameters{
-			URL: `/api/atlas/v2/orgs/{orgId}/teams/{teamId}/users`,
-			QueryParameters: []shared_api.Parameter{
-				{
-					Name:        `envelope`,
-					Description: `Flag that indicates whether Application wraps the response in an envelope JSON object. Some API clients cannot access the HTTP response headers or status code. To remediate this, set envelope=true in the query. Endpoints that return a list of results use the results object as an envelope. Application adds the status parameter to the response body.`,
-					Short:       ``,
-					Required:    false,
-					Type: shared_api.ParameterType{
-						IsArray: false,
-						Type:    `bool`,
-					},
-					Property: ``,
-				},
-				{
-					Name:        `pretty`,
-					Description: `Flag that indicates whether the response body should be in the prettyprint format.`,
-					Short:       ``,
-					Required:    false,
-					Type: shared_api.ParameterType{
-						IsArray: false,
-						Type:    `bool`,
-					},
-					Property: ``,
-				},
-			},
-			URLParameters: []shared_api.Parameter{
-				{
-					Name:        `orgId`,
-					Description: `Unique 24-hexadecimal digit string that identifies the organization that contains your projects. Use the /orgs endpoint to retrieve all organizations to which the authenticated user has access.`,
-					Short:       ``,
-					Required:    true,
-					Type: shared_api.ParameterType{
-						IsArray: false,
-						Type:    `string`,
-					},
-					Property: ``,
-				},
-				{
-					Name:        `teamId`,
-					Description: `Unique 24-hexadecimal character string that identifies the team to which you want to add MongoDB Cloud users.`,
-					Short:       ``,
-					Required:    true,
-					Type: shared_api.ParameterType{
-						IsArray: false,
-						Type:    `string`,
-					},
-					Property: ``,
-				},
-			},
-			BodyParameters: []shared_api.Parameter{},
-			Verb:           http.MethodPost,
-		},
-		Versions: []shared_api.CommandVersion{
-			{
-				Version:            shared_api.NewStableVersion(2023, 1, 1),
-				Sunset:             shared_api.NewSunset(2027, 7, 1),
-				Deprecated:         true,
-				RequestContentType: `json`,
-				ResponseContentTypes: []string{
-					`json`,
-				},
-			},
-		},
-	})
-	addAPICommand(teamsCmd, shared_api.Command{
+		Name:             `create`,
+		GroupID:          `crud`,
 		OperationID:      `createOrgTeam`,
 		ShortOperationID: ``,
 		Aliases:          nil,
@@ -49514,78 +50083,8 @@ For more information and examples, see: https://www.mongodb.com/docs/atlas/cli/c
 		},
 	})
 	addAPICommand(teamsCmd, shared_api.Command{
-		OperationID:      `deleteOrgTeam`,
-		ShortOperationID: ``,
-		Aliases:          nil,
-		Description: `Removes one team specified using its unique 24-hexadecimal digit identifier from the organization specified using its unique 24-hexadecimal digit identifier.
-
-This command is autogenerated and corresponds 1:1 with the Atlas API endpoint https://www.mongodb.com/docs/api/doc/atlas-admin-api-v2/operation/operation-deleteorgteam.
-
-For more information and examples, see: https://www.mongodb.com/docs/atlas/cli/current/command/atlas-api-teams-deleteOrgTeam/`,
-		RequestParameters: shared_api.RequestParameters{
-			URL: `/api/atlas/v2/orgs/{orgId}/teams/{teamId}`,
-			QueryParameters: []shared_api.Parameter{
-				{
-					Name:        `envelope`,
-					Description: `Flag that indicates whether Application wraps the response in an envelope JSON object. Some API clients cannot access the HTTP response headers or status code. To remediate this, set envelope=true in the query. Endpoints that return a list of results use the results object as an envelope. Application adds the status parameter to the response body.`,
-					Short:       ``,
-					Required:    false,
-					Type: shared_api.ParameterType{
-						IsArray: false,
-						Type:    `bool`,
-					},
-					Property: ``,
-				},
-				{
-					Name:        `pretty`,
-					Description: `Flag that indicates whether the response body should be in the prettyprint format.`,
-					Short:       ``,
-					Required:    false,
-					Type: shared_api.ParameterType{
-						IsArray: false,
-						Type:    `bool`,
-					},
-					Property: ``,
-				},
-			},
-			URLParameters: []shared_api.Parameter{
-				{
-					Name:        `orgId`,
-					Description: `Unique 24-hexadecimal digit string that identifies the organization that contains your projects. Use the /orgs endpoint to retrieve all organizations to which the authenticated user has access.`,
-					Short:       ``,
-					Required:    true,
-					Type: shared_api.ParameterType{
-						IsArray: false,
-						Type:    `string`,
-					},
-					Property: ``,
-				},
-				{
-					Name:        `teamId`,
-					Description: `Unique 24-hexadecimal digit string that identifies the team that you want to delete.`,
-					Short:       ``,
-					Required:    true,
-					Type: shared_api.ParameterType{
-						IsArray: false,
-						Type:    `string`,
-					},
-					Property: ``,
-				},
-			},
-			BodyParameters: []shared_api.Parameter{},
-			Verb:           http.MethodDelete,
-		},
-		Versions: []shared_api.CommandVersion{
-			{
-				Version:            shared_api.NewStableVersion(2023, 1, 1),
-				RequestContentType: ``,
-				ResponseContentTypes: []string{
-					`json`,
-				},
-			},
-		},
-	})
-	addAPICommand(teamsCmd, shared_api.Command{
+		Name:             `read`,
+		GroupID:          `crud`,
 		OperationID:      `getGroupTeam`,
 		ShortOperationID: ``,
 		Aliases:          nil,
@@ -49662,14 +50161,94 @@ NOTE: Groups and projects are synonymous terms. Your group id is the same as you
 		},
 	})
 	addAPICommand(teamsCmd, shared_api.Command{
-		OperationID:      `getOrgTeam`,
+		Name:             `update`,
+		GroupID:          `crud`,
+		OperationID:      `updateGroupTeam`,
 		ShortOperationID: ``,
 		Aliases:          nil,
-		Description: `Returns one team that you identified using its unique 24-hexadecimal digit ID. This team belongs to one organization. Teams enable you to grant project access roles to MongoDB Cloud users.
+		Description: `Updates the project roles assigned to the specified team. You can grant team roles for specific projects and grant project access roles to users in the team. All members of the team share the same project access.
 
-This command is autogenerated and corresponds 1:1 with the Atlas API endpoint https://www.mongodb.com/docs/api/doc/atlas-admin-api-v2/operation/operation-getorgteam.
+This command is autogenerated and corresponds 1:1 with the Atlas API endpoint https://www.mongodb.com/docs/api/doc/atlas-admin-api-v2/operation/operation-updategroupteam.
 
-For more information and examples, see: https://www.mongodb.com/docs/atlas/cli/current/command/atlas-api-teams-getOrgTeam/`,
+For more information and examples, see: https://www.mongodb.com/docs/atlas/cli/current/command/atlas-api-teams-updateGroupTeam/`,
+		RequestParameters: shared_api.RequestParameters{
+			URL: `/api/atlas/v2/groups/{groupId}/teams/{teamId}`,
+			QueryParameters: []shared_api.Parameter{
+				{
+					Name:        `envelope`,
+					Description: `Flag that indicates whether Application wraps the response in an envelope JSON object. Some API clients cannot access the HTTP response headers or status code. To remediate this, set envelope=true in the query. Endpoints that return a list of results use the results object as an envelope. Application adds the status parameter to the response body.`,
+					Short:       ``,
+					Required:    false,
+					Type: shared_api.ParameterType{
+						IsArray: false,
+						Type:    `bool`,
+					},
+					Property: ``,
+				},
+				{
+					Name:        `pretty`,
+					Description: `Flag that indicates whether the response body should be in the prettyprint format.`,
+					Short:       ``,
+					Required:    false,
+					Type: shared_api.ParameterType{
+						IsArray: false,
+						Type:    `bool`,
+					},
+					Property: ``,
+				},
+			},
+			URLParameters: []shared_api.Parameter{
+				{
+					Name: `groupId`,
+					Description: `Unique 24-hexadecimal digit string that identifies your project. Use the /groups endpoint to retrieve all projects to which the authenticated user has access.
+
+
+NOTE: Groups and projects are synonymous terms. Your group id is the same as your project id. For existing groups, your group/project id remains the same. The resource and corresponding endpoints use the term groups.`,
+					Short:    ``,
+					Required: true,
+					Type: shared_api.ParameterType{
+						IsArray: false,
+						Type:    `string`,
+					},
+					Property: ``,
+					Aliases:  []string{`projectId`},
+				},
+				{
+					Name:        `teamId`,
+					Description: `Unique 24-hexadecimal digit string that identifies the team for which you want to update roles.`,
+					Short:       ``,
+					Required:    true,
+					Type: shared_api.ParameterType{
+						IsArray: false,
+						Type:    `string`,
+					},
+					Property: ``,
+				},
+			},
+			BodyParameters: []shared_api.Parameter{},
+			Verb:           http.MethodPatch,
+		},
+		Versions: []shared_api.CommandVersion{
+			{
+				Version:            shared_api.NewStableVersion(2023, 1, 1),
+				RequestContentType: `json`,
+				ResponseContentTypes: []string{
+					`json`,
+				},
+			},
+		},
+	})
+	addAPICommand(teamsCmd, shared_api.Command{
+		Name:             `delete`,
+		GroupID:          `crud`,
+		OperationID:      `deleteOrgTeam`,
+		ShortOperationID: ``,
+		Aliases:          nil,
+		Description: `Removes one team specified using its unique 24-hexadecimal digit identifier from the organization specified using its unique 24-hexadecimal digit identifier.
+
+This command is autogenerated and corresponds 1:1 with the Atlas API endpoint https://www.mongodb.com/docs/api/doc/atlas-admin-api-v2/operation/operation-deleteorgteam.
+
+For more information and examples, see: https://www.mongodb.com/docs/atlas/cli/current/command/atlas-api-teams-deleteOrgTeam/`,
 		RequestParameters: shared_api.RequestParameters{
 			URL: `/api/atlas/v2/orgs/{orgId}/teams/{teamId}`,
 			QueryParameters: []shared_api.Parameter{
@@ -49710,7 +50289,7 @@ For more information and examples, see: https://www.mongodb.com/docs/atlas/cli/c
 				},
 				{
 					Name:        `teamId`,
-					Description: `Unique 24-hexadecimal digit string that identifies the team whose information you want to return.`,
+					Description: `Unique 24-hexadecimal digit string that identifies the team that you want to delete.`,
 					Short:       ``,
 					Required:    true,
 					Type: shared_api.ParameterType{
@@ -49721,7 +50300,7 @@ For more information and examples, see: https://www.mongodb.com/docs/atlas/cli/c
 				},
 			},
 			BodyParameters: []shared_api.Parameter{},
-			Verb:           http.MethodGet,
+			Verb:           http.MethodDelete,
 		},
 		Versions: []shared_api.CommandVersion{
 			{
@@ -49734,78 +50313,8 @@ For more information and examples, see: https://www.mongodb.com/docs/atlas/cli/c
 		},
 	})
 	addAPICommand(teamsCmd, shared_api.Command{
-		OperationID:      `getOrgTeamByName`,
-		ShortOperationID: `getTeamByName`,
-		Aliases:          nil,
-		Description: `Returns one team that you identified using its human-readable name. This team belongs to one organization. Teams enable you to grant project access roles to MongoDB Cloud users.
-
-This command is autogenerated and corresponds 1:1 with the Atlas API endpoint https://www.mongodb.com/docs/api/doc/atlas-admin-api-v2/operation/operation-getorgteambyname.
-
-For more information and examples, see: https://www.mongodb.com/docs/atlas/cli/current/command/atlas-api-teams-getOrgTeamByName/`,
-		RequestParameters: shared_api.RequestParameters{
-			URL: `/api/atlas/v2/orgs/{orgId}/teams/byName/{teamName}`,
-			QueryParameters: []shared_api.Parameter{
-				{
-					Name:        `envelope`,
-					Description: `Flag that indicates whether Application wraps the response in an envelope JSON object. Some API clients cannot access the HTTP response headers or status code. To remediate this, set envelope=true in the query. Endpoints that return a list of results use the results object as an envelope. Application adds the status parameter to the response body.`,
-					Short:       ``,
-					Required:    false,
-					Type: shared_api.ParameterType{
-						IsArray: false,
-						Type:    `bool`,
-					},
-					Property: ``,
-				},
-				{
-					Name:        `pretty`,
-					Description: `Flag that indicates whether the response body should be in the prettyprint format.`,
-					Short:       ``,
-					Required:    false,
-					Type: shared_api.ParameterType{
-						IsArray: false,
-						Type:    `bool`,
-					},
-					Property: ``,
-				},
-			},
-			URLParameters: []shared_api.Parameter{
-				{
-					Name:        `orgId`,
-					Description: `Unique 24-hexadecimal digit string that identifies the organization that contains your projects. Use the /orgs endpoint to retrieve all organizations to which the authenticated user has access.`,
-					Short:       ``,
-					Required:    true,
-					Type: shared_api.ParameterType{
-						IsArray: false,
-						Type:    `string`,
-					},
-					Property: ``,
-				},
-				{
-					Name:        `teamName`,
-					Description: `Name of the team whose information you want to return.`,
-					Short:       ``,
-					Required:    true,
-					Type: shared_api.ParameterType{
-						IsArray: false,
-						Type:    `string`,
-					},
-					Property: ``,
-				},
-			},
-			BodyParameters: []shared_api.Parameter{},
-			Verb:           http.MethodGet,
-		},
-		Versions: []shared_api.CommandVersion{
-			{
-				Version:            shared_api.NewStableVersion(2023, 1, 1),
-				RequestContentType: ``,
-				ResponseContentTypes: []string{
-					`json`,
-				},
-			},
-		},
-	})
-	addAPICommand(teamsCmd, shared_api.Command{
+		Name:             `list`,
+		GroupID:          `crud`,
 		OperationID:      `listGroupTeams`,
 		ShortOperationID: ``,
 		Aliases:          nil,
@@ -49904,6 +50413,302 @@ NOTE: Groups and projects are synonymous terms. Your group id is the same as you
 		},
 	})
 	addAPICommand(teamsCmd, shared_api.Command{
+		Name:             `add`,
+		GroupID:          `actions`,
+		OperationID:      `addGroupTeams`,
+		ShortOperationID: ``,
+		Aliases:          nil,
+		Description: `Adds one or more teams to the specified project. All members of the team share the same project access. MongoDB Cloud limits the number of users to a maximum of 100 teams per project and a maximum of 250 teams per organization. To use this resource, the requesting API Key must have the Project Owner role.
+
+This command is autogenerated and corresponds 1:1 with the Atlas API endpoint https://www.mongodb.com/docs/api/doc/atlas-admin-api-v2/operation/operation-addgroupteams.
+
+For more information and examples, see: https://www.mongodb.com/docs/atlas/cli/current/command/atlas-api-teams-addGroupTeams/`,
+		RequestParameters: shared_api.RequestParameters{
+			URL: `/api/atlas/v2/groups/{groupId}/teams`,
+			QueryParameters: []shared_api.Parameter{
+				{
+					Name:        `envelope`,
+					Description: `Flag that indicates whether Application wraps the response in an envelope JSON object. Some API clients cannot access the HTTP response headers or status code. To remediate this, set envelope=true in the query. Endpoints that return a list of results use the results object as an envelope. Application adds the status parameter to the response body.`,
+					Short:       ``,
+					Required:    false,
+					Type: shared_api.ParameterType{
+						IsArray: false,
+						Type:    `bool`,
+					},
+					Property: ``,
+				},
+				{
+					Name:        `pretty`,
+					Description: `Flag that indicates whether the response body should be in the prettyprint format.`,
+					Short:       ``,
+					Required:    false,
+					Type: shared_api.ParameterType{
+						IsArray: false,
+						Type:    `bool`,
+					},
+					Property: ``,
+				},
+			},
+			URLParameters: []shared_api.Parameter{
+				{
+					Name: `groupId`,
+					Description: `Unique 24-hexadecimal digit string that identifies your project. Use the /groups endpoint to retrieve all projects to which the authenticated user has access.
+
+
+NOTE: Groups and projects are synonymous terms. Your group id is the same as your project id. For existing groups, your group/project id remains the same. The resource and corresponding endpoints use the term groups.`,
+					Short:    ``,
+					Required: true,
+					Type: shared_api.ParameterType{
+						IsArray: false,
+						Type:    `string`,
+					},
+					Property: ``,
+					Aliases:  []string{`projectId`},
+				},
+			},
+			BodyParameters: []shared_api.Parameter{},
+			Verb:           http.MethodPost,
+		},
+		Versions: []shared_api.CommandVersion{
+			{
+				Version:            shared_api.NewStableVersion(2023, 1, 1),
+				RequestContentType: `json`,
+				ResponseContentTypes: []string{
+					`json`,
+				},
+			},
+		},
+	})
+	addAPICommand(teamsCmd, shared_api.Command{
+		Name:             `add-users`,
+		GroupID:          `actions`,
+		OperationID:      `addOrgTeamUsers`,
+		ShortOperationID: `addTeamUsers`,
+		Aliases:          nil,
+		Description: `Adds one or more MongoDB Cloud users from the specified organization to the specified team. Teams enable you to grant project access roles to MongoDB Cloud users. You can assign up to 250 MongoDB Cloud users from one organization to one team.
+
+
+Note: This endpoint is deprecated. Use Add One MongoDB Cloud User to One Team to add an active or pending user to a team.
+
+This command is autogenerated and corresponds 1:1 with the Atlas API endpoint https://www.mongodb.com/docs/api/doc/atlas-admin-api-v2/operation/operation-addorgteamusers.
+
+For more information and examples, see: https://www.mongodb.com/docs/atlas/cli/current/command/atlas-api-teams-addOrgTeamUsers/`,
+		RequestParameters: shared_api.RequestParameters{
+			URL: `/api/atlas/v2/orgs/{orgId}/teams/{teamId}/users`,
+			QueryParameters: []shared_api.Parameter{
+				{
+					Name:        `envelope`,
+					Description: `Flag that indicates whether Application wraps the response in an envelope JSON object. Some API clients cannot access the HTTP response headers or status code. To remediate this, set envelope=true in the query. Endpoints that return a list of results use the results object as an envelope. Application adds the status parameter to the response body.`,
+					Short:       ``,
+					Required:    false,
+					Type: shared_api.ParameterType{
+						IsArray: false,
+						Type:    `bool`,
+					},
+					Property: ``,
+				},
+				{
+					Name:        `pretty`,
+					Description: `Flag that indicates whether the response body should be in the prettyprint format.`,
+					Short:       ``,
+					Required:    false,
+					Type: shared_api.ParameterType{
+						IsArray: false,
+						Type:    `bool`,
+					},
+					Property: ``,
+				},
+			},
+			URLParameters: []shared_api.Parameter{
+				{
+					Name:        `orgId`,
+					Description: `Unique 24-hexadecimal digit string that identifies the organization that contains your projects. Use the /orgs endpoint to retrieve all organizations to which the authenticated user has access.`,
+					Short:       ``,
+					Required:    true,
+					Type: shared_api.ParameterType{
+						IsArray: false,
+						Type:    `string`,
+					},
+					Property: ``,
+				},
+				{
+					Name:        `teamId`,
+					Description: `Unique 24-hexadecimal character string that identifies the team to which you want to add MongoDB Cloud users.`,
+					Short:       ``,
+					Required:    true,
+					Type: shared_api.ParameterType{
+						IsArray: false,
+						Type:    `string`,
+					},
+					Property: ``,
+				},
+			},
+			BodyParameters: []shared_api.Parameter{},
+			Verb:           http.MethodPost,
+		},
+		Versions: []shared_api.CommandVersion{
+			{
+				Version:            shared_api.NewStableVersion(2023, 1, 1),
+				Sunset:             shared_api.NewSunset(2027, 7, 1),
+				Deprecated:         true,
+				RequestContentType: `json`,
+				ResponseContentTypes: []string{
+					`json`,
+				},
+			},
+		},
+	})
+	addAPICommand(teamsCmd, shared_api.Command{
+		Name:             `get`,
+		GroupID:          `actions`,
+		OperationID:      `getOrgTeam`,
+		ShortOperationID: ``,
+		Aliases:          nil,
+		Description: `Returns one team that you identified using its unique 24-hexadecimal digit ID. This team belongs to one organization. Teams enable you to grant project access roles to MongoDB Cloud users.
+
+This command is autogenerated and corresponds 1:1 with the Atlas API endpoint https://www.mongodb.com/docs/api/doc/atlas-admin-api-v2/operation/operation-getorgteam.
+
+For more information and examples, see: https://www.mongodb.com/docs/atlas/cli/current/command/atlas-api-teams-getOrgTeam/`,
+		RequestParameters: shared_api.RequestParameters{
+			URL: `/api/atlas/v2/orgs/{orgId}/teams/{teamId}`,
+			QueryParameters: []shared_api.Parameter{
+				{
+					Name:        `envelope`,
+					Description: `Flag that indicates whether Application wraps the response in an envelope JSON object. Some API clients cannot access the HTTP response headers or status code. To remediate this, set envelope=true in the query. Endpoints that return a list of results use the results object as an envelope. Application adds the status parameter to the response body.`,
+					Short:       ``,
+					Required:    false,
+					Type: shared_api.ParameterType{
+						IsArray: false,
+						Type:    `bool`,
+					},
+					Property: ``,
+				},
+				{
+					Name:        `pretty`,
+					Description: `Flag that indicates whether the response body should be in the prettyprint format.`,
+					Short:       ``,
+					Required:    false,
+					Type: shared_api.ParameterType{
+						IsArray: false,
+						Type:    `bool`,
+					},
+					Property: ``,
+				},
+			},
+			URLParameters: []shared_api.Parameter{
+				{
+					Name:        `orgId`,
+					Description: `Unique 24-hexadecimal digit string that identifies the organization that contains your projects. Use the /orgs endpoint to retrieve all organizations to which the authenticated user has access.`,
+					Short:       ``,
+					Required:    true,
+					Type: shared_api.ParameterType{
+						IsArray: false,
+						Type:    `string`,
+					},
+					Property: ``,
+				},
+				{
+					Name:        `teamId`,
+					Description: `Unique 24-hexadecimal digit string that identifies the team whose information you want to return.`,
+					Short:       ``,
+					Required:    true,
+					Type: shared_api.ParameterType{
+						IsArray: false,
+						Type:    `string`,
+					},
+					Property: ``,
+				},
+			},
+			BodyParameters: []shared_api.Parameter{},
+			Verb:           http.MethodGet,
+		},
+		Versions: []shared_api.CommandVersion{
+			{
+				Version:            shared_api.NewStableVersion(2023, 1, 1),
+				RequestContentType: ``,
+				ResponseContentTypes: []string{
+					`json`,
+				},
+			},
+		},
+	})
+	addAPICommand(teamsCmd, shared_api.Command{
+		Name:             `get-by-name`,
+		GroupID:          `actions`,
+		OperationID:      `getOrgTeamByName`,
+		ShortOperationID: `getTeamByName`,
+		Aliases:          nil,
+		Description: `Returns one team that you identified using its human-readable name. This team belongs to one organization. Teams enable you to grant project access roles to MongoDB Cloud users.
+
+This command is autogenerated and corresponds 1:1 with the Atlas API endpoint https://www.mongodb.com/docs/api/doc/atlas-admin-api-v2/operation/operation-getorgteambyname.
+
+For more information and examples, see: https://www.mongodb.com/docs/atlas/cli/current/command/atlas-api-teams-getOrgTeamByName/`,
+		RequestParameters: shared_api.RequestParameters{
+			URL: `/api/atlas/v2/orgs/{orgId}/teams/byName/{teamName}`,
+			QueryParameters: []shared_api.Parameter{
+				{
+					Name:        `envelope`,
+					Description: `Flag that indicates whether Application wraps the response in an envelope JSON object. Some API clients cannot access the HTTP response headers or status code. To remediate this, set envelope=true in the query. Endpoints that return a list of results use the results object as an envelope. Application adds the status parameter to the response body.`,
+					Short:       ``,
+					Required:    false,
+					Type: shared_api.ParameterType{
+						IsArray: false,
+						Type:    `bool`,
+					},
+					Property: ``,
+				},
+				{
+					Name:        `pretty`,
+					Description: `Flag that indicates whether the response body should be in the prettyprint format.`,
+					Short:       ``,
+					Required:    false,
+					Type: shared_api.ParameterType{
+						IsArray: false,
+						Type:    `bool`,
+					},
+					Property: ``,
+				},
+			},
+			URLParameters: []shared_api.Parameter{
+				{
+					Name:        `orgId`,
+					Description: `Unique 24-hexadecimal digit string that identifies the organization that contains your projects. Use the /orgs endpoint to retrieve all organizations to which the authenticated user has access.`,
+					Short:       ``,
+					Required:    true,
+					Type: shared_api.ParameterType{
+						IsArray: false,
+						Type:    `string`,
+					},
+					Property: ``,
+				},
+				{
+					Name:        `teamName`,
+					Description: `Name of the team whose information you want to return.`,
+					Short:       ``,
+					Required:    true,
+					Type: shared_api.ParameterType{
+						IsArray: false,
+						Type:    `string`,
+					},
+					Property: ``,
+				},
+			},
+			BodyParameters: []shared_api.Parameter{},
+			Verb:           http.MethodGet,
+		},
+		Versions: []shared_api.CommandVersion{
+			{
+				Version:            shared_api.NewStableVersion(2023, 1, 1),
+				RequestContentType: ``,
+				ResponseContentTypes: []string{
+					`json`,
+				},
+			},
+		},
+	})
+	addAPICommand(teamsCmd, shared_api.Command{
+		Name:             `list`,
+		GroupID:          `actions`,
 		OperationID:      `listOrgTeams`,
 		ShortOperationID: ``,
 		Aliases:          nil,
@@ -49998,6 +50803,8 @@ For more information and examples, see: https://www.mongodb.com/docs/atlas/cli/c
 		},
 	})
 	addAPICommand(teamsCmd, shared_api.Command{
+		Name:             `remove`,
+		GroupID:          `actions`,
 		OperationID:      `removeGroupTeam`,
 		ShortOperationID: ``,
 		Aliases:          nil,
@@ -50063,6 +50870,8 @@ NOTE: Groups and projects are synonymous terms. Your group id is the same as you
 		},
 	})
 	addAPICommand(teamsCmd, shared_api.Command{
+		Name:             `remove-user-from-team`,
+		GroupID:          `actions`,
 		OperationID:      `removeOrgTeamUserFromTeam`,
 		ShortOperationID: `removeUserFromTeam`,
 		Aliases:          nil,
@@ -50151,6 +50960,8 @@ For more information and examples, see: https://www.mongodb.com/docs/atlas/cli/c
 		},
 	})
 	addAPICommand(teamsCmd, shared_api.Command{
+		Name:             `rename`,
+		GroupID:          `actions`,
 		OperationID:      `renameOrgTeam`,
 		ShortOperationID: ``,
 		Aliases:          nil,
@@ -50222,88 +51033,11 @@ For more information and examples, see: https://www.mongodb.com/docs/atlas/cli/c
 			},
 		},
 	})
-	addAPICommand(teamsCmd, shared_api.Command{
-		OperationID:      `updateGroupTeam`,
-		ShortOperationID: ``,
-		Aliases:          nil,
-		Description: `Updates the project roles assigned to the specified team. You can grant team roles for specific projects and grant project access roles to users in the team. All members of the team share the same project access.
-
-This command is autogenerated and corresponds 1:1 with the Atlas API endpoint https://www.mongodb.com/docs/api/doc/atlas-admin-api-v2/operation/operation-updategroupteam.
-
-For more information and examples, see: https://www.mongodb.com/docs/atlas/cli/current/command/atlas-api-teams-updateGroupTeam/`,
-		RequestParameters: shared_api.RequestParameters{
-			URL: `/api/atlas/v2/groups/{groupId}/teams/{teamId}`,
-			QueryParameters: []shared_api.Parameter{
-				{
-					Name:        `envelope`,
-					Description: `Flag that indicates whether Application wraps the response in an envelope JSON object. Some API clients cannot access the HTTP response headers or status code. To remediate this, set envelope=true in the query. Endpoints that return a list of results use the results object as an envelope. Application adds the status parameter to the response body.`,
-					Short:       ``,
-					Required:    false,
-					Type: shared_api.ParameterType{
-						IsArray: false,
-						Type:    `bool`,
-					},
-					Property: ``,
-				},
-				{
-					Name:        `pretty`,
-					Description: `Flag that indicates whether the response body should be in the prettyprint format.`,
-					Short:       ``,
-					Required:    false,
-					Type: shared_api.ParameterType{
-						IsArray: false,
-						Type:    `bool`,
-					},
-					Property: ``,
-				},
-			},
-			URLParameters: []shared_api.Parameter{
-				{
-					Name: `groupId`,
-					Description: `Unique 24-hexadecimal digit string that identifies your project. Use the /groups endpoint to retrieve all projects to which the authenticated user has access.
-
-
-NOTE: Groups and projects are synonymous terms. Your group id is the same as your project id. For existing groups, your group/project id remains the same. The resource and corresponding endpoints use the term groups.`,
-					Short:    ``,
-					Required: true,
-					Type: shared_api.ParameterType{
-						IsArray: false,
-						Type:    `string`,
-					},
-					Property: ``,
-					Aliases:  []string{`projectId`},
-				},
-				{
-					Name:        `teamId`,
-					Description: `Unique 24-hexadecimal digit string that identifies the team for which you want to update roles.`,
-					Short:       ``,
-					Required:    true,
-					Type: shared_api.ParameterType{
-						IsArray: false,
-						Type:    `string`,
-					},
-					Property: ``,
-				},
-			},
-			BodyParameters: []shared_api.Parameter{},
-			Verb:           http.MethodPatch,
-		},
-		Versions: []shared_api.CommandVersion{
-			{
-				Version:            shared_api.NewStableVersion(2023, 1, 1),
-				RequestContentType: `json`,
-				ResponseContentTypes: []string{
-					`json`,
-				},
-			},
-		},
-	})
 	addAPIGroup(apiCmd, teamsCmd)
-	thirdPartyIntegrationsCmd := newAPICommandGroup(`thirdPartyIntegrations`, `Returns, adds, edits, and removes third-party service integration configurations. MongoDB Cloud sends alerts to each third-party service that you configure.
-
-
-IMPORTANT: Each project can only have one configuration per integrationType.`)
+	thirdPartyIntegrationsCmd := newAPICommandGroup(`third-party-integrations`, `Returns, adds, edits, and removes third-party service integration configurations. MongoDB Cloud sends alerts to each third-party service that you configure.  IMPORTANT: Each project can only have one configuration per integrationType.`)
 	addAPICommand(thirdPartyIntegrationsCmd, shared_api.Command{
+		Name:             `create-integration`,
+		GroupID:          `actions`,
 		OperationID:      `createGroupIntegration`,
 		ShortOperationID: ``,
 		Aliases:          nil,
@@ -50413,6 +51147,8 @@ NOTE: Groups and projects are synonymous terms. Your group id is the same as you
 		},
 	})
 	addAPICommand(thirdPartyIntegrationsCmd, shared_api.Command{
+		Name:             `delete-integration`,
+		GroupID:          `actions`,
 		OperationID:      `deleteGroupIntegration`,
 		ShortOperationID: ``,
 		Aliases:          nil,
@@ -50489,6 +51225,8 @@ NOTE: Groups and projects are synonymous terms. Your group id is the same as you
 		},
 	})
 	addAPICommand(thirdPartyIntegrationsCmd, shared_api.Command{
+		Name:             `get-integration`,
+		GroupID:          `actions`,
 		OperationID:      `getGroupIntegration`,
 		ShortOperationID: ``,
 		Aliases:          nil,
@@ -50565,6 +51303,8 @@ NOTE: Groups and projects are synonymous terms. Your group id is the same as you
 		},
 	})
 	addAPICommand(thirdPartyIntegrationsCmd, shared_api.Command{
+		Name:             `list-integrations`,
+		GroupID:          `actions`,
 		OperationID:      `listGroupIntegrations`,
 		ShortOperationID: ``,
 		Aliases:          nil,
@@ -50663,6 +51403,8 @@ NOTE: Groups and projects are synonymous terms. Your group id is the same as you
 		},
 	})
 	addAPICommand(thirdPartyIntegrationsCmd, shared_api.Command{
+		Name:             `update-integration`,
+		GroupID:          `actions`,
 		OperationID:      `updateGroupIntegration`,
 		ShortOperationID: ``,
 		Aliases:          nil,
@@ -50772,8 +51514,10 @@ NOTE: Groups and projects are synonymous terms. Your group id is the same as you
 		},
 	})
 	addAPIGroup(apiCmd, thirdPartyIntegrationsCmd)
-	x509AuthenticationCmd := newAPICommandGroup(`x509Authentication`, `Returns, edits, and removes user-managed X.509 configurations. Also returns and generates MongoDB Cloud-managed X.509 certificates for database users. The following resources help manage database users who authenticate using X.509 certificates. You can manage these X.509 certificates or let MongoDB Cloud do it for you. If MongoDB Cloud manages your certificates, it also manages your Certificate Authority and can generate certificates for your database users. No additional X.509 configuration is required. If you manage your certificates, you must provide a Certificate Authority and generate certificates for your database users.`)
+	x509AuthenticationCmd := newAPICommandGroup(`x-509-authentication`, `Returns, edits, and removes user-managed X.509 configurations. Also returns and generates MongoDB Cloud-managed X.509 certificates for database users. The following resources help manage database users who authenticate using X.509 certificates. You can manage these X.509 certificates or let MongoDB Cloud do it for you. If MongoDB Cloud manages your certificates, it also manages your Certificate Authority and can generate certificates for your database users. No additional X.509 configuration is required. If you manage your certificates, you must provide a Certificate Authority and generate certificates for your database users.`)
 	addAPICommand(x509AuthenticationCmd, shared_api.Command{
+		Name:             `create-database-user-cert`,
+		GroupID:          `actions`,
 		OperationID:      `createGroupDatabaseUserCert`,
 		ShortOperationID: `createDatabaseUserCert`,
 		Aliases:          nil,
@@ -50856,6 +51600,8 @@ NOTE: Groups and projects are synonymous terms. Your group id is the same as you
 		},
 	})
 	addAPICommand(x509AuthenticationCmd, shared_api.Command{
+		Name:             `disable-user-security-customer-x-509`,
+		GroupID:          `actions`,
 		OperationID:      `disableGroupUserSecurityCustomerX509`,
 		ShortOperationID: `disableSecurityCustomerX509`,
 		Aliases:          nil,
@@ -50913,6 +51659,8 @@ NOTE: Groups and projects are synonymous terms. Your group id is the same as you
 		},
 	})
 	addAPICommand(x509AuthenticationCmd, shared_api.Command{
+		Name:             `list-database-user-certs`,
+		GroupID:          `actions`,
 		OperationID:      `listGroupDatabaseUserCerts`,
 		ShortOperationID: `listDatabaseUserCerts`,
 		Aliases:          nil,

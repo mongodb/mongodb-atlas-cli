@@ -1,0 +1,74 @@
+.. _atlas-api-flex-clusters:
+
+=======================
+atlas api flex-clusters
+=======================
+
+.. default-domain:: mongodb
+
+.. contents:: On this page
+   :local:
+   :backlinks: none
+   :depth: 1
+   :class: singlecol
+
+Returns, adds, edits, and removes flex clusters.
+
+The atlas api sub-command is automatically generated from the MongoDB Atlas Admin API and offers full coverage of the Admin API.
+Admin API capabilities have their own release lifecycle, which you can check via the provided API endpoint documentation link.
+
+
+
+Options
+-------
+
+.. list-table::
+   :header-rows: 1
+   :widths: 20 10 10 60
+
+   * - Name
+     - Type
+     - Required
+     - Description
+   * - -h, --help
+     - 
+     - false
+     - help for flex-clusters
+
+Inherited Options
+-----------------
+
+.. list-table::
+   :header-rows: 1
+   :widths: 20 10 10 60
+
+   * - Name
+     - Type
+     - Required
+     - Description
+   * - -P, --profile
+     - string
+     - false
+     - Name of the profile to use from your configuration file. To learn about profiles for the Atlas CLI, see https://dochub.mongodb.org/core/atlas-cli-save-connection-settings.
+
+Related Commands
+----------------
+
+* :ref:`atlas-api-flex-clusters-create-flex-cluster` - Creates one flex cluster in the specified project.
+* :ref:`atlas-api-flex-clusters-delete-flex-cluster` - Removes one flex cluster from the specified project.
+* :ref:`atlas-api-flex-clusters-get-flex-cluster` - Returns details for one flex cluster in the specified project.
+* :ref:`atlas-api-flex-clusters-list-flex-clusters` - Returns details for all flex clusters in the specified project.
+* :ref:`atlas-api-flex-clusters-tenant-flex-cluster-upgrade` - Upgrades a flex cluster to a dedicated cluster (M10+) in the specified project.
+* :ref:`atlas-api-flex-clusters-update-flex-cluster` - Updates one flex cluster in the specified project.
+
+
+.. toctree::
+   :titlesonly:
+
+   create-flex-cluster </command/atlas-api-flex-clusters-create-flex-cluster>
+   delete-flex-cluster </command/atlas-api-flex-clusters-delete-flex-cluster>
+   get-flex-cluster </command/atlas-api-flex-clusters-get-flex-cluster>
+   list-flex-clusters </command/atlas-api-flex-clusters-list-flex-clusters>
+   tenant-flex-cluster-upgrade </command/atlas-api-flex-clusters-tenant-flex-cluster-upgrade>
+   update-flex-cluster </command/atlas-api-flex-clusters-update-flex-cluster>
+

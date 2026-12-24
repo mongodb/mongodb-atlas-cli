@@ -1,0 +1,90 @@
+.. _atlas-api-programmatic-api-keys:
+
+===============================
+atlas api programmatic-api-keys
+===============================
+
+.. default-domain:: mongodb
+
+.. contents:: On this page
+   :local:
+   :backlinks: none
+   :depth: 1
+   :class: singlecol
+
+Returns, adds, edits, and removes access tokens to use the MongoDB Cloud API.
+
+The atlas api sub-command is automatically generated from the MongoDB Atlas Admin API and offers full coverage of the Admin API.
+Admin API capabilities have their own release lifecycle, which you can check via the provided API endpoint documentation link.
+
+MongoDB Cloud applies these keys to organizations. These resources can return, assign, or revoke use of these keys within a specified project.
+
+Options
+-------
+
+.. list-table::
+   :header-rows: 1
+   :widths: 20 10 10 60
+
+   * - Name
+     - Type
+     - Required
+     - Description
+   * - -h, --help
+     - 
+     - false
+     - help for programmatic-api-keys
+
+Inherited Options
+-----------------
+
+.. list-table::
+   :header-rows: 1
+   :widths: 20 10 10 60
+
+   * - Name
+     - Type
+     - Required
+     - Description
+   * - -P, --profile
+     - string
+     - false
+     - Name of the profile to use from your configuration file. To learn about profiles for the Atlas CLI, see https://dochub.mongodb.org/core/atlas-cli-save-connection-settings.
+
+Related Commands
+----------------
+
+* :ref:`atlas-api-programmatic-api-keys-add-api-key` - Assigns the specified organization API key to the specified project.
+* :ref:`atlas-api-programmatic-api-keys-create-api-key-access-list-entry` - Creates the access list entries for the specified organization API key.
+* :ref:`atlas-api-programmatic-api-keys-create-group-api-key` - Creates and assigns the specified organization API key to the specified project.
+* :ref:`atlas-api-programmatic-api-keys-create-org-api-key` - Creates one API key for the specified organization.
+* :ref:`atlas-api-programmatic-api-keys-delete-api-key` - Removes one organization API key from the specified organization.
+* :ref:`atlas-api-programmatic-api-keys-delete-api-key-access-list-entry` - Removes the specified access list entry from the specified organization API key.
+* :ref:`atlas-api-programmatic-api-keys-get-api-key` - Returns one organization API key.
+* :ref:`atlas-api-programmatic-api-keys-get-api-key-access-list-entry` - Returns one access list entry for the specified organization API key.
+* :ref:`atlas-api-programmatic-api-keys-list-api-key-access-list-entries` - Returns all access list entries that you configured for the specified organization API key.
+* :ref:`atlas-api-programmatic-api-keys-list-group-api-keys` - Returns all organization API keys that you assigned to the specified project.
+* :ref:`atlas-api-programmatic-api-keys-list-org-api-keys` - Returns all organization API keys for the specified organization.
+* :ref:`atlas-api-programmatic-api-keys-remove-api-key` - Removes one organization API key from the specified project.
+* :ref:`atlas-api-programmatic-api-keys-update-api-key` - Updates one organization API key in the specified organization.
+* :ref:`atlas-api-programmatic-api-keys-update-api-key-roles` - Updates the roles of the organization API key that you specify for the project that you specify.
+
+
+.. toctree::
+   :titlesonly:
+
+   add-api-key </command/atlas-api-programmatic-api-keys-add-api-key>
+   create-api-key-access-list-entry </command/atlas-api-programmatic-api-keys-create-api-key-access-list-entry>
+   create-group-api-key </command/atlas-api-programmatic-api-keys-create-group-api-key>
+   create-org-api-key </command/atlas-api-programmatic-api-keys-create-org-api-key>
+   delete-api-key </command/atlas-api-programmatic-api-keys-delete-api-key>
+   delete-api-key-access-list-entry </command/atlas-api-programmatic-api-keys-delete-api-key-access-list-entry>
+   get-api-key </command/atlas-api-programmatic-api-keys-get-api-key>
+   get-api-key-access-list-entry </command/atlas-api-programmatic-api-keys-get-api-key-access-list-entry>
+   list-api-key-access-list-entries </command/atlas-api-programmatic-api-keys-list-api-key-access-list-entries>
+   list-group-api-keys </command/atlas-api-programmatic-api-keys-list-group-api-keys>
+   list-org-api-keys </command/atlas-api-programmatic-api-keys-list-org-api-keys>
+   remove-api-key </command/atlas-api-programmatic-api-keys-remove-api-key>
+   update-api-key </command/atlas-api-programmatic-api-keys-update-api-key>
+   update-api-key-roles </command/atlas-api-programmatic-api-keys-update-api-key-roles>
+

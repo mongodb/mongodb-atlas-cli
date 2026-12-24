@@ -1,0 +1,76 @@
+.. _atlas-api-ai-model-api-keys:
+
+===========================
+atlas api ai-model-api-keys
+===========================
+
+.. default-domain:: mongodb
+
+.. contents:: On this page
+   :local:
+   :backlinks: none
+   :depth: 1
+   :class: singlecol
+
+Returns, adds, edits, and removes API Keys for your AI Models.
+
+The atlas api sub-command is automatically generated from the MongoDB Atlas Admin API and offers full coverage of the Admin API.
+Admin API capabilities have their own release lifecycle, which you can check via the provided API endpoint documentation link.
+
+
+
+Options
+-------
+
+.. list-table::
+   :header-rows: 1
+   :widths: 20 10 10 60
+
+   * - Name
+     - Type
+     - Required
+     - Description
+   * - -h, --help
+     - 
+     - false
+     - help for ai-model-api-keys
+
+Inherited Options
+-----------------
+
+.. list-table::
+   :header-rows: 1
+   :widths: 20 10 10 60
+
+   * - Name
+     - Type
+     - Required
+     - Description
+   * - -P, --profile
+     - string
+     - false
+     - Name of the profile to use from your configuration file. To learn about profiles for the Atlas CLI, see https://dochub.mongodb.org/core/atlas-cli-save-connection-settings.
+
+Related Commands
+----------------
+
+* :ref:`atlas-api-ai-model-api-keys-create-ai-model-api-key` - Create a new AI model API key for the given group.
+* :ref:`atlas-api-ai-model-api-keys-delete-ai-model-api-key` - Delete an existing AI model API key in the given group.
+* :ref:`atlas-api-ai-model-api-keys-get-group-ai-model-api-key` - Retrieve a single AI model API key for the given group.
+* :ref:`atlas-api-ai-model-api-keys-get-org-ai-model-api-key` - Retrieve a single AI model API key for the given organization.
+* :ref:`atlas-api-ai-model-api-keys-list-group-ai-model-api-keys` - Retrieve AI model API keys for the given group.
+* :ref:`atlas-api-ai-model-api-keys-list-org-ai-model-api-keys` - Retrieve AI model API keys for the given organization.
+* :ref:`atlas-api-ai-model-api-keys-update-ai-model-api-key` - Update an existing AI model API key in the given group.
+
+
+.. toctree::
+   :titlesonly:
+
+   create-ai-model-api-key </command/atlas-api-ai-model-api-keys-create-ai-model-api-key>
+   delete-ai-model-api-key </command/atlas-api-ai-model-api-keys-delete-ai-model-api-key>
+   get-group-ai-model-api-key </command/atlas-api-ai-model-api-keys-get-group-ai-model-api-key>
+   get-org-ai-model-api-key </command/atlas-api-ai-model-api-keys-get-org-ai-model-api-key>
+   list-group-ai-model-api-keys </command/atlas-api-ai-model-api-keys-list-group-ai-model-api-keys>
+   list-org-ai-model-api-keys </command/atlas-api-ai-model-api-keys-list-org-ai-model-api-keys>
+   update-ai-model-api-key </command/atlas-api-ai-model-api-keys-update-ai-model-api-key>
+

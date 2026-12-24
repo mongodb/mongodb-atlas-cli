@@ -27,8 +27,11 @@ import (
 
 // Hierarchy mirrors the manual hierarchy file: group -> entity -> operation
 // slots. Each slot maps to a spec operationId and may carry templates.
+// ExcludedOperationIds lists operations that are deliberately not generated;
+// everything else must be placed in the hierarchy.
 type Hierarchy struct {
-	Groups map[string]HierarchyGroup `yaml:"groups"`
+	Groups               map[string]HierarchyGroup `yaml:"groups"`
+	ExcludedOperationIds []string                  `yaml:"excludedOperationIds"`
 }
 
 type HierarchyGroup struct {
@@ -96,10 +99,11 @@ type TreeGroup struct {
 }
 
 // buildCommandTree converts the tag-based command groups into the cobra tree.
-// Groups present in the hierarchy file become curated trees (group -> entity ->
-// crud/actions/components); all other groups keep the tag-based shape.
-// The hierarchy must reference every operation of a curated group: unreferenced
-// operations are an error, not a default.
+// With a hierarchy, every group and operation must be placed explicitly:
+// groups not in the hierarchy are an error unless all their operations are
+// excluded, and operations not referenced by the hierarchy are an error
+// unless listed in excludedOperationIds. Without a hierarchy the tag-based
+// tree is kept.
 func buildCommandTree(groups api.GroupedAndSortedCommands, hierarchy *Hierarchy) ([]*TreeGroup, error) {
 	commandsByOperationID := make(map[string]api.Command)
 	groupsByTag := make(map[string]api.Group)
@@ -110,62 +114,95 @@ func buildCommandTree(groups api.GroupedAndSortedCommands, hierarchy *Hierarchy)
 		}
 	}
 
-	// Each block holds a root group followed by its nested groups in creation
-	// order, so parent variables are always defined before they are referenced.
-	blocks := make([][]*TreeGroup, 0, len(groups))
-	coveredTags := make(map[string]struct{})
+	if hierarchy == nil {
+		blocks := make([][]*TreeGroup, 0, len(groups))
+		for _, group := range groups {
+			blocks = append(blocks, []*TreeGroup{{
+				VarName:     goVarName(group.Name),
+				ParentVar:   "apiCmd",
+				Name:        strcase.ToLowerCamel(group.Name),
+				Description: group.Description,
+				Commands:    group.Commands,
+			}})
+		}
+		return flattenBlocks(blocks), nil
+	}
 
-	if hierarchy != nil {
-		for _, tag := range sortedKeysOf(hierarchy.Groups) {
-			group, ok := groupsByTag[tag]
-			if !ok {
-				return nil, fmt.Errorf("hierarchy group %q does not match any spec tag", tag)
-			}
-			coveredTags[tag] = struct{}{}
+	excluded := make(map[string]struct{}, len(hierarchy.ExcludedOperationIds))
+	for _, operationID := range hierarchy.ExcludedOperationIds {
+		if _, ok := commandsByOperationID[operationID]; !ok {
+			return nil, fmt.Errorf("excludedOperationIds: operationId %q does not exist in the spec", operationID)
+		}
+		excluded[operationID] = struct{}{}
+	}
 
-			block, err := buildCuratedBlock(tag, hierarchy.Groups[tag], group, commandsByOperationID)
-			if err != nil {
-				return nil, err
-			}
-
-			blocks = append(blocks, block)
+	for tag := range hierarchy.Groups {
+		if _, ok := groupsByTag[tag]; !ok {
+			return nil, fmt.Errorf("hierarchy group %q does not match any spec tag", tag)
 		}
 	}
 
+	// Each block holds a root group followed by its nested groups in creation
+	// order, so parent variables are always defined before they are referenced.
+	blocks := make([][]*TreeGroup, 0, len(groups))
 	for _, group := range groups {
-		if _, ok := coveredTags[group.Name]; ok {
-			continue
+		// Excluded operations are not generated.
+		remaining := make([]api.Command, 0, len(group.Commands))
+		for _, command := range group.Commands {
+			if _, ok := excluded[command.OperationID]; !ok {
+				remaining = append(remaining, command)
+			}
 		}
-		blocks = append(blocks, []*TreeGroup{{
-			VarName:     goVarName(group.Name),
-			ParentVar:   "apiCmd",
-			Name:        strcase.ToLowerCamel(group.Name),
+
+		hierarchyGroup, covered := hierarchy.Groups[group.Name]
+		if !covered {
+			if len(remaining) == 0 {
+				continue
+			}
+			return nil, fmt.Errorf("group %q is not in the hierarchy; place it or exclude its operations", group.Name)
+		}
+
+		block, err := buildCuratedBlock(group.Name, hierarchyGroup, api.Group{
+			Name:        group.Name,
 			Description: group.Description,
-			Commands:    group.Commands,
-		}})
+			Commands:    remaining,
+		}, commandsByOperationID, excluded)
+		if err != nil {
+			return nil, err
+		}
+
+		blocks = append(blocks, block)
 	}
 
 	sort.Slice(blocks, func(i, j int) bool {
 		return blocks[i][0].Name < blocks[j][0].Name
 	})
 
+	return flattenBlocks(blocks), nil
+}
+
+func flattenBlocks(blocks [][]*TreeGroup) []*TreeGroup {
 	tree := make([]*TreeGroup, 0, len(blocks))
 	for _, block := range blocks {
 		tree = append(tree, block...)
 	}
-
-	return tree, nil
+	return tree
 }
 
 // buildCuratedBlock builds the root group of a curated tag and its nested
 // groups. The hierarchy must reference every operation of the group:
 // unreferenced operations are an error, not a default.
-func buildCuratedBlock(tag string, hierarchyGroup HierarchyGroup, group api.Group, commandsByOperationID map[string]api.Command) ([]*TreeGroup, error) {
+func buildCuratedBlock(tag string, hierarchyGroup HierarchyGroup, group api.Group, commandsByOperationID map[string]api.Command, excluded map[string]struct{}) ([]*TreeGroup, error) {
+	description, err := Clean(hierarchyGroup.Description)
+	if err != nil {
+		return nil, fmt.Errorf("failed to clean description of group %q: %w", tag, err)
+	}
+
 	root := &TreeGroup{
 		VarName:     goVarName(tag),
 		ParentVar:   "apiCmd",
 		Name:        strcase.ToKebab(tag),
-		Description: hierarchyGroup.Description,
+		Description: description,
 	}
 	if root.Description == "" {
 		root.Description = group.Description
@@ -177,17 +214,21 @@ func buildCuratedBlock(tag string, hierarchyGroup HierarchyGroup, group api.Grou
 		entity := hierarchyGroup.Entities[entityName]
 		target := root
 		if !entityMatchesGroup(entityName, tag) {
+			entityDescription, err := Clean(entity.Description)
+			if err != nil {
+				return nil, fmt.Errorf("failed to clean description of entity %q: %w", entityName, err)
+			}
 			target = &TreeGroup{
 				VarName:     childVarName(root.VarName, entityName),
 				ParentVar:   root.VarName,
 				Name:        strcase.ToKebab(entityName),
-				Description: entity.Description,
+				Description: entityDescription,
 				GroupID:     "components",
 			}
 			block = append(block, target)
 		}
 
-		if err := addEntityCommands(&block, target, entity, commandsByOperationID, used); err != nil {
+		if err := addEntityCommands(&block, target, entity, commandsByOperationID, used, excluded); err != nil {
 			return nil, fmt.Errorf("hierarchy group %q entity %q: %w", tag, entityName, err)
 		}
 	}
@@ -210,7 +251,7 @@ func buildCuratedBlock(tag string, hierarchyGroup HierarchyGroup, group api.Grou
 
 // addEntityCommands appends the crud slots, actions and components of an entity
 // to its target group. Nested components become child groups appended to tree.
-func addEntityCommands(tree *[]*TreeGroup, target *TreeGroup, entity HierarchyEntity, commandsByOperationID map[string]api.Command, used map[string]struct{}) error {
+func addEntityCommands(tree *[]*TreeGroup, target *TreeGroup, entity HierarchyEntity, commandsByOperationID map[string]api.Command, used, excluded map[string]struct{}) error {
 	slots := []struct {
 		name   string
 		config *OperationConfig
@@ -226,29 +267,33 @@ func addEntityCommands(tree *[]*TreeGroup, target *TreeGroup, entity HierarchyEn
 		if slot.config == nil {
 			continue
 		}
-		if err := addSlotCommand(target, slot.name, "crud", *slot.config, commandsByOperationID, used); err != nil {
+		if err := addSlotCommand(target, slot.name, "crud", *slot.config, commandsByOperationID, used, excluded); err != nil {
 			return err
 		}
 	}
 
 	for _, actionName := range sortedKeysOf(entity.Actions) {
-		if err := addSlotCommand(target, strcase.ToKebab(actionName), "actions", entity.Actions[actionName], commandsByOperationID, used); err != nil {
+		if err := addSlotCommand(target, strcase.ToKebab(actionName), "actions", entity.Actions[actionName], commandsByOperationID, used, excluded); err != nil {
 			return err
 		}
 	}
 
 	for _, componentName := range sortedKeysOf(entity.Components) {
 		component := entity.Components[componentName]
+		componentDescription, err := Clean(component.Description)
+		if err != nil {
+			return fmt.Errorf("failed to clean description of component %q: %w", componentName, err)
+		}
 		child := &TreeGroup{
 			VarName:     childVarName(target.VarName, componentName),
 			ParentVar:   target.VarName,
 			Name:        strcase.ToKebab(componentName),
-			Description: component.Description,
+			Description: componentDescription,
 			GroupID:     "components",
 		}
 		*tree = append(*tree, child)
 
-		if err := addEntityCommands(tree, child, component, commandsByOperationID, used); err != nil {
+		if err := addEntityCommands(tree, child, component, commandsByOperationID, used, excluded); err != nil {
 			return fmt.Errorf("component %q: %w", componentName, err)
 		}
 	}
@@ -256,7 +301,12 @@ func addEntityCommands(tree *[]*TreeGroup, target *TreeGroup, entity HierarchyEn
 	return nil
 }
 
-func addSlotCommand(target *TreeGroup, name, groupID string, config OperationConfig, commandsByOperationID map[string]api.Command, used map[string]struct{}) error {
+func addSlotCommand(target *TreeGroup, name, groupID string, config OperationConfig, commandsByOperationID map[string]api.Command, used, excluded map[string]struct{}) error {
+	// Exclusion wins over hierarchy references: excluded operations are not generated.
+	if _, ok := excluded[config.OperationID]; ok {
+		return nil
+	}
+
 	command, ok := commandsByOperationID[config.OperationID]
 	if !ok {
 		return fmt.Errorf("operationId %q does not exist in the spec", config.OperationID)
@@ -275,7 +325,7 @@ func addSlotCommand(target *TreeGroup, name, groupID string, config OperationCon
 // are elided: their commands live directly on the group.
 func entityMatchesGroup(entityName, tag string) bool {
 	singular := strings.TrimSuffix(tag, "s")
-	return strings.EqualFold(strings.ReplaceAll(singular, " ", ""), entityName)
+	return strings.EqualFold(strings.ReplaceAll(singular, " ", ""), strings.ReplaceAll(entityName, " ", ""))
 }
 
 // childVarName derives the Go variable name of a nested group from its parent.

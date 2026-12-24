@@ -86,6 +86,15 @@ func testHierarchy() *Hierarchy {
 					},
 				},
 			},
+			"Projects": {
+				Entities: map[string]HierarchyEntity{
+					"Project": {
+						Crud: HierarchyCrud{
+							Create: &OperationConfig{OperationID: "createGroup"},
+						},
+					},
+				},
+			},
 		},
 	}
 }
@@ -127,7 +136,47 @@ func TestBuildCommandTreeCurated(t *testing.T) {
 
 	projects := tree[3]
 	require.Equal(t, "projects", projects.Name)
-	require.Empty(t, projects.Commands[0].Name, "non-curated groups keep operationId names")
+	require.Equal(t, "create", projects.Commands[0].Name)
+}
+
+func TestBuildCommandTreeGroupNotInHierarchy(t *testing.T) {
+	hierarchy := testHierarchy()
+	delete(hierarchy.Groups, "Projects")
+
+	_, err := buildCommandTree(testGroups(), hierarchy)
+	require.ErrorContains(t, err, `group "Projects" is not in the hierarchy`)
+}
+
+func TestBuildCommandTreeExcludedOperation(t *testing.T) {
+	hierarchy := testHierarchy()
+	hierarchy.ExcludedOperationIds = []string{"unrelatedOperation"}
+
+	tree, err := buildCommandTree(testGroups(), hierarchy)
+	require.NoError(t, err)
+
+	root := tree[0]
+	require.Len(t, root.Commands, 3, "excluded operation is not generated")
+	for _, command := range root.Commands {
+		require.NotEqual(t, "unrelatedOperation", command.OperationID)
+	}
+}
+
+func TestBuildCommandTreeExcludedUnknownOperation(t *testing.T) {
+	hierarchy := testHierarchy()
+	hierarchy.ExcludedOperationIds = []string{"doesNotExist"}
+
+	_, err := buildCommandTree(testGroups(), hierarchy)
+	require.ErrorContains(t, err, `excludedOperationIds: operationId "doesNotExist" does not exist in the spec`)
+}
+
+func TestBuildCommandTreeFullyExcludedGroup(t *testing.T) {
+	hierarchy := testHierarchy()
+	delete(hierarchy.Groups, "Projects")
+	hierarchy.ExcludedOperationIds = []string{"createGroup"}
+
+	tree, err := buildCommandTree(testGroups(), hierarchy)
+	require.NoError(t, err)
+	require.Len(t, tree, 3, "fully excluded group is skipped")
 }
 
 func TestBuildCommandTreeWithoutHierarchy(t *testing.T) {

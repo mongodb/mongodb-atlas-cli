@@ -1,0 +1,1 @@
+atlas api ai-model-rate-limits reset-ai-model-api-cloud-geography-model-group-name-rate-limits --version 2025-03-12 --cloud [cloud] --geography [geography] --groupId 32b6e34b3d91647abb20e7b8 --modelGroupName [modelGroupName]

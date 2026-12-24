@@ -175,124 +175,124 @@ Related Commands
 ----------------
 
 * :ref:`atlas-api-access-tracking` - Read access logs of your database deployments.
-* :ref:`atlas-api-activityFeed` - Returns pre-filtered activity feed links for projects and organizations.
-* :ref:`atlas-api-aiModelApiKeys` - Returns, adds, edits, and removes API Keys for your AI Models.
-* :ref:`atlas-api-aiModelRateLimits` - Returns, adds, edits, and removes Rate Limits for your AI Models.
-* :ref:`atlas-api-alertConfigurations` - Returns and edits the conditions that trigger alerts and how MongoDB Cloud notifies users.
+* :ref:`atlas-api-activity-feed` - Returns pre-filtered activity feed links for projects and organizations.
+* :ref:`atlas-api-ai-model-api-keys` - Returns, adds, edits, and removes API Keys for your AI Models.
+* :ref:`atlas-api-ai-model-rate-limits` - Returns, adds, edits, and removes Rate Limits for your AI Models.
+* :ref:`atlas-api-alert-configurations` - Returns and edits the conditions that trigger alerts and how MongoDB Cloud notifies users.
 * :ref:`atlas-api-alerts` - Manage alerts of your project.
 * :ref:`atlas-api-atlas-search` - Manage MongoDB Search indexes and deployments.
 * :ref:`atlas-api-auditing` - Returns and edits database auditing settings for MongoDB Cloud projects.
-* :ref:`atlas-api-awsClustersDns` - Returns and edits custom DNS configurations for MongoDB Cloud database deployments on AWS.
+* :ref:`atlas-api-aws-clusters-dns` - Returns and edits custom DNS configurations for MongoDB Cloud database deployments on AWS.
 * :ref:`atlas-api-cloud-backups` - Manage cloud backup snapshots, schedules, restores and exports.
-* :ref:`atlas-api-cloudMigrationService` - Manages the Cloud Migration Service.
-* :ref:`atlas-api-cloudProviderAccess` - Returns, adds, authorizes, and removes AWS IAM roles in Atlas.
-* :ref:`atlas-api-clusterOutageSimulation` - Returns, starts, or ends a cluster outage simulation.
+* :ref:`atlas-api-cloud-migration-service` - Manages the Cloud Migration Service.
+* :ref:`atlas-api-cloud-provider-access` - Returns, adds, authorizes, and removes AWS IAM roles in Atlas.
+* :ref:`atlas-api-cluster-outage-simulation` - Returns, starts, or ends a cluster outage simulation.
 * :ref:`atlas-api-clusters` - Manage your Atlas clusters.
 * :ref:`atlas-api-collection-level-metrics` - Read collection level metrics and manage pinned namespaces.
-* :ref:`atlas-api-customDatabaseRoles` - Returns, adds, edits, and removes custom database user privilege roles.
-* :ref:`atlas-api-dataFederation` - Returns, adds, edits, and removes Federated Database Instances.
+* :ref:`atlas-api-custom-database-roles` - Returns, adds, edits, and removes custom database user privilege roles.
+* :ref:`atlas-api-data-federation` - Returns, adds, edits, and removes Federated Database Instances.
 * :ref:`atlas-api-database-users` - Manage database users in your project.
-* :ref:`atlas-api-encryptionAtRestUsingCustomerKeyManagement` - Returns and edits the Encryption at Rest using Customer Key Management configuration.
-* :ref:`atlas-api-ephemeralClusters` - Create and return Atlas Ephemeral clusters.
+* :ref:`atlas-api-encryption-at-rest-using-customer-key-management` - Returns and edits the Encryption at Rest using Customer Key Management configuration.
+* :ref:`atlas-api-ephemeral-clusters` - Create and return Atlas Ephemeral clusters.
 * :ref:`atlas-api-events` - Read events of your projects and organizations.
-* :ref:`atlas-api-federatedAuthentication` - Returns, adds, edits, and removes federation-related features such as role mappings and connected organization configurations.
-* :ref:`atlas-api-flexClusters` - Returns, adds, edits, and removes flex clusters.
-* :ref:`atlas-api-flexRestoreJobs` - Returns and adds restore jobs for flex database deployments.
-* :ref:`atlas-api-flexSnapshots` - Returns and requests to download flex database deployment snapshots.
-* :ref:`atlas-api-globalClusters` - Returns, adds, and removes Global Cluster managed namespaces and custom zone mappings.
+* :ref:`atlas-api-federated-authentication` - Returns, adds, edits, and removes federation-related features such as role mappings and connected organization configurations.
+* :ref:`atlas-api-flex-clusters` - Returns, adds, edits, and removes flex clusters.
+* :ref:`atlas-api-flex-restore-jobs` - Returns and adds restore jobs for flex database deployments.
+* :ref:`atlas-api-flex-snapshots` - Returns and requests to download flex database deployment snapshots.
+* :ref:`atlas-api-global-clusters` - Returns, adds, and removes Global Cluster managed namespaces and custom zone mappings.
 * :ref:`atlas-api-invoices` - Returns invoices.
-* :ref:`atlas-api-ldapConfiguration` - Returns, edits, verifies, and removes LDAP configurations.
-* :ref:`atlas-api-limitDescription` - Returns User-Configurable Project Limits.
-* :ref:`atlas-api-maintenanceWindows` - Returns, edits, and removes maintenance windows.
-* :ref:`atlas-api-metricIntegrations` - Returns, creates, updates, and removes metric integration configurations for a project.
-* :ref:`atlas-api-mongoDbCloudUsers` - Returns, adds, and edits MongoDB Cloud users.
+* :ref:`atlas-api-ldap-configuration` - Returns, edits, verifies, and removes LDAP configurations.
+* :ref:`atlas-api-limit-description` - Returns User-Configurable Project Limits.
+* :ref:`atlas-api-maintenance-windows` - Returns, edits, and removes maintenance windows.
+* :ref:`atlas-api-metric-integrations` - Returns, creates, updates, and removes metric integration configurations for a project.
+* :ref:`atlas-api-mongo-db-cloud-users` - Returns, adds, and edits MongoDB Cloud users.
 * :ref:`atlas-api-monitoring-and-logs` - Monitor your database deployments and download logs.
-* :ref:`atlas-api-networkPeering` - Returns, adds, edits, and removes network peering containers and peering connections.
-* :ref:`atlas-api-onlineArchive` - Returns, adds, edits, or removes an online archive.
+* :ref:`atlas-api-network-peering` - Returns, adds, edits, and removes network peering containers and peering connections.
+* :ref:`atlas-api-online-archive` - Returns, adds, edits, or removes an online archive.
 * :ref:`atlas-api-organizations` - Manage your Atlas organizations.
-* :ref:`atlas-api-overloadProtectionSimulation` - Returns and starts overload protection simulations for a cluster.
+* :ref:`atlas-api-overload-protection-simulation` - Returns and starts overload protection simulations for a cluster.
 * :ref:`atlas-api-performance-advisor` - Get performance advice for your database deployments.
-* :ref:`atlas-api-privateEndpointServices` - Returns, adds, edits, and removes private endpoint services.
-* :ref:`atlas-api-programmaticApiKeys` - Returns, adds, edits, and removes access tokens to use the MongoDB Cloud API.
+* :ref:`atlas-api-private-endpoint-services` - Returns, adds, edits, and removes private endpoint services.
+* :ref:`atlas-api-programmatic-api-keys` - Returns, adds, edits, and removes access tokens to use the MongoDB Cloud API.
 * :ref:`atlas-api-project-ip-access-list` - Manage the IP access list of your project.
 * :ref:`atlas-api-projects` - Manage your Atlas projects.
-* :ref:`atlas-api-pushBasedLogExport` - You can continually export mongod, mongos, and audit logs to an AWS S3 bucket.
-* :ref:`atlas-api-querySampling` - Starts, returns, and stops query sampling on one namespace of one cluster.
-* :ref:`atlas-api-queryShapeInsights` - 
-* :ref:`atlas-api-rateLimiting` - Returns details about rate limit policies for the Atlas Administration API.
-* :ref:`atlas-api-remoteMcpConfigurations` - Returns and manages Remote MCP configurations for organizations and projects.
-* :ref:`atlas-api-resourcePolicies` - Configure and manage Atlas Resource Policies within your organization.
-* :ref:`atlas-api-rollingIndex` - Creates one index to a database deployment in a rolling manner.
+* :ref:`atlas-api-push-based-log-export` - You can continually export mongod, mongos, and audit logs to an AWS S3 bucket.
+* :ref:`atlas-api-query-sampling` - Starts, returns, and stops query sampling on one namespace of one cluster.
+* :ref:`atlas-api-query-shape-insights` - Manage Query Shape Insights.
+* :ref:`atlas-api-rate-limiting` - Returns details about rate limit policies for the Atlas Administration API.
+* :ref:`atlas-api-remote-mcp-configurations` - Returns and manages Remote MCP configurations for organizations and projects.
+* :ref:`atlas-api-resource-policies` - Configure and manage Atlas Resource Policies within your organization.
+* :ref:`atlas-api-rolling-index` - Creates one index to a database deployment in a rolling manner.
 * :ref:`atlas-api-root` - Returns details that describe the MongoDB Cloud build and the access token that requests this resource.
-* :ref:`atlas-api-serviceAccounts` - Endpoints for managing Service Accounts and secrets.
-* :ref:`atlas-api-shardKeyAnalyzer` - Analyzes how well a candidate shard key would distribute a collection across the shards of a cluster.
-* :ref:`atlas-api-shardingInsights` - Returns the cluster-level sharding state of one sharded cluster, including the balancer state, config server availability, and the configured balancing window.
-* :ref:`atlas-api-shardingRecommendations` - Returns Sharding Advisor recommendations for one cluster.
+* :ref:`atlas-api-service-accounts` - Endpoints for managing Service Accounts and secrets.
+* :ref:`atlas-api-shard-key-analyzer` - Analyzes how well a candidate shard key would distribute a collection across the shards of a cluster.
+* :ref:`atlas-api-sharding-insights` - Returns the cluster-level sharding state of one sharded cluster, including the balancer state, config server availability, and the configured balancing window.
+* :ref:`atlas-api-sharding-recommendations` - Returns Sharding Advisor recommendations for one cluster.
 * :ref:`atlas-api-streams` - Returns, adds, edits, and removes Streams Workspaces.
 * :ref:`atlas-api-teams` - Returns, adds, edits, or removes teams.
-* :ref:`atlas-api-thirdPartyIntegrations` - Returns, adds, edits, and removes third-party service integration configurations.
-* :ref:`atlas-api-x509Authentication` - Returns, edits, and removes user-managed X.509 configurations.
+* :ref:`atlas-api-third-party-integrations` - Returns, adds, edits, and removes third-party service integration configurations.
+* :ref:`atlas-api-x-509-authentication` - Returns, edits, and removes user-managed X.509 configurations.
 
 
 .. toctree::
    :titlesonly:
 
    access-tracking </command/atlas-api-access-tracking>
-   activityFeed </command/atlas-api-activityFeed>
-   aiModelApiKeys </command/atlas-api-aiModelApiKeys>
-   aiModelRateLimits </command/atlas-api-aiModelRateLimits>
-   alertConfigurations </command/atlas-api-alertConfigurations>
+   activity-feed </command/atlas-api-activity-feed>
+   ai-model-api-keys </command/atlas-api-ai-model-api-keys>
+   ai-model-rate-limits </command/atlas-api-ai-model-rate-limits>
+   alert-configurations </command/atlas-api-alert-configurations>
    alerts </command/atlas-api-alerts>
    atlas-search </command/atlas-api-atlas-search>
    auditing </command/atlas-api-auditing>
-   awsClustersDns </command/atlas-api-awsClustersDns>
+   aws-clusters-dns </command/atlas-api-aws-clusters-dns>
    cloud-backups </command/atlas-api-cloud-backups>
-   cloudMigrationService </command/atlas-api-cloudMigrationService>
-   cloudProviderAccess </command/atlas-api-cloudProviderAccess>
-   clusterOutageSimulation </command/atlas-api-clusterOutageSimulation>
+   cloud-migration-service </command/atlas-api-cloud-migration-service>
+   cloud-provider-access </command/atlas-api-cloud-provider-access>
+   cluster-outage-simulation </command/atlas-api-cluster-outage-simulation>
    clusters </command/atlas-api-clusters>
    collection-level-metrics </command/atlas-api-collection-level-metrics>
-   customDatabaseRoles </command/atlas-api-customDatabaseRoles>
-   dataFederation </command/atlas-api-dataFederation>
+   custom-database-roles </command/atlas-api-custom-database-roles>
+   data-federation </command/atlas-api-data-federation>
    database-users </command/atlas-api-database-users>
-   encryptionAtRestUsingCustomerKeyManagement </command/atlas-api-encryptionAtRestUsingCustomerKeyManagement>
-   ephemeralClusters </command/atlas-api-ephemeralClusters>
+   encryption-at-rest-using-customer-key-management </command/atlas-api-encryption-at-rest-using-customer-key-management>
+   ephemeral-clusters </command/atlas-api-ephemeral-clusters>
    events </command/atlas-api-events>
-   federatedAuthentication </command/atlas-api-federatedAuthentication>
-   flexClusters </command/atlas-api-flexClusters>
-   flexRestoreJobs </command/atlas-api-flexRestoreJobs>
-   flexSnapshots </command/atlas-api-flexSnapshots>
-   globalClusters </command/atlas-api-globalClusters>
+   federated-authentication </command/atlas-api-federated-authentication>
+   flex-clusters </command/atlas-api-flex-clusters>
+   flex-restore-jobs </command/atlas-api-flex-restore-jobs>
+   flex-snapshots </command/atlas-api-flex-snapshots>
+   global-clusters </command/atlas-api-global-clusters>
    invoices </command/atlas-api-invoices>
-   ldapConfiguration </command/atlas-api-ldapConfiguration>
-   limitDescription </command/atlas-api-limitDescription>
-   maintenanceWindows </command/atlas-api-maintenanceWindows>
-   metricIntegrations </command/atlas-api-metricIntegrations>
-   mongoDbCloudUsers </command/atlas-api-mongoDbCloudUsers>
+   ldap-configuration </command/atlas-api-ldap-configuration>
+   limit-description </command/atlas-api-limit-description>
+   maintenance-windows </command/atlas-api-maintenance-windows>
+   metric-integrations </command/atlas-api-metric-integrations>
+   mongo-db-cloud-users </command/atlas-api-mongo-db-cloud-users>
    monitoring-and-logs </command/atlas-api-monitoring-and-logs>
-   networkPeering </command/atlas-api-networkPeering>
-   onlineArchive </command/atlas-api-onlineArchive>
+   network-peering </command/atlas-api-network-peering>
+   online-archive </command/atlas-api-online-archive>
    organizations </command/atlas-api-organizations>
-   overloadProtectionSimulation </command/atlas-api-overloadProtectionSimulation>
+   overload-protection-simulation </command/atlas-api-overload-protection-simulation>
    performance-advisor </command/atlas-api-performance-advisor>
-   privateEndpointServices </command/atlas-api-privateEndpointServices>
-   programmaticApiKeys </command/atlas-api-programmaticApiKeys>
+   private-endpoint-services </command/atlas-api-private-endpoint-services>
+   programmatic-api-keys </command/atlas-api-programmatic-api-keys>
    project-ip-access-list </command/atlas-api-project-ip-access-list>
    projects </command/atlas-api-projects>
-   pushBasedLogExport </command/atlas-api-pushBasedLogExport>
-   querySampling </command/atlas-api-querySampling>
-   queryShapeInsights </command/atlas-api-queryShapeInsights>
-   rateLimiting </command/atlas-api-rateLimiting>
-   remoteMcpConfigurations </command/atlas-api-remoteMcpConfigurations>
-   resourcePolicies </command/atlas-api-resourcePolicies>
-   rollingIndex </command/atlas-api-rollingIndex>
+   push-based-log-export </command/atlas-api-push-based-log-export>
+   query-sampling </command/atlas-api-query-sampling>
+   query-shape-insights </command/atlas-api-query-shape-insights>
+   rate-limiting </command/atlas-api-rate-limiting>
+   remote-mcp-configurations </command/atlas-api-remote-mcp-configurations>
+   resource-policies </command/atlas-api-resource-policies>
+   rolling-index </command/atlas-api-rolling-index>
    root </command/atlas-api-root>
-   serviceAccounts </command/atlas-api-serviceAccounts>
-   shardKeyAnalyzer </command/atlas-api-shardKeyAnalyzer>
-   shardingInsights </command/atlas-api-shardingInsights>
-   shardingRecommendations </command/atlas-api-shardingRecommendations>
+   service-accounts </command/atlas-api-service-accounts>
+   shard-key-analyzer </command/atlas-api-shard-key-analyzer>
+   sharding-insights </command/atlas-api-sharding-insights>
+   sharding-recommendations </command/atlas-api-sharding-recommendations>
    streams </command/atlas-api-streams>
    teams </command/atlas-api-teams>
-   thirdPartyIntegrations </command/atlas-api-thirdPartyIntegrations>
-   x509Authentication </command/atlas-api-x509Authentication>
+   third-party-integrations </command/atlas-api-third-party-integrations>
+   x-509-authentication </command/atlas-api-x-509-authentication>
 

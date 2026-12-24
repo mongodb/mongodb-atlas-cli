@@ -1,0 +1,72 @@
+.. _atlas-api-query-shape-insights:
+
+==============================
+atlas api query-shape-insights
+==============================
+
+.. default-domain:: mongodb
+
+.. contents:: On this page
+   :local:
+   :backlinks: none
+   :depth: 1
+   :class: singlecol
+
+Manage Query Shape Insights.
+
+The atlas api sub-command is automatically generated from the MongoDB Atlas Admin API and offers full coverage of the Admin API.
+Admin API capabilities have their own release lifecycle, which you can check via the provided API endpoint documentation link.
+
+
+
+Options
+-------
+
+.. list-table::
+   :header-rows: 1
+   :widths: 20 10 10 60
+
+   * - Name
+     - Type
+     - Required
+     - Description
+   * - -h, --help
+     - 
+     - false
+     - help for query-shape-insights
+
+Inherited Options
+-----------------
+
+.. list-table::
+   :header-rows: 1
+   :widths: 20 10 10 60
+
+   * - Name
+     - Type
+     - Required
+     - Description
+   * - -P, --profile
+     - string
+     - false
+     - Name of the profile to use from your configuration file. To learn about profiles for the Atlas CLI, see https://dochub.mongodb.org/core/atlas-cli-save-connection-settings.
+
+Related Commands
+----------------
+
+* :ref:`atlas-api-query-shape-insights-get-cluster-query-shape` - Returns the details for a single query shape.
+* :ref:`atlas-api-query-shape-insights-get-cluster-query-shape-insight-details` - Returns the metadata and statistics summary for a given query shape hash.
+* :ref:`atlas-api-query-shape-insights-list-cluster-query-shape-insight-summaries` - Returns a list of query shape statistics summaries for a given cluster.
+* :ref:`atlas-api-query-shape-insights-list-cluster-query-shapes` - Returns a list of query shapes for one cluster.
+* :ref:`atlas-api-query-shape-insights-update-cluster-query-shape` - Updates the rejection status of a query shape.
+
+
+.. toctree::
+   :titlesonly:
+
+   get-cluster-query-shape </command/atlas-api-query-shape-insights-get-cluster-query-shape>
+   get-cluster-query-shape-insight-details </command/atlas-api-query-shape-insights-get-cluster-query-shape-insight-details>
+   list-cluster-query-shape-insight-summaries </command/atlas-api-query-shape-insights-list-cluster-query-shape-insight-summaries>
+   list-cluster-query-shapes </command/atlas-api-query-shape-insights-list-cluster-query-shapes>
+   update-cluster-query-shape </command/atlas-api-query-shape-insights-update-cluster-query-shape>
+

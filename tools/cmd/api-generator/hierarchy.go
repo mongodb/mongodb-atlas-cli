@@ -117,55 +117,15 @@ func buildCommandTree(groups api.GroupedAndSortedCommands, hierarchy *Hierarchy)
 
 	if hierarchy != nil {
 		for _, tag := range sortedKeysOf(hierarchy.Groups) {
-			hierarchyGroup := hierarchy.Groups[tag]
 			group, ok := groupsByTag[tag]
 			if !ok {
 				return nil, fmt.Errorf("hierarchy group %q does not match any spec tag", tag)
 			}
 			coveredTags[tag] = struct{}{}
 
-			root := &TreeGroup{
-				VarName:     goVarName(tag),
-				ParentVar:   "apiCmd",
-				Name:        strcase.ToKebab(tag),
-				Description: hierarchyGroup.Description,
-			}
-			if root.Description == "" {
-				root.Description = group.Description
-			}
-
-			block := []*TreeGroup{root}
-			used := make(map[string]struct{})
-			for _, entityName := range sortedKeysOf(hierarchyGroup.Entities) {
-				entity := hierarchyGroup.Entities[entityName]
-				target := root
-				if !entityMatchesGroup(entityName, tag) {
-					target = &TreeGroup{
-						VarName:     childVarName(root.VarName, entityName),
-						ParentVar:   root.VarName,
-						Name:        strcase.ToKebab(entityName),
-						Description: entity.Description,
-						GroupID:     "components",
-					}
-					block = append(block, target)
-				}
-
-				if err := addEntityCommands(&block, target, entity, commandsByOperationID, used); err != nil {
-					return nil, fmt.Errorf("hierarchy group %q entity %q: %w", tag, entityName, err)
-				}
-			}
-
-			// The hierarchy is the complete source of truth for curated groups:
-			// every operation must be placed explicitly, so new spec endpoints
-			// force a curation decision instead of a silent default.
-			var unreferenced []string
-			for _, command := range group.Commands {
-				if _, ok := used[command.OperationID]; !ok {
-					unreferenced = append(unreferenced, command.OperationID)
-				}
-			}
-			if len(unreferenced) > 0 {
-				return nil, fmt.Errorf("hierarchy group %q does not reference operations: %s", tag, strings.Join(unreferenced, ", "))
+			block, err := buildCuratedBlock(tag, hierarchy.Groups[tag], group, commandsByOperationID)
+			if err != nil {
+				return nil, err
 			}
 
 			blocks = append(blocks, block)
@@ -195,6 +155,57 @@ func buildCommandTree(groups api.GroupedAndSortedCommands, hierarchy *Hierarchy)
 	}
 
 	return tree, nil
+}
+
+// buildCuratedBlock builds the root group of a curated tag and its nested
+// groups. The hierarchy must reference every operation of the group:
+// unreferenced operations are an error, not a default.
+func buildCuratedBlock(tag string, hierarchyGroup HierarchyGroup, group api.Group, commandsByOperationID map[string]api.Command) ([]*TreeGroup, error) {
+	root := &TreeGroup{
+		VarName:     goVarName(tag),
+		ParentVar:   "apiCmd",
+		Name:        strcase.ToKebab(tag),
+		Description: hierarchyGroup.Description,
+	}
+	if root.Description == "" {
+		root.Description = group.Description
+	}
+
+	block := []*TreeGroup{root}
+	used := make(map[string]struct{})
+	for _, entityName := range sortedKeysOf(hierarchyGroup.Entities) {
+		entity := hierarchyGroup.Entities[entityName]
+		target := root
+		if !entityMatchesGroup(entityName, tag) {
+			target = &TreeGroup{
+				VarName:     childVarName(root.VarName, entityName),
+				ParentVar:   root.VarName,
+				Name:        strcase.ToKebab(entityName),
+				Description: entity.Description,
+				GroupID:     "components",
+			}
+			block = append(block, target)
+		}
+
+		if err := addEntityCommands(&block, target, entity, commandsByOperationID, used); err != nil {
+			return nil, fmt.Errorf("hierarchy group %q entity %q: %w", tag, entityName, err)
+		}
+	}
+
+	// The hierarchy is the complete source of truth for curated groups:
+	// every operation must be placed explicitly, so new spec endpoints
+	// force a curation decision instead of a silent default.
+	var unreferenced []string
+	for _, command := range group.Commands {
+		if _, ok := used[command.OperationID]; !ok {
+			unreferenced = append(unreferenced, command.OperationID)
+		}
+	}
+	if len(unreferenced) > 0 {
+		return nil, fmt.Errorf("hierarchy group %q does not reference operations: %s", tag, strings.Join(unreferenced, ", "))
+	}
+
+	return block, nil
 }
 
 // addEntityCommands appends the crud slots, actions and components of an entity

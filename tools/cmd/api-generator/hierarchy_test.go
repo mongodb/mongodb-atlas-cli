@@ -67,6 +67,9 @@ func testHierarchy() *Hierarchy {
 							Read:   &OperationConfig{OperationID: "getGroupCluster"},
 							List:   &OperationConfig{OperationID: "listGroupClusters"},
 						},
+						Actions: map[string]OperationConfig{
+							"unrelated": {OperationID: "unrelatedOperation"},
+						},
 						Components: map[string]HierarchyEntity{
 							"AdvancedConfigurationOptions": {
 								Actions: map[string]OperationConfig{
@@ -100,14 +103,14 @@ func TestBuildCommandTreeCurated(t *testing.T) {
 	require.Equal(t, "apiCmd", root.ParentVar)
 	require.Equal(t, "clustersCmd", root.VarName)
 
-	// Elided entity: CRUD slots land directly on the group, the uncovered
-	// operation stays available under its operationId.
+	// Elided entity: CRUD slots land directly on the group, actions follow.
 	commandNames := make([]string, 0, len(root.Commands))
 	for _, command := range root.Commands {
 		commandNames = append(commandNames, command.Name)
 	}
-	require.Equal(t, []string{"create", "read", "list", ""}, commandNames)
-	require.Equal(t, "unrelatedOperation", root.Commands[3].OperationID)
+	require.Equal(t, []string{"create", "read", "list", "unrelated"}, commandNames)
+	require.Equal(t, "crud", root.Commands[0].GroupID)
+	require.Equal(t, "actions", root.Commands[3].GroupID)
 
 	advanced := tree[1]
 	require.Equal(t, "advanced-configuration-options", advanced.Name)
@@ -154,6 +157,18 @@ func TestBuildCommandTreeUnknownTag(t *testing.T) {
 
 	_, err := buildCommandTree(testGroups(), hierarchy)
 	require.ErrorContains(t, err, `hierarchy group "Does Not Exist" does not match any spec tag`)
+}
+
+func TestBuildCommandTreeUnreferencedOperation(t *testing.T) {
+	hierarchy := testHierarchy()
+	entity := hierarchy.Groups["Clusters"].Entities["Cluster"]
+	entity.Actions = nil
+	group := hierarchy.Groups["Clusters"]
+	group.Entities["Cluster"] = entity
+	hierarchy.Groups["Clusters"] = group
+
+	_, err := buildCommandTree(testGroups(), hierarchy)
+	require.ErrorContains(t, err, `hierarchy group "Clusters" does not reference operations: unrelatedOperation`)
 }
 
 func TestEntityMatchesGroup(t *testing.T) {

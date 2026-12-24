@@ -58,7 +58,7 @@ Related Commands
 * :ref:`atlas-api-projects-delete` - Removes the specified project.
 * :ref:`atlas-api-projects-limit` - Manage user-configurable project limits.
 * :ref:`atlas-api-projects-list` - Returns details about all projects.
-* :ref:`atlas-api-projects-migrateGroup` - Migrates a project from its current organization to another organization.
+* :ref:`atlas-api-projects-migrate` - Migrates a project from its current organization to another organization.
 * :ref:`atlas-api-projects-read` - Returns details about the specified project.
 * :ref:`atlas-api-projects-read-by-name` - Returns details about the project identified by its name.
 * :ref:`atlas-api-projects-read-ip-addresses` - Returns all IP addresses for this project.
@@ -74,7 +74,7 @@ Related Commands
    delete </command/atlas-api-projects-delete>
    limit </command/atlas-api-projects-limit>
    list </command/atlas-api-projects-list>
-   migrateGroup </command/atlas-api-projects-migrateGroup>
+   migrate </command/atlas-api-projects-migrate>
    read </command/atlas-api-projects-read>
    read-by-name </command/atlas-api-projects-read-by-name>
    read-ip-addresses </command/atlas-api-projects-read-ip-addresses>

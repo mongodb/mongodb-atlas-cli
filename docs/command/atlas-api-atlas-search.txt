@@ -54,7 +54,6 @@ Inherited Options
 Related Commands
 ----------------
 
-* :ref:`atlas-api-atlas-search-listSearchIndex` - Returns all MongoDB Search indexes on the specified collection.
 * :ref:`atlas-api-atlas-search-search-deployment` - Manage MongoDB Search deployments.
 * :ref:`atlas-api-atlas-search-search-index` - Manage MongoDB Search indexes.
 
@@ -62,7 +61,6 @@ Related Commands
 .. toctree::
    :titlesonly:
 
-   listSearchIndex </command/atlas-api-atlas-search-listSearchIndex>
    search-deployment </command/atlas-api-atlas-search-search-deployment>
    search-index </command/atlas-api-atlas-search-search-index>
 

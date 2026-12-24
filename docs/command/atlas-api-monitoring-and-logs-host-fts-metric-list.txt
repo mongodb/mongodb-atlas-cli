@@ -1,8 +1,8 @@
-.. _atlas-api-monitoring-and-logs-listHostFtsMetrics:
+.. _atlas-api-monitoring-and-logs-host-fts-metric-list:
 
-================================================
-atlas api monitoring-and-logs listHostFtsMetrics
-================================================
+==================================================
+atlas api monitoring-and-logs host-fts-metric list
+==================================================
 
 .. default-domain:: mongodb
 
@@ -29,7 +29,7 @@ Syntax
 .. code-block::
    :caption: Command Syntax
 
-   atlas api monitoring-and-logs listHostFtsMetrics [options]
+   atlas api monitoring-and-logs host-fts-metric list [options]
 
 .. Code end marker, please don't delete this comment
 
@@ -57,7 +57,7 @@ Options
    * - -h, --help
      - 
      - false
-     - help for listHostFtsMetrics
+     - help for list
    * - -o, --output
      - string
      - false
@@ -94,5 +94,5 @@ Inherited Options
 Examples
 --------
 
-.. literalinclude:: /includes/examples/atlas-api-monitoring-and-logs-listHostFtsMetrics-2023-01-01-default.sh
+.. literalinclude:: /includes/examples/atlas-api-monitoring-and-logs-host-fts-metric-list-2023-01-01-default.sh
    :language: shell

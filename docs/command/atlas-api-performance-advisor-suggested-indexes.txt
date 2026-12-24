@@ -55,10 +55,12 @@ Related Commands
 ----------------
 
 * :ref:`atlas-api-performance-advisor-suggested-indexes-list` - Returns the indexes that the Performance Advisor suggests.
+* :ref:`atlas-api-performance-advisor-suggested-indexes-list-cluster` - Returns the indexes that the Performance Advisor suggests.
 
 
 .. toctree::
    :titlesonly:
 
    list </command/atlas-api-performance-advisor-suggested-indexes-list>
+   list-cluster </command/atlas-api-performance-advisor-suggested-indexes-list-cluster>
 

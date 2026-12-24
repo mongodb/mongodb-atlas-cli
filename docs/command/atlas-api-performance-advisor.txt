@@ -55,7 +55,6 @@ Related Commands
 ----------------
 
 * :ref:`atlas-api-performance-advisor-drop-index-suggestions` - Get drop-index suggestions.
-* :ref:`atlas-api-performance-advisor-listClusterSuggestedIndexes` - Returns the indexes that the Performance Advisor suggests.
 * :ref:`atlas-api-performance-advisor-managed-slow-ms` - Manage the managed slow query threshold.
 * :ref:`atlas-api-performance-advisor-namespaces` - List namespaces with performance advice.
 * :ref:`atlas-api-performance-advisor-schema-advice` - Get schema advice.
@@ -67,7 +66,6 @@ Related Commands
    :titlesonly:
 
    drop-index-suggestions </command/atlas-api-performance-advisor-drop-index-suggestions>
-   listClusterSuggestedIndexes </command/atlas-api-performance-advisor-listClusterSuggestedIndexes>
    managed-slow-ms </command/atlas-api-performance-advisor-managed-slow-ms>
    namespaces </command/atlas-api-performance-advisor-namespaces>
    schema-advice </command/atlas-api-performance-advisor-schema-advice>

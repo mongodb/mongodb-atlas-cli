@@ -1,8 +1,8 @@
-.. _atlas-api-performance-advisor-listClusterSuggestedIndexes:
+.. _atlas-api-performance-advisor-suggested-indexes-list-cluster:
 
-=========================================================
-atlas api performance-advisor listClusterSuggestedIndexes
-=========================================================
+============================================================
+atlas api performance-advisor suggested-indexes list-cluster
+============================================================
 
 .. default-domain:: mongodb
 
@@ -29,7 +29,7 @@ Syntax
 .. code-block::
    :caption: Command Syntax
 
-   atlas api performance-advisor listClusterSuggestedIndexes [options]
+   atlas api performance-advisor suggested-indexes list-cluster [options]
 
 .. Code end marker, please don't delete this comment
 
@@ -61,7 +61,7 @@ Options
    * - -h, --help
      - 
      - false
-     - help for listClusterSuggestedIndexes
+     - help for list-cluster
    * - --namespaces
      - .
      - false
@@ -116,5 +116,5 @@ Inherited Options
 Examples
 --------
 
-.. literalinclude:: /includes/examples/atlas-api-performance-advisor-listClusterSuggestedIndexes-2024-08-05-default.sh
+.. literalinclude:: /includes/examples/atlas-api-performance-advisor-suggested-indexes-list-cluster-2024-08-05-default.sh
    :language: shell

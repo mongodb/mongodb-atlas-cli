@@ -102,6 +102,7 @@ groups:
           readByName: getGroupByName
           readIpAddresses: getGroupIpAddresses
           readMongoDbVersions: getGroupMongoDbVersions
+          migrate: migrateGroup
         components:
           Settings:
             description: Read and update your project's settings.
@@ -174,6 +175,10 @@ groups:
             description: Read the groups in your organization.
             actions:
               read: getOrgGroups
+          AccessUser:
+            description: Manage users with access to your organization.
+            actions:
+              updateRoles: updateOrgUserRoles
 
   # Category: provisioning cloud environment with users.
   Database Users:
@@ -240,6 +245,13 @@ groups:
         description: Download logs of your database deployments.
         actions:
           download: downloadGroupClusterLog
+      HostFtsMetric:
+        description: Read Atlas Search (FTS) metrics of your hosts.
+        actions:
+          readIndexMeasurements: getGroupHostFtsMetricIndexMeasurements
+          listIndexMeasurements: listGroupHostFtsMetricIndexMeasurements
+          listMeasurements: listGroupHostFtsMetricMeasurements
+          list: listGroupHostFtsMetrics
 
   # Category: debugging / performance.
   Performance Advisor:
@@ -252,6 +264,7 @@ groups:
             description: Get index suggestions.
             actions:
               list: listGroupProcessPerformanceAdvisorSuggestedIndexes
+              listCluster: listGroupClusterPerformanceAdvisorSuggestedIndexes
           SlowQueryLogs:
             description: Read slow query logs.
             actions:
@@ -420,6 +433,7 @@ groups:
           readByName: getGroupClusterSearchIndexByName
           updateByName: updateGroupClusterSearchIndexByName
           deleteByName: deleteGroupClusterSearchIndexByName
+          listForCollection: listGroupClusterSearchIndex
         components:
           FtsIndex:
             description: Manage Atlas Search (FTS) indexes.

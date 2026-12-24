@@ -1,0 +1,70 @@
+.. _atlas-api-monitoring-and-logs-host-fts-metric:
+
+=============================================
+atlas api monitoring-and-logs host-fts-metric
+=============================================
+
+.. default-domain:: mongodb
+
+.. contents:: On this page
+   :local:
+   :backlinks: none
+   :depth: 1
+   :class: singlecol
+
+Read Atlas Search (FTS) metrics of your hosts.
+
+The atlas api sub-command is automatically generated from the MongoDB Atlas Admin API and offers full coverage of the Admin API.
+Admin API capabilities have their own release lifecycle, which you can check via the provided API endpoint documentation link.
+
+
+
+Options
+-------
+
+.. list-table::
+   :header-rows: 1
+   :widths: 20 10 10 60
+
+   * - Name
+     - Type
+     - Required
+     - Description
+   * - -h, --help
+     - 
+     - false
+     - help for host-fts-metric
+
+Inherited Options
+-----------------
+
+.. list-table::
+   :header-rows: 1
+   :widths: 20 10 10 60
+
+   * - Name
+     - Type
+     - Required
+     - Description
+   * - -P, --profile
+     - string
+     - false
+     - Name of the profile to use from your configuration file. To learn about profiles for the Atlas CLI, see https://dochub.mongodb.org/core/atlas-cli-save-connection-settings.
+
+Related Commands
+----------------
+
+* :ref:`atlas-api-monitoring-and-logs-host-fts-metric-list` - Returns all MongoDB Search metric types available for one process in the specified project.
+* :ref:`atlas-api-monitoring-and-logs-host-fts-metric-list-index-measurements` - Returns the MongoDB Search index metrics within the specified time range for one namespace in the specified process.
+* :ref:`atlas-api-monitoring-and-logs-host-fts-metric-list-measurements` - Returns the MongoDB Search hardware and status data series within the provided time range for one process in the specified project.
+* :ref:`atlas-api-monitoring-and-logs-host-fts-metric-read-index-measurements` - Returns the MongoDB Search metrics data series within the provided time range for one namespace and index name on the specified process.
+
+
+.. toctree::
+   :titlesonly:
+
+   list </command/atlas-api-monitoring-and-logs-host-fts-metric-list>
+   list-index-measurements </command/atlas-api-monitoring-and-logs-host-fts-metric-list-index-measurements>
+   list-measurements </command/atlas-api-monitoring-and-logs-host-fts-metric-list-measurements>
+   read-index-measurements </command/atlas-api-monitoring-and-logs-host-fts-metric-read-index-measurements>
+

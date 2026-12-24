@@ -54,10 +54,7 @@ Inherited Options
 Related Commands
 ----------------
 
-* :ref:`atlas-api-monitoring-and-logs-getIndexMeasurements` - Returns the MongoDB Search metrics data series within the provided time range for one namespace and index name on the specified process.
-* :ref:`atlas-api-monitoring-and-logs-listHostFtsMetrics` - Returns all MongoDB Search metric types available for one process in the specified project.
-* :ref:`atlas-api-monitoring-and-logs-listIndexMeasurements` - Returns the MongoDB Search index metrics within the specified time range for one namespace in the specified process.
-* :ref:`atlas-api-monitoring-and-logs-listMeasurements` - Returns the MongoDB Search hardware and status data series within the provided time range for one process in the specified project.
+* :ref:`atlas-api-monitoring-and-logs-host-fts-metric` - Read Atlas Search (FTS) metrics of your hosts.
 * :ref:`atlas-api-monitoring-and-logs-log` - Download logs of your database deployments.
 * :ref:`atlas-api-monitoring-and-logs-process` - Monitor processes of your database deployments.
 
@@ -65,10 +62,7 @@ Related Commands
 .. toctree::
    :titlesonly:
 
-   getIndexMeasurements </command/atlas-api-monitoring-and-logs-getIndexMeasurements>
-   listHostFtsMetrics </command/atlas-api-monitoring-and-logs-listHostFtsMetrics>
-   listIndexMeasurements </command/atlas-api-monitoring-and-logs-listIndexMeasurements>
-   listMeasurements </command/atlas-api-monitoring-and-logs-listMeasurements>
+   host-fts-metric </command/atlas-api-monitoring-and-logs-host-fts-metric>
    log </command/atlas-api-monitoring-and-logs-log>
    process </command/atlas-api-monitoring-and-logs-process>
 

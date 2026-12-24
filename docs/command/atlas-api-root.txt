@@ -54,13 +54,13 @@ Inherited Options
 Related Commands
 ----------------
 
-* :ref:`atlas-api-root-getSystemStatus` - This resource returns information about the MongoDB application along with API key meta data.
-* :ref:`atlas-api-root-listControlPlaneAddresses` - Returns all control plane IP addresses.
+* :ref:`atlas-api-root-get-system-status` - This resource returns information about the MongoDB application along with API key meta data.
+* :ref:`atlas-api-root-list-control-plane-ip-addresses` - Returns all control plane IP addresses.
 
 
 .. toctree::
    :titlesonly:
 
-   getSystemStatus </command/atlas-api-root-getSystemStatus>
-   listControlPlaneAddresses </command/atlas-api-root-listControlPlaneAddresses>
+   get-system-status </command/atlas-api-root-get-system-status>
+   list-control-plane-ip-addresses </command/atlas-api-root-list-control-plane-ip-addresses>
 

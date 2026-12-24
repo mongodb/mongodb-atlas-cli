@@ -1,0 +1,74 @@
+.. _atlas-api-performance-advisor:
+
+=============================
+atlas api performance-advisor
+=============================
+
+.. default-domain:: mongodb
+
+.. contents:: On this page
+   :local:
+   :backlinks: none
+   :depth: 1
+   :class: singlecol
+
+Get performance advice for your database deployments.
+
+The atlas api sub-command is automatically generated from the MongoDB Atlas Admin API and offers full coverage of the Admin API.
+Admin API capabilities have their own release lifecycle, which you can check via the provided API endpoint documentation link.
+
+
+
+Options
+-------
+
+.. list-table::
+   :header-rows: 1
+   :widths: 20 10 10 60
+
+   * - Name
+     - Type
+     - Required
+     - Description
+   * - -h, --help
+     - 
+     - false
+     - help for performance-advisor
+
+Inherited Options
+-----------------
+
+.. list-table::
+   :header-rows: 1
+   :widths: 20 10 10 60
+
+   * - Name
+     - Type
+     - Required
+     - Description
+   * - -P, --profile
+     - string
+     - false
+     - Name of the profile to use from your configuration file. To learn about profiles for the Atlas CLI, see https://dochub.mongodb.org/core/atlas-cli-save-connection-settings.
+
+Related Commands
+----------------
+
+* :ref:`atlas-api-performance-advisor-drop-index-suggestions` - Get drop-index suggestions.
+* :ref:`atlas-api-performance-advisor-managed-slow-ms` - Manage the managed slow query threshold.
+* :ref:`atlas-api-performance-advisor-namespaces` - List namespaces with performance advice.
+* :ref:`atlas-api-performance-advisor-schema-advice` - Get schema advice.
+* :ref:`atlas-api-performance-advisor-slow-query-logs` - Read slow query logs.
+* :ref:`atlas-api-performance-advisor-suggested-indexes` - Get index suggestions.
+
+
+.. toctree::
+   :titlesonly:
+
+   drop-index-suggestions </command/atlas-api-performance-advisor-drop-index-suggestions>
+   managed-slow-ms </command/atlas-api-performance-advisor-managed-slow-ms>
+   namespaces </command/atlas-api-performance-advisor-namespaces>
+   schema-advice </command/atlas-api-performance-advisor-schema-advice>
+   slow-query-logs </command/atlas-api-performance-advisor-slow-query-logs>
+   suggested-indexes </command/atlas-api-performance-advisor-suggested-indexes>
+

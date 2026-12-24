@@ -1,0 +1,74 @@
+.. _atlas-api-encryption-at-rest-using-customer-key-management:
+
+==========================================================
+atlas api encryption-at-rest-using-customer-key-management
+==========================================================
+
+.. default-domain:: mongodb
+
+.. contents:: On this page
+   :local:
+   :backlinks: none
+   :depth: 1
+   :class: singlecol
+
+Returns and edits the Encryption at Rest using Customer Key Management configuration.
+
+The atlas api sub-command is automatically generated from the MongoDB Atlas Admin API and offers full coverage of the Admin API.
+Admin API capabilities have their own release lifecycle, which you can check via the provided API endpoint documentation link.
+
+MongoDB Cloud encrypts all storage whether or not you use your own key management.
+
+Options
+-------
+
+.. list-table::
+   :header-rows: 1
+   :widths: 20 10 10 60
+
+   * - Name
+     - Type
+     - Required
+     - Description
+   * - -h, --help
+     - 
+     - false
+     - help for encryption-at-rest-using-customer-key-management
+
+Inherited Options
+-----------------
+
+.. list-table::
+   :header-rows: 1
+   :widths: 20 10 10 60
+
+   * - Name
+     - Type
+     - Required
+     - Description
+   * - -P, --profile
+     - string
+     - false
+     - Name of the profile to use from your configuration file. To learn about profiles for the Atlas CLI, see https://dochub.mongodb.org/core/atlas-cli-save-connection-settings.
+
+Related Commands
+----------------
+
+* :ref:`atlas-api-encryption-at-rest-using-customer-key-management-create-encryption-at-rest-private-endpoint` - Creates a private endpoint in the specified region for encryption at rest using customer key management.
+* :ref:`atlas-api-encryption-at-rest-using-customer-key-management-get-encryption-at-rest` - Returns the configuration for encryption at rest using the keys you manage through your cloud provider.
+* :ref:`atlas-api-encryption-at-rest-using-customer-key-management-get-encryption-at-rest-private-endpoint` - Returns one private endpoint, identified by its ID, for encryption at rest using Customer Key Management.
+* :ref:`atlas-api-encryption-at-rest-using-customer-key-management-list-encryption-at-rest-private-endpoints` - Returns the private endpoints of the specified cloud provider for encryption at rest using customer key management.
+* :ref:`atlas-api-encryption-at-rest-using-customer-key-management-request-encryption-at-rest-private-endpoint-deletion` - Deletes one private endpoint, identified by its ID, for encryption at rest using Customer Key Management.
+* :ref:`atlas-api-encryption-at-rest-using-customer-key-management-update-encryption-at-rest` - Updates the configuration for encryption at rest using the keys you manage through your cloud provider.
+
+
+.. toctree::
+   :titlesonly:
+
+   create-encryption-at-rest-private-endpoint </command/atlas-api-encryption-at-rest-using-customer-key-management-create-encryption-at-rest-private-endpoint>
+   get-encryption-at-rest </command/atlas-api-encryption-at-rest-using-customer-key-management-get-encryption-at-rest>
+   get-encryption-at-rest-private-endpoint </command/atlas-api-encryption-at-rest-using-customer-key-management-get-encryption-at-rest-private-endpoint>
+   list-encryption-at-rest-private-endpoints </command/atlas-api-encryption-at-rest-using-customer-key-management-list-encryption-at-rest-private-endpoints>
+   request-encryption-at-rest-private-endpoint-deletion </command/atlas-api-encryption-at-rest-using-customer-key-management-request-encryption-at-rest-private-endpoint-deletion>
+   update-encryption-at-rest </command/atlas-api-encryption-at-rest-using-customer-key-management-update-encryption-at-rest>
+

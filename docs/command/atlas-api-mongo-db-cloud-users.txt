@@ -1,0 +1,94 @@
+.. _atlas-api-mongo-db-cloud-users:
+
+==============================
+atlas api mongo-db-cloud-users
+==============================
+
+.. default-domain:: mongodb
+
+.. contents:: On this page
+   :local:
+   :backlinks: none
+   :depth: 1
+   :class: singlecol
+
+Returns, adds, and edits MongoDB Cloud users.
+
+The atlas api sub-command is automatically generated from the MongoDB Atlas Admin API and offers full coverage of the Admin API.
+Admin API capabilities have their own release lifecycle, which you can check via the provided API endpoint documentation link.
+
+
+
+Options
+-------
+
+.. list-table::
+   :header-rows: 1
+   :widths: 20 10 10 60
+
+   * - Name
+     - Type
+     - Required
+     - Description
+   * - -h, --help
+     - 
+     - false
+     - help for mongo-db-cloud-users
+
+Inherited Options
+-----------------
+
+.. list-table::
+   :header-rows: 1
+   :widths: 20 10 10 60
+
+   * - Name
+     - Type
+     - Required
+     - Description
+   * - -P, --profile
+     - string
+     - false
+     - Name of the profile to use from your configuration file. To learn about profiles for the Atlas CLI, see https://dochub.mongodb.org/core/atlas-cli-save-connection-settings.
+
+Related Commands
+----------------
+
+* :ref:`atlas-api-mongo-db-cloud-users-add-group-user-role` - Adds one project-level role to the MongoDB Cloud user.
+* :ref:`atlas-api-mongo-db-cloud-users-add-org-user-role` - Adds one organization-level role to the MongoDB Cloud user.
+* :ref:`atlas-api-mongo-db-cloud-users-add-team-user` - Adds one MongoDB Cloud user to one team.
+* :ref:`atlas-api-mongo-db-cloud-users-add-users` - Adds one MongoDB Cloud user to one project.
+* :ref:`atlas-api-mongo-db-cloud-users-create-org-user` - Invites one new or existing MongoDB Cloud user to join the organization.
+* :ref:`atlas-api-mongo-db-cloud-users-get-group-user` - Returns information about the specified MongoDB Cloud user within the context of the specified project.
+* :ref:`atlas-api-mongo-db-cloud-users-get-org-user` - Returns information about the specified MongoDB Cloud user within the context of the specified organization.
+* :ref:`atlas-api-mongo-db-cloud-users-list-group-users` - Returns details about the pending and active MongoDB Cloud users associated with the specified project.
+* :ref:`atlas-api-mongo-db-cloud-users-list-org-users` - Returns details about the pending and active MongoDB Cloud users associated with the specified organization.
+* :ref:`atlas-api-mongo-db-cloud-users-list-team-users` - Returns details about the pending and active MongoDB Cloud users associated with the specified team in the organization.
+* :ref:`atlas-api-mongo-db-cloud-users-remove-group-user` - Removes one MongoDB Cloud user from the specified project.
+* :ref:`atlas-api-mongo-db-cloud-users-remove-group-user-role` - Removes one project-level role from the MongoDB Cloud user.
+* :ref:`atlas-api-mongo-db-cloud-users-remove-org-user` - Removes one MongoDB Cloud user in the specified organization.
+* :ref:`atlas-api-mongo-db-cloud-users-remove-org-user-role` - Removes one organization-level role from the MongoDB Cloud user.
+* :ref:`atlas-api-mongo-db-cloud-users-remove-team-user` - Removes one MongoDB Cloud user from one team.
+* :ref:`atlas-api-mongo-db-cloud-users-update-user` - Updates one MongoDB Cloud user in the specified organization.
+
+
+.. toctree::
+   :titlesonly:
+
+   add-group-user-role </command/atlas-api-mongo-db-cloud-users-add-group-user-role>
+   add-org-user-role </command/atlas-api-mongo-db-cloud-users-add-org-user-role>
+   add-team-user </command/atlas-api-mongo-db-cloud-users-add-team-user>
+   add-users </command/atlas-api-mongo-db-cloud-users-add-users>
+   create-org-user </command/atlas-api-mongo-db-cloud-users-create-org-user>
+   get-group-user </command/atlas-api-mongo-db-cloud-users-get-group-user>
+   get-org-user </command/atlas-api-mongo-db-cloud-users-get-org-user>
+   list-group-users </command/atlas-api-mongo-db-cloud-users-list-group-users>
+   list-org-users </command/atlas-api-mongo-db-cloud-users-list-org-users>
+   list-team-users </command/atlas-api-mongo-db-cloud-users-list-team-users>
+   remove-group-user </command/atlas-api-mongo-db-cloud-users-remove-group-user>
+   remove-group-user-role </command/atlas-api-mongo-db-cloud-users-remove-group-user-role>
+   remove-org-user </command/atlas-api-mongo-db-cloud-users-remove-org-user>
+   remove-org-user-role </command/atlas-api-mongo-db-cloud-users-remove-org-user-role>
+   remove-team-user </command/atlas-api-mongo-db-cloud-users-remove-team-user>
+   update-user </command/atlas-api-mongo-db-cloud-users-update-user>
+

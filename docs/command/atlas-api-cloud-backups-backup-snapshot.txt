@@ -1,0 +1,72 @@
+.. _atlas-api-cloud-backups-backup-snapshot:
+
+=======================================
+atlas api cloud-backups backup-snapshot
+=======================================
+
+.. default-domain:: mongodb
+
+.. contents:: On this page
+   :local:
+   :backlinks: none
+   :depth: 1
+   :class: singlecol
+
+Manage backup snapshots of your cluster.
+
+The atlas api sub-command is automatically generated from the MongoDB Atlas Admin API and offers full coverage of the Admin API.
+Admin API capabilities have their own release lifecycle, which you can check via the provided API endpoint documentation link.
+
+
+
+Options
+-------
+
+.. list-table::
+   :header-rows: 1
+   :widths: 20 10 10 60
+
+   * - Name
+     - Type
+     - Required
+     - Description
+   * - -h, --help
+     - 
+     - false
+     - help for backup-snapshot
+
+Inherited Options
+-----------------
+
+.. list-table::
+   :header-rows: 1
+   :widths: 20 10 10 60
+
+   * - Name
+     - Type
+     - Required
+     - Description
+   * - -P, --profile
+     - string
+     - false
+     - Name of the profile to use from your configuration file. To learn about profiles for the Atlas CLI, see https://dochub.mongodb.org/core/atlas-cli-save-connection-settings.
+
+Related Commands
+----------------
+
+* :ref:`atlas-api-cloud-backups-backup-snapshot-delete` - Removes the specified snapshot.
+* :ref:`atlas-api-cloud-backups-backup-snapshot-list` - Returns all snapshots of one cluster from the specified project.
+* :ref:`atlas-api-cloud-backups-backup-snapshot-read` - Returns one snapshot from the specified cluster.
+* :ref:`atlas-api-cloud-backups-backup-snapshot-take` - Takes one on-demand snapshot for the specified cluster.
+* :ref:`atlas-api-cloud-backups-backup-snapshot-update` - Changes the expiration date for one cloud backup snapshot for one cluster in the specified project.
+
+
+.. toctree::
+   :titlesonly:
+
+   delete </command/atlas-api-cloud-backups-backup-snapshot-delete>
+   list </command/atlas-api-cloud-backups-backup-snapshot-list>
+   read </command/atlas-api-cloud-backups-backup-snapshot-read>
+   take </command/atlas-api-cloud-backups-backup-snapshot-take>
+   update </command/atlas-api-cloud-backups-backup-snapshot-update>
+

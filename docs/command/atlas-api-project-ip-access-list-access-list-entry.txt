@@ -1,0 +1,72 @@
+.. _atlas-api-project-ip-access-list-access-list-entry:
+
+==================================================
+atlas api project-ip-access-list access-list-entry
+==================================================
+
+.. default-domain:: mongodb
+
+.. contents:: On this page
+   :local:
+   :backlinks: none
+   :depth: 1
+   :class: singlecol
+
+Manage entries of your project's IP access list.
+
+The atlas api sub-command is automatically generated from the MongoDB Atlas Admin API and offers full coverage of the Admin API.
+Admin API capabilities have their own release lifecycle, which you can check via the provided API endpoint documentation link.
+
+
+
+Options
+-------
+
+.. list-table::
+   :header-rows: 1
+   :widths: 20 10 10 60
+
+   * - Name
+     - Type
+     - Required
+     - Description
+   * - -h, --help
+     - 
+     - false
+     - help for access-list-entry
+
+Inherited Options
+-----------------
+
+.. list-table::
+   :header-rows: 1
+   :widths: 20 10 10 60
+
+   * - Name
+     - Type
+     - Required
+     - Description
+   * - -P, --profile
+     - string
+     - false
+     - Name of the profile to use from your configuration file. To learn about profiles for the Atlas CLI, see https://dochub.mongodb.org/core/atlas-cli-save-connection-settings.
+
+Related Commands
+----------------
+
+* :ref:`atlas-api-project-ip-access-list-access-list-entry-create` - Adds one or more access list entries to the specified project.
+* :ref:`atlas-api-project-ip-access-list-access-list-entry-delete` - Removes one access list entry from the specified project's IP access list.
+* :ref:`atlas-api-project-ip-access-list-access-list-entry-list` - Returns all access list entries from the specified project's IP access list.
+* :ref:`atlas-api-project-ip-access-list-access-list-entry-read` - Returns one access list entry from the specified project's IP access list.
+* :ref:`atlas-api-project-ip-access-list-access-list-entry-status` - Returns the status of one project IP access list entry.
+
+
+.. toctree::
+   :titlesonly:
+
+   create </command/atlas-api-project-ip-access-list-access-list-entry-create>
+   delete </command/atlas-api-project-ip-access-list-access-list-entry-delete>
+   list </command/atlas-api-project-ip-access-list-access-list-entry-list>
+   read </command/atlas-api-project-ip-access-list-access-list-entry-read>
+   status </command/atlas-api-project-ip-access-list-access-list-entry-status>
+

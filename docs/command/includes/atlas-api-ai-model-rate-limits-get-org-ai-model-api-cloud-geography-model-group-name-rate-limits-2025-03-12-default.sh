@@ -1,0 +1,1 @@
+atlas api ai-model-rate-limits get-org-ai-model-api-cloud-geography-model-group-name-rate-limits --version 2025-03-12 --cloud [cloud] --geography [geography] --modelGroupName [modelGroupName] --orgId 4888442a3354817a7320eb61

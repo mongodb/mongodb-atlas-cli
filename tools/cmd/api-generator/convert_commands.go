@@ -188,6 +188,8 @@ func operationToCommand(now time.Time, path, verb string, operation *openapi3.Op
 		return nil, err
 	}
 
+	bodyParameters := buildBodyParameters(operation.RequestBody, versions, parameters)
+
 	command := api.Command{
 		OperationID:      operationID,
 		ShortOperationID: shortOperationID,
@@ -198,6 +200,7 @@ func operationToCommand(now time.Time, path, verb string, operation *openapi3.Op
 			URL:             path,
 			QueryParameters: parameters.query,
 			URLParameters:   parameters.url,
+			BodyParameters:  bodyParameters,
 			Verb:            httpVerb,
 		},
 		Versions: versions,
@@ -444,6 +447,123 @@ func buildVersions(now time.Time, operation *openapi3.Operation) ([]api.CommandV
 	}
 
 	return sortVersions(versionsMap), nil
+}
+
+// buildBodyParameters flattens the request body of every endpoint version
+// into flags. It returns nil when any version has a body that is not simple,
+// when a version has no request body, when versions disagree about the flag
+// set, or when a body flag would collide with a URL or query parameter flag.
+// In those cases the command keeps its --file/stdin input.
+func buildBodyParameters(requestBody *openapi3.RequestBodyRef, versions []api.CommandVersion, parameters parameterSet) []api.Parameter {
+	if requestBody == nil || requestBody.Value == nil {
+		return nil
+	}
+
+	reference := referenceBodyParameters(requestBody, versions)
+	if len(reference) == 0 {
+		return nil
+	}
+
+	if bodyFlagCollides(reference, parameters) {
+		return nil
+	}
+
+	return reference
+}
+
+// referenceBodyParameters flattens the request body of every endpoint version
+// and returns the flag set of the latest version, or nil when any version has
+// a body that is not simple, has no request body, or disagrees about the flag
+// set (descriptions are ignored in the comparison).
+func referenceBodyParameters(requestBody *openapi3.RequestBodyRef, versions []api.CommandVersion) []api.Parameter {
+	flattenedByVersion := make(map[string][]api.Parameter)
+	for versionedContentType, mediaType := range requestBody.Value.Content {
+		if mediaType == nil || mediaType.Schema == nil || (mediaType.Schema.Ref == "" && mediaType.Schema.Value == nil) {
+			continue
+		}
+
+		version, _, err := extractVersionAndContentType(versionedContentType)
+		if err != nil {
+			return nil
+		}
+
+		flattened, err := flattenBodySchema(mediaType.Schema)
+		if err != nil {
+			// Not a simple body: the command falls back to --file/stdin.
+			return nil
+		}
+
+		flattenedByVersion[version.String()] = flattened
+	}
+
+	// Every version must have a flattening and they must all agree on the
+	// flag set (ignoring help text). The latest version provides the help text.
+	var reference []api.Parameter
+	for i := len(versions) - 1; i >= 0; i-- {
+		flattened, ok := flattenedByVersion[versions[i].Version.String()]
+		if !ok {
+			return nil
+		}
+		if reference == nil {
+			reference = flattened
+			continue
+		}
+		if !sameBodyParameters(reference, flattened) {
+			return nil
+		}
+	}
+
+	return reference
+}
+
+// bodyFlagCollides reports whether any of the body flags would collide with
+// a URL or query parameter flag, or with a flag the runtime adds itself.
+func bodyFlagCollides(bodyParameters []api.Parameter, parameters parameterSet) bool {
+	flagNames := make(map[string]struct{})
+	for _, parameter := range parameters.query {
+		flagNames[parameter.Name] = struct{}{}
+	}
+	for _, parameter := range parameters.url {
+		flagNames[parameter.Name] = struct{}{}
+	}
+	for _, parameter := range bodyParameters {
+		if _, ok := flagNames[parameter.Name]; ok {
+			return true
+		}
+		if _, ok := runtimeReservedFlagNames[parameter.Name]; ok {
+			return true
+		}
+	}
+
+	return false
+}
+
+// runtimeReservedFlagNames are the flags the runtime (internal/cli/api) adds
+// to every generated command. A body field with one of these names cannot
+// become a flag, so such commands fall back to --file/stdin input.
+var runtimeReservedFlagNames = map[string]struct{}{
+	"file":         {},
+	"version":      {},
+	"output":       {},
+	"outputFile":   {},
+	"watch":        {},
+	"watchTimeout": {},
+}
+
+// sameBodyParameters compares two flattened body parameter sets for structural
+// equality, ignoring descriptions.
+func sameBodyParameters(a, b []api.Parameter) bool {
+	if len(a) != len(b) {
+		return false
+	}
+
+	for i := range a {
+		if a[i].Name != b[i].Name || a[i].Property != b[i].Property || a[i].Type != b[i].Type || a[i].Required != b[i].Required {
+			return false
+		}
+	}
+
+	return true
 }
 
 // Process response content types.

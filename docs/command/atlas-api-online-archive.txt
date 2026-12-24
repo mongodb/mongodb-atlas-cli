@@ -1,0 +1,74 @@
+.. _atlas-api-online-archive:
+
+========================
+atlas api online-archive
+========================
+
+.. default-domain:: mongodb
+
+.. contents:: On this page
+   :local:
+   :backlinks: none
+   :depth: 1
+   :class: singlecol
+
+Returns, adds, edits, or removes an online archive.
+
+The atlas api sub-command is automatically generated from the MongoDB Atlas Admin API and offers full coverage of the Admin API.
+Admin API capabilities have their own release lifecycle, which you can check via the provided API endpoint documentation link.
+
+
+
+Options
+-------
+
+.. list-table::
+   :header-rows: 1
+   :widths: 20 10 10 60
+
+   * - Name
+     - Type
+     - Required
+     - Description
+   * - -h, --help
+     - 
+     - false
+     - help for online-archive
+
+Inherited Options
+-----------------
+
+.. list-table::
+   :header-rows: 1
+   :widths: 20 10 10 60
+
+   * - Name
+     - Type
+     - Required
+     - Description
+   * - -P, --profile
+     - string
+     - false
+     - Name of the profile to use from your configuration file. To learn about profiles for the Atlas CLI, see https://dochub.mongodb.org/core/atlas-cli-save-connection-settings.
+
+Related Commands
+----------------
+
+* :ref:`atlas-api-online-archive-create-cluster-online-archive` - Creates one online archive.
+* :ref:`atlas-api-online-archive-delete-cluster-online-archive` - Removes one online archive.
+* :ref:`atlas-api-online-archive-download-cluster-online-archive-query-logs` - Downloads query logs for the specified online archive.
+* :ref:`atlas-api-online-archive-get-cluster-online-archive` - Returns one online archive for one cluster.
+* :ref:`atlas-api-online-archive-list-cluster-online-archives` - Returns details of all online archives.
+* :ref:`atlas-api-online-archive-update-cluster-online-archive` - Updates, pauses, or resumes one online archive.
+
+
+.. toctree::
+   :titlesonly:
+
+   create-cluster-online-archive </command/atlas-api-online-archive-create-cluster-online-archive>
+   delete-cluster-online-archive </command/atlas-api-online-archive-delete-cluster-online-archive>
+   download-cluster-online-archive-query-logs </command/atlas-api-online-archive-download-cluster-online-archive-query-logs>
+   get-cluster-online-archive </command/atlas-api-online-archive-get-cluster-online-archive>
+   list-cluster-online-archives </command/atlas-api-online-archive-list-cluster-online-archives>
+   update-cluster-online-archive </command/atlas-api-online-archive-update-cluster-online-archive>
+

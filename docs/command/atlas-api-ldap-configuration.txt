@@ -1,0 +1,72 @@
+.. _atlas-api-ldap-configuration:
+
+============================
+atlas api ldap-configuration
+============================
+
+.. default-domain:: mongodb
+
+.. contents:: On this page
+   :local:
+   :backlinks: none
+   :depth: 1
+   :class: singlecol
+
+Returns, edits, verifies, and removes LDAP configurations.
+
+The atlas api sub-command is automatically generated from the MongoDB Atlas Admin API and offers full coverage of the Admin API.
+Admin API capabilities have their own release lifecycle, which you can check via the provided API endpoint documentation link.
+
+An LDAP configuration defines settings for MongoDB Cloud to connect to your LDAP server over TLS for user authentication and authorization. Your LDAP server must be visible to the internet or connected to your MongoDB Cloud cluster with VPC Peering. Also, your LDAP server must use TLS. You must have the MongoDB Cloud admin user privilege to use these endpoints. Also, to configure user authentication and authorization with LDAPS, your cluster must run MongoDB 3.6 or higher. Groups for which you have configured LDAPS can't create a cluster using a version of MongoDB 3.6 or lower.
+
+Options
+-------
+
+.. list-table::
+   :header-rows: 1
+   :widths: 20 10 10 60
+
+   * - Name
+     - Type
+     - Required
+     - Description
+   * - -h, --help
+     - 
+     - false
+     - help for ldap-configuration
+
+Inherited Options
+-----------------
+
+.. list-table::
+   :header-rows: 1
+   :widths: 20 10 10 60
+
+   * - Name
+     - Type
+     - Required
+     - Description
+   * - -P, --profile
+     - string
+     - false
+     - Name of the profile to use from your configuration file. To learn about profiles for the Atlas CLI, see https://dochub.mongodb.org/core/atlas-cli-save-connection-settings.
+
+Related Commands
+----------------
+
+* :ref:`atlas-api-ldap-configuration-delete-user-security-ldap-user-to-dn-mapping` - Removes the current LDAP Distinguished Name mapping captured in the userToDNMapping document from the LDAP configuration for the specified project.
+* :ref:`atlas-api-ldap-configuration-get-user-security` - Returns the current LDAP configuration for the specified project.
+* :ref:`atlas-api-ldap-configuration-get-user-security-ldap-verify` - Returns the status of one request to verify one LDAP configuration for the specified project.
+* :ref:`atlas-api-ldap-configuration-update-user-security` - Edits the LDAP configuration for the specified project.
+* :ref:`atlas-api-ldap-configuration-verify-user-security-ldap` - Verifies the LDAP configuration for the specified project.
+
+
+.. toctree::
+   :titlesonly:
+
+   delete-user-security-ldap-user-to-dn-mapping </command/atlas-api-ldap-configuration-delete-user-security-ldap-user-to-dn-mapping>
+   get-user-security </command/atlas-api-ldap-configuration-get-user-security>
+   get-user-security-ldap-verify </command/atlas-api-ldap-configuration-get-user-security-ldap-verify>
+   update-user-security </command/atlas-api-ldap-configuration-update-user-security>
+   verify-user-security-ldap </command/atlas-api-ldap-configuration-verify-user-security-ldap>
+

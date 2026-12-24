@@ -54,31 +54,31 @@ Inherited Options
 Related Commands
 ----------------
 
-* :ref:`atlas-api-teams-addGroupTeams` - Adds one or more teams to the specified project.
-* :ref:`atlas-api-teams-createOrgTeam` - Creates one team in the specified organization.
-* :ref:`atlas-api-teams-deleteOrgTeam` - Removes one team specified using its unique 24-hexadecimal digit identifier from the organization specified using its unique 24-hexadecimal digit identifier.
-* :ref:`atlas-api-teams-getGroupTeam` - Returns one team to which the authenticated user has access in the project specified using its unique 24-hexadecimal digit identifier.
-* :ref:`atlas-api-teams-getOrgTeam` - Returns one team that you identified using its unique 24-hexadecimal digit ID.
-* :ref:`atlas-api-teams-getTeamByName` - Returns one team that you identified using its human-readable name.
-* :ref:`atlas-api-teams-listGroupTeams` - Returns all teams to which the authenticated user has access in the project specified using its unique 24-hexadecimal digit identifier.
-* :ref:`atlas-api-teams-listOrgTeams` - Returns all teams that belong to the specified organization.
-* :ref:`atlas-api-teams-removeGroupTeam` - Removes one team specified using its unique 24-hexadecimal digit identifier from the project specified using its unique 24-hexadecimal digit identifier.
-* :ref:`atlas-api-teams-renameOrgTeam` - Renames one team in the specified organization.
-* :ref:`atlas-api-teams-updateGroupTeam` - Updates the project roles assigned to the specified team.
+* :ref:`atlas-api-teams-add` - Adds one or more teams to the specified project.
+* :ref:`atlas-api-teams-create` - Creates one team in the specified organization.
+* :ref:`atlas-api-teams-delete` - Removes one team specified using its unique 24-hexadecimal digit identifier from the organization specified using its unique 24-hexadecimal digit identifier.
+* :ref:`atlas-api-teams-get` - Returns one team that you identified using its unique 24-hexadecimal digit ID.
+* :ref:`atlas-api-teams-get-by-name` - Returns one team that you identified using its human-readable name.
+* :ref:`atlas-api-teams-list` - Returns all teams to which the authenticated user has access in the project specified using its unique 24-hexadecimal digit identifier.
+* :ref:`atlas-api-teams-list` - Returns all teams that belong to the specified organization.
+* :ref:`atlas-api-teams-read` - Returns one team to which the authenticated user has access in the project specified using its unique 24-hexadecimal digit identifier.
+* :ref:`atlas-api-teams-remove` - Removes one team specified using its unique 24-hexadecimal digit identifier from the project specified using its unique 24-hexadecimal digit identifier.
+* :ref:`atlas-api-teams-rename` - Renames one team in the specified organization.
+* :ref:`atlas-api-teams-update` - Updates the project roles assigned to the specified team.
 
 
 .. toctree::
    :titlesonly:
 
-   addGroupTeams </command/atlas-api-teams-addGroupTeams>
-   createOrgTeam </command/atlas-api-teams-createOrgTeam>
-   deleteOrgTeam </command/atlas-api-teams-deleteOrgTeam>
-   getGroupTeam </command/atlas-api-teams-getGroupTeam>
-   getOrgTeam </command/atlas-api-teams-getOrgTeam>
-   getTeamByName </command/atlas-api-teams-getTeamByName>
-   listGroupTeams </command/atlas-api-teams-listGroupTeams>
-   listOrgTeams </command/atlas-api-teams-listOrgTeams>
-   removeGroupTeam </command/atlas-api-teams-removeGroupTeam>
-   renameOrgTeam </command/atlas-api-teams-renameOrgTeam>
-   updateGroupTeam </command/atlas-api-teams-updateGroupTeam>
+   add </command/atlas-api-teams-add>
+   create </command/atlas-api-teams-create>
+   delete </command/atlas-api-teams-delete>
+   get </command/atlas-api-teams-get>
+   get-by-name </command/atlas-api-teams-get-by-name>
+   list </command/atlas-api-teams-list>
+   list </command/atlas-api-teams-list>
+   read </command/atlas-api-teams-read>
+   remove </command/atlas-api-teams-remove>
+   rename </command/atlas-api-teams-rename>
+   update </command/atlas-api-teams-update>
 

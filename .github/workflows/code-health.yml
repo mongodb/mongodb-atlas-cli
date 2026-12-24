@@ -5,10 +5,14 @@ on:
     branches:
       - master
   pull_request:
+permissions:
+  contents: read
+
 jobs:
   golangci:
     name: lint
     runs-on: ubuntu-latest
+    timeout-minutes: 15
     steps:
       - name: Set up Python for permissions monitor
         uses: actions/setup-python@6d4fd22b20465ccc0f7354476588e8df7c9ca0e0 # v7.1.0
@@ -38,6 +42,7 @@ jobs:
       matrix:
         os: [ubuntu-latest, windows-latest, macos-latest]
     runs-on: ${{ matrix.os }}
+    timeout-minutes: 30
     steps:
       - name: Set up Python for permissions monitor
         if: matrix.os == 'ubuntu-latest'
@@ -78,6 +83,7 @@ jobs:
 
   coverage:
     runs-on: ubuntu-latest
+    timeout-minutes: 15
     needs: unit-tests
     steps:
       - name: Set up Python for permissions monitor
@@ -103,6 +109,7 @@ jobs:
 
   libraryOwners:
     runs-on: ubuntu-latest
+    timeout-minutes: 15
     steps:
       - name: Set up Python for permissions monitor
         uses: actions/setup-python@6d4fd22b20465ccc0f7354476588e8df7c9ca0e0 # v7.1.0
@@ -123,6 +130,7 @@ jobs:
         run: make check-library-owners
   docs:
     runs-on: ubuntu-latest
+    timeout-minutes: 15
     steps:
       - name: Set up Python for permissions monitor
         uses: actions/setup-python@6d4fd22b20465ccc0f7354476588e8df7c9ca0e0 # v7.1.0
@@ -156,6 +164,7 @@ jobs:
           fi
   api:
     runs-on: ubuntu-latest
+    timeout-minutes: 15
     steps:
       - name: Set up Python for permissions monitor
         uses: actions/setup-python@6d4fd22b20465ccc0f7354476588e8df7c9ca0e0 # v7.1.0
@@ -190,6 +199,7 @@ jobs:
           fi
   actionlint:
     runs-on: ubuntu-latest
+    timeout-minutes: 15
     steps:
       - name: Set up Python for permissions monitor
         uses: actions/setup-python@6d4fd22b20465ccc0f7354476588e8df7c9ca0e0 # v7.1.0
@@ -214,6 +224,7 @@ jobs:
         run: make check-actions-pinned
   mocks:
     runs-on: ubuntu-latest
+    timeout-minutes: 15
     steps:
       - name: Set up Python for permissions monitor
         uses: actions/setup-python@6d4fd22b20465ccc0f7354476588e8df7c9ca0e0 # v7.1.0
@@ -248,6 +259,7 @@ jobs:
   shellcheck:
     name: shellcheck
     runs-on: ubuntu-latest
+    timeout-minutes: 15
     steps:
       - name: Set up Python for permissions monitor
         uses: actions/setup-python@6d4fd22b20465ccc0f7354476588e8df7c9ca0e0 # v7.1.0
@@ -280,6 +292,7 @@ jobs:
             | xargs -r shellcheck --format=gcc
   tidy:
     runs-on: ubuntu-latest
+    timeout-minutes: 15
     steps:
       - name: Set up Python for permissions monitor
         uses: actions/setup-python@6d4fd22b20465ccc0f7354476588e8df7c9ca0e0 # v7.1.0
@@ -314,6 +327,7 @@ jobs:
   licensecheck:
     name: licensecheck
     runs-on: ubuntu-latest
+    timeout-minutes: 15
     steps:
       - name: Set up Python for permissions monitor
         uses: actions/setup-python@6d4fd22b20465ccc0f7354476588e8df7c9ca0e0 # v7.1.0
@@ -333,6 +347,7 @@ jobs:
   checktemplates:
     name: checktemplates
     runs-on: ubuntu-latest
+    timeout-minutes: 15
     steps:
       - name: Set up Python for permissions monitor
         uses: actions/setup-python@6d4fd22b20465ccc0f7354476588e8df7c9ca0e0 # v7.1.0
@@ -352,6 +367,7 @@ jobs:
   verify_image:
     name: Build docker image
     runs-on: ubuntu-latest
+    timeout-minutes: 15
     env:
       DOCKER_CLI_EXPERIMENTAL: enabled
     steps:

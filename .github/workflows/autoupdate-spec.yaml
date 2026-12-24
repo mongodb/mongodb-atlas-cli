@@ -3,6 +3,9 @@ on:
   schedule:
     - cron: 30 8 * * 1-5
   workflow_dispatch:
+permissions:
+  contents: read
+
 jobs:
   update-api:
     runs-on: ubuntu-latest

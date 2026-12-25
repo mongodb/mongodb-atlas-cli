@@ -18,6 +18,7 @@ import (
 	"context"
 	"errors"
 	"fmt"
+	"io"
 	"net/http"
 	"net/url"
 	"os"
@@ -452,7 +453,33 @@ func (opts *LoginOpts) SyncWithOAuthAccessProfile(c LoginConfig) func() error {
 	}
 }
 
-func (opts *LoginOpts) LoginRun(ctx context.Context) error {
+// networkDropError replaces Go's `Post "<url>": EOF` with a retry hint. The cause stays reachable
+// through errors.Is and errors.As, but Error() leaves it out so the failed URL is not printed.
+type networkDropError struct {
+	cause error
+}
+
+func (*networkDropError) Error() string {
+	return "lost the connection to MongoDB Atlas before login finished; this is usually a temporary network issue, so try again"
+}
+
+func (e *networkDropError) Unwrap() error {
+	return e.cause
+}
+
+// explainNetworkError rewrites errors where the connection to Atlas dropped mid-request. Stdin EOF is
+// not a *url.Error, so it passes through unchanged.
+func explainNetworkError(err error) error {
+	var urlErr *url.Error
+	if !errors.As(err, &urlErr) || (!errors.Is(urlErr.Err, io.EOF) && !errors.Is(urlErr.Err, io.ErrUnexpectedEOF)) {
+		return err
+	}
+	return &networkDropError{cause: err}
+}
+
+func (opts *LoginOpts) LoginRun(ctx context.Context) (err error) {
+	defer func() { err = explainNetworkError(err) }()
+
 	if err := opts.validateLoginFlags(); err != nil {
 		return err
 	}

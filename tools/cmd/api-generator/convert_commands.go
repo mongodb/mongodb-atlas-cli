@@ -656,6 +656,7 @@ func getParameterType(parameter *openapi3.Parameter) (*api.ParameterType, error)
 		return &api.ParameterType{
 			IsArray: true,
 			Type:    itemType,
+			Enum:    enumValues(parameter.Schema.Value.Items.Value),
 		}, nil
 	}
 
@@ -668,7 +669,19 @@ func getParameterType(parameter *openapi3.Parameter) (*api.ParameterType, error)
 	return &api.ParameterType{
 		IsArray: false,
 		Type:    paramType,
+		Enum:    enumValues(parameter.Schema.Value),
 	}, nil
+}
+
+// enumValues returns the string enum values of a schema, or nil when it has none.
+func enumValues(schema *openapi3.Schema) []string {
+	var values []string
+	for _, v := range schema.Enum {
+		if s, ok := v.(string); ok {
+			values = append(values, s)
+		}
+	}
+	return values
 }
 
 // resolveSchemaType handles the conversion of OpenAPI types to Go types.

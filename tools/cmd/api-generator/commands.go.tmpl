@@ -52,6 +52,9 @@ var Commands = shared_api.GroupedAndSortedCommands{
 							Type:        shared_api.ParameterType{
 								IsArray:	{{ .Type.IsArray }},
 								Type:		`{{ .Type.Type }}`,
+								{{- if .Type.Enum }}
+								Enum: []string{ {{ range $i, $v := .Type.Enum }}{{if $i}},{{end}}`{{ $v }}`{{end}} },
+								{{- end }}
 							},
 							{{if .Aliases }} Aliases: []string{ {{ range $i, $alias := .Aliases }}{{if $i}},{{end}}`{{ $alias }}`{{end}} }, {{end}}
 						},
@@ -67,6 +70,9 @@ var Commands = shared_api.GroupedAndSortedCommands{
 							Type:        shared_api.ParameterType{
 								IsArray:	{{ .Type.IsArray }},
 								Type:		`{{ .Type.Type }}`,
+								{{- if .Type.Enum }}
+								Enum: []string{ {{ range $i, $v := .Type.Enum }}{{if $i}},{{end}}`{{ $v }}`{{end}} },
+								{{- end }}
 							},
 							{{if .Aliases }} Aliases: []string{ {{ range $i, $alias := .Aliases }}{{if $i}},{{end}}`{{ $alias }}`{{end}} }, {{end}}
 						},

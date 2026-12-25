@@ -84,7 +84,7 @@ func (opts *Opts) Run() error {
 
 	r, err := opts.store.ProcessMeasurements(params)
 	if err != nil {
-		return err
+		return withSuggestions(err, opts.MeasurementType)
 	}
 
 	return opts.Print(r)

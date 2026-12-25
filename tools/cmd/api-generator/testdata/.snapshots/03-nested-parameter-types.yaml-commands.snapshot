@@ -58,6 +58,7 @@ For more information and examples, see: https://www.mongodb.com/docs/atlas/cli/c
 							Type: shared_api.ParameterType{
 								IsArray: true,
 								Type:    `string`,
+								Enum:    []string{`READS_OPS`, `READS_LATENCY`, `AVERAGE_READS_LATENCY`, `READS_P50_VALUE`, `READS_P95_VALUE`, `READS_P99_VALUE`, `WRITES_OPS`, `WRITES_LATENCY`, `AVERAGE_WRITES_LATENCY`, `WRITES_P50_VALUE`, `WRITES_P95_VALUE`, `WRITES_P99_VALUE`, `COMMANDS_OPS`, `COMMANDS_LATENCY`, `AVERAGE_COMMANDS_LATENCY`, `COMMANDS_P50_VALUE`, `COMMANDS_P95_VALUE`, `COMMANDS_P99_VALUE`, `TOTAL_OPS`, `TOTAL_LATENCY`, `AVERAGE_TOTAL_OPS_LATENCY`, `TOTAL_OPS_P50_VALUE`, `TOTAL_OPS_P95_VALUE`, `TOTAL_OPS_P99_VALUE`},
 							},
 						},
 						{
@@ -123,6 +124,7 @@ NOTE: Groups and projects are synonymous terms. Your group id is the same as you
 							Type: shared_api.ParameterType{
 								IsArray: false,
 								Type:    `string`,
+								Enum:    []string{`PRIMARY`, `SECONDARY`, `INDIVIDUAL_PROCESS`},
 							},
 						},
 						{

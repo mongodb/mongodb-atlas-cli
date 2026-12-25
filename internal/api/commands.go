@@ -589,6 +589,7 @@ NOTE: Groups and projects are synonymous terms. Your group id is the same as you
 							Type: shared_api.ParameterType{
 								IsArray: false,
 								Type:    `string`,
+								Enum:    []string{`ANY`},
 							},
 						},
 						{
@@ -599,6 +600,7 @@ NOTE: Groups and projects are synonymous terms. Your group id is the same as you
 							Type: shared_api.ParameterType{
 								IsArray: false,
 								Type:    `string`,
+								Enum:    []string{`ANY`},
 							},
 						},
 						{
@@ -757,6 +759,7 @@ For more information and examples, see: https://www.mongodb.com/docs/atlas/cli/c
 							Type: shared_api.ParameterType{
 								IsArray: false,
 								Type:    `string`,
+								Enum:    []string{`ANY`},
 							},
 						},
 						{
@@ -767,6 +770,7 @@ For more information and examples, see: https://www.mongodb.com/docs/atlas/cli/c
 							Type: shared_api.ParameterType{
 								IsArray: false,
 								Type:    `string`,
+								Enum:    []string{`ANY`},
 							},
 						},
 						{
@@ -925,6 +929,7 @@ NOTE: Groups and projects are synonymous terms. Your group id is the same as you
 							Type: shared_api.ParameterType{
 								IsArray: false,
 								Type:    `string`,
+								Enum:    []string{`ANY`},
 							},
 						},
 						{
@@ -935,6 +940,7 @@ NOTE: Groups and projects are synonymous terms. Your group id is the same as you
 							Type: shared_api.ParameterType{
 								IsArray: false,
 								Type:    `string`,
+								Enum:    []string{`ANY`},
 							},
 						},
 						{
@@ -1077,6 +1083,7 @@ NOTE: Groups and projects are synonymous terms. Your group id is the same as you
 							Type: shared_api.ParameterType{
 								IsArray: false,
 								Type:    `string`,
+								Enum:    []string{`ANY`},
 							},
 						},
 						{
@@ -1087,6 +1094,7 @@ NOTE: Groups and projects are synonymous terms. Your group id is the same as you
 							Type: shared_api.ParameterType{
 								IsArray: false,
 								Type:    `string`,
+								Enum:    []string{`ANY`},
 							},
 						},
 						{
@@ -2624,6 +2632,7 @@ For more information and examples, see: https://www.mongodb.com/docs/atlas/cli/c
 							Type: shared_api.ParameterType{
 								IsArray: false,
 								Type:    `string`,
+								Enum:    []string{`OPEN`, `TRACKING`, `CLOSED`},
 							},
 						},
 					},
@@ -4639,6 +4648,7 @@ NOTE: Groups and projects are synonymous terms. Your group id is the same as you
 							Type: shared_api.ParameterType{
 								IsArray: false,
 								Type:    `string`,
+								Enum:    []string{`AWS`, `AZURE`},
 							},
 						},
 					},
@@ -4995,6 +5005,7 @@ NOTE: Groups and projects are synonymous terms. Your group id is the same as you
 							Type: shared_api.ParameterType{
 								IsArray: false,
 								Type:    `string`,
+								Enum:    []string{`AWS`, `AZURE`},
 							},
 						},
 						{
@@ -5541,6 +5552,7 @@ NOTE: Groups and projects are synonymous terms. Your group id is the same as you
 							Type: shared_api.ParameterType{
 								IsArray: false,
 								Type:    `string`,
+								Enum:    []string{`AWS`, `AZURE`},
 							},
 						},
 						{
@@ -6517,6 +6529,7 @@ NOTE: Groups and projects are synonymous terms. Your group id is the same as you
 							Type: shared_api.ParameterType{
 								IsArray: false,
 								Type:    `string`,
+								Enum:    []string{`AWS`, `AZURE`},
 							},
 						},
 					},
@@ -7291,6 +7304,7 @@ For more information and examples, see: https://www.mongodb.com/docs/atlas/cli/c
 							Type: shared_api.ParameterType{
 								IsArray: false,
 								Type:    `string`,
+								Enum:    []string{`NOT_STARTED`, `IN_PROGRESS`, `FINALIZING`, `NOT_FOUND`, `UNSUPPORTED`, `SUCCESSFUL`, `ROLLBACK`, `NOT_RESTORED`, `FAILED`},
 							},
 						},
 						{
@@ -8665,6 +8679,7 @@ NOTE: Groups and projects are synonymous terms. Your group id is the same as you
 							Type: shared_api.ParameterType{
 								IsArray: false,
 								Type:    `string`,
+								Enum:    []string{`AWS`, `AZURE`, `GCP`},
 							},
 						},
 						{
@@ -10748,6 +10763,7 @@ For more information and examples, see: https://www.mongodb.com/docs/atlas/cli/c
 							Type: shared_api.ParameterType{
 								IsArray: false,
 								Type:    `string`,
+								Enum:    []string{`PENDING`, `AVAILABLE`, `FAILED`},
 							},
 						},
 						{
@@ -10758,6 +10774,7 @@ For more information and examples, see: https://www.mongodb.com/docs/atlas/cli/c
 							Type: shared_api.ParameterType{
 								IsArray: false,
 								Type:    `string`,
+								Enum:    []string{`SELF_MANAGED`, `IMPORTED`},
 							},
 						},
 					},
@@ -12362,6 +12379,7 @@ NOTE: Groups and projects are synonymous terms. Your group id is the same as you
 							Type: shared_api.ParameterType{
 								IsArray: false,
 								Type:    `string`,
+								Enum:    []string{`PRIMARY`, `SECONDARY`, `INDIVIDUAL_PROCESS`},
 							},
 						},
 					},
@@ -12498,6 +12516,7 @@ For more information and examples, see: https://www.mongodb.com/docs/atlas/cli/c
 							Type: shared_api.ParameterType{
 								IsArray: true,
 								Type:    `string`,
+								Enum:    []string{`READS_OPS`, `READS_LATENCY`, `AVERAGE_READS_LATENCY`, `READS_P50_VALUE`, `READS_P95_VALUE`, `READS_P99_VALUE`, `WRITES_OPS`, `WRITES_LATENCY`, `AVERAGE_WRITES_LATENCY`, `WRITES_P50_VALUE`, `WRITES_P95_VALUE`, `WRITES_P99_VALUE`, `COMMANDS_OPS`, `COMMANDS_LATENCY`, `AVERAGE_COMMANDS_LATENCY`, `COMMANDS_P50_VALUE`, `COMMANDS_P95_VALUE`, `COMMANDS_P99_VALUE`, `TOTAL_OPS`, `TOTAL_LATENCY`, `AVERAGE_TOTAL_OPS_LATENCY`, `TOTAL_OPS_P50_VALUE`, `TOTAL_OPS_P95_VALUE`, `TOTAL_OPS_P99_VALUE`},
 							},
 						},
 						{
@@ -12564,6 +12583,7 @@ NOTE: Groups and projects are synonymous terms. Your group id is the same as you
 							Type: shared_api.ParameterType{
 								IsArray: false,
 								Type:    `string`,
+								Enum:    []string{`PRIMARY`, `SECONDARY`, `INDIVIDUAL_PROCESS`},
 							},
 						},
 						{
@@ -12741,6 +12761,7 @@ For more information and examples, see: https://www.mongodb.com/docs/atlas/cli/c
 							Type: shared_api.ParameterType{
 								IsArray: true,
 								Type:    `string`,
+								Enum:    []string{`READS_OPS`, `READS_LATENCY`, `AVERAGE_READS_LATENCY`, `READS_P50_VALUE`, `READS_P95_VALUE`, `READS_P99_VALUE`, `WRITES_OPS`, `WRITES_LATENCY`, `AVERAGE_WRITES_LATENCY`, `WRITES_P50_VALUE`, `WRITES_P95_VALUE`, `WRITES_P99_VALUE`, `COMMANDS_OPS`, `COMMANDS_LATENCY`, `AVERAGE_COMMANDS_LATENCY`, `COMMANDS_P50_VALUE`, `COMMANDS_P95_VALUE`, `COMMANDS_P99_VALUE`, `TOTAL_OPS`, `TOTAL_LATENCY`, `AVERAGE_TOTAL_OPS_LATENCY`, `TOTAL_OPS_P50_VALUE`, `TOTAL_OPS_P95_VALUE`, `TOTAL_OPS_P99_VALUE`},
 							},
 						},
 						{
@@ -13631,6 +13652,7 @@ NOTE: Groups and projects are synonymous terms. Your group id is the same as you
 							Type: shared_api.ParameterType{
 								IsArray: false,
 								Type:    `string`,
+								Enum:    []string{`bytesProcessed.query`, `bytesProcessed.daily`, `bytesProcessed.weekly`, `bytesProcessed.monthly`},
 							},
 						},
 					},
@@ -13923,6 +13945,7 @@ NOTE: Groups and projects are synonymous terms. Your group id is the same as you
 							Type: shared_api.ParameterType{
 								IsArray: false,
 								Type:    `string`,
+								Enum:    []string{`bytesProcessed.query`, `bytesProcessed.daily`, `bytesProcessed.weekly`, `bytesProcessed.monthly`},
 							},
 						},
 					},
@@ -14049,6 +14072,7 @@ For more information and examples, see: https://www.mongodb.com/docs/atlas/cli/c
 							Type: shared_api.ParameterType{
 								IsArray: false,
 								Type:    `string`,
+								Enum:    []string{`USER`, `ONLINE_ARCHIVE`},
 							},
 						},
 					},
@@ -14306,6 +14330,7 @@ NOTE: Groups and projects are synonymous terms. Your group id is the same as you
 							Type: shared_api.ParameterType{
 								IsArray: false,
 								Type:    `string`,
+								Enum:    []string{`bytesProcessed.query`, `bytesProcessed.daily`, `bytesProcessed.weekly`, `bytesProcessed.monthly`},
 							},
 						},
 					},
@@ -14904,6 +14929,7 @@ NOTE: Groups and projects are synonymous terms. Your group id is the same as you
 							Type: shared_api.ParameterType{
 								IsArray: false,
 								Type:    `string`,
+								Enum:    []string{`AZURE`, `AWS`},
 							},
 						},
 					},
@@ -15039,6 +15065,7 @@ NOTE: Groups and projects are synonymous terms. Your group id is the same as you
 							Type: shared_api.ParameterType{
 								IsArray: false,
 								Type:    `string`,
+								Enum:    []string{`AZURE`, `AWS`},
 							},
 						},
 						{
@@ -15150,6 +15177,7 @@ NOTE: Groups and projects are synonymous terms. Your group id is the same as you
 							Type: shared_api.ParameterType{
 								IsArray: false,
 								Type:    `string`,
+								Enum:    []string{`AZURE`, `AWS`},
 							},
 						},
 					},
@@ -15221,6 +15249,7 @@ NOTE: Groups and projects are synonymous terms. Your group id is the same as you
 							Type: shared_api.ParameterType{
 								IsArray: false,
 								Type:    `string`,
+								Enum:    []string{`AZURE`, `AWS`},
 							},
 						},
 						{
@@ -16676,6 +16705,7 @@ For more information and examples, see: https://www.mongodb.com/docs/atlas/cli/c
 							Type: shared_api.ParameterType{
 								IsArray: true,
 								Type:    `string`,
+								Enum:    []string{`SAML`, `OIDC`},
 							},
 						},
 						{
@@ -16686,6 +16716,7 @@ For more information and examples, see: https://www.mongodb.com/docs/atlas/cli/c
 							Type: shared_api.ParameterType{
 								IsArray: true,
 								Type:    `string`,
+								Enum:    []string{`WORKFORCE`, `WORKLOAD`},
 							},
 						},
 					},
@@ -19269,6 +19300,7 @@ For more information and examples, see: https://www.mongodb.com/docs/atlas/cli/c
 							Type: shared_api.ParameterType{
 								IsArray: true,
 								Type:    `string`,
+								Enum:    []string{`PENDING`, `CLOSED`, `FORGIVEN`, `FAILED`, `PAID`, `FREE`, `PREPAID`, `INVOICED`},
 							},
 						},
 						{
@@ -19299,6 +19331,7 @@ For more information and examples, see: https://www.mongodb.com/docs/atlas/cli/c
 							Type: shared_api.ParameterType{
 								IsArray: false,
 								Type:    `string`,
+								Enum:    []string{`START_DATE`, `END_DATE`},
 							},
 						},
 						{
@@ -19309,6 +19342,7 @@ For more information and examples, see: https://www.mongodb.com/docs/atlas/cli/c
 							Type: shared_api.ParameterType{
 								IsArray: false,
 								Type:    `string`,
+								Enum:    []string{`desc`, `asc`},
 							},
 						},
 					},
@@ -20679,6 +20713,7 @@ For more information and examples, see: https://www.mongodb.com/docs/atlas/cli/c
 							Type: shared_api.ParameterType{
 								IsArray: false,
 								Type:    `string`,
+								Enum:    []string{`all`, `true`, `false`},
 							},
 						},
 					},
@@ -20928,6 +20963,7 @@ For more information and examples, see: https://www.mongodb.com/docs/atlas/cli/c
 							Type: shared_api.ParameterType{
 								IsArray: false,
 								Type:    `string`,
+								Enum:    []string{`MONGODB_USERS`, `NUM_CLUSTERS`, `NUM_SERVERLESS_MTMS`, `NUM_USER_CUSTOM_ROLES`, `MAX_NETWORK_PERMISSION_ENTRIES`, `MAX_CROSS_REGION_NETWORK_PERMISSION_ENTRIES`, `MAX_NODES_PER_PRIVATELINK_REGION`, `BYTES_PROCESSED_QUERY`, `BYTES_PROCESSED_DAILY`, `BYTES_PROCESSED_WEEKLY`, `BYTES_PROCESSED_MONTHLY`, `NUM_PRIVATE_SERVICE_CONNECTIONS_PER_REGION_GROUP`, `GCP_PSC_NAT_SUBNET_MASK`},
 							},
 						},
 					},
@@ -22149,6 +22185,7 @@ For more information and examples, see: https://www.mongodb.com/docs/atlas/cli/c
 							Type: shared_api.ParameterType{
 								IsArray: true,
 								Type:    `string`,
+								Enum:    []string{`PENDING`, `ACTIVE`, `INVITATION_EXPIRED`, `INVITATION_REJECTED`},
 							},
 						},
 					},
@@ -22236,6 +22273,7 @@ For more information and examples, see: https://www.mongodb.com/docs/atlas/cli/c
 							Type: shared_api.ParameterType{
 								IsArray: true,
 								Type:    `string`,
+								Enum:    []string{`PENDING`, `ACTIVE`, `INVITATION_EXPIRED`, `INVITATION_REJECTED`},
 							},
 						},
 					},
@@ -22497,6 +22535,7 @@ For more information and examples, see: https://www.mongodb.com/docs/atlas/cli/c
 							Type: shared_api.ParameterType{
 								IsArray: true,
 								Type:    `string`,
+								Enum:    []string{`PENDING`, `ACTIVE`, `INVITATION_EXPIRED`, `INVITATION_REJECTED`},
 							},
 						},
 						{
@@ -22633,6 +22672,7 @@ For more information and examples, see: https://www.mongodb.com/docs/atlas/cli/c
 							Type: shared_api.ParameterType{
 								IsArray: true,
 								Type:    `string`,
+								Enum:    []string{`PENDING`, `ACTIVE`, `INVITATION_EXPIRED`, `INVITATION_REJECTED`},
 							},
 						},
 						{
@@ -22785,6 +22825,7 @@ For more information and examples, see: https://www.mongodb.com/docs/atlas/cli/c
 							Type: shared_api.ParameterType{
 								IsArray: true,
 								Type:    `string`,
+								Enum:    []string{`PENDING`, `ACTIVE`, `INVITATION_EXPIRED`, `INVITATION_REJECTED`},
 							},
 						},
 					},
@@ -23361,6 +23402,7 @@ NOTE: Groups and projects are synonymous terms. Your group id is the same as you
 							Type: shared_api.ParameterType{
 								IsArray: false,
 								Type:    `string`,
+								Enum:    []string{`mongodb`, `mongos`, `mongodb-audit-log`, `mongos-audit-log`},
 							},
 						},
 					},
@@ -23455,6 +23497,7 @@ For more information and examples, see: https://www.mongodb.com/docs/atlas/cli/c
 							Type: shared_api.ParameterType{
 								IsArray: true,
 								Type:    `string`,
+								Enum:    []string{`INDEX_SIZE_ON_DISK`, `NUMBER_OF_DELETES`, `NUMBER_OF_ERROR_QUERIES`, `NUMBER_OF_GETMORE_COMMANDS`, `NUMBER_OF_INDEX_FIELDS`, `NUMBER_OF_INSERTS`, `NUMBER_OF_SUCCESS_QUERIES`, `NUMBER_OF_UPDATES`, `REPLICATION_LAG`, `TOTAL_NUMBER_OF_QUERIES`},
 							},
 						},
 					},
@@ -23725,6 +23768,7 @@ For more information and examples, see: https://www.mongodb.com/docs/atlas/cli/c
 							Type: shared_api.ParameterType{
 								IsArray: true,
 								Type:    `string`,
+								Enum:    []string{`DATABASE_AVERAGE_OBJECT_SIZE`, `DATABASE_COLLECTION_COUNT`, `DATABASE_DATA_SIZE`, `DATABASE_STORAGE_SIZE`, `DATABASE_INDEX_SIZE`, `DATABASE_INDEX_COUNT`, `DATABASE_EXTENT_COUNT`, `DATABASE_OBJECT_COUNT`, `DATABASE_VIEW_COUNT`},
 							},
 						},
 						{
@@ -23940,6 +23984,7 @@ For more information and examples, see: https://www.mongodb.com/docs/atlas/cli/c
 							Type: shared_api.ParameterType{
 								IsArray: true,
 								Type:    `string`,
+								Enum:    []string{`DISK_PARTITION_IOPS_READ`, `MAX_DISK_PARTITION_IOPS_READ`, `DISK_PARTITION_IOPS_WRITE`, `MAX_DISK_PARTITION_IOPS_WRITE`, `DISK_PARTITION_IOPS_TOTAL`, `MAX_DISK_PARTITION_IOPS_TOTAL`, `DISK_PARTITION_LATENCY_READ`, `MAX_DISK_PARTITION_LATENCY_READ`, `DISK_PARTITION_LATENCY_WRITE`, `MAX_DISK_PARTITION_LATENCY_WRITE`, `DISK_PARTITION_SPACE_FREE`, `MAX_DISK_PARTITION_SPACE_FREE`, `DISK_PARTITION_SPACE_USED`, `MAX_DISK_PARTITION_SPACE_USED`, `DISK_PARTITION_SPACE_PERCENT_FREE`, `MAX_DISK_PARTITION_SPACE_PERCENT_FREE`, `DISK_PARTITION_SPACE_PERCENT_USED`, `MAX_DISK_PARTITION_SPACE_PERCENT_USED`, `DISK_PARTITION_THROUGHPUT_READ`, `DISK_PARTITION_THROUGHPUT_WRITE`, `DISK_QUEUE_DEPTH`},
 							},
 						},
 						{
@@ -24087,6 +24132,7 @@ For more information and examples, see: https://www.mongodb.com/docs/atlas/cli/c
 							Type: shared_api.ParameterType{
 								IsArray: true,
 								Type:    `string`,
+								Enum:    []string{`ASSERT_MSG`, `ASSERT_REGULAR`, `ASSERT_USER`, `ASSERT_WARNING`, `BACKGROUND_FLUSH_AVG`, `CACHE_BYTES_READ_INTO`, `CACHE_BYTES_WRITTEN_FROM`, `CACHE_DIRTY_BYTES`, `CACHE_USED_BYTES`, `CACHE_FILL_RATIO`, `DIRTY_FILL_RATIO`, `COMPUTED_MEMORY`, `CONNECTIONS`, `CURSORS_TOTAL_OPEN`, `CURSORS_TOTAL_TIMED_OUT`, `DB_DATA_SIZE_TOTAL`, `DB_STORAGE_TOTAL`, `DOCUMENT_METRICS_DELETED`, `DOCUMENT_METRICS_INSERTED`, `DOCUMENT_METRICS_RETURNED`, `DOCUMENT_METRICS_UPDATED`, `EXTRA_INFO_PAGE_FAULTS`, `FTS_DISK_UTILIZATION`, `FTS_MEMORY_MAPPED`, `FTS_MEMORY_RESIDENT`, `FTS_MEMORY_VIRTUAL`, `FTS_PROCESS_CPU_KERNEL`, `FTS_PROCESS_CPU_USER`, `FTS_PROCESS_NORMALIZED_CPU_KERNEL`, `FTS_PROCESS_NORMALIZED_CPU_USER`, `GLOBAL_ACCESSES_NOT_IN_MEMORY`, `GLOBAL_LOCK_CURRENT_QUEUE_READERS`, `GLOBAL_LOCK_CURRENT_QUEUE_TOTAL`, `GLOBAL_LOCK_CURRENT_QUEUE_WRITERS`, `GLOBAL_PAGE_FAULT_EXCEPTIONS_THROWN`, `INDEX_COUNTERS_BTREE_ACCESSES`, `INDEX_COUNTERS_BTREE_HITS`, `INDEX_COUNTERS_BTREE_MISS_RATIO`, `INDEX_COUNTERS_BTREE_MISSES`, `JOURNALING_COMMITS_IN_WRITE_LOCK`, `JOURNALING_MB`, `JOURNALING_WRITE_DATA_FILES_MB`, `MAX_PROCESS_CPU_CHILDREN_KERNEL`, `MAX_PROCESS_CPU_CHILDREN_USER`, `MAX_PROCESS_CPU_KERNEL`, `MAX_PROCESS_CPU_USER`, `MAX_PROCESS_NORMALIZED_CPU_CHILDREN_KERNEL`, `MAX_PROCESS_NORMALIZED_CPU_CHILDREN_USER`, `MAX_PROCESS_NORMALIZED_CPU_KERNEL`, `MAX_PROCESS_NORMALIZED_CPU_USER`, `MAX_SWAP_USAGE_FREE`, `MAX_SWAP_USAGE_USED`, `MAX_SYSTEM_CPU_GUEST`, `MAX_SYSTEM_CPU_IOWAIT`, `MAX_SYSTEM_CPU_IRQ`, `MAX_SYSTEM_CPU_KERNEL`, `MAX_SYSTEM_CPU_SOFTIRQ`, `MAX_SYSTEM_CPU_STEAL`, `MAX_SYSTEM_CPU_USER`, `MAX_SYSTEM_MEMORY_AVAILABLE`, `MAX_SYSTEM_MEMORY_FREE`, `MAX_SYSTEM_MEMORY_USED`, `MAX_SYSTEM_NETWORK_IN`, `MAX_SYSTEM_NETWORK_OUT`, `MAX_SYSTEM_NORMALIZED_CPU_GUEST`, `MAX_SYSTEM_NORMALIZED_CPU_IOWAIT`, `MAX_SYSTEM_NORMALIZED_CPU_IRQ`, `MAX_SYSTEM_NORMALIZED_CPU_KERNEL`, `MAX_SYSTEM_NORMALIZED_CPU_NICE`, `MAX_SYSTEM_NORMALIZED_CPU_SOFTIRQ`, `MAX_SYSTEM_NORMALIZED_CPU_STEAL`, `MAX_SYSTEM_NORMALIZED_CPU_USER`, `MEMORY_MAPPED`, `MEMORY_RESIDENT`, `MEMORY_VIRTUAL`, `NETWORK_BYTES_IN`, `NETWORK_BYTES_OUT`, `NETWORK_NUM_REQUESTS`, `OP_EXECUTION_TIME_COMMANDS`, `OP_EXECUTION_TIME_READS`, `OP_EXECUTION_TIME_WRITES`, `OPCOUNTER_CMD`, `OPCOUNTER_DELETE`, `OPCOUNTER_TTL_DELETED`, `OPCOUNTER_GETMORE`, `OPCOUNTER_INSERT`, `OPCOUNTER_QUERY`, `OPCOUNTER_REPL_CMD`, `OPCOUNTER_REPL_DELETE`, `OPCOUNTER_REPL_INSERT`, `OPCOUNTER_REPL_UPDATE`, `OPCOUNTER_UPDATE`, `OPERATIONS_SCAN_AND_ORDER`, `OPERATIONS_QUERIES_KILLED`, `OPLOG_MASTER_LAG_TIME_DIFF`, `OPLOG_MASTER_TIME`, `OPLOG_RATE_GB_PER_HOUR`, `OPLOG_SLAVE_LAG_MASTER_TIME`, `OPLOG_REPLICATION_LAG_TIME`, `PROCESS_CPU_CHILDREN_KERNEL`, `PROCESS_CPU_CHILDREN_USER`, `PROCESS_CPU_KERNEL`, `PROCESS_CPU_USER`, `PROCESS_NORMALIZED_CPU_CHILDREN_KERNEL`, `PROCESS_NORMALIZED_CPU_CHILDREN_USER`, `PROCESS_NORMALIZED_CPU_KERNEL`, `PROCESS_NORMALIZED_CPU_USER`, `QUERY_EXECUTOR_SCANNED`, `QUERY_EXECUTOR_SCANNED_OBJECTS`, `QUERY_TARGETING_SCANNED_OBJECTS_PER_RETURNED`, `QUERY_TARGETING_SCANNED_PER_RETURNED`, `RESTARTS_IN_LAST_HOUR`, `SWAP_USAGE_FREE`, `SWAP_USAGE_USED`, `SYSTEM_CPU_GUEST`, `SYSTEM_CPU_IOWAIT`, `SYSTEM_CPU_IRQ`, `SYSTEM_CPU_KERNEL`, `SYSTEM_CPU_NICE`, `SYSTEM_CPU_SOFTIRQ`, `SYSTEM_CPU_STEAL`, `SYSTEM_CPU_USER`, `SYSTEM_MEMORY_AVAILABLE`, `SYSTEM_MEMORY_FREE`, `SYSTEM_MEMORY_USED`, `SYSTEM_NETWORK_IN`, `SYSTEM_NETWORK_OUT`, `SYSTEM_NORMALIZED_CPU_GUEST`, `SYSTEM_NORMALIZED_CPU_IOWAIT`, `SYSTEM_NORMALIZED_CPU_IRQ`, `SYSTEM_NORMALIZED_CPU_KERNEL`, `SYSTEM_NORMALIZED_CPU_NICE`, `SYSTEM_NORMALIZED_CPU_SOFTIRQ`, `SYSTEM_NORMALIZED_CPU_STEAL`, `SYSTEM_NORMALIZED_CPU_USER`, `TICKETS_AVAILABLE_READS`, `TICKETS_AVAILABLE_WRITE`, `OPERATION_THROTTLING_REJECTED_OPERATIONS`, `QUERY_SPILL_TO_DISK_DURING_SORT`, `STORAGE_READ_IOPS`, `STORAGE_WRITE_IOPS`, `STORAGE_READ_LATENCY`, `STORAGE_WRITE_LATENCY`, `STORAGE_BYTES_READ`, `STORAGE_BYTES_WRITTEN`, `STORAGE_THROUGHPUT_UTILIZATION`, `STORAGE_SPACE_USED`, `STORAGE_SPACE_FREE`, `STORAGE_SPACE_PERCENT_FREE`, `STORAGE_SPACE_PERCENT_USED`, `CATALOG_ACTIVE_COLLECTIONS_AND_INDEXES`, `QUERY_SPILL_FILE_SPILLED_SIZE`, `AVG_MAJORITY_WRITE_CONCERN_WRITE_TIME`, `TRANSACTIONS_CURRENT_ACTIVE`, `TRANSACTIONS_CURRENT_INACTIVE`, `TRANSACTIONS_CURRENT_OPEN`, `TRANSACTIONS_ABORTED`, `TRANSACTIONS_COMMITTED`, `TRANSACTIONS_STARTED`, `CACHE_PRESSURE_PERCENTAGE`, `INGRESS_QUEUE_WAIT_TIME`, `CONNECTION_RATE_LIMITING_OFFERED_CONNECTIONS`, `CONNECTION_RATE_LIMITING_SUCCESSFUL_CONNECTIONS`, `CONNECTION_RATE_LIMITING_REJECTED_CONNECTIONS`, `CONNECTION_RATE_LIMITING_INTERRUPTED_IN_QUEUE`, `CONNECTION_RATE_LIMITING_AVERAGE_TIME_QUEUED`, `OPERATION_RATE_LIMITING_OFFERED_OPERATIONS`, `OPERATION_RATE_LIMITING_SUCCESSFUL_OPERATIONS`, `OPERATION_RATE_LIMITING_REJECTED_OPERATIONS`, `OPERATION_RATE_LIMITING_QUEUED_OPERATIONS`, `OPERATION_RATE_LIMITING_CURRENT_QUEUE_DEPTH`, `OPERATION_RATE_LIMITING_QUEUE_TIME_AVG`},
 							},
 						},
 						{
@@ -24238,6 +24284,7 @@ For more information and examples, see: https://www.mongodb.com/docs/atlas/cli/c
 							Type: shared_api.ParameterType{
 								IsArray: true,
 								Type:    `string`,
+								Enum:    []string{`INDEX_SIZE_ON_DISK`, `NUMBER_OF_DELETES`, `NUMBER_OF_ERROR_QUERIES`, `NUMBER_OF_GETMORE_COMMANDS`, `NUMBER_OF_INDEX_FIELDS`, `NUMBER_OF_INSERTS`, `NUMBER_OF_SUCCESS_QUERIES`, `NUMBER_OF_UPDATES`, `REPLICATION_LAG`, `TOTAL_NUMBER_OF_QUERIES`},
 							},
 						},
 					},
@@ -24376,6 +24423,7 @@ For more information and examples, see: https://www.mongodb.com/docs/atlas/cli/c
 							Type: shared_api.ParameterType{
 								IsArray: true,
 								Type:    `string`,
+								Enum:    []string{`FTS_DISK_USAGE`, `FTS_PROCESS_CPU_KERNEL`, `FTS_PROCESS_CPU_USER`, `FTS_PROCESS_NORMALIZED_CPU_KERNEL`, `FTS_PROCESS_NORMALIZED_CPU_USER`, `FTS_PROCESS_RESIDENT_MEMORY`, `FTS_PROCESS_SHARED_MEMORY`, `FTS_PROCESS_VIRTUAL_MEMORY`, `JVM_CURRENT_MEMORY`, `JVM_MAX_MEMORY`, `PAGE_FAULTS`},
 							},
 						},
 					},
@@ -25407,6 +25455,7 @@ For more information and examples, see: https://www.mongodb.com/docs/atlas/cli/c
 							Type: shared_api.ParameterType{
 								IsArray: false,
 								Type:    `string`,
+								Enum:    []string{`AWS`, `AZURE`, `GCP`},
 							},
 						},
 					},
@@ -25508,6 +25557,7 @@ For more information and examples, see: https://www.mongodb.com/docs/atlas/cli/c
 							Type: shared_api.ParameterType{
 								IsArray: false,
 								Type:    `string`,
+								Enum:    []string{`AWS`, `AZURE`, `GCP`},
 							},
 						},
 					},
@@ -28934,6 +28984,7 @@ NOTE: Groups and projects are synonymous terms. Your group id is the same as you
 							Type: shared_api.ParameterType{
 								IsArray: false,
 								Type:    `string`,
+								Enum:    []string{`AWS`, `AZURE`, `GCP`},
 							},
 						},
 						{
@@ -29015,6 +29066,7 @@ NOTE: Groups and projects are synonymous terms. Your group id is the same as you
 							Type: shared_api.ParameterType{
 								IsArray: false,
 								Type:    `string`,
+								Enum:    []string{`AWS`, `AZURE`, `GCP`},
 							},
 						},
 						{
@@ -29111,6 +29163,7 @@ NOTE: Groups and projects are synonymous terms. Your group id is the same as you
 							Type: shared_api.ParameterType{
 								IsArray: false,
 								Type:    `string`,
+								Enum:    []string{`AWS`, `AZURE`, `GCP`},
 							},
 						},
 						{
@@ -29202,6 +29255,7 @@ NOTE: Groups and projects are synonymous terms. Your group id is the same as you
 							Type: shared_api.ParameterType{
 								IsArray: false,
 								Type:    `string`,
+								Enum:    []string{`AWS`, `AZURE`, `GCP`},
 							},
 						},
 						{
@@ -29283,6 +29337,7 @@ NOTE: Groups and projects are synonymous terms. Your group id is the same as you
 							Type: shared_api.ParameterType{
 								IsArray: false,
 								Type:    `string`,
+								Enum:    []string{`AWS`, `AZURE`, `GCP`},
 							},
 						},
 						{
@@ -29435,6 +29490,7 @@ NOTE: Groups and projects are synonymous terms. Your group id is the same as you
 							Type: shared_api.ParameterType{
 								IsArray: false,
 								Type:    `string`,
+								Enum:    []string{`AWS`, `AZURE`, `GCP`},
 							},
 						},
 					},
@@ -31458,6 +31514,7 @@ For more information and examples, see: https://www.mongodb.com/docs/atlas/cli/c
 							Type: shared_api.ParameterType{
 								IsArray: false,
 								Type:    `string`,
+								Enum:    []string{`atlas.project.security.databaseAccess.users`, `atlas.project.deployment.clusters`, `atlas.project.deployment.serverlessMTMs`, `atlas.project.security.databaseAccess.customRoles`, `atlas.project.security.networkAccess.entries`, `atlas.project.security.networkAccess.crossRegionEntries`, `atlas.project.deployment.nodesPerPrivateLinkRegion`, `dataFederation.bytesProcessed.query`, `dataFederation.bytesProcessed.daily`, `dataFederation.bytesProcessed.weekly`, `dataFederation.bytesProcessed.monthly`, `atlas.project.deployment.privateServiceConnectionsPerRegionGroup`, `atlas.project.deployment.privateServiceConnectionsSubnetMask`},
 							},
 						},
 						{
@@ -31797,6 +31854,7 @@ For more information and examples, see: https://www.mongodb.com/docs/atlas/cli/c
 							Type: shared_api.ParameterType{
 								IsArray: false,
 								Type:    `string`,
+								Enum:    []string{`atlas.project.security.databaseAccess.users`, `atlas.project.deployment.clusters`, `atlas.project.deployment.serverlessMTMs`, `atlas.project.security.databaseAccess.customRoles`, `atlas.project.security.networkAccess.entries`, `atlas.project.security.networkAccess.crossRegionEntries`, `atlas.project.deployment.nodesPerPrivateLinkRegion`, `dataFederation.bytesProcessed.query`, `dataFederation.bytesProcessed.daily`, `dataFederation.bytesProcessed.weekly`, `dataFederation.bytesProcessed.monthly`, `atlas.project.deployment.privateServiceConnectionsPerRegionGroup`, `atlas.project.deployment.privateServiceConnectionsSubnetMask`},
 							},
 						},
 						{
@@ -31866,6 +31924,7 @@ For more information and examples, see: https://www.mongodb.com/docs/atlas/cli/c
 							Type: shared_api.ParameterType{
 								IsArray: false,
 								Type:    `string`,
+								Enum:    []string{`AWS`, `AZURE`, `GCP`, `TENANT`},
 							},
 						},
 						{
@@ -31886,6 +31945,7 @@ For more information and examples, see: https://www.mongodb.com/docs/atlas/cli/c
 							Type: shared_api.ParameterType{
 								IsArray: false,
 								Type:    `string`,
+								Enum:    []string{`DEFAULT`},
 							},
 						},
 						{
@@ -32327,6 +32387,7 @@ For more information and examples, see: https://www.mongodb.com/docs/atlas/cli/c
 							Type: shared_api.ParameterType{
 								IsArray: false,
 								Type:    `string`,
+								Enum:    []string{`atlas.project.security.databaseAccess.users`, `atlas.project.deployment.clusters`, `atlas.project.deployment.serverlessMTMs`, `atlas.project.security.databaseAccess.customRoles`, `atlas.project.security.networkAccess.entries`, `atlas.project.security.networkAccess.crossRegionEntries`, `atlas.project.deployment.nodesPerPrivateLinkRegion`, `dataFederation.bytesProcessed.query`, `dataFederation.bytesProcessed.daily`, `dataFederation.bytesProcessed.weekly`, `dataFederation.bytesProcessed.monthly`, `atlas.project.deployment.privateServiceConnectionsPerRegionGroup`, `atlas.project.deployment.privateServiceConnectionsSubnetMask`},
 							},
 						},
 						{
@@ -34187,6 +34248,7 @@ If you specify neither the since nor the until parameters, the endpoint returns 
 							Type: shared_api.ParameterType{
 								IsArray: true,
 								Type:    `string`,
+								Enum:    []string{`find`, `distinct`, `aggregate`, `count`, `insert`, `update`, `delete`},
 							},
 						},
 						{
@@ -34207,6 +34269,7 @@ If you specify neither the since nor the until parameters, the endpoint returns 
 							Type: shared_api.ParameterType{
 								IsArray: true,
 								Type:    `string`,
+								Enum:    []string{`TOTAL_EXECUTION_TIME`, `AVG_EXECUTION_TIME`, `EXECUTION_COUNT`, `KEYS_EXAMINED`, `DOCS_EXAMINED`, `DOCS_RETURNED`, `TOTAL_TIME_TO_RESPONSE`, `AVG_TIME_TO_RESPONSE`, `BYTES_READ`, `CPU_TIME`, `KEYS_EXAMINED_RETURNED`, `DOCS_EXAMINED_RETURNED`, `LAST_EXECUTION_TIME`, `P50_EXECUTION_TIME`, `P90_EXECUTION_TIME`, `P99_EXECUTION_TIME`, `DOCS_MATCHED`, `DOCS_MODIFIED`, `DOCS_UPSERTED`, `DOCS_DELETED`, `DOCS_INSERTED`, `KEYS_INSERTED`, `KEYS_DELETED`},
 							},
 						},
 						{
@@ -34298,6 +34361,7 @@ For more information and examples, see: https://www.mongodb.com/docs/atlas/cli/c
 							Type: shared_api.ParameterType{
 								IsArray: false,
 								Type:    `string`,
+								Enum:    []string{`REJECTED`},
 							},
 						},
 						{
@@ -39378,6 +39442,7 @@ For more information and examples, see: https://www.mongodb.com/docs/atlas/cli/c
 							Type: shared_api.ParameterType{
 								IsArray: true,
 								Type:    `string`,
+								Enum:    []string{`SYSTEM_CPU`, `SYSTEM_MEMORY`, `SYSTEM_NETWORK`, `DISK_IOPS`, `DISK_LATENCY`, `DISK_THROUGHPUT`, `DISK_SPACE`, `CONNECTIONS`, `OPCOUNTERS`, `QUEUES`, `REPLICATION_LAG`},
 							},
 						},
 						{
@@ -39388,6 +39453,7 @@ For more information and examples, see: https://www.mongodb.com/docs/atlas/cli/c
 							Type: shared_api.ParameterType{
 								IsArray: false,
 								Type:    `string`,
+								Enum:    []string{`PT30S`, `PT1M`, `PT3M`, `PT15M`, `PT1H`, `PT3H`},
 							},
 						},
 						{
@@ -39428,6 +39494,7 @@ For more information and examples, see: https://www.mongodb.com/docs/atlas/cli/c
 							Type: shared_api.ParameterType{
 								IsArray: false,
 								Type:    `string`,
+								Enum:    []string{`ALL`, `PRIMARIES`, `SECONDARIES`},
 							},
 						},
 					},
@@ -39590,6 +39657,7 @@ For more information and examples, see: https://www.mongodb.com/docs/atlas/cli/c
 							Type: shared_api.ParameterType{
 								IsArray: true,
 								Type:    `string`,
+								Enum:    []string{`SYSTEM_CPU`, `SYSTEM_MEMORY`, `SYSTEM_NETWORK`, `DISK_IOPS`, `DISK_LATENCY`, `DISK_THROUGHPUT`, `DISK_SPACE`, `CONNECTIONS`, `OPCOUNTERS`, `QUEUES`, `REPLICATION_LAG`},
 							},
 						},
 						{
@@ -39600,6 +39668,7 @@ For more information and examples, see: https://www.mongodb.com/docs/atlas/cli/c
 							Type: shared_api.ParameterType{
 								IsArray: false,
 								Type:    `string`,
+								Enum:    []string{`PT30S`, `PT1M`, `PT3M`, `PT15M`, `PT1H`, `PT3H`},
 							},
 						},
 						{
@@ -39640,6 +39709,7 @@ For more information and examples, see: https://www.mongodb.com/docs/atlas/cli/c
 							Type: shared_api.ParameterType{
 								IsArray: false,
 								Type:    `string`,
+								Enum:    []string{`ALL`, `PRIMARIES`, `SECONDARIES`},
 							},
 						},
 					},
@@ -44562,6 +44632,7 @@ For more information and examples, see: https://www.mongodb.com/docs/atlas/cli/c
 							Type: shared_api.ParameterType{
 								IsArray: false,
 								Type:    `string`,
+								Enum:    []string{`PAGER_DUTY`, `SLACK`, `DATADOG`, `NEW_RELIC`, `OPS_GENIE`, `VICTOR_OPS`, `WEBHOOK`, `HIP_CHAT`, `PROMETHEUS`, `MICROSOFT_TEAMS`},
 							},
 						},
 						{
@@ -44633,6 +44704,7 @@ For more information and examples, see: https://www.mongodb.com/docs/atlas/cli/c
 							Type: shared_api.ParameterType{
 								IsArray: false,
 								Type:    `string`,
+								Enum:    []string{`PAGER_DUTY`, `SLACK`, `DATADOG`, `NEW_RELIC`, `OPS_GENIE`, `VICTOR_OPS`, `WEBHOOK`, `HIP_CHAT`, `PROMETHEUS`, `MICROSOFT_TEAMS`},
 							},
 						},
 						{
@@ -44718,6 +44790,7 @@ NOTE: Groups and projects are synonymous terms. Your group id is the same as you
 							Type: shared_api.ParameterType{
 								IsArray: false,
 								Type:    `string`,
+								Enum:    []string{`PAGER_DUTY`, `SLACK`, `DATADOG`, `NEW_RELIC`, `OPS_GENIE`, `VICTOR_OPS`, `WEBHOOK`, `HIP_CHAT`, `PROMETHEUS`, `MICROSOFT_TEAMS`},
 							},
 						},
 					},
@@ -44896,6 +44969,7 @@ For more information and examples, see: https://www.mongodb.com/docs/atlas/cli/c
 							Type: shared_api.ParameterType{
 								IsArray: false,
 								Type:    `string`,
+								Enum:    []string{`PAGER_DUTY`, `SLACK`, `DATADOG`, `NEW_RELIC`, `OPS_GENIE`, `VICTOR_OPS`, `WEBHOOK`, `HIP_CHAT`, `PROMETHEUS`, `MICROSOFT_TEAMS`},
 							},
 						},
 						{

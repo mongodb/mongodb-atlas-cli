@@ -15,66 +15,104 @@
 package processes
 
 import (
-	"strings"
+	"errors"
 	"testing"
+
+	"github.com/stretchr/testify/assert"
+	"github.com/stretchr/testify/require"
+	atlasv2 "go.mongodb.org/atlas-sdk/v20250312029/admin"
+	"go.uber.org/mock/gomock"
 )
 
-func TestCheckMeasurementType(t *testing.T) {
+func invalidMetricNameError() error {
+	err := &atlasv2.GenericOpenAPIError{}
+	err.SetModel(atlasv2.ApiError{ErrorCode: invalidMetricNameErrorCode})
+	return err
+}
+
+func TestOpts_ValidateMeasurementTypes(t *testing.T) {
 	tests := []struct {
-		in   string
-		want []string // substrings expected in the error; nil means no error
+		name  string
+		types []string
+		want  []string // substrings expected in the error; nil means no error
 	}{
-		{in: "OPLOG_REPLICATION_LAG_TIME"},
-		{in: "SOME_FUTURE_METRIC"},
-		{in: "OPCOUNTER_COMMAND", want: []string{"did you mean OPCOUNTER_CMD?"}},
-		{in: "LOGICAL_SIZE", want: []string{"DB_DATA_SIZE_TOTAL"}},
-		{in: "SYSTEM_MEMORY_PERCENT_USED", want: []string{"SYSTEM_MEMORY_USED, SYSTEM_MEMORY_AVAILABLE"}},
-		{in: "MAX_SYSTEM_MEMORY_PERCENT", want: []string{"MAX_SYSTEM_MEMORY_USED"}},
-		{in: "CACHE_USAGE_USED", want: []string{"CACHE_USED_BYTES"}},
-		{in: "CACHE_USAGE_DIRTY", want: []string{"CACHE_DIRTY_BYTES"}},
-		{in: "SYSTEM_NETWORK_BYTES_IN", want: []string{"SYSTEM_NETWORK_IN"}},
-		{in: "REPLICATION_LAG", want: []string{"OPLOG_REPLICATION_LAG_TIME"}},
-		{in: "MAX_CONNECTIONS", want: []string{"did you mean CONNECTIONS?"}},
-		{in: "DISK_PARTITION_IOPS_READ", want: []string{"disk measurement", "atlas metrics disks describe", "--type DISK_PARTITION_IOPS_READ"}},
-		{in: "MAX_DISK_PARTITION_SPACE_USED", want: []string{"atlas metrics disks describe"}},
-		{in: "DISK_QUEUE_DEPTH", want: []string{"atlas metrics disks describe"}},
+		{name: "valid", types: []string{"CONNECTIONS", "OPLOG_REPLICATION_LAG_TIME"}},
+		{name: "unknown names go to the API", types: []string{"SOME_FUTURE_METRIC", "OPCOUNTER_COMMAND"}},
+		{name: "disk measurement", types: []string{"CONNECTIONS", "DISK_PARTITION_IOPS_READ"}, want: []string{"disk measurement", "atlas metrics disks describe", "--type DISK_PARTITION_IOPS_READ"}},
+		{name: "max disk measurement", types: []string{"MAX_DISK_PARTITION_SPACE_USED"}, want: []string{"atlas metrics disks describe"}},
+		{name: "every disk measurement is reported", types: []string{"DISK_QUEUE_DEPTH", "DISK_PARTITION_SPACE_FREE"}, want: []string{"DISK_QUEUE_DEPTH", "DISK_PARTITION_SPACE_FREE"}},
 	}
 	for _, tt := range tests {
-		t.Run(tt.in, func(t *testing.T) {
-			err := checkMeasurementType(tt.in)
+		t.Run(tt.name, func(t *testing.T) {
+			opts := &Opts{}
+			opts.MeasurementType = tt.types
+			err := opts.ValidateMeasurementTypes()
 			if tt.want == nil {
-				if err != nil {
-					t.Fatalf("unexpected error: %v", err)
-				}
+				require.NoError(t, err)
 				return
 			}
-			if err == nil {
-				t.Fatal("expected an error")
-			}
+			require.Error(t, err)
 			for _, w := range tt.want {
-				if !strings.Contains(err.Error(), w) {
-					t.Errorf("error %q does not contain %q", err, w)
-				}
+				assert.Contains(t, err.Error(), w)
 			}
 		})
 	}
 }
 
-func TestOpts_ValidateMeasurementTypes(t *testing.T) {
-	opts := &Opts{}
-	opts.MeasurementType = []string{"CONNECTIONS", "OPCOUNTER_COMMAND", "DISK_QUEUE_DEPTH"}
-	err := opts.ValidateMeasurementTypes()
-	if err == nil {
-		t.Fatal("expected an error")
+func TestWithSuggestions(t *testing.T) {
+	tests := []struct {
+		name  string
+		types []string
+		want  []string // substrings expected beyond the original error; nil means unchanged
+	}{
+		{name: "typo", types: []string{"OPCOUNTER_COMMAND"}, want: []string{"--type OPCOUNTER_COMMAND is not a valid process measurement; did you mean OPCOUNTER_CMD?"}},
+		{name: "extra word", types: []string{"SYSTEM_MEMORY_PERCENT_USED"}, want: []string{"did you mean SYSTEM_MEMORY_USED?"}},
+		{name: "reordered words", types: []string{"CACHE_BYTES_USED"}, want: []string{"did you mean CACHE_USED_BYTES"}},
+		{name: "partial name", types: []string{"REPLICATION_LAG"}, want: []string{"did you mean OPLOG_REPLICATION_LAG_TIME?"}},
+		{name: "valid names are skipped", types: []string{"CONNECTIONS", "MEM_RESIDENT"}, want: []string{"--type MEM_RESIDENT", "MEMORY_RESIDENT"}},
+		{name: "one hint per wrong name", types: []string{"MAX_CONNECTIONS", "SYSTEM_NETWORK_BYTES_IN"}, want: []string{"--type MAX_CONNECTIONS", "--type SYSTEM_NETWORK_BYTES_IN", "SYSTEM_NETWORK_IN"}},
+		{name: "no close match", types: []string{"LOGICAL_SIZE"}},
 	}
-	for _, w := range []string{"OPCOUNTER_CMD", "atlas metrics disks describe"} {
-		if !strings.Contains(err.Error(), w) {
-			t.Errorf("error %q does not contain %q", err, w)
-		}
+	for _, tt := range tests {
+		t.Run(tt.name, func(t *testing.T) {
+			apiErr := invalidMetricNameError()
+			err := withSuggestions(apiErr, tt.types)
+			require.ErrorIs(t, err, apiErr)
+			if tt.want == nil {
+				assert.Equal(t, apiErr, err)
+				return
+			}
+			for _, w := range tt.want {
+				assert.Contains(t, err.Error(), w)
+			}
+		})
 	}
+}
 
-	opts.MeasurementType = []string{"CONNECTIONS", "SOME_FUTURE_METRIC"}
-	if err := opts.ValidateMeasurementTypes(); err != nil {
-		t.Fatalf("unexpected error: %v", err)
+func TestWithSuggestions_OtherErrorsUnchanged(t *testing.T) {
+	otherErr := errors.New("boom")
+	assert.Equal(t, otherErr, withSuggestions(otherErr, []string{"OPCOUNTER_COMMAND"}))
+}
+
+func TestProcess_Run_InvalidMetricName(t *testing.T) {
+	ctrl := gomock.NewController(t)
+	mockStore := NewMockProcessMeasurementLister(ctrl)
+
+	opts := &Opts{
+		host:  "hard-00-00.mongodb.net",
+		port:  27017,
+		store: mockStore,
 	}
+	opts.Granularity = oneMinute
+	opts.Period = oneMinute
+	opts.MeasurementType = []string{"OPCOUNTER_COMMAND"}
+
+	mockStore.
+		EXPECT().ProcessMeasurements(gomock.Any()).
+		Return(nil, invalidMetricNameError()).
+		Times(1)
+
+	err := opts.Run()
+	require.Error(t, err)
+	assert.Contains(t, err.Error(), "did you mean OPCOUNTER_CMD?")
 }

@@ -25,7 +25,7 @@ jobs:
           config: ${{ vars.PERMISSIONS_CONFIG }}
       - name: set Apix Bot token
         id: app-token
-        uses: mongodb/apix-action/token@ca63bdc0f33a15da45755eb6a54c072ba65d3923 # v19
+        uses: mongodb/apix-action/token@791057f2ccd909755d6c1b7d661773a14816a4c1 # v22
         with:
           app-id: ${{ secrets.APIXBOT_APP_ID }}
           private-key: ${{ secrets.APIXBOT_APP_PEM }}

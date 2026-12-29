@@ -104,7 +104,7 @@ func Check(err error) error {
 		return errAsymmetricShardUnsupported
 	case regionalModeFrozenErrorCode:
 		return errRegionalModeFrozen
-	case hostNotFoundErrorCode:
+	case hostNotFoundErrorCode, hostnameAndPortNotFoundErrorCode:
 		return withHint(err, hostNotFoundHint(err))
 	case invalidMetricNameErrorCode:
 		return withHint(err, invalidMetricNameHint(err))

@@ -22,8 +22,9 @@ import (
 )
 
 const (
-	hostNotFoundErrorCode      = "HOST_NOT_FOUND"
-	invalidMetricNameErrorCode = "INVALID_METRIC_NAME"
+	hostNotFoundErrorCode            = "HOST_NOT_FOUND"
+	hostnameAndPortNotFoundErrorCode = "HOSTNAME_AND_PORT_NOT_FOUND"
+	invalidMetricNameErrorCode       = "INVALID_METRIC_NAME"
 )
 
 // secondaryOnlyMetrics are valid measurements that Atlas only reports for secondaries.

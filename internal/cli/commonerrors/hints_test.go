@@ -39,6 +39,11 @@ func TestCheck_hints(t *testing.T) {
 			hint: "Run 'atlas processes list --projectId 5e2211c17a3e5a48f5497de3' to get the hostname:port of each process in this project",
 		},
 		{
+			name: "hostname and port not found",
+			err:  newAPIError(hostnameAndPortNotFoundErrorCode, "atlas-abc.x.mongodb.net:27017", "5e2211c17a3e5a48f5497de3"),
+			hint: "Run 'atlas processes list --projectId 5e2211c17a3e5a48f5497de3' to get the hostname:port of each process in this project",
+		},
+		{
 			name: "host not found without a project ID",
 			err:  newAPIError(hostNotFoundErrorCode, "atlas-abc.x.mongodb.net:27017"),
 			hint: "Run 'atlas processes list' to get the hostname:port of each process in this project",

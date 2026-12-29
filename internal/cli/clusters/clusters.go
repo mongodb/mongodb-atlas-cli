@@ -22,6 +22,7 @@ import (
 	"github.com/mongodb/mongodb-atlas-cli/atlascli/internal/cli/clusters/advancedsettings"
 	"github.com/mongodb/mongodb-atlas-cli/atlascli/internal/cli/clusters/availableregions"
 	"github.com/mongodb/mongodb-atlas-cli/atlascli/internal/cli/clusters/connectionstring"
+	"github.com/mongodb/mongodb-atlas-cli/atlascli/internal/cli/clusters/ephemeral"
 	"github.com/mongodb/mongodb-atlas-cli/atlascli/internal/cli/clusters/indexes"
 	"github.com/mongodb/mongodb-atlas-cli/atlascli/internal/cli/clusters/onlinearchive"
 	"github.com/mongodb/mongodb-atlas-cli/atlascli/internal/cli/clusters/sampledata"
@@ -74,6 +75,7 @@ func Builder() *cobra.Command {
 		onlinearchive.Builder(),
 		connectionstring.Builder(),
 		availableregions.Builder(),
+		ephemeral.Builder(),
 		sampledata.Builder(),
 		GetAutoscalingConfigBuilder(),
 	)

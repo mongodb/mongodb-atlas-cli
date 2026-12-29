@@ -401,6 +401,78 @@ func Test_loginOpts_promptAuthType(t *testing.T) {
 	})
 }
 
+const connectionDroppedMessage = "lost the connection to MongoDB Atlas before login finished; this is usually a temporary network issue, so try again"
+
+// assertHidesFailedRequest checks that none of Go's `Post "<url>": EOF` text reaches the user.
+func assertHidesFailedRequest(t *testing.T, err error) {
+	t.Helper()
+	for _, s := range []string{"http", "Post", "EOF"} {
+		assert.NotContains(t, err.Error(), s)
+	}
+}
+
+func Test_loginOpts_LoginRun_ConnectionDropped(t *testing.T) {
+	ctrl := gomock.NewController(t)
+	mockFlow := mocks.NewMockRefresher(ctrl)
+	mockConfig := NewMockLoginConfig(ctrl)
+
+	opts := &LoginOpts{
+		config:       mockConfig,
+		Asker:        NewMockTrackAsker(ctrl),
+		NoBrowser:    true,
+		authType:     userAccountLegacyAuth,
+		savedProfile: savedProfileWith(nil),
+	}
+	opts.Output = "plaintext"
+	opts.WithFlow(mockFlow)
+	opts.OutWriter = new(bytes.Buffer)
+
+	ctx := t.Context()
+	dropped := &url.Error{Op: "Post", URL: "https://cloud.mongodb.com/api/private/unauth/account/device/code", Err: io.EOF}
+	mockFlow.EXPECT().RequestCode(ctx).Return(nil, nil, dropped).Times(1)
+	mockConfig.EXPECT().SetAuthType(config.UserAccountLegacy).Times(1)
+
+	err := opts.LoginRun(ctx)
+	require.ErrorIs(t, err, io.EOF)
+	require.ErrorIs(t, err, dropped)
+	assert.Equal(t, connectionDroppedMessage, err.Error())
+	assertHidesFailedRequest(t, err)
+}
+
+func Test_explainNetworkError(t *testing.T) {
+	const pollURL = "https://cloud.mongodb.com/api/private/unauth/account/device/token"
+	tlsErr := errors.New("tls: failed to verify certificate")
+
+	tests := []struct {
+		name  string
+		err   error
+		cause error // set when the error should be rewritten
+	}{
+		{name: "nil stays nil", err: nil},
+		{name: "connection closed mid-request", err: &url.Error{Op: "Post", URL: pollURL, Err: io.EOF}, cause: io.EOF},
+		{name: "connection closed mid-response", err: &url.Error{Op: "Post", URL: pollURL, Err: io.ErrUnexpectedEOF}, cause: io.ErrUnexpectedEOF},
+		{name: "wrapped connection drop", err: fmt.Errorf("polling token: %w", &url.Error{Op: "Post", URL: pollURL, Err: io.EOF}), cause: io.EOF},
+		{name: "stdin EOF is not a network error", err: io.EOF},
+		{name: "other transport errors are left alone", err: &url.Error{Op: "Post", URL: pollURL, Err: tlsErr}},
+	}
+	for _, tt := range tests {
+		t.Run(tt.name, func(t *testing.T) {
+			got := explainNetworkError(tt.err)
+			if tt.cause == nil {
+				assert.Equal(t, tt.err, got)
+				return
+			}
+			assert.Equal(t, connectionDroppedMessage, got.Error())
+			assertHidesFailedRequest(t, got)
+			require.ErrorIs(t, got, tt.cause)
+			require.ErrorIs(t, got, tt.err)
+			var urlErr *url.Error
+			require.ErrorAs(t, got, &urlErr)
+			assert.Equal(t, pollURL, urlErr.URL)
+		})
+	}
+}
+
 func Test_loginOpts_browserConfirmationRequired(t *testing.T) {
 	tests := []struct {
 		name             string

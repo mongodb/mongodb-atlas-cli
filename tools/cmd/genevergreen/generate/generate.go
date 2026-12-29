@@ -57,20 +57,26 @@ func mongoRepoURL(repo string) string {
 	return mongoRepoOrg
 }
 
-// metaDockerVars builds the "docker build meta" arguments. atlasRepoVersion is "testing"
-// (snapshot mode) or a released server version (release mode). mongodb-mongosh is not
-// published to the testing repo, so mongoshRepoVersion always names a production path.
-func metaDockerVars(os, repo, atlasRepoVersion, mongoshRepoVersion string) map[string]string {
+// metaDockerVars builds the "docker build meta" arguments: serverVersion is the production
+// repo dir (newest in snapshot mode, since the testing repo lacks mongosh), and isSnapshot
+// additionally adds the testing repo for the <version>~next atlas packages.
+func metaDockerVars(os, repo, serverVersion string, isSnapshot bool) map[string]string {
+	isSnapshotStr := "false"
+	if isSnapshot {
+		isSnapshotStr = "true"
+	}
 	return map[string]string{
-		"image":                postPkgImg[os],
-		"mongo_repo":           mongoRepoURL(repo),
-		"mongo_package":        "mongodb-" + repo,
-		"atlas_repo_version":   atlasRepoVersion,
-		"mongosh_repo_version": mongoshRepoVersion,
-		"pgp_server_version":   getGpgServerVersion(mongoshRepoVersion),
+		"image":              postPkgImg[os],
+		"mongo_repo":         mongoRepoURL(repo),
+		"mongo_package":      "mongodb-" + repo,
+		"server_version":     serverVersion,
+		"is_snapshot":        isSnapshotStr,
+		"pgp_server_version": getGpgServerVersion(serverVersion),
 	}
 }
 
+// RepoTasks generates the repo tests: build tests plus the release-mode meta package
+// tests, which run post-release on git tags only.
 func RepoTasks(c *shrub.Configuration, m ServerMatrix) {
 	for _, serverVersion := range m.Versions() {
 		v := &shrub.Variant{
@@ -116,7 +122,7 @@ func RepoTasks(c *shrub.Configuration, m ServerMatrix) {
 					Dependency(newDependency(os, serverVersion, repo)).
 					Function("clone").
 					Function("authenticate to ecr").
-					FunctionWithVars(metaBuildFunc, metaDockerVars(os, repo, serverVersion, serverVersion))
+					FunctionWithVars(metaBuildFunc, metaDockerVars(os, repo, serverVersion, false))
 				c.Tasks = append(c.Tasks, meta)
 				v.AddTasks(t.Name, meta.Name)
 			}
@@ -163,7 +169,8 @@ func PostPkgMetaTasks(c *shrub.Configuration, m ServerMatrix) {
 		DistroRunOn:      []string{runOn},
 	}
 
-	mongoshRepoVersion := m.Versions()[len(m.Versions())-1]
+	// Production repo dir for mongosh in snapshot mode: the newest server version.
+	newestServerVersion := m.Versions()[len(m.Versions())-1]
 	for _, os := range oses {
 		if !m.Supports(snapshotServerVersion, newOs[os]) {
 			continue
@@ -175,7 +182,7 @@ func PostPkgMetaTasks(c *shrub.Configuration, m ServerMatrix) {
 			t = t.Dependency(newSnapshotDependency(os, repo)).
 				Function("clone").
 				Function("authenticate to ecr").
-				FunctionWithVars(metaBuildFunc, metaDockerVars(os, repo, "testing", mongoshRepoVersion))
+				FunctionWithVars(metaBuildFunc, metaDockerVars(os, repo, newestServerVersion, true))
 
 			c.Tasks = append(c.Tasks, t)
 			v.AddTasks(t.Name)

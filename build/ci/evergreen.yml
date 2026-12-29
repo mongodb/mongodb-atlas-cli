@@ -601,15 +601,15 @@ buildvariants:
       <<: *go_linux_version
     tasks:
       - name: ".e2e .deployments .local"
-  - name: e2e_local_deployments_macos_14
-    display_name: "E2E Local Deployments Tests (macos 14/docker)"
+  - name: e2e_local_deployments_macos_15
+    display_name: "E2E Local Deployments Tests (macos 15/docker)"
     allowed_requesters: ["patch", "ad_hoc", "github_pr"]
     tags:
       - localdev
       - cron
       - foliage_health
     run_on:
-      - macos-14-arm64-docker
+      - macos-15-arm64-gui
     expansions:
       <<: *go_linux_version
     tasks:
@@ -625,14 +625,14 @@ buildvariants:
       - ubuntu2204-small
     tasks:
       - name: ".snyk"
-  - name: e2e_config_migration_macos_14
+  - name: e2e_config_migration_macos_15
     display_name: "E2E Config Migration Tests"
     allowed_requesters: ["patch", "ad_hoc", "github_pr"]
     tags:
       - config-migration
       - foliage_health
     run_on:
-      - macos-14-arm64-docker
+      - macos-15-arm64-gui
     expansions:
       <<: *go_linux_version
     tasks:

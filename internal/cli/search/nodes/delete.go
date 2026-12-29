@@ -25,14 +25,14 @@ import (
 	"github.com/mongodb/mongodb-atlas-cli/atlascli/internal/store"
 	"github.com/mongodb/mongodb-atlas-cli/atlascli/internal/usage"
 	"github.com/spf13/cobra"
-	atlasv2 "go.mongodb.org/atlas-sdk/v20250312029/admin"
+	atlasSearchPinned "go.mongodb.org/atlas-sdk/v20250312029/admin"
 )
 
 //go:generate go tool go.uber.org/mock/mockgen -typed -destination=delete_mock_test.go -package=nodes -source=delete.go
 
 type SearchNodesDeleter interface {
 	DeleteSearchNodes(string, string) error
-	SearchNodes(string, string) (*atlasv2.ApiSearchDeploymentResponse, error)
+	SearchNodes(string, string) (*atlasSearchPinned.ApiSearchDeploymentResponse, error)
 }
 
 type DeleteOpts struct {
@@ -81,7 +81,7 @@ func (opts *DeleteOpts) Run() error {
 func (opts *DeleteOpts) watcher() (any, bool, error) {
 	_, err := opts.store.SearchNodes(opts.ConfigProjectID(), opts.Entry)
 	// Fallback case in case the backend starts returning 404 instead of the 400 it's returning currently
-	target, ok := atlasv2.AsError(err)
+	target, ok := atlasSearchPinned.AsError(err)
 	if ok && (target.GetErrorCode() == atlasFtsDeploymentDoesNotExist || target.GetError() == 404) {
 		return nil, true, nil
 	}

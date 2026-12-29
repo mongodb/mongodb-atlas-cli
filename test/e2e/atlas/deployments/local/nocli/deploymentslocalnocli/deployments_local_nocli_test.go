@@ -23,9 +23,11 @@ import (
 	"net/http"
 	"os"
 	"os/exec"
+	"slices"
 	"strings"
 	"testing"
 
+	"github.com/mongodb/mongodb-atlas-cli/atlascli/internal/container"
 	"github.com/mongodb/mongodb-atlas-cli/atlascli/test/internal"
 	"github.com/stretchr/testify/assert"
 	"github.com/stretchr/testify/require"
@@ -73,6 +75,7 @@ func TestDeploymentsLocalWithNoCLI(t *testing.T) {
 	}
 
 	image := internal.LocalDevImage()
+	engine := container.New()
 
 	t.Run("Pull", func(t *testing.T) {
 		cmd := exec.Command(bin,
@@ -84,15 +87,16 @@ func TestDeploymentsLocalWithNoCLI(t *testing.T) {
 	})
 
 	t.Run("Setup", func(t *testing.T) {
-		cmd := exec.Command(bin,
+		args := slices.Concat([]string{
 			"run",
 			"-d",
 			"--name", deploymentName,
 			"-p", "127.0.0.1::27017",
-			"-e", "MONGODB_INITDB_ROOT_USERNAME="+dbUsername,
-			"-e", "MONGODB_INITDB_ROOT_PASSWORD="+dbUserPassword,
-			image,
-		)
+			"-e", "MONGODB_INITDB_ROOT_USERNAME=" + dbUsername,
+			"-e", "MONGODB_INITDB_ROOT_PASSWORD=" + dbUserPassword,
+		}, internal.PodmanHealthcheckArgs(engine), []string{image})
+
+		cmd := exec.Command(bin, args...)
 
 		cmd.Env = os.Environ()
 
@@ -116,6 +120,10 @@ func TestDeploymentsLocalWithNoCLI(t *testing.T) {
 
 		r, delErr := internal.RunAndGetStdOut(cmd)
 		require.NoError(t, delErr, string(r))
+	})
+
+	t.Run("Wait for healthy", func(t *testing.T) {
+		require.NoError(t, internal.WaitForContainerHealthy(t.Context(), engine, deploymentName))
 	})
 
 	t.Run("List deployments", func(t *testing.T) {
@@ -170,6 +178,10 @@ func TestDeploymentsLocalWithNoCLI(t *testing.T) {
 		require.NoError(t, err, string(r))
 
 		connectionString = strings.TrimSpace(string(r))
+	})
+
+	t.Run("Wait for stable connection", func(t *testing.T) {
+		require.NoError(t, internal.WaitForMongoStable(t.Context(), connectionString))
 	})
 
 	t.Run("Download sample dataset", func(t *testing.T) {

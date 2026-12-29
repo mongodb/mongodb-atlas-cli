@@ -18,12 +18,12 @@
 				{
 					"func": "docker build meta",
 					"vars": {
-						"atlas_repo_version": "testing",
 						"image": "centos8-rpm",
+						"is_snapshot": "true",
 						"mongo_package": "mongodb-enterprise",
 						"mongo_repo": "https://repo.mongodb.com",
-						"mongosh_repo_version": "99.0",
-						"pgp_server_version": "99"
+						"pgp_server_version": "99",
+						"server_version": "99.0"
 					}
 				}
 			]
@@ -46,12 +46,12 @@
 				{
 					"func": "docker build meta",
 					"vars": {
-						"atlas_repo_version": "testing",
 						"image": "centos8-rpm",
+						"is_snapshot": "true",
 						"mongo_package": "mongodb-org",
 						"mongo_repo": "https://repo.mongodb.org",
-						"mongosh_repo_version": "99.0",
-						"pgp_server_version": "99"
+						"pgp_server_version": "99",
+						"server_version": "99.0"
 					}
 				}
 			]

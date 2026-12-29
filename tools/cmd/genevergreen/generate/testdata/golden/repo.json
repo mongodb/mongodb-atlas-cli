@@ -204,12 +204,12 @@
 				{
 					"func": "docker build meta",
 					"vars": {
-						"atlas_repo_version": "8.0",
 						"image": "centos8-rpm",
+						"is_snapshot": "false",
 						"mongo_package": "mongodb-enterprise",
 						"mongo_repo": "https://repo.mongodb.com",
-						"mongosh_repo_version": "8.0",
-						"pgp_server_version": "8.0"
+						"pgp_server_version": "8.0",
+						"server_version": "8.0"
 					}
 				}
 			],
@@ -234,12 +234,12 @@
 				{
 					"func": "docker build meta",
 					"vars": {
-						"atlas_repo_version": "99.0",
 						"image": "centos8-rpm",
+						"is_snapshot": "false",
 						"mongo_package": "mongodb-enterprise",
 						"mongo_repo": "https://repo.mongodb.com",
-						"mongosh_repo_version": "99.0",
-						"pgp_server_version": "99"
+						"pgp_server_version": "99",
+						"server_version": "99.0"
 					}
 				}
 			],
@@ -264,12 +264,12 @@
 				{
 					"func": "docker build meta",
 					"vars": {
-						"atlas_repo_version": "8.0",
 						"image": "centos8-rpm",
+						"is_snapshot": "false",
 						"mongo_package": "mongodb-org",
 						"mongo_repo": "https://repo.mongodb.org",
-						"mongosh_repo_version": "8.0",
-						"pgp_server_version": "8.0"
+						"pgp_server_version": "8.0",
+						"server_version": "8.0"
 					}
 				}
 			],
@@ -294,12 +294,12 @@
 				{
 					"func": "docker build meta",
 					"vars": {
-						"atlas_repo_version": "99.0",
 						"image": "centos8-rpm",
+						"is_snapshot": "false",
 						"mongo_package": "mongodb-org",
 						"mongo_repo": "https://repo.mongodb.org",
-						"mongosh_repo_version": "99.0",
-						"pgp_server_version": "99"
+						"pgp_server_version": "99",
+						"server_version": "99.0"
 					}
 				}
 			],
@@ -324,12 +324,12 @@
 				{
 					"func": "docker build meta",
 					"vars": {
-						"atlas_repo_version": "99.0",
 						"image": "debian12-deb",
+						"is_snapshot": "false",
 						"mongo_package": "mongodb-enterprise",
 						"mongo_repo": "https://repo.mongodb.com",
-						"mongosh_repo_version": "99.0",
-						"pgp_server_version": "99"
+						"pgp_server_version": "99",
+						"server_version": "99.0"
 					}
 				}
 			],
@@ -354,12 +354,12 @@
 				{
 					"func": "docker build meta",
 					"vars": {
-						"atlas_repo_version": "99.0",
 						"image": "debian12-deb",
+						"is_snapshot": "false",
 						"mongo_package": "mongodb-org",
 						"mongo_repo": "https://repo.mongodb.org",
-						"mongosh_repo_version": "99.0",
-						"pgp_server_version": "99"
+						"pgp_server_version": "99",
+						"server_version": "99.0"
 					}
 				}
 			],

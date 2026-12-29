@@ -15,7 +15,7 @@
 package store
 
 import (
-	atlasv2 "go.mongodb.org/atlas-sdk/v20250312029/admin"
+	atlasv2 "go.mongodb.org/atlas-sdk/v20261209001/admin"
 )
 
 // CreateIntegration encapsulates the logic to manage different cloud providers.

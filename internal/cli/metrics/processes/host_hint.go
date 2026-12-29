@@ -54,7 +54,11 @@ func (opts *Opts) withHostHint(err error, processID string) error {
 			requested = append(requested, t)
 		}
 	}
-	metrics := strings.Join(requested, ", ")
+	verb := "is"
+	if len(requested) > 1 {
+		verb = "are"
+	}
+	reason := fmt.Sprintf("%s %s only reported by secondaries", strings.Join(requested, ", "), verb)
 
 	var hint string
 	processes, listErr := opts.store.Processes(&atlasv2.ListGroupProcessesApiParams{
@@ -62,10 +66,10 @@ func (opts *Opts) withHostHint(err error, processID string) error {
 		ItemsPerPage: pointer.Get(maxProcessesPerPage),
 	})
 	if listErr != nil {
-		hint = fmt.Sprintf("%s is only reported by secondaries. Run 'atlas processes list' and retry against a process with typeName %s",
-			metrics, strings.Join(secondaryTypeNames, " or "))
+		hint = fmt.Sprintf("%s. Run 'atlas processes list' and retry against a process with typeName %s",
+			reason, strings.Join(secondaryTypeNames, " or "))
 	} else {
-		hint = hostHint(metrics, processID, processes.GetResults())
+		hint = hostHint(reason, processID, processes.GetResults())
 	}
 	if hint == "" {
 		return err
@@ -75,11 +79,11 @@ func (opts *Opts) withHostHint(err error, processID string) error {
 
 // hostHint returns the next step for a process that rejected a secondary-only measurement,
 // or "" when the process is a secondary and the rejection has some other cause.
-func hostHint(metrics, processID string, processes []atlasv2.ApiHostViewAtlas) string {
+func hostHint(reason, processID string, processes []atlasv2.ApiHostViewAtlas) string {
 	i := slices.IndexFunc(processes, func(p atlasv2.ApiHostViewAtlas) bool { return p.GetId() == processID })
 	if i < 0 {
-		return fmt.Sprintf("%s is only reported by secondaries, and %s isn't in this project's process list. Run 'atlas processes list' and retry against a process with typeName %s",
-			metrics, processID, strings.Join(secondaryTypeNames, " or "))
+		return fmt.Sprintf("%s, and %s isn't in this project's process list. Run 'atlas processes list' and retry against a process with typeName %s",
+			reason, processID, strings.Join(secondaryTypeNames, " or "))
 	}
 	host := processes[i]
 	typeName := host.GetTypeName()
@@ -89,8 +93,8 @@ func hostHint(metrics, processID string, processes []atlasv2.ApiHostViewAtlas) s
 
 	replicaSet := host.GetReplicaSetName()
 	if replicaSet == "" {
-		return fmt.Sprintf("%s is only reported by secondaries. %s is %s and isn't part of a replica set, so it has no replication lag to report",
-			metrics, processID, typeName)
+		return fmt.Sprintf("%s. %s is %s and isn't part of a replica set, so it has no replication lag to report",
+			reason, processID, typeName)
 	}
 
 	// The API reports every config server member as SHARD_CONFIG without saying which one is
@@ -108,17 +112,17 @@ func hostHint(metrics, processID string, processes []atlasv2.ApiHostViewAtlas) s
 
 	switch {
 	case typeName == configServerTypeName && len(candidates) == 0:
-		return fmt.Sprintf("%s is only reported by secondaries, and %s isn't currently a secondary of config server replica set %s",
-			metrics, processID, replicaSet)
+		return fmt.Sprintf("%s, and %s isn't currently a secondary of config server replica set %s",
+			reason, processID, replicaSet)
 	case typeName == configServerTypeName:
-		return fmt.Sprintf("%s is only reported by secondaries, and %s isn't currently a secondary of config server replica set %s. Retry against another member: %s",
-			metrics, processID, replicaSet, strings.Join(candidates, ", "))
+		return fmt.Sprintf("%s, and %s isn't currently a secondary of config server replica set %s. Retry against another member: %s",
+			reason, processID, replicaSet, strings.Join(candidates, ", "))
 	case len(candidates) == 0:
-		return fmt.Sprintf("%s is only reported by secondaries, and %s is %s. No secondary of replica set %s was found; run 'atlas processes list' to check its members",
-			metrics, processID, typeName, replicaSet)
+		return fmt.Sprintf("%s, and %s is %s. No secondary of replica set %s was found; run 'atlas processes list' to check its members",
+			reason, processID, typeName, replicaSet)
 	default:
-		return fmt.Sprintf("%s is only reported by secondaries, and %s is %s. Retry against a secondary of replica set %s: %s",
-			metrics, processID, typeName, replicaSet, strings.Join(candidates, ", "))
+		return fmt.Sprintf("%s, and %s is %s. Retry against a secondary of replica set %s: %s",
+			reason, processID, typeName, replicaSet, strings.Join(candidates, ", "))
 	}
 }
 

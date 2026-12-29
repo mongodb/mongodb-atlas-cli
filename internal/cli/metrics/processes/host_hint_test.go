@@ -89,7 +89,7 @@ func TestWithHostHint(t *testing.T) {
 			types:     []string{"OPLOG_SLAVE_LAG_MASTER_TIME", "OPLOG_MASTER_LAG_TIME_DIFF"},
 			apiErr:    apiError(invalidMetricNameErrorCode, "OPLOG_SLAVE_LAG_MASTER_TIME"),
 			lookup:    true,
-			want:      []string{"OPLOG_SLAVE_LAG_MASTER_TIME, OPLOG_MASTER_LAG_TIME_DIFF is only reported by secondaries"},
+			want:      []string{"OPLOG_SLAVE_LAG_MASTER_TIME, OPLOG_MASTER_LAG_TIME_DIFF are only reported by secondaries"},
 		},
 		{
 			name:      "config server suggests the other members",

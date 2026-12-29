@@ -114,7 +114,7 @@ jobs:
 
       - name: Mark the fix version released
         if: steps.find-version.outputs.found == 'true'
-        uses: mongodb/apix-action/update-jira-version@5b66184ccae0e0eb9b83d020c64ca2383a594f67 # v20
+        uses: mongodb/apix-action/update-jira-version@791057f2ccd909755d6c1b7d661773a14816a4c1 # v22
         with:
           token: ${{ steps.load-secrets.outputs.JIRA_API_TOKEN }}
           version-id: ${{ steps.find-version.outputs.version-id }}

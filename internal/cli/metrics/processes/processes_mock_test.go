@@ -78,3 +78,42 @@ func (c *MockProcessMeasurementListerProcessMeasurementsCall) DoAndReturn(f func
 	c.Call = c.Call.DoAndReturn(f)
 	return c
 }
+
+// Processes mocks base method.
+func (m *MockProcessMeasurementLister) Processes(arg0 *admin.ListGroupProcessesApiParams) (*admin.PaginatedHostViewAtlas, error) {
+	m.ctrl.T.Helper()
+	ret := m.ctrl.Call(m, "Processes", arg0)
+	ret0, _ := ret[0].(*admin.PaginatedHostViewAtlas)
+	ret1, _ := ret[1].(error)
+	return ret0, ret1
+}
+
+// Processes indicates an expected call of Processes.
+func (mr *MockProcessMeasurementListerMockRecorder) Processes(arg0 any) *MockProcessMeasurementListerProcessesCall {
+	mr.mock.ctrl.T.Helper()
+	call := mr.mock.ctrl.RecordCallWithMethodType(mr.mock, "Processes", reflect.TypeOf((*MockProcessMeasurementLister)(nil).Processes), arg0)
+	return &MockProcessMeasurementListerProcessesCall{Call: call}
+}
+
+// MockProcessMeasurementListerProcessesCall wrap *gomock.Call
+type MockProcessMeasurementListerProcessesCall struct {
+	*gomock.Call
+}
+
+// Return rewrite *gomock.Call.Return
+func (c *MockProcessMeasurementListerProcessesCall) Return(arg0 *admin.PaginatedHostViewAtlas, arg1 error) *MockProcessMeasurementListerProcessesCall {
+	c.Call = c.Call.Return(arg0, arg1)
+	return c
+}
+
+// Do rewrite *gomock.Call.Do
+func (c *MockProcessMeasurementListerProcessesCall) Do(f func(*admin.ListGroupProcessesApiParams) (*admin.PaginatedHostViewAtlas, error)) *MockProcessMeasurementListerProcessesCall {
+	c.Call = c.Call.Do(f)
+	return c
+}
+
+// DoAndReturn rewrite *gomock.Call.DoAndReturn
+func (c *MockProcessMeasurementListerProcessesCall) DoAndReturn(f func(*admin.ListGroupProcessesApiParams) (*admin.PaginatedHostViewAtlas, error)) *MockProcessMeasurementListerProcessesCall {
+	c.Call = c.Call.DoAndReturn(f)
+	return c
+}

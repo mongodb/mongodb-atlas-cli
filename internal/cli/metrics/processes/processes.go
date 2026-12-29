@@ -35,6 +35,7 @@ import (
 
 type ProcessMeasurementLister interface {
 	ProcessMeasurements(*atlasv2.GetProcessMeasurementsApiParams) (*atlasv2.ApiMeasurementsGeneralViewAtlas, error)
+	Processes(*atlasv2.ListGroupProcessesApiParams) (*atlasv2.PaginatedHostViewAtlas, error)
 }
 
 type Opts struct {
@@ -84,7 +85,7 @@ func (opts *Opts) Run() error {
 
 	r, err := opts.store.ProcessMeasurements(params)
 	if err != nil {
-		return err
+		return opts.withHostHint(err, processID)
 	}
 
 	return opts.Print(r)

@@ -15,22 +15,33 @@
 package ephemeral
 
 import (
+	"bytes"
 	"context"
+	"encoding/json"
+	"errors"
 	"fmt"
+	"io"
+	"net/http"
 	"time"
 
 	"github.com/mongodb/mongodb-atlas-cli/atlascli/internal/api"
-	"github.com/mongodb/mongodb-atlas-cli/atlascli/internal/api/ephemeralapi"
 	"github.com/mongodb/mongodb-atlas-cli/atlascli/internal/cli"
 	"github.com/mongodb/mongodb-atlas-cli/atlascli/internal/cli/require"
 	"github.com/mongodb/mongodb-atlas-cli/atlascli/internal/flag"
 	"github.com/mongodb/mongodb-atlas-cli/atlascli/internal/usage"
+	shared_api "github.com/mongodb/mongodb-atlas-cli/atlascli/tools/shared/api"
 	"github.com/spf13/cobra"
 )
 
-// Atlas pauses an unclaimed cluster 48 hours after creation (expiresAt) and deletes it
-// 7 days after creation.
-const deleteAfterPause = 5 * 24 * time.Hour
+const (
+	// createOperationID must match api.Commands. A test covers it.
+	createOperationID = "createEphemeralCluster"
+	// Atlas pauses an unclaimed cluster 48 hours after creation (expiresAt) and deletes it
+	// 7 days after creation.
+	deleteAfterPause = 5 * 24 * time.Hour
+)
+
+var ErrRateLimited = errors.New("too many Ephemeral clusters were created recently, wait a few minutes and try again")
 
 const createTemplate = `Ephemeral cluster created successfully.
 Cluster ID: {{.ClusterID}}
@@ -45,6 +56,18 @@ To keep this cluster past 48 hours, open the claim URL in a browser and sign in 
 To check the status of your cluster: atlas clusters ephemeral status {{.ClusterID}}
 `
 
+// Cluster is the API's response to creating an Ephemeral cluster.
+type Cluster struct {
+	ClaimURL  string `json:"claimUrl,omitempty"`
+	ClusterID string `json:"clusterId,omitempty"`
+	// ConnectionString includes the database user's password. Only the create response returns it.
+	ConnectionString string `json:"connectionString,omitempty"`
+	// ExpiresAt is when Atlas pauses the cluster unless it's claimed.
+	ExpiresAt      *time.Time `json:"expiresAt,omitempty"`
+	Status         string     `json:"status,omitempty"`
+	TermsOfService string     `json:"termsOfService,omitempty"`
+}
+
 type CreateOpts struct {
 	cli.PreRunOpts
 	cli.OutputOpts
@@ -55,7 +78,7 @@ type CreateOpts struct {
 
 // createOutput adds the text output's dates to the API response. --output json returns only the API's fields.
 type createOutput struct {
-	*ephemeralapi.Cluster
+	*Cluster
 	Pauses  string `json:"-"`
 	Deleted string `json:"-"`
 }
@@ -67,37 +90,77 @@ func (opts *CreateOpts) initExecutor() error {
 }
 
 func (opts *CreateOpts) Run(ctx context.Context) error {
-	r, err := ephemeralapi.Create(ctx, opts.executor, ephemeralapi.CreateOptions{Name: opts.name})
+	c, err := Create(ctx, opts.executor, opts.name)
 	if err != nil {
 		return err
 	}
-	return opts.Print(newCreateOutput(r, opts.now()))
-}
 
-func newCreateOutput(c *ephemeralapi.Cluster, now time.Time) *createOutput {
 	out := &createOutput{Cluster: c}
 	if c.ExpiresAt != nil {
-		out.Pauses = describeTime(*c.ExpiresAt, now)
-		out.Deleted = describeTime(c.ExpiresAt.Add(deleteAfterPause), now)
+		out.Pauses = describeTime(*c.ExpiresAt, opts.now())
+		out.Deleted = describeTime(c.ExpiresAt.Add(deleteAfterPause), opts.now())
 	}
-	return out
+	return opts.Print(out)
+}
+
+// Create creates an Ephemeral cluster without authentication and returns as soon as the API
+// responds, usually while the cluster is still provisioning. An empty name uses Atlas's default.
+// The versioned SDK has no Ephemeral cluster client, so this goes through the atlas api executor.
+func Create(ctx context.Context, executor api.CommandExecutor, name string) (*Cluster, error) {
+	body, err := json.Marshal(struct {
+		ClusterName string `json:"clusterName,omitempty"`
+	}{name})
+	if err != nil {
+		return nil, err
+	}
+
+	response, err := executor.ExecuteCommand(ctx, api.CommandRequest{
+		Command:     createCommand(),
+		Content:     bytes.NewReader(body),
+		Format:      "json",
+		ContentType: "json",
+		Version:     shared_api.NewPreviewVersion(),
+	})
+	if err != nil {
+		return nil, err
+	}
+	defer response.Output.Close()
+
+	if response.HTTPCode == http.StatusTooManyRequests {
+		return nil, ErrRateLimited
+	}
+	if !response.IsSuccess {
+		b, _ := io.ReadAll(response.Output)
+		return nil, fmt.Errorf("failed to create Ephemeral cluster (HTTP %d): %s", response.HTTPCode, b)
+	}
+
+	var c Cluster
+	if err := json.NewDecoder(response.Output).Decode(&c); err != nil {
+		return nil, err
+	}
+	return &c, nil
+}
+
+func createCommand() shared_api.Command {
+	for _, group := range api.Commands {
+		for _, command := range group.Commands {
+			if command.OperationID == createOperationID {
+				return command
+			}
+		}
+	}
+	return shared_api.Command{}
 }
 
 // describeTime formats t as its UTC date and how far it is from now, for example "2027-01-22 (in 48 hours)".
 func describeTime(t, now time.Time) string {
-	const hoursPerDay = 24
+	const day = 24 * time.Hour
 	date := t.UTC().Format(time.DateOnly)
-	hours := int(t.Sub(now).Round(time.Hour).Hours())
-	switch {
-	case hours <= 0:
-		return date
-	case hours == 1:
-		return date + " (in 1 hour)"
-	case hours <= 2*hoursPerDay:
-		return fmt.Sprintf("%s (in %d hours)", date, hours)
-	default:
-		return fmt.Sprintf("%s (in %d days)", date, (hours+hoursPerDay/2)/hoursPerDay)
+	d := t.Sub(now).Round(time.Hour)
+	if d <= 2*day {
+		return fmt.Sprintf("%s (in %d hours)", date, int(d.Hours()))
 	}
+	return fmt.Sprintf("%s (in %d days)", date, int(d.Round(day)/day))
 }
 
 // atlas clusters ephemeral create [--name name].

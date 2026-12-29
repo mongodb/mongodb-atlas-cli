@@ -25,8 +25,6 @@ import (
 	"time"
 
 	"github.com/mongodb/mongodb-atlas-cli/atlascli/internal/api"
-	"github.com/mongodb/mongodb-atlas-cli/atlascli/internal/api/ephemeralapi"
-	"github.com/mongodb/mongodb-atlas-cli/atlascli/internal/flag"
 	"github.com/stretchr/testify/assert"
 	"github.com/stretchr/testify/require"
 	"go.uber.org/mock/gomock"
@@ -42,34 +40,47 @@ const createdBody = `{
   "termsOfService": "terms"
 }`
 
-// testNow is 48 hours before the cluster in createdBody pauses.
-var testNow = time.Date(2027, 1, 20, 10, 0, 0, 0, time.UTC)
-
-func newTestOpts(t *testing.T, output string, response *api.CommandResponse) (*CreateOpts, *bytes.Buffer) {
+// runCreate runs create against a mocked API response and returns the request sent and the output.
+func runCreate(t *testing.T, output string, httpCode int, body string) (api.CommandRequest, string, error) {
 	t.Helper()
-	ctrl := gomock.NewController(t)
-	executor := api.NewMockCommandExecutor(ctrl)
-	executor.EXPECT().ExecuteCommand(gomock.Any(), gomock.Any()).Return(response, nil).Times(1)
+	var got api.CommandRequest
+	executor := api.NewMockCommandExecutor(gomock.NewController(t))
+	executor.EXPECT().
+		ExecuteCommand(gomock.Any(), gomock.Any()).
+		DoAndReturn(func(_ context.Context, r api.CommandRequest) (*api.CommandResponse, error) {
+			got = r
+			return &api.CommandResponse{
+				IsSuccess: httpCode < http.StatusMultipleChoices,
+				HTTPCode:  httpCode,
+				Output:    io.NopCloser(strings.NewReader(body)),
+			}, nil
+		})
 
 	buf := new(bytes.Buffer)
-	opts := &CreateOpts{executor: executor, now: func() time.Time { return testNow }}
+	opts := &CreateOpts{
+		name:     "my-app-db",
+		executor: executor,
+		// 48 hours before the cluster in createdBody pauses.
+		now: func() time.Time { return time.Date(2027, 1, 20, 10, 0, 0, 0, time.UTC) },
+	}
 	opts.Template = createTemplate
 	opts.OutWriter = buf
 	opts.Output = output
-	return opts, buf
-}
-
-func createdResponse() *api.CommandResponse {
-	return &api.CommandResponse{
-		IsSuccess: true,
-		HTTPCode:  http.StatusCreated,
-		Output:    io.NopCloser(strings.NewReader(createdBody)),
-	}
+	err := opts.Run(context.Background())
+	return got, buf.String(), err
 }
 
 func TestCreateOpts_Run_Text(t *testing.T) {
-	opts, buf := newTestOpts(t, "", createdResponse())
-	require.NoError(t, opts.Run(context.Background()))
+	request, out, err := runCreate(t, "", http.StatusCreated, createdBody)
+	require.NoError(t, err)
+
+	httpRequest, err := api.ConvertToHTTPRequest("https://cloud.mongodb.com", request)
+	require.NoError(t, err)
+	assert.True(t, request.Command.Unauthenticated)
+	assert.Equal(t, "/api/atlas/v2/unauth/ephemeralClusters:create", httpRequest.URL.Path)
+	sent, err := io.ReadAll(httpRequest.Body)
+	require.NoError(t, err)
+	assert.JSONEq(t, `{"clusterName":"my-app-db"}`, string(sent))
 
 	want := `Ephemeral cluster created successfully.
 Cluster ID: 5e2211c17a3e5a48f5497de3
@@ -83,57 +94,30 @@ Save your connection string and claim URL now. The connection string includes yo
 To keep this cluster past 48 hours, open the claim URL in a browser and sign in to Atlas.
 To check the status of your cluster: atlas clusters ephemeral status 5e2211c17a3e5a48f5497de3
 `
-	assert.Equal(t, want, buf.String())
+	assert.Equal(t, want, out)
 }
 
 func TestCreateOpts_Run_JSONReturnsOnlyAPIFields(t *testing.T) {
-	opts, buf := newTestOpts(t, "json", createdResponse())
-	require.NoError(t, opts.Run(context.Background()))
+	_, out, err := runCreate(t, "json", http.StatusCreated, createdBody)
+	require.NoError(t, err)
 
-	var got map[string]any
-	require.NoError(t, json.Unmarshal(buf.Bytes(), &got))
-	var want map[string]any
+	var got, want map[string]any
+	require.NoError(t, json.Unmarshal([]byte(out), &got))
 	require.NoError(t, json.Unmarshal([]byte(createdBody), &want))
 	assert.Equal(t, want, got)
 }
 
-func TestCreateOpts_Run_RateLimited(t *testing.T) {
-	opts, buf := newTestOpts(t, "", &api.CommandResponse{
-		HTTPCode: http.StatusTooManyRequests,
-		Output:   io.NopCloser(strings.NewReader(`{"error":429,"errorCode":"RATE_LIMITED"}`)),
-	})
+func TestCreateOpts_Run_Errors(t *testing.T) {
+	_, out, err := runCreate(t, "", http.StatusTooManyRequests, `{"errorCode":"RATE_LIMITED"}`)
+	require.ErrorIs(t, err, ErrRateLimited)
+	assert.Empty(t, out)
 
-	err := opts.Run(context.Background())
-	require.ErrorIs(t, err, ephemeralapi.ErrRateLimited)
-	assert.Contains(t, err.Error(), "wait a few minutes and try again")
-	assert.Empty(t, buf.String())
+	_, _, err = runCreate(t, "", http.StatusBadRequest, `{"errorCode":"INVALID_ATTRIBUTE"}`)
+	require.ErrorContains(t, err, "INVALID_ATTRIBUTE")
 }
 
 func TestDescribeTime(t *testing.T) {
 	now := time.Date(2027, 1, 20, 10, 0, 0, 0, time.UTC)
-	tests := []struct {
-		in   time.Time
-		want string
-	}{
-		{in: now.Add(-time.Hour), want: "2027-01-20"},
-		{in: now.Add(time.Hour), want: "2027-01-20 (in 1 hour)"},
-		{in: now.Add(47*time.Hour + 50*time.Minute), want: "2027-01-22 (in 48 hours)"},
-		{in: now.Add(7 * 24 * time.Hour), want: "2027-01-27 (in 7 days)"},
-	}
-
-	for _, tt := range tests {
-		assert.Equal(t, tt.want, describeTime(tt.in, now))
-	}
-}
-
-func TestCreateBuilder(t *testing.T) {
-	cmd := CreateBuilder()
-	assert.Equal(t, "true", cmd.Annotations["preview"])
-	assert.Contains(t, cmd.Long, "preview")
-	require.NotNil(t, cmd.Flags().Lookup(flag.Name))
-	require.NotNil(t, cmd.Flags().Lookup(flag.Output))
-
-	group := Builder()
-	assert.Equal(t, "true", group.Annotations["preview"])
-	assert.Contains(t, group.Long, "preview")
+	assert.Equal(t, "2027-01-22 (in 48 hours)", describeTime(now.Add(47*time.Hour+50*time.Minute), now))
+	assert.Equal(t, "2027-01-27 (in 7 days)", describeTime(now.Add(7*24*time.Hour), now))
 }

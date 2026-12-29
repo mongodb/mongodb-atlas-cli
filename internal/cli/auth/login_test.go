@@ -37,6 +37,7 @@ import (
 	"github.com/mongodb/mongodb-atlas-cli/atlascli/internal/pointer"
 	"github.com/mongodb/mongodb-atlas-cli/atlascli/internal/prompt"
 	"github.com/mongodb/mongodb-atlas-cli/atlascli/internal/validate"
+	"github.com/spf13/cobra"
 	"github.com/stretchr/testify/assert"
 	"github.com/stretchr/testify/require"
 	"go.mongodb.org/atlas-sdk/v20261209001/admin"
@@ -1246,6 +1247,19 @@ func Test_loginOpts_LoginRun_OtherCredentialsBlocksBeforeFlow(t *testing.T) {
 
 	// No config writes and no device code request expected.
 	require.ErrorIs(t, opts.LoginRun(t.Context()), validate.ErrAlreadyAuthenticatedSA)
+}
+
+func TestAuthBuilders_helpPointsToEphemeralClusters(t *testing.T) {
+	for _, cmd := range []*cobra.Command{LoginBuilder(), RegisterBuilder()} {
+		t.Run(cmd.Name(), func(t *testing.T) {
+			buf := new(bytes.Buffer)
+			cmd.SetOut(buf)
+			require.NoError(t, cmd.Help())
+
+			assert.Contains(t, buf.String(), "atlas clusters ephemeral create")
+			assert.Contains(t, cmd.Flags().Lookup("noBrowser").Usage, "same device")
+		})
+	}
 }
 
 func TestLoginBuilder_credentialFlagsDoNotRequireOutput(t *testing.T) {

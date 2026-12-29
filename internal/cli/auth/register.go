@@ -108,6 +108,9 @@ func RegisterBuilder() *cobra.Command {
 	cmd := &cobra.Command{
 		Use:   "register",
 		Short: "Register with MongoDB Atlas.",
+		Long: `This command opens your browser so that you can create and verify a MongoDB Atlas account, then logs you in to the Atlas CLI.
+
+` + noAccountHelp,
 		Example: `  # To start the interactive setup:
   atlas auth register
 `,
@@ -129,7 +132,7 @@ func RegisterBuilder() *cobra.Command {
 		Args: require.NoArgs,
 	}
 
-	cmd.Flags().BoolVar(&opts.NoBrowser, "noBrowser", false, "Don't try to open a browser session.")
+	cmd.Flags().BoolVar(&opts.NoBrowser, "noBrowser", false, "Print the registration URL without opening a browser. Open the URL on the same device as the CLI.")
 
 	return cmd
 }

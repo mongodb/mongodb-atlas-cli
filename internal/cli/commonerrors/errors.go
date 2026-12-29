@@ -104,6 +104,10 @@ func Check(err error) error {
 		return errAsymmetricShardUnsupported
 	case regionalModeFrozenErrorCode:
 		return errRegionalModeFrozen
+	case hostNotFoundErrorCode:
+		return withHint(err, hostNotFoundHint(err))
+	case invalidMetricNameErrorCode:
+		return withHint(err, invalidMetricNameHint(err))
 	case invalidServiceAccountClient: // oauth2 error
 		// Environment variables take precedence over profile credentials, so they are the
 		// likely source of the rejected client even when the profile looks correct.

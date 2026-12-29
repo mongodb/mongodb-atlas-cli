@@ -4,6 +4,9 @@ on:
   schedule:
     - cron: "0 1 * * *" # Every day at 1:00 AM
   workflow_dispatch: # Run the action manually
+permissions:
+  contents: read
+
 jobs:
   build_and_publish_images:
     name: Build, sign and publish docker image

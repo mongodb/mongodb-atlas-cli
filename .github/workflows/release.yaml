@@ -363,7 +363,7 @@ jobs:
 
       - name: Move still-open tickets back to the rolling next fix version
         if: steps.to-move.outputs.found == 'true'
-        uses: mongodb/apix-action/update-jira@ca63bdc0f33a15da45755eb6a54c072ba65d3923 # v19
+        uses: mongodb/apix-action/update-jira@791057f2ccd909755d6c1b7d661773a14816a4c1 # v22
         with:
           token: ${{ steps.load-secrets.outputs.JIRA_API_TOKEN }}
           issue-keys: ${{ steps.to-move-keys.outputs.keys }}
@@ -392,7 +392,7 @@ jobs:
 
       - name: Move shipped tickets to the release fix version
         if: steps.to-move-shipped.outputs.found == 'true'
-        uses: mongodb/apix-action/update-jira@ca63bdc0f33a15da45755eb6a54c072ba65d3923 # v19
+        uses: mongodb/apix-action/update-jira@791057f2ccd909755d6c1b7d661773a14816a4c1 # v22
         with:
           token: ${{ steps.load-secrets.outputs.JIRA_API_TOKEN }}
           issue-keys: ${{ steps.to-move-shipped-keys.outputs.keys }}

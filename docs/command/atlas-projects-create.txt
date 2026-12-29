@@ -74,7 +74,7 @@ Options
    * - --ownerId
      - string
      - false
-     - Unique 24-digit string that identifies the Atlas user to be granted the Project Owner role on the specified project. If unspecified, this value defaults to the user ID of the oldest Organization Owner.
+     - Unique 24-digit string that identifies the Atlas user to be granted the Project Owner role on the specified project. If unspecified, no user is granted the Project Owner role by default.
    * - --tag
      - key=value
      - false

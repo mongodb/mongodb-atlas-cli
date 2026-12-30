@@ -1,0 +1,68 @@
+.. _atlas-api-cloud-backups-backup-export:
+
+=====================================
+atlas api cloud-backups backup-export
+=====================================
+
+.. default-domain:: mongodb
+
+.. contents:: On this page
+   :local:
+   :backlinks: none
+   :depth: 1
+   :class: singlecol
+
+Manage backup exports of your cluster.
+
+The atlas api sub-command is automatically generated from the MongoDB Atlas Admin API and offers full coverage of the Admin API.
+Admin API capabilities have their own release lifecycle, which you can check via the provided API endpoint documentation link.
+
+
+
+Options
+-------
+
+.. list-table::
+   :header-rows: 1
+   :widths: 20 10 10 60
+
+   * - Name
+     - Type
+     - Required
+     - Description
+   * - -h, --help
+     - 
+     - false
+     - help for backup-export
+
+Inherited Options
+-----------------
+
+.. list-table::
+   :header-rows: 1
+   :widths: 20 10 10 60
+
+   * - Name
+     - Type
+     - Required
+     - Description
+   * - -P, --profile
+     - string
+     - false
+     - Name of the profile to use from your configuration file. To learn about profiles for the Atlas CLI, see https://dochub.mongodb.org/core/atlas-cli-save-connection-settings.
+
+Related Commands
+----------------
+
+* :ref:`atlas-api-cloud-backups-backup-export-create` - Exports one backup Snapshot for dedicated Atlas cluster using Cloud Backups to an Export Bucket.
+* :ref:`atlas-api-cloud-backups-backup-export-list` - Returns all Cloud Backup Snapshot Export Jobs associated with the specified Atlas cluster.
+* :ref:`atlas-api-cloud-backups-backup-export-read` - Returns one Cloud Backup Snapshot Export Job associated with the specified Atlas cluster.
+
+
+.. toctree::
+   :titlesonly:
+
+   create </command/atlas-api-cloud-backups-backup-export-create>
+   list </command/atlas-api-cloud-backups-backup-export-list>
+   read </command/atlas-api-cloud-backups-backup-export-read>
+

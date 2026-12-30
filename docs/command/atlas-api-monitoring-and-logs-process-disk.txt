@@ -1,0 +1,68 @@
+.. _atlas-api-monitoring-and-logs-process-disk:
+
+==========================================
+atlas api monitoring-and-logs process disk
+==========================================
+
+.. default-domain:: mongodb
+
+.. contents:: On this page
+   :local:
+   :backlinks: none
+   :depth: 1
+   :class: singlecol
+
+Monitor disks of a process.
+
+The atlas api sub-command is automatically generated from the MongoDB Atlas Admin API and offers full coverage of the Admin API.
+Admin API capabilities have their own release lifecycle, which you can check via the provided API endpoint documentation link.
+
+
+
+Options
+-------
+
+.. list-table::
+   :header-rows: 1
+   :widths: 20 10 10 60
+
+   * - Name
+     - Type
+     - Required
+     - Description
+   * - -h, --help
+     - 
+     - false
+     - help for disk
+
+Inherited Options
+-----------------
+
+.. list-table::
+   :header-rows: 1
+   :widths: 20 10 10 60
+
+   * - Name
+     - Type
+     - Required
+     - Description
+   * - -P, --profile
+     - string
+     - false
+     - Name of the profile to use from your configuration file. To learn about profiles for the Atlas CLI, see https://dochub.mongodb.org/core/atlas-cli-save-connection-settings.
+
+Related Commands
+----------------
+
+* :ref:`atlas-api-monitoring-and-logs-process-disk-list` - Returns the list of disks or partitions for the specified host for the specified project.
+* :ref:`atlas-api-monitoring-and-logs-process-disk-measurements` - Read measurements of a disk.
+* :ref:`atlas-api-monitoring-and-logs-process-disk-read` - Returns measurement details for one disk or partition for the specified host for the specified project.
+
+
+.. toctree::
+   :titlesonly:
+
+   list </command/atlas-api-monitoring-and-logs-process-disk-list>
+   measurements </command/atlas-api-monitoring-and-logs-process-disk-measurements>
+   read </command/atlas-api-monitoring-and-logs-process-disk-read>
+

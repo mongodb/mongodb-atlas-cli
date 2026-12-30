@@ -12,7 +12,7 @@ atlas api organizations
    :depth: 1
    :class: singlecol
 
-Returns, adds, and edits organizational units in MongoDB Cloud.
+Manage your Atlas organizations.
 
 The atlas api sub-command is automatically generated from the MongoDB Atlas Admin API and offers full coverage of the Admin API.
 Admin API capabilities have their own release lifecycle, which you can check via the provided API endpoint documentation link.
@@ -54,35 +54,27 @@ Inherited Options
 Related Commands
 ----------------
 
-* :ref:`atlas-api-organizations-createOrg` - Creates one organization in MongoDB Cloud and links it to the requesting Service Account's or API Key's organization.
-* :ref:`atlas-api-organizations-deleteOrg` - Removes one specified organization.
-* :ref:`atlas-api-organizations-getOrg` - Returns one organization to which the requesting Service Account or API Key has access.
-* :ref:`atlas-api-organizations-getOrgDelegationSettings` - Returns the delegation settings for the specified organization.
-* :ref:`atlas-api-organizations-getOrgGroups` - Returns multiple projects in the specified organization.
-* :ref:`atlas-api-organizations-getOrgMaintenanceSettings` - Returns maintenance settings for the specified organization.
-* :ref:`atlas-api-organizations-getOrgSettings` - Returns details about the specified organization's settings.
-* :ref:`atlas-api-organizations-listOrgs` - Returns all organizations to which the requesting Service Account or API Key has access.
-* :ref:`atlas-api-organizations-resetOrgMaintenanceSettings` - Resets maintenance settings for the specified organization to their default values.
-* :ref:`atlas-api-organizations-updateOrg` - Updates one organization.
-* :ref:`atlas-api-organizations-updateOrgDelegationSettings` - Updates the delegation settings for the specified organization.
-* :ref:`atlas-api-organizations-updateOrgMaintenanceSettings` - Updates maintenance settings for the specified organization.
-* :ref:`atlas-api-organizations-updateOrgSettings` - Updates the organization's settings.
+* :ref:`atlas-api-organizations-create` - Creates one organization in MongoDB Cloud and links it to the requesting Service Account's or API Key's organization.
+* :ref:`atlas-api-organizations-delegation-settings` - Read and update your organization's delegation settings.
+* :ref:`atlas-api-organizations-delete` - Removes one specified organization.
+* :ref:`atlas-api-organizations-groups` - Read the groups in your organization.
+* :ref:`atlas-api-organizations-list` - Returns all organizations to which the requesting Service Account or API Key has access.
+* :ref:`atlas-api-organizations-maintenance-settings` - Manage your organization's maintenance settings.
+* :ref:`atlas-api-organizations-read` - Returns one organization to which the requesting Service Account or API Key has access.
+* :ref:`atlas-api-organizations-settings` - Read and update your organization's settings.
+* :ref:`atlas-api-organizations-update` - Updates one organization.
 
 
 .. toctree::
    :titlesonly:
 
-   createOrg </command/atlas-api-organizations-createOrg>
-   deleteOrg </command/atlas-api-organizations-deleteOrg>
-   getOrg </command/atlas-api-organizations-getOrg>
-   getOrgDelegationSettings </command/atlas-api-organizations-getOrgDelegationSettings>
-   getOrgGroups </command/atlas-api-organizations-getOrgGroups>
-   getOrgMaintenanceSettings </command/atlas-api-organizations-getOrgMaintenanceSettings>
-   getOrgSettings </command/atlas-api-organizations-getOrgSettings>
-   listOrgs </command/atlas-api-organizations-listOrgs>
-   resetOrgMaintenanceSettings </command/atlas-api-organizations-resetOrgMaintenanceSettings>
-   updateOrg </command/atlas-api-organizations-updateOrg>
-   updateOrgDelegationSettings </command/atlas-api-organizations-updateOrgDelegationSettings>
-   updateOrgMaintenanceSettings </command/atlas-api-organizations-updateOrgMaintenanceSettings>
-   updateOrgSettings </command/atlas-api-organizations-updateOrgSettings>
+   create </command/atlas-api-organizations-create>
+   delegation-settings </command/atlas-api-organizations-delegation-settings>
+   delete </command/atlas-api-organizations-delete>
+   groups </command/atlas-api-organizations-groups>
+   list </command/atlas-api-organizations-list>
+   maintenance-settings </command/atlas-api-organizations-maintenance-settings>
+   read </command/atlas-api-organizations-read>
+   settings </command/atlas-api-organizations-settings>
+   update </command/atlas-api-organizations-update>
 

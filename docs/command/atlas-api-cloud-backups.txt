@@ -1,0 +1,82 @@
+.. _atlas-api-cloud-backups:
+
+=======================
+atlas api cloud-backups
+=======================
+
+.. default-domain:: mongodb
+
+.. contents:: On this page
+   :local:
+   :backlinks: none
+   :depth: 1
+   :class: singlecol
+
+Manage cloud backup snapshots, schedules, restores and exports.
+
+The atlas api sub-command is automatically generated from the MongoDB Atlas Admin API and offers full coverage of the Admin API.
+Admin API capabilities have their own release lifecycle, which you can check via the provided API endpoint documentation link.
+
+
+
+Options
+-------
+
+.. list-table::
+   :header-rows: 1
+   :widths: 20 10 10 60
+
+   * - Name
+     - Type
+     - Required
+     - Description
+   * - -h, --help
+     - 
+     - false
+     - help for cloud-backups
+
+Inherited Options
+-----------------
+
+.. list-table::
+   :header-rows: 1
+   :widths: 20 10 10 60
+
+   * - Name
+     - Type
+     - Required
+     - Description
+   * - -P, --profile
+     - string
+     - false
+     - Name of the profile to use from your configuration file. To learn about profiles for the Atlas CLI, see https://dochub.mongodb.org/core/atlas-cli-save-connection-settings.
+
+Related Commands
+----------------
+
+* :ref:`atlas-api-cloud-backups-backup-compliance-policy` - Manage the backup compliance policy of your project.
+* :ref:`atlas-api-cloud-backups-backup-export` - Manage backup exports of your cluster.
+* :ref:`atlas-api-cloud-backups-backup-export-bucket` - Manage backup export buckets.
+* :ref:`atlas-api-cloud-backups-backup-private-endpoint` - Manage backup private endpoints.
+* :ref:`atlas-api-cloud-backups-backup-restore-job` - Restore your cluster from a backup snapshot.
+* :ref:`atlas-api-cloud-backups-backup-schedule` - Manage the backup schedule of your cluster.
+* :ref:`atlas-api-cloud-backups-backup-snapshot` - Manage backup snapshots of your cluster.
+* :ref:`atlas-api-cloud-backups-backup-snapshot-database` - Read databases of a backup snapshot.
+* :ref:`atlas-api-cloud-backups-collection-restore-job` - Restore collections of your cluster from a backup snapshot.
+* :ref:`atlas-api-cloud-backups-sharded-cluster-backup-snapshot` - Manage backup snapshots of sharded clusters.
+
+
+.. toctree::
+   :titlesonly:
+
+   backup-compliance-policy </command/atlas-api-cloud-backups-backup-compliance-policy>
+   backup-export </command/atlas-api-cloud-backups-backup-export>
+   backup-export-bucket </command/atlas-api-cloud-backups-backup-export-bucket>
+   backup-private-endpoint </command/atlas-api-cloud-backups-backup-private-endpoint>
+   backup-restore-job </command/atlas-api-cloud-backups-backup-restore-job>
+   backup-schedule </command/atlas-api-cloud-backups-backup-schedule>
+   backup-snapshot </command/atlas-api-cloud-backups-backup-snapshot>
+   backup-snapshot-database </command/atlas-api-cloud-backups-backup-snapshot-database>
+   collection-restore-job </command/atlas-api-cloud-backups-collection-restore-job>
+   sharded-cluster-backup-snapshot </command/atlas-api-cloud-backups-sharded-cluster-backup-snapshot>
+

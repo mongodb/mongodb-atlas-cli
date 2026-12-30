@@ -29,6 +29,22 @@ var (
 )
 
 func addFlag(cmd *cobra.Command, parameter api.Parameter) error {
+	if err := registerFlag(cmd, parameter); err != nil {
+		return err
+	}
+
+	if parameter.Required {
+		if err := cmd.MarkFlagRequired(parameter.Name); err != nil {
+			return err
+		}
+	}
+
+	return nil
+}
+
+// registerFlag registers the flag for a parameter on the command without
+// marking required parameters as cobra-required.
+func registerFlag(cmd *cobra.Command, parameter api.Parameter) error {
 	name := parameter.Name
 
 	if cmd.Flag(name) != nil {
@@ -46,6 +62,8 @@ func addFlag(cmd *cobra.Command, parameter api.Parameter) error {
 			cmd.Flags().Int32SliceP(name, parameter.Short, nil, shortDescription)
 		case api.TypeBool:
 			cmd.Flags().BoolSliceP(name, parameter.Short, nil, shortDescription)
+		case api.TypeFloat:
+			cmd.Flags().Float64SliceP(name, parameter.Short, nil, shortDescription)
 		default:
 			return fmt.Errorf("%w: %s", errUnsupportedType, parameter.Type.Type)
 		}
@@ -57,14 +75,10 @@ func addFlag(cmd *cobra.Command, parameter api.Parameter) error {
 			cmd.Flags().IntP(name, parameter.Short, 0, shortDescription)
 		case api.TypeBool:
 			cmd.Flags().BoolP(name, parameter.Short, false, shortDescription)
+		case api.TypeFloat:
+			cmd.Flags().Float64P(name, parameter.Short, 0, shortDescription)
 		default:
 			return fmt.Errorf("%w: %s", errUnsupportedType, parameter.Type.Type)
-		}
-	}
-
-	if parameter.Required {
-		if err := cmd.MarkFlagRequired(name); err != nil {
-			return err
 		}
 	}
 

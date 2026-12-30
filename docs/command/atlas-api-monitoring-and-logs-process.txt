@@ -1,0 +1,72 @@
+.. _atlas-api-monitoring-and-logs-process:
+
+=====================================
+atlas api monitoring-and-logs process
+=====================================
+
+.. default-domain:: mongodb
+
+.. contents:: On this page
+   :local:
+   :backlinks: none
+   :depth: 1
+   :class: singlecol
+
+Monitor processes of your database deployments.
+
+The atlas api sub-command is automatically generated from the MongoDB Atlas Admin API and offers full coverage of the Admin API.
+Admin API capabilities have their own release lifecycle, which you can check via the provided API endpoint documentation link.
+
+
+
+Options
+-------
+
+.. list-table::
+   :header-rows: 1
+   :widths: 20 10 10 60
+
+   * - Name
+     - Type
+     - Required
+     - Description
+   * - -h, --help
+     - 
+     - false
+     - help for process
+
+Inherited Options
+-----------------
+
+.. list-table::
+   :header-rows: 1
+   :widths: 20 10 10 60
+
+   * - Name
+     - Type
+     - Required
+     - Description
+   * - -P, --profile
+     - string
+     - false
+     - Name of the profile to use from your configuration file. To learn about profiles for the Atlas CLI, see https://dochub.mongodb.org/core/atlas-cli-save-connection-settings.
+
+Related Commands
+----------------
+
+* :ref:`atlas-api-monitoring-and-logs-process-database` - Monitor databases of a process.
+* :ref:`atlas-api-monitoring-and-logs-process-disk` - Monitor disks of a process.
+* :ref:`atlas-api-monitoring-and-logs-process-list` - Returns details of all processes for the specified project.
+* :ref:`atlas-api-monitoring-and-logs-process-measurements` - Read measurements of a process.
+* :ref:`atlas-api-monitoring-and-logs-process-read` - Returns the processes for the specified host for the specified project.
+
+
+.. toctree::
+   :titlesonly:
+
+   database </command/atlas-api-monitoring-and-logs-process-database>
+   disk </command/atlas-api-monitoring-and-logs-process-disk>
+   list </command/atlas-api-monitoring-and-logs-process-list>
+   measurements </command/atlas-api-monitoring-and-logs-process-measurements>
+   read </command/atlas-api-monitoring-and-logs-process-read>
+

@@ -26,9 +26,7 @@ import (
 
 	"github.com/iancoleman/strcase"
 	"github.com/mongodb/mongodb-atlas-cli/atlascli/internal/api"
-	"github.com/mongodb/mongodb-atlas-cli/atlascli/internal/cli"
 	"github.com/mongodb/mongodb-atlas-cli/atlascli/internal/flag"
-	"github.com/mongodb/mongodb-atlas-cli/atlascli/internal/log"
 	"github.com/mongodb/mongodb-atlas-cli/atlascli/internal/usage"
 	shared_api "github.com/mongodb/mongodb-atlas-cli/atlascli/tools/shared/api"
 	"github.com/spf13/cobra"
@@ -45,27 +43,7 @@ var (
 )
 
 func Builder() *cobra.Command {
-	apiCmd := createRootAPICommand()
-
-	for _, tag := range api.Commands {
-		tagCmd := createAPICommandGroupToCobraCommand(tag)
-
-		for _, command := range tag.Commands {
-			cobraCommand, err := convertAPIToCobraCommand(command)
-			// err should always be nil, errors happening here should be covered by the generate api commands tool
-			// if err != nil there is a bug in the converter tool
-			if err != nil {
-				_, _ = log.Warningf("failed to add command for operationId: %s, err: %s", command.OperationID, err)
-				continue
-			}
-
-			tagCmd.AddCommand(cobraCommand)
-		}
-
-		apiCmd.AddCommand(tagCmd)
-	}
-
-	return apiCmd
+	return newAPICommandTree()
 }
 
 func createRootAPICommand() *cobra.Command {
@@ -79,20 +57,9 @@ For more information on
 - Getting started with the Atlas Administration API: https://www.mongodb.com/docs/atlas/configure-api-access/#std-label-atlas-admin-api-access`,
 	}
 
-	rootCmd.SetHelpTemplate(cli.APICommandHelpTemplate)
+	rootCmd.SetHelpTemplate(APICommandHelpTemplate)
 
 	return rootCmd
-}
-
-func createAPICommandGroupToCobraCommand(group shared_api.Group) *cobra.Command {
-	groupName := strcase.ToLowerCamel(group.Name)
-	shortDescription, longDescription := splitShortAndLongDescription(group.Description)
-
-	return &cobra.Command{
-		Use:   groupName,
-		Short: shortDescription,
-		Long:  longDescription,
-	}
 }
 
 //nolint:gocyclo
@@ -107,6 +74,13 @@ func convertAPIToCobraCommand(command shared_api.Command) (*cobra.Command, error
 		commandAliases = append(commandAliases, commandName)
 		// Use shortOperationID as the command name
 		commandName = strcase.ToLowerCamel(command.ShortOperationID)
+	}
+
+	// A curated command name from the hierarchy file wins; the operation ID
+	// stays available as an alias.
+	if command.Name != "" {
+		commandAliases = append(commandAliases, commandName)
+		commandName = command.Name
 	}
 
 	shortDescription, longDescription := splitShortAndLongDescription(command.Description)
@@ -174,7 +148,7 @@ func convertAPIToCobraCommand(command shared_api.Command) (*cobra.Command, error
 			// This is needed for most PATCH/POST/PUT requests
 			var content io.ReadCloser
 			if needsFileFlag(command) {
-				content, err = handleInput(cmd)
+				content, err = bodyInput(cmd, command)
 				if err != nil {
 					return err
 				}
@@ -310,6 +284,11 @@ func convertAPIToCobraCommand(command shared_api.Command) (*cobra.Command, error
 
 	// Add query parameters as flags
 	if err := addParameters(cmd, command.RequestParameters.QueryParameters); err != nil {
+		return nil, err
+	}
+
+	// Add request body fields as flags
+	if err := addBodyParameters(cmd, command.RequestParameters.BodyParameters); err != nil {
 		return nil, err
 	}
 

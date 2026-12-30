@@ -1,0 +1,1 @@
+atlas api encryption-at-rest-using-customer-key-management get-encryption-at-rest-private-endpoint --version 2023-01-01 --cloudProvider [cloudProvider] --endpointId [endpointId] --groupId 32b6e34b3d91647abb20e7b8

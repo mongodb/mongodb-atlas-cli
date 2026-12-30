@@ -1,0 +1,66 @@
+.. _atlas-api-clusters-sql-interface:
+
+================================
+atlas api clusters sql-interface
+================================
+
+.. default-domain:: mongodb
+
+.. contents:: On this page
+   :local:
+   :backlinks: none
+   :depth: 1
+   :class: singlecol
+
+Manage the SQL interface for your cluster.
+
+The atlas api sub-command is automatically generated from the MongoDB Atlas Admin API and offers full coverage of the Admin API.
+Admin API capabilities have their own release lifecycle, which you can check via the provided API endpoint documentation link.
+
+
+
+Options
+-------
+
+.. list-table::
+   :header-rows: 1
+   :widths: 20 10 10 60
+
+   * - Name
+     - Type
+     - Required
+     - Description
+   * - -h, --help
+     - 
+     - false
+     - help for sql-interface
+
+Inherited Options
+-----------------
+
+.. list-table::
+   :header-rows: 1
+   :widths: 20 10 10 60
+
+   * - Name
+     - Type
+     - Required
+     - Description
+   * - -P, --profile
+     - string
+     - false
+     - Name of the profile to use from your configuration file. To learn about profiles for the Atlas CLI, see https://dochub.mongodb.org/core/atlas-cli-save-connection-settings.
+
+Related Commands
+----------------
+
+* :ref:`atlas-api-clusters-sql-interface-read` - Returns the current SQL Interface status, either ON or OFF, for the specified cluster.
+* :ref:`atlas-api-clusters-sql-interface-update` - Enables or disables the SQL Interface for the specified cluster by setting its status to ON or OFF.
+
+
+.. toctree::
+   :titlesonly:
+
+   read </command/atlas-api-clusters-sql-interface-read>
+   update </command/atlas-api-clusters-sql-interface-update>
+

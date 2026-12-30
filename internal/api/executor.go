@@ -45,6 +45,8 @@ type Executor struct {
 	logger            Logger
 }
 
+var _ CommandExecutor = (*Executor)(nil)
+
 // NewExecutor creates an executor with a fixed HTTP client.
 func NewExecutor(commandConverter CommandConverter, httpClient Doer, formatter ResponseFormatter, logger Logger) (*Executor, error) {
 	if httpClient == nil {

@@ -1,0 +1,1159 @@
+# Manual CLI hierarchy: group -> entity -> operation slots.
+# Mirrors the hierarchy model of atlas-cli-plugin-v2 (models::hierarchy::Hierarchy).
+# Operation ids are spec operationIds; slots may also carry Nickel templates
+# (templates: [./file.ncl]) once templates exist for complex request bodies.
+#
+# Scope: the top 10 curated command categories from the PD+Scope
+# "Auto-generated curated L2 CLI commands" (CLOUDP-429017).
+groups:
+  # Categories: new environment setup, local development, aggregation pipeline
+  # generation (search indexes live in the Atlas Search group).
+  Clusters:
+    description: Manage your Atlas clusters.
+    entities:
+      Cluster:
+        description: Manage cluster lifecycle and configurations.
+        crud:
+          create: createGroupCluster
+          read: getGroupCluster
+          update: updateGroupCluster
+          delete: deleteGroupCluster
+          list: listGroupClusters
+        actions:
+          status: getGroupClusterStatus
+          restartPrimaries: restartGroupClusterPrimaries
+          validateConfiguration: validateGroupClusterConfigurations
+          upgradeToFlexCluster: upgradeGroupClusterTenantUpgrade
+          listProviderRegions: listGroupClusterProviderRegions
+          listDetails: listClusterDetails
+        components:
+          ConnectionString:
+            description: Manage private endpoint connection strings for your cluster.
+            crud:
+              create: createGroupClusterPrivateEndpointConnectionString
+              read: getGroupClusterPrivateEndpointConnectionString
+              update: updateGroupClusterPrivateEndpointConnectionString
+              delete: deleteGroupClusterPrivateEndpointConnectionString
+              list: listGroupClusterPrivateEndpointConnectionStrings
+          SampleDataset:
+            description: Load a sample dataset into your cluster.
+            actions:
+              load: requestGroupSampleDatasetLoad
+              status: getGroupSampleDatasetLoad
+          AdvancedConfigurationOptions:
+            description: Read and update your cluster's advanced configuration.
+            actions:
+              read: getGroupClusterProcessArgs
+              update: updateGroupClusterProcessArgs
+          SqlInterface:
+            description: Manage the SQL interface for your cluster.
+            actions:
+              read: getGroupClusterSqlInterface
+              update: updateGroupClusterSqlInterface
+          FeatureCompatibilityVersion:
+            description: Pin and unpin the MongoDB feature compatibility version.
+            actions:
+              pin: pinGroupClusterFeatureCompatibilityVersion
+              unpin: unpinGroupClusterFeatureCompatibilityVersion
+          MongoDBEmployeeAccess:
+            description: Grant and revoke MongoDB employee access to your cluster.
+            actions:
+              grant: grantGroupClusterMongoDbEmployeeAccess
+              revoke: revokeGroupClusterMongoDbEmployeeAccess
+          AdaptiveSettings:
+            description: Read and update your cluster's adaptive settings.
+            actions:
+              read: getGroupClusterAdaptiveSettings
+              update: updateGroupClusterAdaptiveSettings
+          AutoEmbeddingInference:
+            description: Manage auto-embedding inference for your cluster.
+            actions:
+              read: getGroupClusterAutoEmbeddingInference
+              update: updateGroupClusterAutoEmbeddingInference
+              reset: resetGroupClusterAutoEmbeddingInference
+              readOperation: getGroupClusterAutoEmbeddingInferenceOperation
+              listOperations: listGroupClusterAutoEmbeddingInferenceOperations
+          ScalingConfiguration:
+            description: Read and update your cluster's auto-scaling configuration.
+            actions:
+              auto: autoGroupClusterScalingConfiguration
+      MongosTopology:
+        description: Manage mongos topologies for your cluster.
+        crud:
+          create: createGroupMongosTopology
+          read: getGroupMongosTopology
+          update: updateGroupMongosTopology
+          delete: deleteGroupMongosTopology
+          list: listGroupMongosTopologies
+
+  # Category: new environment setup.
+  Projects:
+    description: Manage your Atlas projects.
+    entities:
+      Project:
+        description: Manage project lifecycle and settings.
+        crud:
+          create: createGroup
+          read: getGroup
+          update: updateGroup
+          delete: deleteGroup
+          list: listGroups
+        actions:
+          readByName: getGroupByName
+          readIpAddresses: getGroupIpAddresses
+          readMongoDbVersions: getGroupMongoDbVersions
+          migrate: migrateGroup
+        components:
+          Settings:
+            description: Read and update your project's settings.
+            actions:
+              read: getGroupSettings
+              update: updateGroupSettings
+          Invite:
+            description: Manage invitations to your project.
+            crud:
+              create: createGroupInvite
+              read: getGroupInvite
+              update: updateGroupInviteById
+              delete: deleteGroupInvite
+              list: listGroupInvites
+            actions:
+              updateAll: updateGroupInvites
+          Limit:
+            description: Manage user-configurable project limits.
+            actions:
+              read: getGroupLimit
+              list: listGroupLimits
+              set: setGroupLimit
+              delete: deleteGroupLimit
+          AccessUser:
+            description: Manage users with access to your project.
+            actions:
+              add: addGroupAccessUser
+              updateRoles: updateGroupUserRoles
+
+  # Category: new environment setup.
+  Organizations:
+    description: Manage your Atlas organizations.
+    entities:
+      Organization:
+        description: Manage organization lifecycle and settings.
+        crud:
+          create: createOrg
+          read: getOrg
+          update: updateOrg
+          delete: deleteOrg
+          list: listOrgs
+        components:
+          Settings:
+            description: Read and update your organization's settings.
+            actions:
+              read: getOrgSettings
+              update: updateOrgSettings
+          Invite:
+            description: Manage invitations to your organization.
+            crud:
+              create: createOrgInvite
+              read: getOrgInvite
+              update: updateOrgInviteById
+              delete: deleteOrgInvite
+              list: listOrgInvites
+            actions:
+              updateAll: updateOrgInvites
+          DelegationSettings:
+            description: Read and update your organization's delegation settings.
+            actions:
+              read: getOrgDelegationSettings
+              update: updateOrgDelegationSettings
+          MaintenanceSettings:
+            description: Manage your organization's maintenance settings.
+            actions:
+              read: getOrgMaintenanceSettings
+              update: updateOrgMaintenanceSettings
+              reset: resetOrgMaintenanceSettings
+          Groups:
+            description: Read the groups in your organization.
+            actions:
+              read: getOrgGroups
+          AccessUser:
+            description: Manage users with access to your organization.
+            actions:
+              updateRoles: updateOrgUserRoles
+
+  # Category: provisioning cloud environment with users.
+  Database Users:
+    description: Manage database users in your project.
+    entities:
+      DatabaseUser:
+        description: Manage database user lifecycle.
+        crud:
+          create: createGroupDatabaseUser
+          read: getGroupDatabaseUser
+          update: updateGroupDatabaseUser
+          delete: deleteGroupDatabaseUser
+          list: listGroupDatabaseUsers
+
+  # Category: hardening security.
+  Project IP Access List:
+    description: Manage the IP access list of your project.
+    entities:
+      AccessListEntry:
+        description: Manage entries of your project's IP access list.
+        crud:
+          create: createGroupAccessListEntry
+          read: getGroupAccessListEntry
+          delete: deleteGroupAccessListEntry
+          list: listGroupAccessListEntries
+        actions:
+          status: getGroupAccessListStatus
+
+  # Category: debugging / performance.
+  Monitoring and Logs:
+    description: Monitor your database deployments and download logs.
+    entities:
+      Process:
+        description: Monitor processes of your database deployments.
+        crud:
+          read: getGroupProcess
+          list: listGroupProcesses
+        components:
+          Measurements:
+            description: Read measurements of a process.
+            actions:
+              read: getGroupProcessMeasurements
+          Database:
+            description: Monitor databases of a process.
+            crud:
+              read: getGroupProcessDatabase
+              list: listGroupProcessDatabases
+            components:
+              Measurements:
+                description: Read measurements of a database.
+                actions:
+                  read: getGroupProcessDatabaseMeasurements
+          Disk:
+            description: Monitor disks of a process.
+            crud:
+              read: getGroupProcessDisk
+              list: listGroupProcessDisks
+            components:
+              Measurements:
+                description: Read measurements of a disk.
+                actions:
+                  read: getGroupProcessDiskMeasurements
+      Log:
+        description: Download logs of your database deployments.
+        actions:
+          download: downloadGroupClusterLog
+      HostFtsMetric:
+        description: Read Atlas Search (FTS) metrics of your hosts.
+        actions:
+          readIndexMeasurements: getGroupHostFtsMetricIndexMeasurements
+          listIndexMeasurements: listGroupHostFtsMetricIndexMeasurements
+          listMeasurements: listGroupHostFtsMetricMeasurements
+          list: listGroupHostFtsMetrics
+
+  # Category: debugging / performance.
+  Performance Advisor:
+    description: Get performance advice for your database deployments.
+    entities:
+      PerformanceAdvisor:
+        description: Read performance advice and manage advisor settings.
+        components:
+          SuggestedIndexes:
+            description: Get index suggestions.
+            actions:
+              list: listGroupProcessPerformanceAdvisorSuggestedIndexes
+              listCluster: listGroupClusterPerformanceAdvisorSuggestedIndexes
+          SlowQueryLogs:
+            description: Read slow query logs.
+            actions:
+              list: listGroupProcessPerformanceAdvisorSlowQueryLogs
+          Namespaces:
+            description: List namespaces with performance advice.
+            actions:
+              list: listGroupProcessPerformanceAdvisorNamespaces
+          DropIndexSuggestions:
+            description: Get drop-index suggestions.
+            actions:
+              list: listGroupClusterPerformanceAdvisorDropIndexSuggestions
+          SchemaAdvice:
+            description: Get schema advice.
+            actions:
+              list: listGroupClusterPerformanceAdvisorSchemaAdvice
+          ManagedSlowMs:
+            description: Manage the managed slow query threshold.
+            actions:
+              read: getGroupManagedSlowMs
+              enable: enableGroupManagedSlowMs
+              disable: disableGroupManagedSlowMs
+
+  # Category: debugging / performance.
+  Alerts:
+    description: Manage alerts of your project.
+    entities:
+      Alert:
+        description: Read and acknowledge alerts.
+        crud:
+          read: getGroupAlert
+          list: listGroupAlerts
+        actions:
+          acknowledge: acknowledgeGroupAlert
+        components:
+          ConfigAlerts:
+            description: Read alerts of an alert configuration.
+            actions:
+              read: getGroupAlertConfigAlerts
+
+  # Category: back-ups, restores and recovery validation; compliance, auditing.
+  Cloud Backups:
+    description: Manage cloud backup snapshots, schedules, restores and exports.
+    entities:
+      BackupSnapshot:
+        description: Manage backup snapshots of your cluster.
+        crud:
+          read: getGroupClusterBackupSnapshot
+          update: updateGroupClusterBackupSnapshot
+          delete: deleteGroupClusterBackupSnapshot
+          list: listGroupClusterBackupSnapshots
+        actions:
+          take: takeGroupClusterBackupSnapshots
+      BackupSchedule:
+        description: Manage the backup schedule of your cluster.
+        crud:
+          read: getGroupClusterBackupSchedule
+          update: updateGroupClusterBackupSchedule
+          delete: deleteGroupClusterBackupSchedule
+          list: listGroupBackupSchedule
+        actions:
+          listOrg: listOrgBackupSchedule
+      BackupRestoreJob:
+        description: Restore your cluster from a backup snapshot.
+        crud:
+          create: createGroupClusterBackupRestoreJob
+          read: getGroupClusterBackupRestoreJob
+          list: listGroupClusterBackupRestoreJobs
+        actions:
+          cancel: cancelGroupClusterBackupRestoreJob
+      BackupExportBucket:
+        description: Manage backup export buckets.
+        crud:
+          create: createGroupBackupExportBucket
+          read: getGroupBackupExportBucket
+          update: updateGroupBackupExportBucket
+          delete: deleteGroupBackupExportBucket
+          list: listGroupBackupExportBuckets
+      BackupExport:
+        description: Manage backup exports of your cluster.
+        crud:
+          create: createGroupClusterBackupExport
+          read: getGroupClusterBackupExport
+          list: listGroupClusterBackupExports
+      BackupPrivateEndpoint:
+        description: Manage backup private endpoints.
+        crud:
+          create: createGroupBackupPrivateEndpoint
+          read: getGroupBackupPrivateEndpoint
+          delete: deleteGroupBackupPrivateEndpoint
+          list: listGroupBackupPrivateEndpoints
+      BackupCompliancePolicy:
+        description: Manage the backup compliance policy of your project.
+        crud:
+          read: getGroupBackupCompliancePolicy
+          update: updateGroupBackupCompliancePolicy
+        actions:
+          disable: disableGroupBackupCompliancePolicy
+      ShardedClusterBackupSnapshot:
+        description: Manage backup snapshots of sharded clusters.
+        crud:
+          read: getGroupClusterBackupSnapshotShardedCluster
+          delete: deleteGroupClusterBackupSnapshotShardedCluster
+          list: listGroupClusterBackupSnapshotShardedClusters
+      CollectionRestoreJob:
+        description: Restore collections of your cluster from a backup snapshot.
+        crud:
+          create: createGroupClusterCollectionRestoreJob
+          read: getGroupClusterCollectionRestoreJob
+          list: listGroupClusterCollectionRestoreJobs
+        components:
+          Collection:
+            description: Read the collections of a collection restore job.
+            actions:
+              read: getGroupClusterCollectionRestoreJobCollection
+              list: listGroupClusterCollectionRestoreJobCollections
+      BackupSnapshotDatabase:
+        description: Read databases of a backup snapshot.
+        crud:
+          read: getGroupClusterBackupSnapshotDatabase
+          list: listGroupClusterBackupSnapshotDatabases
+        components:
+          Collection:
+            description: Read collections of a backup snapshot database.
+            actions:
+              read: getGroupClusterBackupSnapshotDatabaseCollection
+              list: listGroupClusterBackupSnapshotDatabaseCollections
+
+  # Category: incident response, security remediation.
+  Events:
+    description: Read events of your projects and organizations.
+    entities:
+      Event:
+        description: Read events.
+        crud:
+          read: getGroupEvent
+          list: listGroupEvents
+        actions:
+          readOrg: getOrgEvent
+          listOrg: listOrgEvents
+          listTypes: listEventTypes
+
+  # Category: incident response, security remediation.
+  Access Tracking:
+    description: Read access logs of your database deployments.
+    entities:
+      AccessLog:
+        description: Read database access history.
+        actions:
+          readCluster: getGroupDbAccessHistoryCluster
+          readProcess: getGroupDbAccessHistoryProcess
+
+  # Category: aggregation pipeline generation.
+  Atlas Search:
+    description: Manage MongoDB Search indexes and deployments.
+    entities:
+      SearchIndex:
+        description: Manage MongoDB Search indexes.
+        crud:
+          create: createGroupClusterSearchIndex
+          read: getGroupClusterSearchIndex
+          update: updateGroupClusterSearchIndex
+          delete: deleteGroupClusterSearchIndex
+          list: listGroupClusterSearchIndexes
+        actions:
+          readByName: getGroupClusterSearchIndexByName
+          updateByName: updateGroupClusterSearchIndexByName
+          deleteByName: deleteGroupClusterSearchIndexByName
+          listForCollection: listGroupClusterSearchIndex
+        components:
+          FtsIndex:
+            description: Manage Atlas Search (FTS) indexes.
+            crud:
+              create: createGroupClusterFtsIndex
+              read: getGroupClusterFtsIndex
+              update: updateGroupClusterFtsIndex
+              delete: deleteGroupClusterFtsIndex
+              list: listGroupClusterFtsIndex
+      SearchDeployment:
+        description: Manage MongoDB Search deployments.
+        crud:
+          create: createGroupClusterSearchDeployment
+          read: getGroupClusterSearchDeployment
+          update: updateGroupClusterSearchDeployment
+          delete: deleteGroupClusterSearchDeployment
+
+  # Category: debugging / performance.
+  Collection Level Metrics:
+    description: Read collection level metrics and manage pinned namespaces.
+    entities:
+      PinnedNamespace:
+        description: Manage pinned namespaces for collection level metrics.
+        crud:
+          update: updateGroupClusterCollStatPinnedNamespaces
+          list: listGroupClusterCollStatPinnedNamespaces
+        actions:
+          pin: pinGroupClusterCollStatPinnedNamespaces
+          unpin: unpinGroupClusterCollStatUnpinNamespaces
+        components:
+          Measurements:
+            description: Read collection level measurements.
+            actions:
+              list: listGroupClusterCollStatMeasurements
+              listProcess: listGroupProcessCollStatMeasurements
+          Metrics:
+            description: Read collection level metrics.
+            actions:
+              list: listGroupCollStatMetrics
+          Namespaces:
+            description: Read namespaces with collection level metrics.
+            actions:
+              read: getGroupClusterCollStatNamespaces
+              readProcess: getGroupProcessCollStatNamespaces
+
+  # --- Uncurated groups (auto-derived, complete coverage) ---
+  AI Model API Keys:
+    description: "Returns, adds, edits, and removes API Keys for your AI Models."
+    entities:
+      AI Model API Key:
+        actions:
+          create-ai-model-api-key: createGroupAiModelApiKey
+          delete-ai-model-api-key: deleteGroupAiModelApiKey
+          get-group-ai-model-api-key: getGroupAiModelApiKey
+          get-org-ai-model-api-key: getOrgAiModelApiKey
+          list-group-ai-model-api-keys: listGroupAiModelApiKeys
+          list-org-ai-model-api-keys: listOrgAiModelApiKeys
+          update-ai-model-api-key: updateGroupAiModelApiKey
+
+  AI Model Rate Limits:
+    description: "Returns, adds, edits, and removes Rate Limits for your AI Models."
+    entities:
+      AI Model Rate Limit:
+        actions:
+          get-group-ai-model-api-cloud-geography-model-group-name-rate-limits: getGroupAiModelApiCloudGeographyModelGroupNameRateLimits
+          get-group-ai-model-api-rate-limits: getGroupAiModelApiRateLimits
+          get-org-ai-model-api-cloud-geography-model-group-name-rate-limits: getOrgAiModelApiCloudGeographyModelGroupNameRateLimits
+          get-org-ai-model-api-rate-limits: getOrgAiModelApiRateLimits
+          reset-ai-model-api-cloud-geography-model-group-name-rate-limits: resetGroupAiModelApiCloudGeographyModelGroupNameRateLimits
+          reset-ai-model-api-rate-limits: resetGroupAiModelApiRateLimits
+          update-ai-model-api-cloud-geography-model-group-name-rate-limits: updateGroupAiModelApiCloudGeographyModelGroupNameRateLimits
+
+  AWS Clusters DNS:
+    description: "Returns and edits custom DNS configurations for MongoDB Cloud database deployments on AWS. The resource requires your Project ID. If you use the VPC peering on AWS and you use your own DNS servers instead of Amazon Route 53, enable custom DNS. Before 31 March 2020, applications deployed within AWS using custom DNS services and VPC-peered with MongoDB Cloud couldn't connect over private IP addresses. Custom DNS resolved to public IP addresses. AWS internal DNS resolved to private IP addresses. Applications deployed with custom DNS services in AWS should use Private IP for Peering connection strings."
+    entities:
+      AWS Clusters DNS:
+        actions:
+          get-aws-custom-dns: getGroupAwsCustomDns
+          toggle-aws-custom-dns: toggleGroupAwsCustomDns
+
+  Activity Feed:
+    description: "Returns pre-filtered activity feed links for projects and organizations. The returned links can be shared and opened to view the activity feed with the specified filters applied."
+    entities:
+      Activity Feed:
+        actions:
+          get-group-activity-feed: getGroupActivityFeed
+          get-org-activity-feed: getOrgActivityFeed
+
+  Alert Configurations:
+    description: "Returns and edits the conditions that trigger alerts and how MongoDB Cloud notifies users. This collection remains under revision and may change."
+    entities:
+      Alert Configuration:
+        actions:
+          create-alert-config: createGroupAlertConfig
+          delete-alert-config: deleteGroupAlertConfig
+          get-alert-alert-configs: getGroupAlertAlertConfigs
+          get-alert-config: getGroupAlertConfig
+          list-alert-config-matcher-field-names: listAlertConfigMatcherFieldNames
+          list-alert-configs: listGroupAlertConfigs
+          toggle-alert-config: toggleGroupAlertConfig
+          update-alert-config: updateGroupAlertConfig
+
+  Auditing:
+    description: "Returns and edits database auditing settings for MongoDB Cloud projects."
+    entities:
+      Auditing:
+        actions:
+          get-audit-log: getGroupAuditLog
+          update-audit-log: updateGroupAuditLog
+
+  Cloud Migration Service:
+    description: "Manages the Cloud Migration Service. Source organizations, projects, and MongoDB clusters reside on Cloud Manager or Ops Manager. Destination organizations, projects, and MongoDB clusters reside on MongoDB Cloud. Source databases can't use any authentication except SCRAM-SHA."
+    entities:
+      Cloud Migration Service:
+        actions:
+          create-live-migration: createGroupLiveMigration
+          create-live-migration-link-token: createOrgLiveMigrationLinkToken
+          cutover-live-migration: cutoverGroupLiveMigration
+          delete-live-migration-link-tokens: deleteOrgLiveMigrationLinkTokens
+          get-live-migration: getGroupLiveMigration
+          get-live-migration-validate-status: getGroupLiveMigrationValidateStatus
+          list-live-migration-available-projects: listOrgLiveMigrationAvailableProjects
+          validate-live-migrations: validateGroupLiveMigrations
+
+  Cloud Provider Access:
+    description: "Returns, adds, authorizes, and removes AWS IAM roles in Atlas."
+    entities:
+      Cloud Provider Acces:
+        actions:
+          authorize-cloud-provider-access-role: authorizeGroupCloudProviderAccessRole
+          create-cloud-provider-access: createGroupCloudProviderAccess
+          deauthorize-cloud-provider-access-role: deauthorizeGroupCloudProviderAccessRole
+          get-cloud-provider-access: getGroupCloudProviderAccess
+          list-cloud-provider-access: listGroupCloudProviderAccess
+
+  Cluster Outage Simulation:
+    description: "Returns, starts, or ends a cluster outage simulation."
+    entities:
+      Cluster Outage Simulation:
+        actions:
+          end-cluster-outage-simulation: endGroupClusterOutageSimulation
+          get-cluster-outage-simulation: getGroupClusterOutageSimulation
+          start-cluster-outage-simulation: startGroupClusterOutageSimulation
+
+  Custom Database Roles:
+    description: "Returns, adds, edits, and removes custom database user privilege roles. Use custom roles to specify custom sets of actions that the MongoDB Cloud built-in roles can't describe. You define custom roles at the project level, for all clusters in the project. This resource supports a subset of MongoDB privilege actions. You can create a subset of custom role actions. To create a wider list of custom role actions, use the MongoDB Cloud user interface. Custom roles must include actions that all project's clusters support, and that are compatible with each MongoDB version that your project's clusters use. For example, if your project has MongoDB 4.2 clusters, you can't create custom roles that use actions introduced in MongoDB 4.4."
+    entities:
+      Custom Database Role:
+        actions:
+          create-custom-db-role-role: createGroupCustomDbRoleRole
+          delete-custom-db-role-role: deleteGroupCustomDbRoleRole
+          get-custom-db-role-role: getGroupCustomDbRoleRole
+          list-custom-db-role-roles: listGroupCustomDbRoleRoles
+          update-custom-db-role-role: updateGroupCustomDbRoleRole
+
+  Data Federation:
+    description: "Returns, adds, edits, and removes Federated Database Instances. This resource requires your project ID. Changes to federated database instance configurations can affect costs."
+    entities:
+      Data Federation:
+        actions:
+          create-data-federation: createGroupDataFederation
+          create-private-network-setting-endpoint-id: createGroupPrivateNetworkSettingEndpointId
+          delete-data-federation: deleteGroupDataFederation
+          delete-data-federation-limit: deleteGroupDataFederationLimit
+          delete-private-network-setting-endpoint-id: deleteGroupPrivateNetworkSettingEndpointId
+          download-data-federation-query-logs: downloadGroupDataFederationQueryLogs
+          get-data-federation: getGroupDataFederation
+          get-data-federation-limit: getGroupDataFederationLimit
+          get-private-network-setting-endpoint-id: getGroupPrivateNetworkSettingEndpointId
+          list-data-federation: listGroupDataFederation
+          list-data-federation-limits: listGroupDataFederationLimits
+          list-private-network-setting-endpoint-ids: listGroupPrivateNetworkSettingEndpointIds
+          set-data-federation-limit: setGroupDataFederationLimit
+          update-data-federation: updateGroupDataFederation
+
+  Encryption at Rest using Customer Key Management:
+    description: "Returns and edits the Encryption at Rest using Customer Key Management configuration. MongoDB Cloud encrypts all storage whether or not you use your own key management."
+    entities:
+      Encryption at Rest using Customer Key Management:
+        actions:
+          create-encryption-at-rest-private-endpoint: createGroupEncryptionAtRestPrivateEndpoint
+          get-encryption-at-rest: getGroupEncryptionAtRest
+          get-encryption-at-rest-private-endpoint: getGroupEncryptionAtRestPrivateEndpoint
+          list-encryption-at-rest-private-endpoints: listGroupEncryptionAtRestPrivateEndpoints
+          request-encryption-at-rest-private-endpoint-deletion: requestGroupEncryptionAtRestPrivateEndpointDeletion
+          update-encryption-at-rest: updateGroupEncryptionAtRest
+
+  Ephemeral Clusters:
+    description: "Create and return Atlas Ephemeral clusters. An Ephemeral cluster is a temporary Atlas Free cluster that you can claim within 7 days to convert into a standard Free cluster.  Use of this API, including any resources created through it, is governed by MongoDB\u2019s [Cloud Terms of Service](https://www.mongodb.com/legal/terms-and-conditions/cloud) and [Privacy Policy](https://www.mongodb.com/legal/privacy/privacy-policy). By using this API to create an Ephemeral cluster, you agree to these terms.  To learn more about Ephemeral clusters, see [Create an Atlas Ephemeral Cluster](https://dochub.mongodb.org/core/create-ephemeral-cluster) in the MongoDB Atlas documentation."
+    entities:
+      Ephemeral Cluster:
+        actions:
+          create-ephemeral-cluster: createEphemeralCluster
+          get-ephemeral-cluster: getEphemeralCluster
+
+  Federated Authentication:
+    description: "Returns, adds, edits, and removes federation-related features such as role mappings and connected organization configurations."
+    entities:
+      Federated Authentication:
+        actions:
+          create-setting-connected-org-config-role-mapping: createFederationSettingConnectedOrgConfigRoleMapping
+          create-setting-identity-provider: createFederationSettingIdentityProvider
+          delete-setting: deleteFederationSetting
+          delete-setting-connected-org-config-role-mapping: deleteFederationSettingConnectedOrgConfigRoleMapping
+          delete-setting-identity-provider: deleteFederationSettingIdentityProvider
+          get-federation-settings: getOrgFederationSettings
+          get-setting-connected-org-config: getFederationSettingConnectedOrgConfig
+          get-setting-connected-org-config-role-mapping: getFederationSettingConnectedOrgConfigRoleMapping
+          get-setting-identity-provider: getFederationSettingIdentityProvider
+          get-setting-identity-provider-metadata: getFederationSettingIdentityProviderMetadata
+          list-setting-connected-org-config-role-mappings: listFederationSettingConnectedOrgConfigRoleMappings
+          list-setting-connected-org-configs: listFederationSettingConnectedOrgConfigs
+          list-setting-identity-providers: listFederationSettingIdentityProviders
+          remove-setting-connected-org-config: removeFederationSettingConnectedOrgConfig
+          revoke-setting-identity-provider-jwks: revokeFederationSettingIdentityProviderJwks
+          update-setting-connected-org-config: updateFederationSettingConnectedOrgConfig
+          update-setting-connected-org-config-role-mapping: updateFederationSettingConnectedOrgConfigRoleMapping
+          update-setting-identity-provider: updateFederationSettingIdentityProvider
+
+  Flex Clusters:
+    description: "Returns, adds, edits, and removes flex clusters."
+    entities:
+      Flex Cluster:
+        actions:
+          create-flex-cluster: createGroupFlexCluster
+          delete-flex-cluster: deleteGroupFlexCluster
+          get-flex-cluster: getGroupFlexCluster
+          list-flex-clusters: listGroupFlexClusters
+          tenant-flex-cluster-upgrade: tenantGroupFlexClusterUpgrade
+          update-flex-cluster: updateGroupFlexCluster
+
+  Flex Restore Jobs:
+    description: "Returns and adds restore jobs for flex database deployments."
+    entities:
+      Flex Restore Job:
+        actions:
+          create-flex-cluster-backup-restore-job: createGroupFlexClusterBackupRestoreJob
+          get-flex-cluster-backup-restore-job: getGroupFlexClusterBackupRestoreJob
+          list-flex-cluster-backup-restore-jobs: listGroupFlexClusterBackupRestoreJobs
+
+  Flex Snapshots:
+    description: "Returns and requests to download flex database deployment snapshots."
+    entities:
+      Flex Snapshot:
+        actions:
+          download-flex-cluster-backup: downloadGroupFlexClusterBackup
+          get-flex-cluster-backup-snapshot: getGroupFlexClusterBackupSnapshot
+          list-flex-cluster-backup-snapshots: listGroupFlexClusterBackupSnapshots
+
+  Global Clusters:
+    description: "Returns, adds, and removes Global Cluster managed namespaces and custom zone mappings. Each collection in a Global Cluster is associated with a managed namespace. When you create a managed namespace for a Global Cluster, MongoDB Cloud creates an empty collection for that namespace. Creating a managed namespace doesn't populate a collection with data. Similarly, deleting a managed namespace doesn't delete the associated collection. MongoDB Cloud shards the empty collection using the required location field and a custom shard key. For example, if your custom shard key is `city`, the compound shard key is `location, city`. Each Global Cluster is also associated with one or more Global Writes Zones. When a user creates a Global Cluster, MongoDB Cloud automatically maps each location code to the closest geographical zone. Custom zone mappings allow administrators to override these automatic mappings. For example, a use case might require mapping a location code to a geographically distant zone. Administrators can manage custom zone mappings with the APIs below and the **Global Cluster Configuration** pane when you create or modify your Global Cluster."
+    entities:
+      Global Cluster:
+        actions:
+          create-cluster-global-write-custom-zone-mapping: createGroupClusterGlobalWriteCustomZoneMapping
+          create-cluster-global-write-managed-namespace: createGroupClusterGlobalWriteManagedNamespace
+          delete-cluster-global-write-custom-zone-mapping: deleteGroupClusterGlobalWriteCustomZoneMapping
+          delete-cluster-global-write-managed-namespaces: deleteGroupClusterGlobalWriteManagedNamespaces
+          get-cluster-global-writes: getGroupClusterGlobalWrites
+
+  Invoices:
+    description: "Returns invoices."
+    entities:
+      Invoice:
+        crud:
+          read: getOrgInvoice
+          list: listOrgInvoices
+        actions:
+          create-billing-cost-explorer-usage-process: createOrgBillingCostExplorerUsageProcess
+          create-report: createOrgInvoiceReport
+          generate-and-download-report: generateOrgInvoiceAndDownloadReport
+          get-associated-invoices: getOrgAssociatedInvoices
+          get-billing-cost-explorer-usage: getOrgBillingCostExplorerUsage
+          get-csv: getOrgInvoiceCsv
+          get-report: getOrgInvoiceReport
+          get-sku: getSku
+          list-pending: listOrgInvoicePending
+          list-reports: listOrgInvoiceReports
+          list-sku-services: listSkuServices
+          list-skus: listSkus
+          search-line-items: searchOrgInvoiceLineItems
+
+  LDAP Configuration:
+    description: "Returns, edits, verifies, and removes LDAP configurations. An LDAP configuration defines settings for MongoDB Cloud to connect to your LDAP server over TLS for user authentication and authorization. Your LDAP server must be visible to the internet or connected to your MongoDB Cloud cluster with VPC Peering. Also, your LDAP server must use TLS. You must have the MongoDB Cloud admin user privilege to use these endpoints. Also, to configure user authentication and authorization with LDAPS, your cluster must run MongoDB 3.6 or higher. Groups for which you have configured LDAPS can't create a cluster using a version of MongoDB 3.6 or lower."
+    entities:
+      LDAP Configuration:
+        actions:
+          delete-user-security-ldap-user-to-dn-mapping: deleteGroupUserSecurityLdapUserToDnMapping
+          get-user-security: getGroupUserSecurity
+          get-user-security-ldap-verify: getGroupUserSecurityLdapVerify
+          update-user-security: updateGroupUserSecurity
+          verify-user-security-ldap: verifyGroupUserSecurityLdap
+
+  Legacy Backup:
+    description: "Manages Legacy Backup snapshots, restore jobs, schedules and checkpoints."
+    entities:
+      Legacy Backup:
+        actions:
+          create-cluster-restore-job: createGroupClusterRestoreJob
+          delete-cluster-snapshot: deleteGroupClusterSnapshot
+          get-cluster-backup-checkpoint: getGroupClusterBackupCheckpoint
+          get-cluster-restore-job: getGroupClusterRestoreJob
+          get-cluster-snapshot: getGroupClusterSnapshot
+          get-cluster-snapshot-schedule: getGroupClusterSnapshotSchedule
+          list-cluster-backup-checkpoints: listGroupClusterBackupCheckpoints
+          list-cluster-restore-jobs: listGroupClusterRestoreJobs
+          list-cluster-snapshots: listGroupClusterSnapshots
+          update-cluster-snapshot: updateGroupClusterSnapshot
+          update-cluster-snapshot-schedule: updateGroupClusterSnapshotSchedule
+
+  Limit Description:
+    description: "Returns User-Configurable Project Limits."
+    entities:
+      Limit Description:
+        actions:
+          get-default-group-limit: getDefaultGroupLimit
+          list-default-group-limits: listDefaultGroupLimits
+
+  Maintenance Windows:
+    description: "Returns, edits, and removes maintenance windows. The maintenance procedure that MongoDB Cloud performs requires at least one replica set election during the maintenance window per replica set. You can defer a scheduled maintenance event for a project up to two times. Deferred maintenance events occur during your preferred maintenance window exactly one week after the previously scheduled date and time."
+    entities:
+      Maintenance Window:
+        actions:
+          defer-maintenance-window: deferGroupMaintenanceWindow
+          get-maintenance-window: getGroupMaintenanceWindow
+          reset-maintenance-window: resetGroupMaintenanceWindow
+          toggle-maintenance-window-auto-defer: toggleGroupMaintenanceWindowAutoDefer
+          update-maintenance-window: updateGroupMaintenanceWindow
+
+  Metric Integrations:
+    description: "Returns, creates, updates, and removes metric integration configurations for a project."
+    entities:
+      Metric Integration:
+        actions:
+          create-metric-integration: createGroupMetricIntegration
+          delete-metric-integration: deleteGroupMetricIntegration
+          get-metric-integration: getGroupMetricIntegration
+          list-metric-integrations: listGroupMetricIntegrations
+          update-metric-integration: updateGroupMetricIntegration
+
+  MongoDB Cloud Users:
+    description: "Returns, adds, and edits MongoDB Cloud users."
+    entities:
+      MongoDB Cloud User:
+        actions:
+          add-group-user-role: addGroupUserRole
+          add-org-user-role: addOrgUserRole
+          add-team-user: addOrgTeamUser
+          add-users: addGroupUsers
+          create-org-user: createOrgUser
+          create-user: createUser
+          get-group-user: getGroupUser
+          get-org-user: getOrgUser
+          get-user: getUser
+          get-user-by-name: getUserByName
+          list-group-users: listGroupUsers
+          list-org-users: listOrgUsers
+          list-team-users: listOrgTeamUsers
+          remove-group-user: removeGroupUser
+          remove-group-user-role: removeGroupUserRole
+          remove-org-user: removeOrgUser
+          remove-org-user-role: removeOrgUserRole
+          remove-team-user: removeOrgTeamUser
+          update-user: updateOrgUser
+
+  Network Peering:
+    description: "Returns, adds, edits, and removes network peering containers and peering connections. When you deploy an M10+ dedicated cluster, Atlas creates a VPC for the selected provider and region or regions if no existing VPC or VPC peering connection exists for that provider and region. Atlas assigns the VPC a Classless Inter-Domain Routing (CIDR) block."
+    entities:
+      Network Peering:
+        actions:
+          create-container: createGroupContainer
+          create-peer: createGroupPeer
+          delete-container: deleteGroupContainer
+          delete-peer: deleteGroupPeer
+          disable-private-ip-mode-peering: disableGroupPrivateIpModePeering
+          get-container: getGroupContainer
+          get-peer: getGroupPeer
+          list-container-all: listGroupContainerAll
+          list-containers: listGroupContainers
+          list-peers: listGroupPeers
+          update-container: updateGroupContainer
+          update-peer: updateGroupPeer
+          verify-private-ip-mode: verifyGroupPrivateIpMode
+
+  Online Archive:
+    description: "Returns, adds, edits, or removes an online archive."
+    entities:
+      Online Archive:
+        actions:
+          create-cluster-online-archive: createGroupClusterOnlineArchive
+          delete-cluster-online-archive: deleteGroupClusterOnlineArchive
+          download-cluster-online-archive-query-logs: downloadGroupClusterOnlineArchiveQueryLogs
+          get-cluster-online-archive: getGroupClusterOnlineArchive
+          list-cluster-online-archives: listGroupClusterOnlineArchives
+          update-cluster-online-archive: updateGroupClusterOnlineArchive
+
+  Overload Protection Simulation:
+    description: "Returns and starts overload protection simulations for a cluster."
+    entities:
+      Overload Protection Simulation:
+        actions:
+          create-cluster-overload-simulation: createGroupClusterOverloadSimulation
+          delete-cluster-overload-simulation: deleteGroupClusterOverloadSimulation
+          get-cluster-overload-simulation: getGroupClusterOverloadSimulation
+          list-cluster-overload-simulations: listGroupClusterOverloadSimulations
+
+  Private Endpoint Services:
+    description: "Returns, adds, edits, and removes private endpoint services."
+    entities:
+      Private Endpoint Service:
+        actions:
+          create-private-endpoint-endpoint-service: createGroupPrivateEndpointEndpointService
+          create-private-endpoint-endpoint-service-endpoint: createGroupPrivateEndpointEndpointServiceEndpoint
+          delete-private-endpoint-endpoint-service: deleteGroupPrivateEndpointEndpointService
+          delete-private-endpoint-endpoint-service-endpoint: deleteGroupPrivateEndpointEndpointServiceEndpoint
+          get-private-endpoint-endpoint-service: getGroupPrivateEndpointEndpointService
+          get-private-endpoint-endpoint-service-endpoint: getGroupPrivateEndpointEndpointServiceEndpoint
+          get-private-endpoint-regional-mode: getGroupPrivateEndpointRegionalMode
+          list-private-endpoint-endpoint-service: listGroupPrivateEndpointEndpointService
+          toggle-private-endpoint-regional-mode: toggleGroupPrivateEndpointRegionalMode
+          update-private-endpoint-endpoint-service: updateGroupPrivateEndpointEndpointService
+
+  Programmatic API Keys:
+    description: "Returns, adds, edits, and removes access tokens to use the MongoDB Cloud API. MongoDB Cloud applies these keys to organizations. These resources can return, assign, or revoke use of these keys within a specified project."
+    entities:
+      Programmatic API Key:
+        actions:
+          add-api-key: addGroupApiKey
+          create-api-key-access-list-entry: createOrgApiKeyAccessListEntry
+          create-group-api-key: createGroupApiKey
+          create-org-api-key: createOrgApiKey
+          delete-api-key: deleteOrgApiKey
+          delete-api-key-access-list-entry: deleteOrgApiKeyAccessListEntry
+          get-api-key: getOrgApiKey
+          get-api-key-access-list-entry: getOrgApiKeyAccessListEntry
+          list-api-key-access-list-entries: listOrgApiKeyAccessListEntries
+          list-group-api-keys: listGroupApiKeys
+          list-org-api-keys: listOrgApiKeys
+          remove-api-key: removeGroupApiKey
+          update-api-key: updateOrgApiKey
+          update-api-key-roles: updateGroupApiKeyRoles
+
+  Push-Based Log Export:
+    description: "You can continually export mongod, mongos, and audit logs to an AWS S3 bucket. The new `/logIntegrations` API provides 1-minute log export on a best-effort basis. The existing `/pushBasedLogExport` API provides 5-minute log export and will be deprecated in the future. The log export integrations are managed at the project level."
+    entities:
+      Push-Based Log Export:
+        actions:
+          create-group-log-integration: createGroupLogIntegration
+          create-org-log-integration: createOrgLogIntegration
+          create-push-based-log-export: createGroupPushBasedLogExport
+          delete-group-log-integration: deleteGroupLogIntegration
+          delete-org-log-integration: deleteOrgLogIntegration
+          delete-push-based-log-export: deleteGroupPushBasedLogExport
+          get-group-log-integration: getGroupLogIntegration
+          get-org-log-integration: getOrgLogIntegration
+          get-push-based-log-export: getGroupPushBasedLogExport
+          list-group-log-integrations: listGroupLogIntegrations
+          list-org-log-integrations: listOrgLogIntegrations
+          update-group-log-integration: updateGroupLogIntegration
+          update-org-log-integration: updateOrgLogIntegration
+          update-push-based-log-export: updateGroupPushBasedLogExport
+
+  Query Sampling:
+    description: "Starts, returns, and stops query sampling on one namespace of one cluster. Sampled queries feed the shard key analysis for the namespace."
+    entities:
+      Query Sampling:
+        actions:
+          create-cluster-query-sampling: createGroupClusterQuerySampling
+          delete-cluster-query-sampling: deleteGroupClusterQuerySampling
+          get-cluster-query-sampling: getGroupClusterQuerySampling
+
+  Query Shape Insights:
+    description: "Manage Query Shape Insights."
+    entities:
+      Query Shape Insight:
+        actions:
+          get-cluster-query-shape: getGroupClusterQueryShape
+          get-cluster-query-shape-insight-details: getGroupClusterQueryShapeInsightDetails
+          list-cluster-query-shape-insight-summaries: listGroupClusterQueryShapeInsightSummaries
+          list-cluster-query-shapes: listGroupClusterQueryShapes
+          update-cluster-query-shape: updateGroupClusterQueryShape
+
+  Rate Limiting:
+    description: "Returns details about rate limit policies for the Atlas Administration API."
+    entities:
+      Rate Limiting:
+        actions:
+          get-rate-limit: getRateLimit
+          list-rate-limits: listRateLimits
+
+  Remote MCP Configurations:
+    description: "Returns and manages Remote MCP configurations for organizations and projects."
+    entities:
+      Remote MCP Configuration:
+        actions:
+          create-group-mcp-config: createGroupMcpConfig
+          create-group-mcp-config-secret: createGroupMcpConfigSecret
+          create-org-mcp-config: createOrgMcpConfig
+          create-org-mcp-config-secret: createOrgMcpConfigSecret
+          delete-group-mcp-config: deleteGroupMcpConfig
+          delete-group-mcp-config-secret: deleteGroupMcpConfigSecret
+          delete-org-mcp-config: deleteOrgMcpConfig
+          delete-org-mcp-config-secret: deleteOrgMcpConfigSecret
+          get-group-mcp-config: getGroupMcpConfig
+          get-group-mcp-config-secret: getGroupMcpConfigSecret
+          get-org-mcp-config: getOrgMcpConfig
+          get-org-mcp-config-secret: getOrgMcpConfigSecret
+          list-group-mcp-config-secrets: listGroupMcpConfigSecrets
+          list-group-mcp-configs: listGroupMcpConfigs
+          list-org-mcp-config-secrets: listOrgMcpConfigSecrets
+          list-org-mcp-configs: listOrgMcpConfigs
+          update-group-mcp-config: updateGroupMcpConfig
+          update-org-mcp-config: updateOrgMcpConfig
+
+  Resource Policies:
+    description: "Configure and manage Atlas Resource Policies within your organization."
+    entities:
+      Resource Policy:
+        actions:
+          create-resource-policy: createOrgResourcePolicy
+          delete-resource-policy: deleteOrgResourcePolicy
+          get-non-compliant-resources: getOrgNonCompliantResources
+          get-resource-policy: getOrgResourcePolicy
+          list-resource-policies: listOrgResourcePolicies
+          update-resource-policy: updateOrgResourcePolicy
+          validate-resource-policies: validateOrgResourcePolicies
+
+  Rolling Index:
+    description: "Creates one index to a database deployment in a rolling manner. Rolling indexes build indexes on the applicable nodes sequentially and may reduce the performance impact of an index build if your deployment's average CPU utilization exceeds (N-1)/N-10% where N is the number of CPU threads available to mongod of if the WiredTiger cache fill ratio regularly exceeds 90%. If your deployment does not meet this criteria, use the default index build. You can't create a rolling index on an `M0` free cluster or `M2/M5` shared cluster."
+    entities:
+      Rolling Index:
+        actions:
+          create-cluster-index-rolling-index: createGroupClusterIndexRollingIndex
+
+  Root:
+    description: "Returns details that describe the MongoDB Cloud build and the access token that requests this resource. This starts the MongoDB Cloud API."
+    entities:
+      Root:
+        actions:
+          get-system-status: getSystemStatus
+          list-control-plane-ip-addresses: listControlPlaneIpAddresses
+
+  Sandbox:
+    description: "Returns, adds, edits, and removes sandbox templates. Also enables/disables sandbox for an organization."
+    entities:
+      Sandbox:
+        actions:
+          create-config: createOrgSandboxConfig
+          delete-config: deleteOrgSandboxConfig
+          generate-cluster-description: generateGroupSandboxClusterDescription
+          get-config: getOrgSandboxConfig
+          list-config: listOrgSandboxConfig
+          update-config: updateOrgSandboxConfig
+
+  Serverless Instances:
+    description: "Returns, adds, edits, and removes serverless instances."
+    entities:
+      Serverless Instance:
+        actions:
+          get-serverless-instance: getGroupServerlessInstance
+          list-serverless-instances: listGroupServerlessInstances
+
+  Service Accounts:
+    description: "Endpoints for managing Service Accounts and secrets. Service Accounts are used for programmatic access to the Atlas Admin API through the OAuth 2.0 Client Credentials flow."
+    entities:
+      Service Account:
+        actions:
+          create-group-service-account: createGroupServiceAccount
+          create-group-service-account-access-list: createGroupServiceAccountAccessList
+          create-group-service-account-secret: createGroupServiceAccountSecret
+          create-org-service-account: createOrgServiceAccount
+          create-org-service-account-access-list: createOrgServiceAccountAccessList
+          create-org-service-account-secret: createOrgServiceAccountSecret
+          delete-group-service-account: deleteGroupServiceAccount
+          delete-group-service-account-access-list-entry: deleteGroupServiceAccountAccessListEntry
+          delete-group-service-account-secret: deleteGroupServiceAccountSecret
+          delete-org-service-account: deleteOrgServiceAccount
+          delete-org-service-account-access-list-entry: deleteOrgServiceAccountAccessListEntry
+          delete-org-service-account-secret: deleteOrgServiceAccountSecret
+          get-group-service-account: getGroupServiceAccount
+          get-org-service-account: getOrgServiceAccount
+          get-service-account-groups: getOrgServiceAccountGroups
+          invite-service-account: inviteGroupServiceAccount
+          list-group-service-account-access-list: listGroupServiceAccountAccessList
+          list-group-service-accounts: listGroupServiceAccounts
+          list-org-service-account-access-list: listOrgServiceAccountAccessList
+          list-org-service-accounts: listOrgServiceAccounts
+          update-group-service-account: updateGroupServiceAccount
+          update-org-service-account: updateOrgServiceAccount
+
+  Shard Key Analyzer:
+    description: "Analyzes how well a candidate shard key would distribute a collection across the shards of a cluster. Analyzing a shard key samples documents on a live cluster and does not finish within one request, so it is submitted as a long-running operation: the request returns an operation to poll, and the completed analysis is a separate resource that the operation links to. To receive the most common shard key values, you must have the Project Data Access Read Only role or higher. Otherwise, MongoDB Cloud omits those values, because they come from the collection's data rather than from statistics about it."
+    entities:
+      Shard Key Analyzer:
+        actions:
+          create-cluster-shard-key-analysis: createGroupClusterShardKeyAnalysis
+          get-cluster-shard-key-analysis: getGroupClusterShardKeyAnalysis
+          get-cluster-shard-key-analysis-operation: getGroupClusterShardKeyAnalysisOperation
+          list-cluster-shard-key-analyses: listGroupClusterShardKeyAnalyses
+          list-cluster-shard-key-analysis-operations: listGroupClusterShardKeyAnalysisOperations
+
+  Sharding Insights:
+    description: "Returns the cluster-level sharding state of one sharded cluster, including the balancer state, config server availability, and the configured balancing window."
+    entities:
+      Sharding Insight:
+        actions:
+          get-cluster-shard-metric: getGroupClusterShardMetric
+          get-cluster-shard-metric-measurements: getGroupClusterShardMetricMeasurements
+          get-cluster-sharding-insights: getGroupClusterShardingInsights
+          list-cluster-shard-metric-measurements: listGroupClusterShardMetricMeasurements
+          list-cluster-shard-metrics: listGroupClusterShardMetrics
+
+  Sharding Recommendations:
+    description: "Returns Sharding Advisor recommendations for one cluster. Recommendations describe changes that may improve the cluster's data distribution, such as adding shards or sharding a collection, together with the monitored conditions that produced them."
+    entities:
+      Sharding Recommendation:
+        actions:
+          get-cluster-sharding-recommendations: getGroupClusterShardingRecommendations
+
+  Standby Links:
+    description: "Returns, adds, edits, and removes standby links between clusters for disaster recovery within a specified project."
+    entities:
+      Standby Link:
+        actions:
+          create-standby-link: createGroupStandbyLink
+          create-standby-link-failover: createGroupStandbyLinkFailover
+          delete-standby-link: deleteGroupStandbyLink
+          get-standby-link: getGroupStandbyLink
+          get-standby-link-failover: getGroupStandbyLinkFailover
+          inspect-standby-link-failover-readiness: inspectGroupStandbyLinkFailoverReadiness
+          list-standby-link-failovers: listGroupStandbyLinkFailovers
+          list-standby-links: listGroupStandbyLinks
+
+  Streams:
+    description: "Returns, adds, edits, and removes Streams Workspaces. This resource requires your project ID."
+    entities:
+      Stream:
+        actions:
+          accept-vpc-peering-connection: acceptGroupStreamVpcPeeringConnection
+          create-connection: createGroupStreamConnection
+          create-connection-failover-connection: createGroupStreamConnectionFailoverConnection
+          create-private-link-connection: createGroupStreamPrivateLinkConnection
+          create-processor: createGroupStreamProcessor
+          create-workspace: createGroupStreamWorkspace
+          create-workspace-private-endpoint: createGroupStreamsWorkspacePrivateEndpoint
+          delete-connection: deleteGroupStreamConnection
+          delete-connection-failover-connection: deleteGroupStreamConnectionFailoverConnection
+          delete-private-link-connection: deleteGroupStreamPrivateLinkConnection
+          delete-processor: deleteGroupStreamProcessor
+          delete-vpc-peering-connection: deleteGroupStreamVpcPeeringConnection
+          delete-workspace: deleteGroupStreamWorkspace
+          delete-workspace-private-endpoint: deleteGroupStreamsWorkspacePrivateEndpoint
+          download-audit-logs: downloadGroupStreamAuditLogs
+          download-operational-logs: downloadGroupStreamOperationalLogs
+          get-account-details: getGroupStreamAccountDetails
+          get-connection: getGroupStreamConnection
+          get-connection-failover-connection: getGroupStreamConnectionFailoverConnection
+          get-private-link-connection: getGroupStreamPrivateLinkConnection
+          get-processor: getGroupStreamProcessor
+          get-processors: getGroupStreamProcessors
+          get-workspace: getGroupStreamWorkspace
+          get-workspace-private-endpoint: getGroupStreamsWorkspacePrivateEndpoint
+          list-active-vpc-peering-connections: listGroupStreamActiveVpcPeeringConnections
+          list-connection-failover-connections: listGroupStreamConnectionFailoverConnections
+          list-connections: listGroupStreamConnections
+          list-private-link-connections: listGroupStreamPrivateLinkConnections
+          list-vpc-peering-connections: listGroupStreamVpcPeeringConnections
+          list-workspace-private-endpoints: listGroupStreamsWorkspacePrivateEndpoints
+          list-workspaces: listGroupStreamWorkspaces
+          reject-vpc-peering-connection: rejectGroupStreamVpcPeeringConnection
+          start-processor: startGroupStreamProcessor
+          start-processor-with: startGroupStreamProcessorWith
+          stop-processor: stopGroupStreamProcessor
+          update-connection: updateGroupStreamConnection
+          update-connection-failover-connection: updateGroupStreamConnectionFailoverConnection
+          update-private-link-connection: updateGroupStreamPrivateLinkConnection
+          update-processor: updateGroupStreamProcessor
+          update-workspace: updateGroupStreamWorkspace
+          with-sample-connections: withGroupStreamSampleConnections
+
+  Teams:
+    description: "Returns, adds, edits, or removes teams."
+    entities:
+      Team:
+        crud:
+          create: createOrgTeam
+          read: getGroupTeam
+          update: updateGroupTeam
+          delete: deleteOrgTeam
+          list: listGroupTeams
+        actions:
+          add: addGroupTeams
+          add-users: addOrgTeamUsers
+          get: getOrgTeam
+          get-by-name: getOrgTeamByName
+          list: listOrgTeams
+          remove: removeGroupTeam
+          remove-user-from-team: removeOrgTeamUserFromTeam
+          rename: renameOrgTeam
+
+  Third-Party Integrations:
+    description: "Returns, adds, edits, and removes third-party service integration configurations. MongoDB Cloud sends alerts to each third-party service that you configure.  **IMPORTANT**: Each project can only have one configuration per `integrationType`."
+    entities:
+      Third-Party Integration:
+        actions:
+          create-integration: createGroupIntegration
+          delete-integration: deleteGroupIntegration
+          get-integration: getGroupIntegration
+          list-integrations: listGroupIntegrations
+          update-integration: updateGroupIntegration
+
+  X.509 Authentication:
+    description: "Returns, edits, and removes user-managed X.509 configurations. Also returns and generates MongoDB Cloud-managed X.509 certificates for database users. The following resources help manage database users who authenticate using X.509 certificates. You can manage these X.509 certificates or let MongoDB Cloud do it for you. If MongoDB Cloud manages your certificates, it also manages your Certificate Authority and can generate certificates for your database users. No additional X.509 configuration is required. If you manage your certificates, you must provide a Certificate Authority and generate certificates for your database users."
+    entities:
+      X.509 Authentication:
+        actions:
+          create-database-user-cert: createGroupDatabaseUserCert
+          disable-user-security-customer-x509: disableGroupUserSecurityCustomerX509
+          list-database-user-certs: listGroupDatabaseUserCerts
+
+
+# Operations deliberately not generated.
+excludedOperationIds: []

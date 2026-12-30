@@ -1,0 +1,76 @@
+.. _atlas-api-ai-model-rate-limits:
+
+==============================
+atlas api ai-model-rate-limits
+==============================
+
+.. default-domain:: mongodb
+
+.. contents:: On this page
+   :local:
+   :backlinks: none
+   :depth: 1
+   :class: singlecol
+
+Returns, adds, edits, and removes Rate Limits for your AI Models.
+
+The atlas api sub-command is automatically generated from the MongoDB Atlas Admin API and offers full coverage of the Admin API.
+Admin API capabilities have their own release lifecycle, which you can check via the provided API endpoint documentation link.
+
+
+
+Options
+-------
+
+.. list-table::
+   :header-rows: 1
+   :widths: 20 10 10 60
+
+   * - Name
+     - Type
+     - Required
+     - Description
+   * - -h, --help
+     - 
+     - false
+     - help for ai-model-rate-limits
+
+Inherited Options
+-----------------
+
+.. list-table::
+   :header-rows: 1
+   :widths: 20 10 10 60
+
+   * - Name
+     - Type
+     - Required
+     - Description
+   * - -P, --profile
+     - string
+     - false
+     - Name of the profile to use from your configuration file. To learn about profiles for the Atlas CLI, see https://dochub.mongodb.org/core/atlas-cli-save-connection-settings.
+
+Related Commands
+----------------
+
+* :ref:`atlas-api-ai-model-rate-limits-get-group-ai-model-api-cloud-geography-model-group-name-rate-limits` - Retrieve a single scoped AI model rate limit for the given group.
+* :ref:`atlas-api-ai-model-rate-limits-get-group-ai-model-api-rate-limits` - Retrieve AI model rate limits for the given group.
+* :ref:`atlas-api-ai-model-rate-limits-get-org-ai-model-api-cloud-geography-model-group-name-rate-limits` - Retrieve a single scoped AI model rate limit for the given organization.
+* :ref:`atlas-api-ai-model-rate-limits-get-org-ai-model-api-rate-limits` - Retrieve AI model rate limits for the given organization.
+* :ref:`atlas-api-ai-model-rate-limits-reset-ai-model-api-cloud-geography-model-group-name-rate-limits` - Reset the scoped AI model rate limit for the given model group to default values.
+* :ref:`atlas-api-ai-model-rate-limits-reset-ai-model-api-rate-limits` - Reset the AI Model rate limits for the given group to default values.
+* :ref:`atlas-api-ai-model-rate-limits-update-ai-model-api-cloud-geography-model-group-name-rate-limits` - Update a scoped AI model rate limit for the given model group.
+
+
+.. toctree::
+   :titlesonly:
+
+   get-group-ai-model-api-cloud-geography-model-group-name-rate-limits </command/atlas-api-ai-model-rate-limits-get-group-ai-model-api-cloud-geography-model-group-name-rate-limits>
+   get-group-ai-model-api-rate-limits </command/atlas-api-ai-model-rate-limits-get-group-ai-model-api-rate-limits>
+   get-org-ai-model-api-cloud-geography-model-group-name-rate-limits </command/atlas-api-ai-model-rate-limits-get-org-ai-model-api-cloud-geography-model-group-name-rate-limits>
+   get-org-ai-model-api-rate-limits </command/atlas-api-ai-model-rate-limits-get-org-ai-model-api-rate-limits>
+   reset-ai-model-api-cloud-geography-model-group-name-rate-limits </command/atlas-api-ai-model-rate-limits-reset-ai-model-api-cloud-geography-model-group-name-rate-limits>
+   reset-ai-model-api-rate-limits </command/atlas-api-ai-model-rate-limits-reset-ai-model-api-rate-limits>
+   update-ai-model-api-cloud-geography-model-group-name-rate-limits </command/atlas-api-ai-model-rate-limits-update-ai-model-api-cloud-geography-model-group-name-rate-limits>
+

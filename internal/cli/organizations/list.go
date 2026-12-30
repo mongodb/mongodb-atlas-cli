@@ -19,8 +19,8 @@ import (
 	"fmt"
 
 	"github.com/mongodb/mongodb-atlas-cli/atlascli/internal/api"
-	"github.com/mongodb/mongodb-atlas-cli/atlascli/internal/api/orgsapi"
 	"github.com/mongodb/mongodb-atlas-cli/atlascli/internal/cli"
+	apiCmd "github.com/mongodb/mongodb-atlas-cli/atlascli/internal/cli/api"
 	"github.com/mongodb/mongodb-atlas-cli/atlascli/internal/cli/require"
 	"github.com/mongodb/mongodb-atlas-cli/atlascli/internal/flag"
 	"github.com/mongodb/mongodb-atlas-cli/atlascli/internal/usage"
@@ -50,15 +50,15 @@ func (opts *ListOpts) initStore(_ context.Context) func() error {
 }
 
 func (opts *ListOpts) Run(ctx context.Context) error {
-	r, err := orgsapi.ListOrgs(ctx, opts.executor, opts.newOrganizationListOptions())
+	r, err := apiCmd.ListOrgs(ctx, opts.executor, opts.newOrganizationListOptions())
 	if err != nil {
 		return err
 	}
 	return opts.Print(r)
 }
 
-func (opts *ListOpts) newOrganizationListOptions() orgsapi.ListOrgsOptions {
-	options := orgsapi.ListOrgsOptions{
+func (opts *ListOpts) newOrganizationListOptions() apiCmd.ListOrgsOptions {
+	options := apiCmd.ListOrgsOptions{
 		Name:          opts.name,
 		IncludeGlobal: opts.includeGlobal,
 	}

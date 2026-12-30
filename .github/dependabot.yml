@@ -31,6 +31,9 @@ updates:
       interval: weekly
       day: tuesday
     groups:
+      apix-action:
+        patterns:
+          - "mongodb/apix-action*"
       docker:
         patterns:
           - "docker*"

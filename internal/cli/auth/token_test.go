@@ -19,6 +19,9 @@ import (
 	"context"
 	"encoding/base64"
 	"errors"
+	"net/http"
+	"net/http/httptest"
+	"net/url"
 	"strconv"
 	"testing"
 	"time"
@@ -28,142 +31,236 @@ import (
 	"github.com/mongodb/mongodb-atlas-cli/atlascli/internal/mocks"
 	"github.com/stretchr/testify/assert"
 	"github.com/stretchr/testify/require"
-	atlasauth "go.mongodb.org/atlas/auth"
+	authcode "go.mongodb.org/atlas-sdk/v20261209001/auth/code"
 	"go.uber.org/mock/gomock"
 )
 
-func Test_tokenOpts_Run_Success(t *testing.T) {
+func Test_tokenOpts_Run_PrintsExchangedToken(t *testing.T) {
 	ctrl := gomock.NewController(t)
-	defer ctrl.Finish()
-
 	mockConfig := NewMockTokenConfig(ctrl)
+	mockExchanger := NewMockTokenExchanger(ctrl)
 	buf := new(bytes.Buffer)
 
 	opts := &tokenOpts{
-		config: mockConfig,
+		config:    mockConfig,
+		exchanger: mockExchanger,
 	}
 	opts.OutWriter = buf
-	opts.Output = "template" // Set output format to template
+	opts.Output = "template" // the raw token is printed regardless of output format
 
-	mockConfig.EXPECT().AccessToken().Return("test-access-token").Times(1)
+	mockConfig.EXPECT().AccessToken().Return("stored-access-token").Times(1)
+	mockExchanger.EXPECT().
+		ExchangeToken(gomock.Any(), "stored-access-token", "").
+		Return(&authcode.Token{AccessToken: "exchanged-access-token"}, nil).
+		Times(1)
 
-	err := opts.Run()
-	require.NoError(t, err)
-	assert.Equal(t, "test-access-token\n", buf.String())
+	require.NoError(t, opts.Run(t.Context()))
+	assert.Equal(t, "exchanged-access-token\n", buf.String())
+}
+
+func Test_tokenOpts_Run_Resource(t *testing.T) {
+	tests := []struct {
+		name     string
+		private  bool
+		resource string
+		want     string
+	}{
+		{name: "no resource by default", want: ""},
+		{name: "private", private: true, want: privateAPIResource},
+		{name: "explicit resource", resource: "https://api-dev.example.com/api/private", want: "https://api-dev.example.com/api/private"},
+	}
+	for _, tt := range tests {
+		t.Run(tt.name, func(t *testing.T) {
+			ctrl := gomock.NewController(t)
+			mockConfig := NewMockTokenConfig(ctrl)
+			mockExchanger := NewMockTokenExchanger(ctrl)
+			buf := new(bytes.Buffer)
+
+			opts := &tokenOpts{
+				config:    mockConfig,
+				exchanger: mockExchanger,
+				private:   tt.private,
+				resource:  tt.resource,
+			}
+			opts.OutWriter = buf
+
+			mockConfig.EXPECT().AccessToken().Return("stored-access-token").Times(1)
+			mockExchanger.EXPECT().
+				ExchangeToken(gomock.Any(), "stored-access-token", tt.want).
+				Return(&authcode.Token{AccessToken: "exchanged-access-token"}, nil).
+				Times(1)
+
+			require.NoError(t, opts.Run(t.Context()))
+			assert.Equal(t, "exchanged-access-token\n", buf.String())
+		})
+	}
+}
+
+func Test_tokenOpts_Run_ExchangeError(t *testing.T) {
+	ctrl := gomock.NewController(t)
+	mockConfig := NewMockTokenConfig(ctrl)
+	mockExchanger := NewMockTokenExchanger(ctrl)
+	buf := new(bytes.Buffer)
+
+	opts := &tokenOpts{
+		config:    mockConfig,
+		exchanger: mockExchanger,
+	}
+	opts.OutWriter = buf
+
+	exchangeErr := &authcode.OAuthError{
+		Operation:        "token exchange",
+		StatusCode:       400,
+		ErrorCode:        "invalid_target",
+		ErrorDescription: "unknown resource",
+		ErrorURI:         "https://example.com/errors/invalid_target",
+	}
+	mockConfig.EXPECT().AccessToken().Return("stored-access-token").Times(1)
+	mockExchanger.EXPECT().ExchangeToken(gomock.Any(), "stored-access-token", "").Return(nil, exchangeErr).Times(1)
+
+	err := opts.Run(t.Context())
+	require.ErrorIs(t, err, exchangeErr)
+	assert.Contains(t, err.Error(), "invalid_target")
+	assert.Contains(t, err.Error(), "unknown resource")
+	assert.Contains(t, err.Error(), "https://example.com/errors/invalid_target")
+	assert.Empty(t, buf.String())
 }
 
 func Test_tokenOpts_Run_NoToken(t *testing.T) {
 	ctrl := gomock.NewController(t)
-	defer ctrl.Finish()
-
 	mockConfig := NewMockTokenConfig(ctrl)
+	mockExchanger := NewMockTokenExchanger(ctrl)
 	buf := new(bytes.Buffer)
 
 	opts := &tokenOpts{
-		config: mockConfig,
+		config:    mockConfig,
+		exchanger: mockExchanger,
 	}
 	opts.OutWriter = buf
 
 	mockConfig.EXPECT().AccessToken().Return("").Times(1)
 	mockConfig.EXPECT().Name().Return("test-profile").Times(1)
 
-	err := opts.Run()
+	err := opts.Run(t.Context())
 	require.Error(t, err)
 	assert.Contains(t, err.Error(), "no access token found for profile test-profile")
 }
 
-func TestTokenBuilder_PreRunE_DefaultConfig(t *testing.T) {
-	cmd := TokenBuilder()
-
-	// Test that PreRunE uses config.Default() when no profile in context
-	err := cmd.PreRunE(cmd, []string{})
-
-	// Should not error - just sets up the default config
-	require.NoError(t, err)
-}
-
-func TestTokenBuilder_RefreshesExpiredTokenBeforePrinting(t *testing.T) {
-	profile := setDefaultProfile(t, testAccessTokenWithExpiry(time.Now().Add(-time.Hour)), "old-refresh-token")
-	profile.SetAuthType(config.UserAccountLegacy)
+// newTestTokenCommand wires a token command whose exchanger prefixes the subject token, so tests see which token was exchanged.
+func newTestTokenCommand(t *testing.T, refresher *cli.RefresherOpts, profile *config.Profile, args ...string) (*bytes.Buffer, func() error, *[]string) {
+	t.Helper()
+	var resources []string
 	ctrl := gomock.NewController(t)
-	flow := mocks.NewMockRefresher(ctrl)
-	flow.EXPECT().RefreshToken(gomock.Any(), "old-refresh-token").Return(&atlasauth.Token{
-		AccessToken:  "new-access-token",
-		RefreshToken: "new-refresh-token",
-	}, nil, nil)
+	exchanger := NewMockTokenExchanger(ctrl)
+	exchanger.EXPECT().ExchangeToken(gomock.Any(), gomock.Any(), gomock.Any()).
+		DoAndReturn(func(_ context.Context, subjectToken, resource string) (*authcode.Token, error) {
+			resources = append(resources, resource)
+			return &authcode.Token{AccessToken: "exchanged:" + subjectToken}, nil
+		}).AnyTimes()
 
-	refresher := &cli.RefresherOpts{}
-	refresher.WithFlow(flow)
-	cmd := newTokenBuilder(refresher)
+	cmd := newTokenBuilder(refresher, func(p *config.Profile) TokenExchanger {
+		require.Same(t, profile, p)
+		return exchanger
+	})
 	cmd.SetContext(config.WithProfile(t.Context(), profile))
 	cmd.SilenceErrors = true
 	cmd.SilenceUsage = true
+	cmd.SetArgs(args)
 	buf := new(bytes.Buffer)
 	cmd.SetOut(buf)
-
-	require.NoError(t, cmd.Execute())
-	assert.Equal(t, "new-access-token\n", buf.String())
-	assert.Equal(t, "new-access-token", profile.AccessToken())
-	assert.Equal(t, "new-refresh-token", profile.RefreshToken())
+	return buf, cmd.Execute, &resources
 }
 
 func TestTokenBuilder_UsesContextProfileAndDoesNotRefreshValidToken(t *testing.T) {
 	setDefaultProfile(t, testAccessTokenWithExpiry(time.Now().Add(-time.Hour)), "default-refresh-token")
 	accessToken := testAccessTokenWithExpiry(time.Now().Add(time.Hour))
 	profile := config.NewProfile("context-profile", config.NewInMemoryStore())
+	profile.SetAuthType(config.UserAccount)
 	profile.SetAccessToken(accessToken)
-	ctrl := gomock.NewController(t)
-	flow := mocks.NewMockRefresher(ctrl)
 
 	refresher := &cli.RefresherOpts{}
-	refresher.WithFlow(flow)
-	cmd := newTokenBuilder(refresher)
-	cmd.SetContext(config.WithProfile(t.Context(), profile))
-	cmd.SilenceErrors = true
-	cmd.SilenceUsage = true
-	buf := new(bytes.Buffer)
-	cmd.SetOut(buf)
+	refresher.WithUserAccountRefresher(func(context.Context, *config.Profile) error {
+		t.Fatal("valid tokens must not be refreshed")
+		return nil
+	})
+	buf, execute, resources := newTestTokenCommand(t, refresher, profile)
 
-	require.NoError(t, cmd.Execute())
-	assert.Equal(t, accessToken+"\n", buf.String())
+	require.NoError(t, execute())
+	assert.Equal(t, "exchanged:"+accessToken+"\n", buf.String())
+	assert.Equal(t, []string{""}, *resources)
+	assert.Equal(t, accessToken, profile.AccessToken(), "the exchanged token must not be stored")
+}
+
+func TestTokenBuilder_ResourceFlags(t *testing.T) {
+	tests := []struct {
+		name string
+		args []string
+		want string
+	}{
+		{name: "no flags", want: ""},
+		{name: "private", args: []string{"--private"}, want: privateAPIResource},
+		{name: "resource", args: []string{"--resource", "https://api-local.example.com/api/private"}, want: "https://api-local.example.com/api/private"},
+	}
+	for _, tt := range tests {
+		t.Run(tt.name, func(t *testing.T) {
+			profile := setDefaultProfile(t, testAccessTokenWithExpiry(time.Now().Add(time.Hour)), "refresh-token")
+			profile.SetAuthType(config.UserAccount)
+
+			_, execute, resources := newTestTokenCommand(t, &cli.RefresherOpts{}, profile, tt.args...)
+
+			require.NoError(t, execute())
+			assert.Equal(t, []string{tt.want}, *resources)
+		})
+	}
+}
+
+func TestTokenBuilder_PrivateAndResourceAreMutuallyExclusive(t *testing.T) {
+	profile := setDefaultProfile(t, testAccessTokenWithExpiry(time.Now().Add(time.Hour)), "refresh-token")
+	profile.SetAuthType(config.UserAccount)
+
+	buf, execute, resources := newTestTokenCommand(t, &cli.RefresherOpts{}, profile, "--private", "--resource", "https://example.com")
+
+	err := execute()
+	require.Error(t, err)
+	assert.Contains(t, err.Error(), "none of the others can be")
+	assert.Empty(t, *resources)
+	assert.Empty(t, buf.String())
+}
+
+func TestTokenBuilder_RejectsNonUserAccountProfiles(t *testing.T) {
+	for _, authType := range []config.AuthMechanism{config.UserAccountLegacy, config.ServiceAccount, config.APIKeys, config.NoAuth, ""} {
+		t.Run(string(authType), func(t *testing.T) {
+			profile := setDefaultProfile(t, testAccessTokenWithExpiry(time.Now().Add(-time.Hour)), "refresh-token")
+			profile.SetAuthType(authType)
+			ctrl := gomock.NewController(t)
+			flow := mocks.NewMockRefresher(ctrl)
+			flow.EXPECT().RefreshToken(gomock.Any(), gomock.Any()).Times(0)
+
+			refresher := &cli.RefresherOpts{}
+			refresher.WithFlow(flow)
+			refresher.WithUserAccountRefresher(func(context.Context, *config.Profile) error {
+				t.Fatal("rejected profiles must not be refreshed")
+				return nil
+			})
+			buf, execute, resources := newTestTokenCommand(t, refresher, profile)
+
+			require.ErrorIs(t, execute(), errTokenRequiresUserAccount)
+			assert.Empty(t, *resources)
+			assert.Empty(t, buf.String())
+		})
+	}
 }
 
 func TestTokenBuilder_ExpiredTokenWithoutRefreshTokenDoesNotPrint(t *testing.T) {
 	profile := setDefaultProfile(t, testAccessTokenWithExpiry(time.Now().Add(-time.Hour)), "")
-	ctrl := gomock.NewController(t)
-	flow := mocks.NewMockRefresher(ctrl)
+	profile.SetAuthType(config.UserAccount)
 
 	refresher := &cli.RefresherOpts{}
-	refresher.WithFlow(flow)
-	cmd := newTokenBuilder(refresher)
-	cmd.SetContext(config.WithProfile(t.Context(), profile))
-	cmd.SilenceErrors = true
-	cmd.SilenceUsage = true
-	buf := new(bytes.Buffer)
-	cmd.SetOut(buf)
+	refresher.WithUserAccountRefresher(func(context.Context, *config.Profile) error { return nil })
+	buf, execute, resources := newTestTokenCommand(t, refresher, profile)
 
-	require.ErrorContains(t, cmd.Execute(), "expired and no refresh token is available")
-	assert.Empty(t, buf.String())
-}
-
-func TestTokenBuilder_RefreshErrorDoesNotPrintExpiredToken(t *testing.T) {
-	profile := setDefaultProfile(t, testAccessTokenWithExpiry(time.Now().Add(-time.Hour)), "refresh-token")
-	profile.SetAuthType(config.UserAccountLegacy)
-	ctrl := gomock.NewController(t)
-	flow := mocks.NewMockRefresher(ctrl)
-	refreshErr := errors.New("refresh failed")
-	flow.EXPECT().RefreshToken(gomock.Any(), "refresh-token").Return(nil, nil, refreshErr)
-
-	refresher := &cli.RefresherOpts{}
-	refresher.WithFlow(flow)
-	cmd := newTokenBuilder(refresher)
-	cmd.SetContext(config.WithProfile(t.Context(), profile))
-	cmd.SilenceErrors = true
-	cmd.SilenceUsage = true
-	buf := new(bytes.Buffer)
-	cmd.SetOut(buf)
-
-	require.ErrorIs(t, cmd.Execute(), refreshErr)
+	require.ErrorContains(t, execute(), "expired and no refresh token is available")
+	assert.Empty(t, *resources)
 	assert.Empty(t, buf.String())
 }
 
@@ -224,51 +321,21 @@ func TestTokenBuilder_UserAccountRefreshesThroughAuthServer(t *testing.T) {
 				p.SetAccessToken("new-access-token")
 				return nil
 			})
-			cmd := newTokenBuilder(refresher)
-			cmd.SetContext(config.WithProfile(t.Context(), profile))
-			cmd.SilenceErrors = true
-			cmd.SilenceUsage = true
-			buf := new(bytes.Buffer)
-			cmd.SetOut(buf)
+			buf, execute, resources := newTestTokenCommand(t, refresher, profile)
 
-			err := cmd.Execute()
+			err := execute()
 			require.Equal(t, 1, calls)
 			if tt.refreshErr != nil {
 				require.ErrorIs(t, err, tt.refreshErr)
+				assert.Empty(t, *resources)
 				assert.Empty(t, buf.String())
 				return
 			}
 			require.NoError(t, err)
-			assert.Equal(t, "new-access-token\n", buf.String())
+			assert.Equal(t, "exchanged:new-access-token\n", buf.String())
+			assert.Equal(t, "new-access-token", profile.AccessToken())
 		})
 	}
-}
-
-func TestTokenBuilder_UserAccountLegacyRefreshesThroughDeviceFlow(t *testing.T) {
-	profile := setDefaultProfile(t, testAccessTokenWithExpiry(time.Now().Add(-time.Hour)), "old-refresh-token")
-	profile.SetAuthType(config.UserAccountLegacy)
-	ctrl := gomock.NewController(t)
-	flow := mocks.NewMockRefresher(ctrl)
-	flow.EXPECT().RefreshToken(gomock.Any(), "old-refresh-token").Return(&atlasauth.Token{
-		AccessToken:  "new-access-token",
-		RefreshToken: "new-refresh-token",
-	}, nil, nil)
-
-	refresher := &cli.RefresherOpts{}
-	refresher.WithFlow(flow)
-	refresher.WithUserAccountRefresher(func(context.Context, *config.Profile) error {
-		t.Fatal("legacy profiles must not use the Authorization Server refresher")
-		return nil
-	})
-	cmd := newTokenBuilder(refresher)
-	cmd.SetContext(config.WithProfile(t.Context(), profile))
-	cmd.SilenceErrors = true
-	cmd.SilenceUsage = true
-	buf := new(bytes.Buffer)
-	cmd.SetOut(buf)
-
-	require.NoError(t, cmd.Execute())
-	assert.Equal(t, "new-access-token\n", buf.String())
 }
 
 func TestRefresherOpts_SkipsLegacyRefreshForOtherAuthTypes(t *testing.T) {
@@ -323,4 +390,46 @@ func TestRefresherOpts_SkipsLegacyRefreshForOtherAuthTypes(t *testing.T) {
 			require.NoError(t, refresher.RefreshAccessTokenForProfile(t.Context(), profile))
 		})
 	}
+}
+
+func TestAuthServerTokenExchanger_ExchangesAtDiscoveredTokenEndpoint(t *testing.T) {
+	const clientID = "test-client-id"
+	t.Setenv("MONGODB_ATLAS_AUTH_CLIENT_ID", clientID)
+
+	var form url.Values
+	server := httptest.NewTLSServer(http.HandlerFunc(func(w http.ResponseWriter, r *http.Request) {
+		assert.Equal(t, "/oauth/token", r.URL.Path)
+		assert.Empty(t, r.Header.Get("Authorization"), "public clients send no client authentication")
+		if !assert.NoError(t, r.ParseForm()) {
+			w.WriteHeader(http.StatusBadRequest)
+			return
+		}
+		form = r.PostForm
+		w.Header().Set("Content-Type", "application/json")
+		_, _ = w.Write([]byte(`{"access_token":"exchanged-access-token","issued_token_type":"urn:ietf:params:oauth:token-type:access_token","token_type":"Bearer","expires_in":300}`))
+	}))
+	t.Cleanup(server.Close)
+
+	profile := config.NewProfile("test-profile", config.NewInMemoryStore())
+	profile.SetAuthType(config.UserAccount)
+	profile.SetAuthServerIssuer(server.URL)
+	profile.SetAuthServerMetadata(&authcode.AuthServerMetadata{
+		Issuer:                server.URL,
+		AuthorizationEndpoint: server.URL + "/oauth/authorize",
+		TokenEndpoint:         server.URL + "/oauth/token",
+		CacheExpiry:           time.Now().Add(time.Hour),
+	})
+
+	exchanger := authServerTokenExchanger{profile: profile, client: server.Client()}
+	token, err := exchanger.ExchangeToken(t.Context(), "subject-access-token", privateAPIResource)
+	require.NoError(t, err)
+	assert.Equal(t, "exchanged-access-token", token.AccessToken)
+	assert.Equal(t, url.Values{
+		"grant_type":           {"urn:ietf:params:oauth:grant-type:token-exchange"},
+		"client_id":            {clientID},
+		"subject_token":        {"subject-access-token"},
+		"subject_token_type":   {"urn:ietf:params:oauth:token-type:access_token"},
+		"requested_token_type": {"urn:ietf:params:oauth:token-type:access_token"},
+		"resource":             {privateAPIResource},
+	}, form)
 }

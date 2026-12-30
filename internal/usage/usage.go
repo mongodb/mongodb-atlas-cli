@@ -414,4 +414,6 @@ dbName and collection are required only for built-in roles.`
 	LoginOutput                = "Default output format to save to the profile. Valid values are plaintext or json. If set, skips the output format prompt. With --authType and no --output, the profile keeps its saved format, or plaintext if it has none."
 	LoginOrgID                 = "Organization ID to save as the profile default. If set, skips the organization prompt."
 	LoginProjectID             = "Project ID to save as the profile default. If set, skips the project prompt."
+	TokenPrivate               = "Request a token for the private API."
+	TokenResource              = "Resource to request the token for." //nolint:gosec // not a credential, a flag description
 )

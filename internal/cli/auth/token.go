@@ -147,7 +147,6 @@ func newTokenBuilder(refresher *cli.RefresherOpts, newExchanger func(*config.Pro
 
 	cmd.Flags().BoolVar(&opts.private, flag.Private, false, usage.TokenPrivate)
 	cmd.Flags().StringVar(&opts.resource, flag.Resource, "", usage.TokenResource)
-	_ = cmd.Flags().MarkHidden(flag.Resource)
 	cmd.MarkFlagsMutuallyExclusive(flag.Private, flag.Resource)
 
 	opts.AddOutputOptFlags(cmd)

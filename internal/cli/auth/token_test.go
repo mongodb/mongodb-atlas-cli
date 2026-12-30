@@ -227,12 +227,6 @@ func TestTokenBuilder_PrivateAndResourceAreMutuallyExclusive(t *testing.T) {
 	assert.Empty(t, buf.String())
 }
 
-func TestTokenBuilder_ResourceFlagIsHidden(t *testing.T) {
-	cmd := TokenBuilder()
-	assert.True(t, cmd.Flags().Lookup("resource").Hidden)
-	assert.False(t, cmd.Flags().Lookup("private").Hidden)
-}
-
 func TestTokenBuilder_RejectsNonUserAccountProfiles(t *testing.T) {
 	for _, authType := range []config.AuthMechanism{config.UserAccountLegacy, config.ServiceAccount, config.APIKeys, config.NoAuth, ""} {
 		t.Run(string(authType), func(t *testing.T) {

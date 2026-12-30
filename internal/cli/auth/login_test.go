@@ -1256,7 +1256,7 @@ func TestAuthBuilders_helpPointsToEphemeralClusters(t *testing.T) {
 			cmd.SetOut(buf)
 			require.NoError(t, cmd.Help())
 
-			assert.Contains(t, buf.String(), "atlas clusters ephemeral create")
+			assert.Contains(t, buf.String(), "atlas api ephemeralClusters createEphemeralCluster")
 			assert.Contains(t, cmd.Flags().Lookup("noBrowser").Usage, "same device")
 		})
 	}

@@ -85,7 +85,7 @@ const (
 	authCodeCallbackPath    = "/atlas-cli/callback"
 	authCodeLoginNotice     = "User Account login now uses Authorization Code + PKCE. To use the deprecated device-code flow, run `atlas auth login --authType=UserAccountLegacy`."
 	authCodeNoBrowserNotice = "Warning: `--noBrowser` does not support cross-device authentication yet. Complete authentication in a browser on the same device as the CLI, or use the deprecated device-code flow described above."
-	noAccountHelp           = "For agents and scripts that need a database and do not have an account, run `atlas clusters ephemeral create`. This creates a temporary free cluster with no login or signup and prints a connection string and a claim URL. Save both. Atlas pauses the cluster after 48 hours and deletes it after 7 days unless a person opens the claim URL and signs in to Atlas."
+	noAccountHelp           = "For agents and scripts that need a database and do not have an account, run `echo '{}' | atlas api ephemeralClusters createEphemeralCluster`. This creates an ephemeral cluster, a temporary free cluster with no login or signup, and prints a connection string and a claim URL. Save both. Atlas pauses the ephemeral cluster after 48 hours and deletes it after 7 days unless a person opens the claim URL and signs in to Atlas."
 	userAccountDeprecation  = "Warning: the device-code User Account flow is deprecated and will be removed in a future release."
 )
 

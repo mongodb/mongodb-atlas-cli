@@ -24,7 +24,7 @@ To log in non-interactively, set --authType and the credential flags that type r
 
 Without --orgId or --projectId, a default is saved only if the credentials can access exactly one organization or project.
 
-For agents and scripts that need a database and do not have an account, run `atlas clusters ephemeral create`. This creates a temporary free cluster with no login or signup and prints a connection string and a claim URL. Save both. Atlas pauses the cluster after 48 hours and deletes it after 7 days unless a person opens the claim URL and signs in to Atlas.
+For agents and scripts that need a database and do not have an account, run `echo '{}' | atlas api ephemeralClusters createEphemeralCluster`. This creates an ephemeral cluster, a temporary free cluster with no login or signup, and prints a connection string and a claim URL. Save both. Atlas pauses the ephemeral cluster after 48 hours and deletes it after 7 days unless a person opens the claim URL and signs in to Atlas.
 
 Syntax
 ------

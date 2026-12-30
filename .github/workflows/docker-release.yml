@@ -54,7 +54,7 @@ jobs:
           release_tag=${{ steps.get-latest-tag.outputs.tag }}
           echo "LATEST_VERSION=${release_tag#*/}" >> "$GITHUB_ENV"
       - name: Enable containerd image store # See https://github.com/docker/setup-buildx-action/issues/257#issuecomment-1722284952
-        uses: crazy-max/ghaction-setup-docker@3f1ab1ab0e29231562e4db4ca600c1a49653bac6
+        uses: crazy-max/ghaction-setup-docker@73d4724fbf5a35e09681793722cf06186c27f833
         with:
           version: v24.0.6
           daemon-config: |

@@ -95,7 +95,7 @@ jobs:
       - name: Find JIRA ticket
         id: find
         if: env.OPEN_PR == 'true'
-        uses: mongodb/apix-action/find-jira@5b66184ccae0e0eb9b83d020c64ca2383a594f67 # v20
+        uses: mongodb/apix-action/find-jira@791057f2ccd909755d6c1b7d661773a14816a4c1 # v22
         with:
           token: ${{ secrets.JIRA_API_TOKEN }}
           jql: project = CLOUDP AND status NOT IN (Closed, Resolved) AND summary ~ "Update Server Matrix" AND summary !~ "Workflow Failed"
@@ -104,7 +104,7 @@ jobs:
         run: |
           echo "JIRA_KEY=${{steps.find.outputs.issue-key}}" >> "$GITHUB_ENV"
       - name: Create JIRA ticket
-        uses: mongodb/apix-action/create-jira@ca63bdc0f33a15da45755eb6a54c072ba65d3923 # v19
+        uses: mongodb/apix-action/create-jira@791057f2ccd909755d6c1b7d661773a14816a4c1 # v22
         id: create
         if: env.OPEN_PR == 'true' && steps.find.outputs.found == 'false'
         with:
@@ -188,12 +188,12 @@ jobs:
       - name: Find JIRA ticket (on failure)
         id: find-failure
         if: failure() && env.DRY_RUN != 'true'
-        uses: mongodb/apix-action/find-jira@5b66184ccae0e0eb9b83d020c64ca2383a594f67 # v20
+        uses: mongodb/apix-action/find-jira@791057f2ccd909755d6c1b7d661773a14816a4c1 # v22
         with:
           token: ${{ secrets.JIRA_API_TOKEN }}
           jql: project = CLOUDP AND status NOT IN (Closed, Resolved) AND summary ~ "Update Server Matrix - Workflow Failed"
       - name: Create JIRA ticket (on failure)
-        uses: mongodb/apix-action/create-jira@ca63bdc0f33a15da45755eb6a54c072ba65d3923 # v19
+        uses: mongodb/apix-action/create-jira@791057f2ccd909755d6c1b7d661773a14816a4c1 # v22
         if: failure() && env.DRY_RUN != 'true' && steps.find-failure.outputs.found == 'false'
         with:
           token: ${{ secrets.JIRA_API_TOKEN }}

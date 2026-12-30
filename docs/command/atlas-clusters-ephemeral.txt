@@ -12,7 +12,7 @@ atlas clusters ephemeral
    :depth: 1
    :class: singlecol
 
-Create Atlas Ephemeral clusters.
+Create and check Atlas Ephemeral clusters.
 
 An Ephemeral cluster is a temporary Free cluster (M0) that you can create and connect to without an Atlas account or API keys. Use one when you, an AI coding agent, or a script needs a database right away.
 

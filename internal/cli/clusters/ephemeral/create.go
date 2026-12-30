@@ -34,10 +34,9 @@ import (
 )
 
 const (
-	// createOperationID must match api.Commands. A test covers it.
 	createOperationID = "createEphemeralCluster"
-	// Atlas pauses an unclaimed cluster 48 hours after creation (expiresAt) and deletes it
-	// 7 days after creation.
+	// The API returns only the pause time (expiresAt, 2 days after creation). Atlas deletes the
+	// cluster 7 days after creation, as documented for createEphemeralCluster.
 	deleteAfterPause = 5 * 24 * time.Hour
 )
 
@@ -169,11 +168,13 @@ func CreateBuilder() *cobra.Command {
 	cmd := &cobra.Command{
 		Use:   "create",
 		Short: "Create an Atlas Ephemeral cluster without an Atlas account or API keys.",
-		Long: `Prints the cluster ID, a ready-to-use connection string and a claim URL. The connection string includes the password for an automatically generated database user, and Atlas returns that password only once, so save it.
+		Long: `Prints the cluster ID, a ready-to-use connection string and a claim URL. The connection string includes the password for an automatically generated database user, and Atlas returns that password only once, so save it. Treat the connection string, claim URL and cluster ID as secrets.
 
 The cluster runs on AWS us-east-1 and accepts connections from any IP address. Until you claim it, you can read and write data but can't scale the cluster, add database users or restrict IP access.
 
 Unless you claim the cluster, Atlas pauses it 48 hours after creation and deletes it 7 days after creation. To keep it, a person must open the claim URL in a browser and sign in to Atlas.
+
+To connect this cluster to your application, review driver connection documentation here: https://www.mongodb.com/docs/drivers/ Other tools to work with your cluster can be found here: https://www.mongodb.com/docs/tools-and-connectors/
 
 ` + previewNote,
 		Args: require.NoArgs,

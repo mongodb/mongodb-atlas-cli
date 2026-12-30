@@ -25,7 +25,7 @@ func Builder() *cobra.Command {
 	const use = "ephemeral"
 	cmd := &cobra.Command{
 		Use:   use,
-		Short: "Create Atlas Ephemeral clusters.",
+		Short: "Create and check Atlas Ephemeral clusters.",
 		Long: `An Ephemeral cluster is a temporary Free cluster (M0) that you can create and connect to without an Atlas account or API keys. Use one when you, an AI coding agent, or a script needs a database right away.
 
 Atlas pauses an Ephemeral cluster 48 hours after creation and deletes it after 7 days unless you claim it. Claiming converts it to a standard Free cluster in your Atlas organization.

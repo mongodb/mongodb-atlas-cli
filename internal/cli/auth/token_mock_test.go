@@ -10,8 +10,10 @@
 package auth
 
 import (
+	context "context"
 	reflect "reflect"
 
+	code "go.mongodb.org/atlas-sdk/v20261209001/auth/code"
 	gomock "go.uber.org/mock/gomock"
 )
 
@@ -111,6 +113,69 @@ func (c *MockTokenConfigNameCall) Do(f func() string) *MockTokenConfigNameCall {
 
 // DoAndReturn rewrite *gomock.Call.DoAndReturn
 func (c *MockTokenConfigNameCall) DoAndReturn(f func() string) *MockTokenConfigNameCall {
+	c.Call = c.Call.DoAndReturn(f)
+	return c
+}
+
+// MockTokenExchanger is a mock of TokenExchanger interface.
+type MockTokenExchanger struct {
+	ctrl     *gomock.Controller
+	recorder *MockTokenExchangerMockRecorder
+	isgomock struct{}
+}
+
+// MockTokenExchangerMockRecorder is the mock recorder for MockTokenExchanger.
+type MockTokenExchangerMockRecorder struct {
+	mock *MockTokenExchanger
+}
+
+// NewMockTokenExchanger creates a new mock instance.
+func NewMockTokenExchanger(ctrl *gomock.Controller) *MockTokenExchanger {
+	mock := &MockTokenExchanger{ctrl: ctrl}
+	mock.recorder = &MockTokenExchangerMockRecorder{mock}
+	return mock
+}
+
+// EXPECT returns an object that allows the caller to indicate expected use.
+func (m *MockTokenExchanger) EXPECT() *MockTokenExchangerMockRecorder {
+	return m.recorder
+}
+
+// ExchangeToken mocks base method.
+func (m *MockTokenExchanger) ExchangeToken(ctx context.Context, subjectToken, resource string) (*code.Token, error) {
+	m.ctrl.T.Helper()
+	ret := m.ctrl.Call(m, "ExchangeToken", ctx, subjectToken, resource)
+	ret0, _ := ret[0].(*code.Token)
+	ret1, _ := ret[1].(error)
+	return ret0, ret1
+}
+
+// ExchangeToken indicates an expected call of ExchangeToken.
+func (mr *MockTokenExchangerMockRecorder) ExchangeToken(ctx, subjectToken, resource any) *MockTokenExchangerExchangeTokenCall {
+	mr.mock.ctrl.T.Helper()
+	call := mr.mock.ctrl.RecordCallWithMethodType(mr.mock, "ExchangeToken", reflect.TypeOf((*MockTokenExchanger)(nil).ExchangeToken), ctx, subjectToken, resource)
+	return &MockTokenExchangerExchangeTokenCall{Call: call}
+}
+
+// MockTokenExchangerExchangeTokenCall wrap *gomock.Call
+type MockTokenExchangerExchangeTokenCall struct {
+	*gomock.Call
+}
+
+// Return rewrite *gomock.Call.Return
+func (c *MockTokenExchangerExchangeTokenCall) Return(arg0 *code.Token, arg1 error) *MockTokenExchangerExchangeTokenCall {
+	c.Call = c.Call.Return(arg0, arg1)
+	return c
+}
+
+// Do rewrite *gomock.Call.Do
+func (c *MockTokenExchangerExchangeTokenCall) Do(f func(context.Context, string, string) (*code.Token, error)) *MockTokenExchangerExchangeTokenCall {
+	c.Call = c.Call.Do(f)
+	return c
+}
+
+// DoAndReturn rewrite *gomock.Call.DoAndReturn
+func (c *MockTokenExchangerExchangeTokenCall) DoAndReturn(f func(context.Context, string, string) (*code.Token, error)) *MockTokenExchangerExchangeTokenCall {
 	c.Call = c.Call.DoAndReturn(f)
 	return c
 }

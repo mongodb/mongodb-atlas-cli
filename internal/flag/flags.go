@@ -325,4 +325,6 @@ const (
 	ClientSecret                                  = "clientSecret"                                  // ClientSecret flag
 	PublicAPIKey                                  = "publicApiKey"                                  // PublicAPIKey flag
 	PrivateAPIKey                                 = "privateApiKey"                                 // PrivateAPIKey flag
+	Private                                       = "private"                                       // Private flag
+	Resource                                      = "resource"                                      // Resource flag
 )

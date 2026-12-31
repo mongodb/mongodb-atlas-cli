@@ -1,0 +1,65 @@
+.. _atlas-clusters-ephemeral:
+
+========================
+atlas clusters ephemeral
+========================
+
+.. default-domain:: mongodb
+
+.. contents:: On this page
+   :local:
+   :backlinks: none
+   :depth: 1
+   :class: singlecol
+
+Create and check Atlas Ephemeral clusters.
+
+An Ephemeral cluster is a temporary Free cluster (M0) that you can create and connect to without an Atlas account or API keys. Use one when you, an AI coding agent, or a script needs a database right away.
+
+Atlas pauses an Ephemeral cluster 48 hours after creation and deletes it after 7 days unless you claim it. Claiming converts it to a standard Free cluster in your Atlas organization.
+
+This command is in preview because the Ephemeral clusters API is in public preview. Its output might change.
+
+Options
+-------
+
+.. list-table::
+   :header-rows: 1
+   :widths: 20 10 10 60
+
+   * - Name
+     - Type
+     - Required
+     - Description
+   * - -h, --help
+     - 
+     - false
+     - help for ephemeral
+
+Inherited Options
+-----------------
+
+.. list-table::
+   :header-rows: 1
+   :widths: 20 10 10 60
+
+   * - Name
+     - Type
+     - Required
+     - Description
+   * - -P, --profile
+     - string
+     - false
+     - Name of the profile to use from your configuration file. To learn about profiles for the Atlas CLI, see https://dochub.mongodb.org/core/atlas-cli-save-connection-settings.
+
+Related Commands
+----------------
+
+* :ref:`atlas-clusters-ephemeral-create` - Create an Atlas Ephemeral cluster without an Atlas account or API keys.
+
+
+.. toctree::
+   :titlesonly:
+
+   create </command/atlas-clusters-ephemeral-create>
+

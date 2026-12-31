@@ -1,0 +1,118 @@
+.. _atlas-clusters-ephemeral-create:
+
+===============================
+atlas clusters ephemeral create
+===============================
+
+.. default-domain:: mongodb
+
+.. contents:: On this page
+   :local:
+   :backlinks: none
+   :depth: 1
+   :class: singlecol
+
+Create an Atlas Ephemeral cluster without an Atlas account or API keys.
+
+Prints the cluster ID, a ready-to-use connection string and a claim URL. The connection string includes the password for an automatically generated database user, and Atlas returns that password only once, so save it. Treat the connection string, claim URL and cluster ID as secrets.
+
+The cluster runs on AWS us-east-1 and accepts connections from any IP address. Until you claim it, you can read and write data but can't scale the cluster, add database users or restrict IP access.
+
+Unless you claim the cluster, Atlas pauses it 48 hours after creation and deletes it 7 days after creation. To keep it, a person must open the claim URL in a browser and sign in to Atlas.
+
+To connect this cluster to your application, review driver connection documentation here: https://www.mongodb.com/docs/drivers/ Other tools to work with your cluster can be found here: https://www.mongodb.com/docs/tools-and-connectors/
+
+This command is in preview because the Ephemeral clusters API is in public preview. Its output might change.
+
+Syntax
+------
+
+.. code-block::
+   :caption: Command Syntax
+
+   atlas clusters ephemeral create [options]
+
+.. Code end marker, please don't delete this comment
+
+Options
+-------
+
+.. list-table::
+   :header-rows: 1
+   :widths: 20 10 10 60
+
+   * - Name
+     - Type
+     - Required
+     - Description
+   * - -h, --help
+     - 
+     - false
+     - help for create
+   * - --name
+     - string
+     - false
+     - Name for the new cluster. Defaults to Cluster0. Use letters, numbers and hyphens, starting with a letter or number.
+   * - -o, --output
+     - string
+     - false
+     - Output format. Valid values are json, json-path, go-template, or go-template-file. To see the full output, use the -o json option.
+
+Inherited Options
+-----------------
+
+.. list-table::
+   :header-rows: 1
+   :widths: 20 10 10 60
+
+   * - Name
+     - Type
+     - Required
+     - Description
+   * - -P, --profile
+     - string
+     - false
+     - Name of the profile to use from your configuration file. To learn about profiles for the Atlas CLI, see https://dochub.mongodb.org/core/atlas-cli-save-connection-settings.
+
+Output
+------
+
+If the command succeeds, the CLI returns output similar to the following sample. Values in brackets represent your values.
+
+.. code-block::
+
+   Ephemeral cluster created successfully.
+   Cluster ID: <ClusterID>
+   Status: <Status>
+   Connection string: <ConnectionString>
+   Pauses: <Pauses>
+   Deleted: <Deleted>
+   Claim URL: <ClaimURL>
+   
+   Save your connection string and claim URL now. The connection string includes your database password and will not be shown again.
+   To keep this cluster past 48 hours, open the claim URL in a browser and sign in to Atlas.
+   To check the status of your cluster: atlas clusters ephemeral status <ClusterID>
+   
+
+Examples
+--------
+
+.. code-block::
+   :copyable: false
+
+   # Create an Ephemeral cluster:
+   atlas clusters ephemeral create
+
+   
+.. code-block::
+   :copyable: false
+
+   # Create an Ephemeral cluster named my-app-db:
+   atlas clusters ephemeral create --name my-app-db
+
+   
+.. code-block::
+   :copyable: false
+
+   # Create an Ephemeral cluster and return JSON for a script or agent:
+   atlas clusters ephemeral create --output json

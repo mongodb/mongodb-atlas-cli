@@ -55,7 +55,6 @@ To keep this cluster past 48 hours, open the claim URL in a browser and sign in 
 To check the status of your cluster: atlas clusters ephemeral status {{.ClusterID}}
 `
 
-// Cluster is the API's response to creating an Ephemeral cluster.
 type Cluster struct {
 	ClaimURL  string `json:"claimUrl,omitempty"`
 	ClusterID string `json:"clusterId,omitempty"`
@@ -75,7 +74,6 @@ type CreateOpts struct {
 	now      func() time.Time
 }
 
-// createOutput adds the text output's dates to the API response. --output json returns only the API's fields.
 type createOutput struct {
 	*Cluster
 	Pauses  string `json:"-"`
@@ -102,9 +100,7 @@ func (opts *CreateOpts) Run(ctx context.Context) error {
 	return opts.Print(out)
 }
 
-// Create creates an Ephemeral cluster without authentication and returns as soon as the API
-// responds, usually while the cluster is still provisioning. An empty name uses Atlas's default.
-// The versioned SDK has no Ephemeral cluster client, so this goes through the atlas api executor.
+// Create uses the atlas api executor because the versioned SDK has no Ephemeral cluster client.
 func Create(ctx context.Context, executor api.CommandExecutor, name string) (*Cluster, error) {
 	body, err := json.Marshal(struct {
 		ClusterName string `json:"clusterName,omitempty"`
@@ -151,7 +147,6 @@ func createCommand() shared_api.Command {
 	return shared_api.Command{}
 }
 
-// describeTime formats t as its UTC date and how far it is from now, for example "2027-01-22 (in 48 hours)".
 func describeTime(t, now time.Time) string {
 	const day = 24 * time.Hour
 	date := t.UTC().Format(time.DateOnly)

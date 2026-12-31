@@ -85,6 +85,7 @@ const (
 	authCodeCallbackPath    = "/atlas-cli/callback"
 	authCodeLoginNotice     = "User Account login now uses Authorization Code + PKCE. To use the deprecated device-code flow, run `atlas auth login --authType=UserAccountLegacy`."
 	authCodeNoBrowserNotice = "Warning: `--noBrowser` does not support cross-device authentication yet. Complete authentication in a browser on the same device as the CLI, or use the deprecated device-code flow described above."
+	noAccountHelp           = "For agents and scripts that need a database and do not have an account, run `echo '{}' | atlas api ephemeralClusters createEphemeralCluster`. This creates an ephemeral cluster, a temporary free cluster with no login or signup, and prints a connection string and a claim URL. Save both. Atlas pauses the ephemeral cluster after 48 hours and deletes it after 7 days unless a person opens the claim URL and signs in to Atlas."
 	userAccountDeprecation  = "Warning: the device-code User Account flow is deprecated and will be removed in a future release."
 )
 
@@ -892,7 +893,9 @@ Note: If you have credentials set in environment variables, they take precedence
 
 To log in non-interactively, set --authType and the credential flags that type requires (--clientId and --clientSecret for ServiceAccount, or --publicApiKey and --privateApiKey for APIKeys). Using a credential flag without the others needed to complete the flow returns an error instead of prompting. Without --output, the profile keeps its saved output format, or plaintext if it has none.
 
-Without --orgId or --projectId, a default is saved only if the credentials can access exactly one organization or project.`,
+Without --orgId or --projectId, a default is saved only if the credentials can access exactly one organization or project.
+
+` + noAccountHelp,
 		Example: `  # Log in to your MongoDB Atlas account in interactive mode:
   atlas auth login
 
@@ -922,7 +925,7 @@ Without --orgId or --projectId, a default is saved only if the credentials can a
 	}
 
 	cmd.Flags().BoolVar(&opts.IsGov, "gov", false, "Log in to Atlas for Government.")
-	cmd.Flags().BoolVar(&opts.NoBrowser, "noBrowser", false, "Don't automatically open a browser session.")
+	cmd.Flags().BoolVar(&opts.NoBrowser, "noBrowser", false, "Print the login URL without opening a browser. Open the URL on the same device as the CLI, unless you use --authType UserAccountLegacy.")
 	cmd.Flags().BoolVar(&opts.SkipConfig, "skipConfig", false, "Skip profile configuration.")
 	_ = cmd.Flags().MarkDeprecated("skipConfig", "if you configured a profile, the command skips the config step by default.")
 	cmd.Flags().BoolVar(&opts.force, flag.Force, false, usage.Force)

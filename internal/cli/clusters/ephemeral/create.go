@@ -87,9 +87,17 @@ func (opts *CreateOpts) initExecutor() error {
 }
 
 func (opts *CreateOpts) Run(ctx context.Context) error {
-	c, err := Create(ctx, opts.executor, opts.name)
+	out, err := opts.create(ctx)
 	if err != nil {
 		return err
+	}
+	return opts.Print(out)
+}
+
+func (opts *CreateOpts) create(ctx context.Context) (*createOutput, error) {
+	c, err := Create(ctx, opts.executor, opts.name)
+	if err != nil {
+		return nil, err
 	}
 
 	out := &createOutput{Cluster: c}
@@ -97,7 +105,7 @@ func (opts *CreateOpts) Run(ctx context.Context) error {
 		out.Pauses = describeTime(*c.ExpiresAt, opts.now())
 		out.Deleted = describeTime(c.ExpiresAt.Add(deleteAfterPause), opts.now())
 	}
-	return opts.Print(out)
+	return out, nil
 }
 
 // Create uses the atlas api executor because the versioned SDK has no Ephemeral cluster client.

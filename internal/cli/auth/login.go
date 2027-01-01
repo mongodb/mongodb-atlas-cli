@@ -37,6 +37,7 @@ import (
 	"github.com/mongodb/mongodb-atlas-cli/atlascli/internal/prerun"
 	"github.com/mongodb/mongodb-atlas-cli/atlascli/internal/prompt"
 	"github.com/mongodb/mongodb-atlas-cli/atlascli/internal/telemetry"
+	"github.com/mongodb/mongodb-atlas-cli/atlascli/internal/terminal"
 	"github.com/mongodb/mongodb-atlas-cli/atlascli/internal/usage"
 	"github.com/mongodb/mongodb-atlas-cli/atlascli/internal/validate"
 	"github.com/mongodb/mongodb-atlas-cli/atlascli/internal/version"
@@ -44,6 +45,7 @@ import (
 	"github.com/spf13/cobra"
 	atlasv2 "go.mongodb.org/atlas-sdk/v20261209001/admin"
 	authcode "go.mongodb.org/atlas-sdk/v20261209001/auth/code"
+	"go.mongodb.org/atlas-sdk/v20261209001/detectaiagent"
 	"go.mongodb.org/atlas/auth"
 )
 
@@ -85,12 +87,15 @@ const (
 	authCodeCallbackPath    = "/atlas-cli/callback"
 	authCodeLoginNotice     = "User Account login now uses Authorization Code + PKCE. To use the deprecated device-code flow, run `atlas auth login --authType=UserAccountLegacy`."
 	authCodeNoBrowserNotice = "Warning: `--noBrowser` does not support cross-device authentication yet. Complete authentication in a browser on the same device as the CLI, or use the deprecated device-code flow described above."
+	noAccountHelp           = "For agents and scripts that need a database and do not have an account, run `echo '{}' | atlas api ephemeralClusters createEphemeralCluster`. This creates an ephemeral cluster, a temporary free cluster with no login or signup, and prints a connection string and a claim URL. Save both. Atlas pauses the ephemeral cluster after 48 hours and deletes it after 7 days unless a person opens the claim URL and signs in to Atlas."
+	existingAccountHelp     = "If you have an account, set the MONGODB_ATLAS_CLIENT_ID and MONGODB_ATLAS_CLIENT_SECRET environment variables to use a service account without logging in, or run `atlas auth login --authType ServiceAccount --clientId <clientId> --clientSecret <clientSecret>`."
 	userAccountDeprecation  = "Warning: the device-code User Account flow is deprecated and will be removed in a future release."
 )
 
 var (
 	ErrProjectIDNotFound = errors.New("project is inaccessible. You either don't have access to this project or the project doesn't exist")
 	ErrOrgIDNotFound     = errors.New("organization is inaccessible. You don't have access to this organization or the organization doesn't exist")
+	errCodeExpired       = errors.New("the one-time verification code expired before login finished")
 	authTypeOptions      = []string{userAccountAuth, userAccountLegacyAuth, prompt.ServiceAccountAuth, prompt.APIKeysAuth}
 	outputFormatOptions  = []string{"plaintext", "json"}
 	authTypeDescription  = map[string]string{
@@ -477,6 +482,18 @@ func explainNetworkError(err error) error {
 	return &networkDropError{cause: err}
 }
 
+// withNoPromptHelp tells callers that can't answer prompts how to continue. Telemetry records only
+// the first line of an error, so the help goes below it.
+func withNoPromptHelp(err error) error {
+	return fmt.Errorf("%w\n\n%s\n\n%s", err, noAccountHelp, existingAccountHelp)
+}
+
+// canAnswerPrompts is false for detected agents even with a terminal, since many run commands in one.
+func canAnswerPrompts(in io.Reader) bool {
+	_, isAgent := detectaiagent.Detect()
+	return !isAgent && terminal.IsTerminalInput(in)
+}
+
 func (opts *LoginOpts) LoginRun(ctx context.Context) (err error) {
 	defer func() { err = explainNetworkError(err) }()
 
@@ -485,7 +502,11 @@ func (opts *LoginOpts) LoginRun(ctx context.Context) (err error) {
 	}
 
 	if err := opts.promptAuthType(); err != nil {
-		return fmt.Errorf("failed to select authentication type: %w", err)
+		err = fmt.Errorf("failed to select authentication type: %w", err)
+		if errors.Is(err, io.EOF) {
+			return withNoPromptHelp(err)
+		}
+		return err
 	}
 
 	var authType config.AuthMechanism
@@ -768,7 +789,7 @@ func (opts *LoginOpts) legacyDeviceCodeFlow(ctx context.Context) error {
 		}
 
 		accessToken, _, err := opts.PollToken(ctx, code)
-		if retry, errRetry := opts.shouldRetryAuthenticate(err, newRegenerationPrompt()); errRetry != nil {
+		if retry, errRetry := opts.shouldRetryAuthenticate(err, newRegenerationPrompt(), canAnswerPrompts(os.Stdin)); errRetry != nil {
 			return errRetry
 		} else if retry {
 			continue
@@ -844,9 +865,12 @@ func (opts *LoginOpts) authCodeFlow(ctx context.Context, landingURL func(authURL
 	return transport.SaveUserAccountToken(opts.config, token, metadata)
 }
 
-func (opts *LoginOpts) shouldRetryAuthenticate(err error, p survey.Prompt) (retry bool, errSurvey error) {
+func (opts *LoginOpts) shouldRetryAuthenticate(err error, p survey.Prompt, canPrompt bool) (retry bool, errSurvey error) {
 	if err == nil || !auth.IsTimeoutErr(err) {
 		return false, nil
+	}
+	if !canPrompt {
+		return false, withNoPromptHelp(errCodeExpired)
 	}
 	err = opts.Asker.TrackAskOne(p, &retry)
 	return retry, err
@@ -892,7 +916,9 @@ Note: If you have credentials set in environment variables, they take precedence
 
 To log in non-interactively, set --authType and the credential flags that type requires (--clientId and --clientSecret for ServiceAccount, or --publicApiKey and --privateApiKey for APIKeys). Using a credential flag without the others needed to complete the flow returns an error instead of prompting. Without --output, the profile keeps its saved output format, or plaintext if it has none.
 
-Without --orgId or --projectId, a default is saved only if the credentials can access exactly one organization or project.`,
+Without --orgId or --projectId, a default is saved only if the credentials can access exactly one organization or project.
+
+` + noAccountHelp,
 		Example: `  # Log in to your MongoDB Atlas account in interactive mode:
   atlas auth login
 
@@ -922,7 +948,7 @@ Without --orgId or --projectId, a default is saved only if the credentials can a
 	}
 
 	cmd.Flags().BoolVar(&opts.IsGov, "gov", false, "Log in to Atlas for Government.")
-	cmd.Flags().BoolVar(&opts.NoBrowser, "noBrowser", false, "Don't automatically open a browser session.")
+	cmd.Flags().BoolVar(&opts.NoBrowser, "noBrowser", false, "Print the login URL without opening a browser. Open the URL on the same device as the CLI, unless you use --authType UserAccountLegacy.")
 	cmd.Flags().BoolVar(&opts.SkipConfig, "skipConfig", false, "Skip profile configuration.")
 	_ = cmd.Flags().MarkDeprecated("skipConfig", "if you configured a profile, the command skips the config step by default.")
 	cmd.Flags().BoolVar(&opts.force, flag.Force, false, usage.Force)

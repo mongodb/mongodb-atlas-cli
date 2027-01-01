@@ -28,6 +28,7 @@ import (
 	"time"
 
 	"github.com/AlecAivazis/survey/v2"
+	"github.com/creack/pty"
 	"github.com/mongodb/atlas-cli-core/config"
 	"github.com/mongodb/atlas-cli-core/transport"
 	"github.com/mongodb/mongodb-atlas-cli/atlascli/internal/api"
@@ -37,6 +38,7 @@ import (
 	"github.com/mongodb/mongodb-atlas-cli/atlascli/internal/pointer"
 	"github.com/mongodb/mongodb-atlas-cli/atlascli/internal/prompt"
 	"github.com/mongodb/mongodb-atlas-cli/atlascli/internal/validate"
+	"github.com/spf13/cobra"
 	"github.com/stretchr/testify/assert"
 	"github.com/stretchr/testify/require"
 	"go.mongodb.org/atlas-sdk/v20261209001/admin"
@@ -732,9 +734,65 @@ func Test_shouldRetryAuthenticate(t *testing.T) {
 					return nil
 				},
 			).AnyTimes()
-			gotRetry, err := opts.shouldRetryAuthenticate(tt.args.err, tt.args.p)
+			gotRetry, err := opts.shouldRetryAuthenticate(tt.args.err, tt.args.p, true)
 			tt.wantErr(t, err, fmt.Sprintf("shouldRetryAuthenticate(%v, %v)", tt.args.err, tt.args.p))
 			assert.Equalf(t, tt.wantRetry, gotRetry, "shouldRetryAuthenticate(%v, %v)", tt.args.err, tt.args.p)
+		})
+	}
+}
+
+func Test_shouldRetryAuthenticate_cannotPrompt(t *testing.T) {
+	// The mock has no expectations, so prompting fails the test.
+	opts := &LoginOpts{Asker: NewMockTrackAsker(gomock.NewController(t))}
+
+	retry, err := opts.shouldRetryAuthenticate(auth.ErrTimeout, newRegenerationPrompt(), false)
+	assert.False(t, retry)
+	require.ErrorIs(t, err, errCodeExpired)
+	require.ErrorContains(t, err, noAccountHelp)
+	require.ErrorContains(t, err, existingAccountHelp)
+
+	retry, err = opts.shouldRetryAuthenticate(errors.New("random"), newRegenerationPrompt(), false)
+	assert.False(t, retry)
+	require.NoError(t, err)
+}
+
+func Test_canAnswerPrompts_agent(t *testing.T) {
+	ptmx, tty, err := pty.Open()
+	if err != nil {
+		t.Skipf("no pseudo-terminal available: %v", err)
+	}
+	defer ptmx.Close()
+	defer tty.Close()
+
+	t.Setenv("CLAUDECODE", "1")
+	assert.False(t, canAnswerPrompts(tty))
+}
+
+func Test_loginOpts_LoginRun_authTypePromptError(t *testing.T) {
+	tests := []struct {
+		name     string
+		err      error
+		wantHelp bool
+	}{
+		{name: "stdin closed", err: io.EOF, wantHelp: true},
+		{name: "interrupted", err: errors.New("interrupt")},
+	}
+	for _, tt := range tests {
+		t.Run(tt.name, func(t *testing.T) {
+			mockAsker := NewMockTrackAsker(gomock.NewController(t))
+			mockAsker.EXPECT().TrackAskOne(gomock.Any(), gomock.Any()).Return(tt.err).Times(1)
+			opts := &LoginOpts{Asker: mockAsker}
+
+			err := opts.LoginRun(t.Context())
+			require.ErrorIs(t, err, tt.err)
+			firstLine, help, _ := strings.Cut(err.Error(), "\n")
+			assert.Equal(t, "failed to select authentication type: "+tt.err.Error(), firstLine)
+			if tt.wantHelp {
+				assert.Contains(t, help, noAccountHelp)
+				assert.Contains(t, help, existingAccountHelp)
+			} else {
+				assert.Empty(t, help)
+			}
 		})
 	}
 }
@@ -1246,6 +1304,19 @@ func Test_loginOpts_LoginRun_OtherCredentialsBlocksBeforeFlow(t *testing.T) {
 
 	// No config writes and no device code request expected.
 	require.ErrorIs(t, opts.LoginRun(t.Context()), validate.ErrAlreadyAuthenticatedSA)
+}
+
+func TestAuthBuilders_helpPointsToEphemeralClusters(t *testing.T) {
+	for _, cmd := range []*cobra.Command{LoginBuilder(), RegisterBuilder()} {
+		t.Run(cmd.Name(), func(t *testing.T) {
+			buf := new(bytes.Buffer)
+			cmd.SetOut(buf)
+			require.NoError(t, cmd.Help())
+
+			assert.Contains(t, buf.String(), "atlas api ephemeralClusters createEphemeralCluster")
+			assert.Contains(t, cmd.Flags().Lookup("noBrowser").Usage, "same device")
+		})
+	}
 }
 
 func TestLoginBuilder_credentialFlagsDoNotRequireOutput(t *testing.T) {

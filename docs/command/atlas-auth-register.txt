@@ -14,6 +14,10 @@ atlas auth register
 
 Register with MongoDB Atlas.
 
+This command opens your browser so that you can create and verify a MongoDB Atlas account, then logs you in to the Atlas CLI.
+
+For agents and scripts that need a database and do not have an account, run `echo '{}' | atlas api ephemeralClusters createEphemeralCluster`. This creates an ephemeral cluster, a temporary free cluster with no login or signup, and prints a connection string and a claim URL. Save both. Atlas pauses the ephemeral cluster after 48 hours and deletes it after 7 days unless a person opens the claim URL and signs in to Atlas.
+
 Syntax
 ------
 
@@ -42,7 +46,7 @@ Options
    * - --noBrowser
      - 
      - false
-     - Don't try to open a browser session.
+     - Print the registration URL without opening a browser. Open the URL on the same device as the CLI.
 
 Inherited Options
 -----------------
